@@ -12,7 +12,8 @@
  .everpath-shell .ep-header-inner .desktop-nav{display:none!important}
  .everpath-shell .ep-header-inner .menu-btn{display:grid!important;place-items:center}
  .everpath-shell .ep-header-inner{justify-content:space-between}
- .everpath-shell .mobile-nav{max-height:min(68vh,570px);overflow-y:auto}
+ .everpath-shell .mobile-nav{display:flex;flex-direction:column;padding:12px 20px;gap:0;max-height:min(68vh,570px);overflow-y:auto}
+ .everpath-shell .mobile-nav button{display:flex;align-items:center;gap:12px;padding:13px;color:var(--f-text)}
 }
 @media(max-width:610px){
  .everpath-shell .ep-header-inner{width:calc(100% - 24px);gap:5px}
