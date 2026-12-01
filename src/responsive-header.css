@@ -8,14 +8,17 @@
 .everpath-shell .ep-header-inner .faction-switch{flex-shrink:0}
 .everpath-shell .ep-header-inner .faction-switch .faction-option{white-space:nowrap}
 /* Compact header branding; keep the supplied artwork and faction colours. */
-.everpath-shell .topbar .ep-header-inner{height:72px}
-.everpath-shell .topbar .ep-header-inner .brand-button{display:grid;grid-template-columns:64px max-content;grid-template-rows:auto auto;column-gap:12px;row-gap:6px;align-items:center}
+.everpath-shell .topbar .ep-header-inner{height:72px;--ep-brand-mark:64px;--ep-brand-text:24px;--ep-brand-gap:12px;--ep-brand-row-gap:4px}
+.everpath-shell .topbar .ep-header-inner .ep-header-brand,.everpath-shell .topbar .ep-header-inner .brand-button{display:grid;grid-template-columns:var(--ep-brand-mark) max-content;grid-template-rows:var(--ep-brand-text) 24px;column-gap:var(--ep-brand-gap);row-gap:var(--ep-brand-row-gap);align-items:center}
+.everpath-shell .topbar .ep-header-inner .ep-header-brand{flex:0 0 auto;min-width:0}
+.everpath-shell .topbar .ep-header-inner .brand-button{grid-area:1 / 1 / 3 / 3}
 .everpath-shell .topbar .ep-header-inner .brand{display:contents}
 .everpath-shell .topbar .ep-header-inner .logo-mark{grid-column:1;grid-row:1 / span 2;width:64px;height:42px}
 .everpath-shell .topbar .ep-header-inner .logo-mark .ep-monogram{width:64px;height:42px}
 .everpath-shell .topbar .ep-header-inner .logo-mark:after{right:-6px;top:5px;height:32px}
-.everpath-shell .topbar .ep-header-inner .brand-word{grid-column:2;grid-row:1;font-size:24px;line-height:1.1}
-.everpath-shell .topbar .ep-header-inner .brand-subline{position:static;grid-column:2;grid-row:2;font-size:7px;letter-spacing:1.2px;line-height:1;align-self:start}
+.everpath-shell .topbar .ep-header-inner .brand-word{grid-column:2;grid-row:1;font-size:var(--ep-brand-text);line-height:1}
+.everpath-shell .ep-parent-link{grid-area:2 / 2;z-index:1;display:inline-flex;align-items:center;min-height:24px;width:fit-content;color:var(--f-muted);font-size:11px;line-height:1.3;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.everpath-shell .ep-parent-link:hover,.everpath-shell .ep-parent-link:focus-visible{color:var(--f-highlight)}
 /* With seven routes, the desktop bar must give way before labels overlap. */
 @media(max-width:1370px){
  .everpath-shell .ep-header-inner .desktop-nav{display:none!important}
@@ -26,12 +29,11 @@
 }
 @media(max-width:610px){
  .everpath-shell .ep-header-inner{width:calc(100% - 24px);gap:5px}
- .everpath-shell .topbar .ep-header-inner{height:64px}
- .everpath-shell .topbar .ep-header-inner .brand-button{grid-template-columns:48px max-content;grid-template-rows:auto;column-gap:8px;row-gap:0}
- .everpath-shell .topbar .ep-header-inner .logo-mark{grid-row:1;width:48px;height:32px}
+ .everpath-shell .topbar .ep-header-inner{height:64px;--ep-brand-mark:48px;--ep-brand-text:20px;--ep-brand-gap:8px;--ep-brand-row-gap:2px}
+ .everpath-shell .topbar .ep-header-inner .logo-mark{width:48px;height:32px}
  .everpath-shell .topbar .ep-header-inner .logo-mark .ep-monogram{width:48px;height:32px}
  .everpath-shell .topbar .ep-header-inner .logo-mark:after{right:-4px;top:4px;height:24px}
- .everpath-shell .topbar .ep-header-inner .brand-word{font-size:20px}
+ .everpath-shell .ep-parent-link__prefix{display:none}
  .everpath-shell .ep-header-inner .head-actions{gap:4px}
  .everpath-shell .ep-header-inner .faction-switch .faction-option{padding:7px 8px;font-size:11px;gap:4px}
  .everpath-shell .ep-header-inner .faction-switch svg{width:13px;height:13px}
@@ -40,9 +42,8 @@
 @media(max-width:370px){
  .everpath-shell .ep-header-inner .faction-switch .faction-option{padding:6px 5px;font-size:10px}
  .everpath-shell .ep-header-inner .brand-button .brand{font-size:18px}
- .everpath-shell .topbar .ep-header-inner .brand-button{grid-template-columns:40px max-content;column-gap:6px}
+ .everpath-shell .topbar .ep-header-inner{--ep-brand-mark:40px;--ep-brand-text:18px;--ep-brand-gap:6px}
  .everpath-shell .topbar .ep-header-inner .logo-mark,.everpath-shell .topbar .ep-header-inner .logo-mark .ep-monogram{width:40px;height:28px}
- .everpath-shell .topbar .ep-header-inner .brand-word{font-size:18px}
 }
 /* A selectable, data-backed zone resource layer, not fabricated spawn coordinates. */
 .ep-ga-zone-layer{margin-top:14px;padding:15px;background:#163747;border:1px solid #63818d;border-radius:13px;min-width:0}
