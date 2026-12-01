@@ -1,0 +1,1054 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-13",
+  "note": "Curated entity-to-teaching-item references. Exact catalog ID and name required. A reference does not confirm current Forever availability. Prices and coordinates are never inferred. Not a database export.",
+  "pets": [
+    {
+      "id": 5154,
+      "name": "Brown Ground Squirrel",
+      "itemId": 280794,
+      "contacts": [
+        {
+          "id": 8401,
+          "name": "Halpa",
+          "zone": "Thunder Bluff"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5155,
+      "name": "Red Ground Squirrel",
+      "itemId": 280795,
+      "contacts": [
+        {
+          "id": 8401,
+          "name": "Halpa",
+          "zone": "Thunder Bluff"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5158,
+      "name": "Eagle Owl",
+      "itemId": 280803,
+      "contacts": [
+        {
+          "id": 8665,
+          "name": "Shylenai",
+          "zone": "Darnassus"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5135,
+      "name": "Shadowgale Squirrel",
+      "itemId": 280347,
+      "contacts": [
+        {
+          "id": 254151,
+          "name": "Vayn Moongaze",
+          "zone": "Zephras Isle"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5151,
+      "name": "Plagued Cockroach",
+      "itemId": 280697,
+      "contacts": [
+        {
+          "id": 8403,
+          "name": "Jeremiah Payson",
+          "zone": "Undercity"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5152,
+      "name": "Undercity Cockroach",
+      "itemId": 280699,
+      "contacts": [
+        {
+          "id": 8403,
+          "name": "Jeremiah Payson",
+          "zone": "Undercity"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5153,
+      "name": "Jungle Boa",
+      "itemId": 280703,
+      "contacts": [
+        {
+          "id": 8404,
+          "name": "Xan'tish",
+          "zone": "Orgrimmar"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 40,
+      "name": "Bombay",
+      "itemId": 8485,
+      "contacts": [
+        {
+          "id": 6367,
+          "name": "Donni Anthania",
+          "zone": "Elwynn Forest"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 41,
+      "name": "Cornish Rex",
+      "itemId": 8486,
+      "contacts": [
+        {
+          "id": 6367,
+          "name": "Donni Anthania",
+          "zone": "Elwynn Forest"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 43,
+      "name": "Orange Tabby",
+      "itemId": 8487,
+      "contacts": [
+        {
+          "id": 6367,
+          "name": "Donni Anthania",
+          "zone": "Elwynn Forest"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 45,
+      "name": "Silver Tabby",
+      "itemId": 8488,
+      "contacts": [
+        {
+          "id": 6367,
+          "name": "Donni Anthania",
+          "zone": "Elwynn Forest"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 46,
+      "name": "White Kitten",
+      "itemId": 8489,
+      "contacts": [
+        {
+          "id": 8666,
+          "name": "Lil Timmy",
+          "zone": "Stormwind City"
+        },
+        {
+          "id": 262471,
+          "name": "Xaphod Bizznox",
+          "zone": "Stonetalon Mountains"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 47,
+      "name": "Cockatiel",
+      "itemId": 8496,
+      "contacts": [
+        {
+          "id": 2663,
+          "name": "Narkk",
+          "zone": "Stranglethorn Vale"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 51,
+      "name": "Senegal",
+      "itemId": 8495,
+      "contacts": [
+        {
+          "id": 2663,
+          "name": "Narkk",
+          "zone": "Stranglethorn Vale"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 52,
+      "name": "Ancona Chicken",
+      "itemId": 11023,
+      "contacts": [
+        {
+          "id": 6548,
+          "name": "Magus Tirth",
+          "zone": "Thousand Needles"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 55,
+      "name": "Cockroach",
+      "itemId": 10393,
+      "contacts": [
+        {
+          "id": 8403,
+          "name": "Jeremiah Payson",
+          "zone": "Undercity"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 67,
+      "name": "Hawk Owl",
+      "itemId": 8501,
+      "contacts": [
+        {
+          "id": 8665,
+          "name": "Shylenai",
+          "zone": "Darnassus"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 68,
+      "name": "Great Horned Owl",
+      "itemId": 8500,
+      "contacts": [
+        {
+          "id": 8665,
+          "name": "Shylenai",
+          "zone": "Darnassus"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 75,
+      "name": "Black Kingsnake",
+      "itemId": 10360,
+      "contacts": [
+        {
+          "id": 8404,
+          "name": "Xan'tish",
+          "zone": "Orgrimmar"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 78,
+      "name": "Crimson Snake",
+      "itemId": 10392,
+      "contacts": [
+        {
+          "id": 8404,
+          "name": "Xan'tish",
+          "zone": "Orgrimmar"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 77,
+      "name": "Brown Snake",
+      "itemId": 10361,
+      "contacts": [
+        {
+          "id": 8404,
+          "name": "Xan'tish",
+          "zone": "Orgrimmar"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    },
+    {
+      "id": 5094,
+      "name": "Bitter Baitling",
+      "itemId": 276275,
+      "contacts": [
+        {
+          "id": 15078,
+          "name": "Jang",
+          "zone": "Stranglethorn Vale"
+        }
+      ],
+      "method": "Vendor",
+      "evidence": "community-reference",
+      "sourceUrl": "https://foreverbase.org/en/start/companion-pets/"
+    }
+  ],
+  "mounts": [
+    {
+      "id": 6,
+      "name": "Brown Horse",
+      "itemId": 5656,
+      "sourceUrl": "https://foreverdb.net/item/5656",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Gray Wolf",
+      "itemId": 1134,
+      "sourceUrl": "https://foreverdb.net/item/1134",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 9,
+      "name": "Black Stallion",
+      "itemId": 2411,
+      "sourceUrl": "https://foreverdb.net/item/2411",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "katiehunter"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Pinto Horse",
+      "itemId": 2414,
+      "sourceUrl": "https://foreverdb.net/item/2414",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Black Wolf",
+      "itemId": 1041,
+      "sourceUrl": "https://foreverdb.net/item/1041",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 14,
+      "name": "Large Timber Wolf",
+      "itemId": 1132,
+      "sourceUrl": "https://foreverdb.net/item/1132",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "ogunarowolfrunner"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Winter Wolf",
+      "itemId": 1133,
+      "sourceUrl": "https://foreverdb.net/item/1133",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 18,
+      "name": "Chestnut Mare",
+      "itemId": 5655,
+      "sourceUrl": "https://foreverdb.net/item/5655",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Dire Wolf",
+      "itemId": 5665,
+      "sourceUrl": "https://foreverdb.net/item/5665",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "ogunarowolfrunner"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Brown Wolf",
+      "itemId": 5668,
+      "sourceUrl": "https://foreverdb.net/item/5668",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "ogunarowolfrunner"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Gray Ram",
+      "itemId": 5864,
+      "sourceUrl": "https://foreverdb.net/item/5864",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "veronamberstill"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "White Ram",
+      "itemId": 5873,
+      "sourceUrl": "https://foreverdb.net/item/5873",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "veronamberstill"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Brown Ram",
+      "itemId": 5872,
+      "sourceUrl": "https://foreverdb.net/item/5872",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "veronamberstill"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Striped Frostsaber",
+      "itemId": 8631,
+      "sourceUrl": "https://foreverdb.net/item/8631",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "lelanai"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Emerald Raptor",
+      "itemId": 8588,
+      "sourceUrl": "https://foreverdb.net/item/8588",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zjolnir"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Skeletal Horse",
+      "itemId": 8583,
+      "sourceUrl": "https://foreverdb.net/item/8583",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 31,
+      "name": "Spotted Frostsaber",
+      "itemId": 8632,
+      "sourceUrl": "https://foreverdb.net/item/8632",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "lelanai"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Tiger",
+      "itemId": 8630,
+      "sourceUrl": "https://foreverdb.net/item/8630",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 34,
+      "name": "Striped Nightsaber",
+      "itemId": 8629,
+      "sourceUrl": "https://foreverdb.net/item/8629",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "lelanai"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Turquoise Raptor",
+      "itemId": 8591,
+      "sourceUrl": "https://foreverdb.net/item/8591",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zjolnir"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Violet Raptor",
+      "itemId": 8592,
+      "sourceUrl": "https://foreverdb.net/item/8592",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zjolnir"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Red Mechanostrider",
+      "itemId": 8563,
+      "sourceUrl": "https://foreverdb.net/item/8563",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Blue Mechanostrider",
+      "itemId": 8595,
+      "sourceUrl": "https://foreverdb.net/item/8595",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "White Mechanostrider",
+      "itemId": 13326,
+      "sourceUrl": "https://foreverdb.net/item/13326",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 45,
+      "name": "Nightsaber",
+      "itemId": 12303,
+      "sourceUrl": "https://foreverdb.net/item/12303",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 46,
+      "name": "Frostsaber",
+      "itemId": 12302,
+      "sourceUrl": "https://foreverdb.net/item/12302",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 51,
+      "name": "Arctic Wolf",
+      "itemId": 12351,
+      "sourceUrl": "https://foreverdb.net/item/12351",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 52,
+      "name": "Palomino Stallion",
+      "itemId": 12354,
+      "sourceUrl": "https://foreverdb.net/item/12354",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 54,
+      "name": "Mottled Red Raptor",
+      "itemId": 8586,
+      "sourceUrl": "https://foreverdb.net/item/8586",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 55,
+      "name": "Winterspring Frostsaber",
+      "itemId": 13086,
+      "sourceUrl": "https://foreverdb.net/item/13086",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "rivernfrostwind"
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Unpainted Mechanostrider",
+      "itemId": 13322,
+      "sourceUrl": "https://foreverdb.net/item/13322",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Icy Blue Mechanostrider",
+      "itemId": 13327,
+      "sourceUrl": "https://foreverdb.net/item/13327",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 63,
+      "name": "Frost Ram",
+      "itemId": 13329,
+      "sourceUrl": "https://foreverdb.net/item/13329",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 65,
+      "name": "Red Skeletal Horse",
+      "itemId": 13331,
+      "sourceUrl": "https://foreverdb.net/item/13331",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zachariahpost"
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Blue Skeletal Horse",
+      "itemId": 13332,
+      "sourceUrl": "https://foreverdb.net/item/13332",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zachariahpost"
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Brown Skeletal Horse",
+      "itemId": 13333,
+      "sourceUrl": "https://foreverdb.net/item/13333",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zachariahpost"
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Green Skeletal Warhorse",
+      "itemId": 13334,
+      "sourceUrl": "https://foreverdb.net/item/13334",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "zachariahpost"
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Rivendare's Deathcharger",
+      "itemId": 13335,
+      "sourceUrl": "https://foreverdb.net/item/13335",
+      "evidence": "classic-reference",
+      "contacts": [
+        {
+          "name": "Baron Rivendare",
+          "zone": "Stratholme",
+          "type": "boss"
+        }
+      ],
+      "method": "Dungeon drop"
+    },
+    {
+      "id": 70,
+      "name": "Riding Kodo",
+      "itemId": 14062,
+      "sourceUrl": "https://foreverdb.net/item/14062",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 71,
+      "name": "Gray Kodo",
+      "itemId": 15277,
+      "sourceUrl": "https://foreverdb.net/item/15277",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "harbclawhoof"
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Brown Kodo",
+      "itemId": 15290,
+      "sourceUrl": "https://foreverdb.net/item/15290",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "harbclawhoof"
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Green Kodo",
+      "itemId": 15292,
+      "sourceUrl": "https://foreverdb.net/item/15292",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 74,
+      "name": "Teal Kodo",
+      "itemId": 15293,
+      "sourceUrl": "https://foreverdb.net/item/15293",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 75,
+      "name": "Black War Steed",
+      "itemId": 18241,
+      "sourceUrl": "https://foreverdb.net/item/18241",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 76,
+      "name": "Black War Kodo",
+      "itemId": 18247,
+      "sourceUrl": "https://foreverdb.net/item/18247",
+      "evidence": "published-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "raiderbork"
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Black Battlestrider",
+      "itemId": 18243,
+      "sourceUrl": "https://foreverdb.net/item/18243",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 78,
+      "name": "Black War Ram",
+      "itemId": 18244,
+      "sourceUrl": "https://foreverdb.net/item/18244",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 79,
+      "name": "Black War Raptor",
+      "itemId": 18246,
+      "sourceUrl": "https://foreverdb.net/item/18246",
+      "evidence": "published-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "raiderbork"
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Red Skeletal Warhorse",
+      "itemId": 18248,
+      "sourceUrl": "https://foreverdb.net/item/18248",
+      "evidence": "published-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "raiderbork"
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Black War Tiger",
+      "itemId": 18242,
+      "sourceUrl": "https://foreverdb.net/item/18242",
+      "evidence": "published-reference",
+      "contacts": []
+    },
+    {
+      "id": 82,
+      "name": "Black War Wolf",
+      "itemId": 18245,
+      "sourceUrl": "https://foreverdb.net/item/18245",
+      "evidence": "published-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "raiderbork"
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Swift Mistsaber",
+      "itemId": 18767,
+      "sourceUrl": "https://foreverdb.net/item/18767",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "lelanai"
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Swift Frostsaber",
+      "itemId": 18766,
+      "sourceUrl": "https://foreverdb.net/item/18766",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "lelanai"
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Swift Yellow Mechanostrider",
+      "itemId": 18774,
+      "sourceUrl": "https://foreverdb.net/item/18774",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Swift White Mechanostrider",
+      "itemId": 18773,
+      "sourceUrl": "https://foreverdb.net/item/18773",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Swift Green Mechanostrider",
+      "itemId": 18772,
+      "sourceUrl": "https://foreverdb.net/item/18772",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "millifeatherwhistle"
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Swift Palomino",
+      "itemId": 18776,
+      "sourceUrl": "https://foreverdb.net/item/18776",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Swift White Steed",
+      "itemId": 18778,
+      "sourceUrl": "https://foreverdb.net/item/18778",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Swift Brown Steed",
+      "itemId": 18777,
+      "sourceUrl": "https://foreverdb.net/item/18777",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "gregormacvince"
+      ]
+    },
+    {
+      "id": 94,
+      "name": "Swift Brown Ram",
+      "itemId": 18786,
+      "sourceUrl": "https://foreverdb.net/item/18786",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "veronamberstill"
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Swift Gray Ram",
+      "itemId": 18787,
+      "sourceUrl": "https://foreverdb.net/item/18787",
+      "evidence": "classic-reference",
+      "contacts": [],
+      "method": "Vendor",
+      "contactKeys": [
+        "veronamberstill"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Summon Felsteed",
+      "questId": 4490,
+      "method": "Related class quest",
+      "evidence": "published-reference",
+      "sourceUrl": "https://foreverdb.net/quest/4490-summon-felsteed",
+      "contacts": []
+    }
+  ],
+  "contacts": {
+    "gregormacvince": {
+      "name": "Gregor MacVince",
+      "zone": "Dustwallow Marsh"
+    },
+    "katiehunter": {
+      "name": "Katie Hunter",
+      "zone": "Elwynn Forest"
+    },
+    "ogunarowolfrunner": {
+      "name": "Ogunaro Wolfrunner",
+      "zone": "Orgrimmar"
+    },
+    "veronamberstill": {
+      "name": "Veron Amberstill",
+      "zone": "Dun Morogh"
+    },
+    "lelanai": {
+      "name": "Lelanai",
+      "zone": "Darnassus"
+    },
+    "zjolnir": {
+      "name": "Zjolnir",
+      "zone": "Durotar"
+    },
+    "millifeatherwhistle": {
+      "name": "Milli Featherwhistle",
+      "zone": "Dun Morogh"
+    },
+    "rivernfrostwind": {
+      "name": "Rivern Frostwind",
+      "zone": "Winterspring"
+    },
+    "zachariahpost": {
+      "name": "Zachariah Post",
+      "zone": "Tirisfal Glades"
+    },
+    "harbclawhoof": {
+      "name": "Harb Clawhoof",
+      "zone": "Mulgore"
+    },
+    "raiderbork": {
+      "name": "Raider Bork",
+      "zone": "Orgrimmar"
+    }
+  }
+}

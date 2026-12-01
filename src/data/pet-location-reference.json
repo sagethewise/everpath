@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-13",
+  "sourceUrl": "https://foreverbase.org/en/start/companion-pets/",
+  "sourceTitle": "foreverbase companion guide",
+  "evidence": "community-reference",
+  "note": "Manually reviewed catalog ID/name matches. Location names only; not authenticated Blizzard or ForeverDB acquisition verification. No coordinates, price, availability or gossip claims.",
+  "locations": [
+    {
+      "petId": 5154,
+      "petName": "Brown Ground Squirrel",
+      "zones": [
+        "Thunder Bluff"
+      ],
+      "contact": "Halpa"
+    },
+    {
+      "petId": 5155,
+      "petName": "Red Ground Squirrel",
+      "zones": [
+        "Thunder Bluff"
+      ],
+      "contact": "Halpa"
+    },
+    {
+      "petId": 5157,
+      "petName": "Brown Rabbit",
+      "zones": [
+        "Dun Morogh"
+      ],
+      "contact": "Yarlyn Amberstill"
+    },
+    {
+      "petId": 5158,
+      "petName": "Eagle Owl",
+      "zones": [
+        "Darnassus"
+      ],
+      "contact": "Shylenai"
+    },
+    {
+      "petId": 5121,
+      "petName": "Prairie Wolf Pup",
+      "zones": [
+        "Orgrimmar"
+      ],
+      "contact": "Mayhoa Skyhoof"
+    },
+    {
+      "petId": 5135,
+      "petName": "Shadowgale Squirrel",
+      "zones": [
+        "Zephras Isle"
+      ],
+      "contact": "Vayn Moongaze"
+    },
+    {
+      "petId": 5151,
+      "petName": "Plagued Cockroach",
+      "zones": [
+        "Undercity"
+      ],
+      "contact": "Jeremiah Payson"
+    },
+    {
+      "petId": 5152,
+      "petName": "Undercity Cockroach",
+      "zones": [
+        "Undercity"
+      ],
+      "contact": "Jeremiah Payson"
+    },
+    {
+      "petId": 5153,
+      "petName": "Jungle Boa",
+      "zones": [
+        "Orgrimmar"
+      ],
+      "contact": "Xan'tish"
+    },
+    {
+      "petId": 40,
+      "petName": "Bombay",
+      "zones": [
+        "Elwynn Forest"
+      ],
+      "contact": "Donni Anthania"
+    },
+    {
+      "petId": 41,
+      "petName": "Cornish Rex",
+      "zones": [
+        "Elwynn Forest"
+      ],
+      "contact": "Donni Anthania"
+    },
+    {
+      "petId": 43,
+      "petName": "Orange Tabby",
+      "zones": [
+        "Elwynn Forest"
+      ],
+      "contact": "Donni Anthania"
+    },
+    {
+      "petId": 45,
+      "petName": "Silver Tabby",
+      "zones": [
+        "Elwynn Forest"
+      ],
+      "contact": "Donni Anthania"
+    },
+    {
+      "petId": 46,
+      "petName": "White Kitten",
+      "zones": [
+        "Stormwind City",
+        "Stonetalon Mountains"
+      ],
+      "contact": "Lil Timmy / Xaphod Bizznox"
+    },
+    {
+      "petId": 47,
+      "petName": "Cockatiel",
+      "zones": [
+        "Stranglethorn Vale"
+      ],
+      "contact": "Narkk"
+    },
+    {
+      "petId": 51,
+      "petName": "Senegal",
+      "zones": [
+        "Stranglethorn Vale"
+      ],
+      "contact": "Narkk"
+    },
+    {
+      "petId": 52,
+      "petName": "Ancona Chicken",
+      "zones": [
+        "Thousand Needles"
+      ],
+      "contact": "Magus Tirth"
+    },
+    {
+      "petId": 55,
+      "petName": "Cockroach",
+      "zones": [
+        "Undercity"
+      ],
+      "contact": "Jeremiah Payson"
+    },
+    {
+      "petId": 67,
+      "petName": "Hawk Owl",
+      "zones": [
+        "Darnassus"
+      ],
+      "contact": "Shylenai"
+    },
+    {
+      "petId": 68,
+      "petName": "Great Horned Owl",
+      "zones": [
+        "Darnassus"
+      ],
+      "contact": "Shylenai"
+    },
+    {
+      "petId": 72,
+      "petName": "Snowshoe Rabbit",
+      "zones": [
+        "Dun Morogh"
+      ],
+      "contact": "Yarlyn Amberstill"
+    },
+    {
+      "petId": 75,
+      "petName": "Black Kingsnake",
+      "zones": [
+        "Orgrimmar"
+      ],
+      "contact": "Xan'tish"
+    },
+    {
+      "petId": 78,
+      "petName": "Crimson Snake",
+      "zones": [
+        "Orgrimmar"
+      ],
+      "contact": "Xan'tish"
+    },
+    {
+      "petId": 77,
+      "petName": "Brown Snake",
+      "zones": [
+        "Orgrimmar"
+      ],
+      "contact": "Xan'tish"
+    },
+    {
+      "petId": 4180,
+      "petName": "Arctic Hare",
+      "zones": [
+        "Dun Morogh"
+      ],
+      "contact": "Yarlyn Amberstill"
+    },
+    {
+      "petId": 5094,
+      "petName": "Bitter Baitling",
+      "zones": [
+        "Stranglethorn Vale"
+      ],
+      "contact": "Jang"
+    }
+  ]
+}

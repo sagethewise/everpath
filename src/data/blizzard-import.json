@@ -1,0 +1,738 @@
+{
+  "status": "api-imported-unverified",
+  "source": "Blizzard Game Data API",
+  "region": "eu",
+  "namespace": "static-forever-eu",
+  "locale": "en_GB",
+  "importedAt": "2026-11-10T12:46:35.701Z",
+  "validation": "Game version, companion classification, acquisition methods and recipe materials require review",
+  "professions": [
+    {
+      "id": 197,
+      "name": "Tailoring",
+      "detailPath": "/data/wow/profession/197"
+    },
+    {
+      "id": 185,
+      "name": "Cooking",
+      "detailPath": "/data/wow/profession/185"
+    },
+    {
+      "id": 165,
+      "name": "Leatherworking",
+      "detailPath": "/data/wow/profession/165"
+    },
+    {
+      "id": 393,
+      "name": "Skinning",
+      "detailPath": "/data/wow/profession/393"
+    },
+    {
+      "id": 333,
+      "name": "Enchanting",
+      "detailPath": "/data/wow/profession/333"
+    },
+    {
+      "id": 186,
+      "name": "Mining",
+      "detailPath": "/data/wow/profession/186"
+    },
+    {
+      "id": 164,
+      "name": "Blacksmithing",
+      "detailPath": "/data/wow/profession/164"
+    },
+    {
+      "id": 202,
+      "name": "Engineering",
+      "detailPath": "/data/wow/profession/202"
+    },
+    {
+      "id": 356,
+      "name": "Fishing",
+      "detailPath": "/data/wow/profession/356"
+    },
+    {
+      "id": 171,
+      "name": "Alchemy",
+      "detailPath": "/data/wow/profession/171"
+    },
+    {
+      "id": 182,
+      "name": "Herbalism",
+      "detailPath": "/data/wow/profession/182"
+    },
+    {
+      "id": 129,
+      "name": "First Aid",
+      "detailPath": "/data/wow/profession/129"
+    },
+    {
+      "id": 2933,
+      "name": "Test Profession [DNT]",
+      "detailPath": "/data/wow/profession/2933"
+    }
+  ],
+  "pets": [
+    {
+      "id": 5154,
+      "name": "Brown Ground Squirrel",
+      "detailPath": "/data/wow/pet/5154"
+    },
+    {
+      "id": 5155,
+      "name": "Red Ground Squirrel",
+      "detailPath": "/data/wow/pet/5155"
+    },
+    {
+      "id": 5157,
+      "name": "Brown Rabbit",
+      "detailPath": "/data/wow/pet/5157"
+    },
+    {
+      "id": 5158,
+      "name": "Eagle Owl",
+      "detailPath": "/data/wow/pet/5158"
+    },
+    {
+      "id": 5008,
+      "name": "Mini Uber Diablo",
+      "detailPath": "/data/wow/pet/5008"
+    },
+    {
+      "id": 5122,
+      "name": "Spectral Bear Cub",
+      "detailPath": "/data/wow/pet/5122"
+    },
+    {
+      "id": 5069,
+      "name": "Wild Chicken",
+      "detailPath": "/data/wow/pet/5069"
+    },
+    {
+      "id": 5005,
+      "name": "Musical Gustjumper",
+      "detailPath": "/data/wow/pet/5005"
+    },
+    {
+      "id": 5006,
+      "name": "Corrupted Kitten",
+      "detailPath": "/data/wow/pet/5006"
+    },
+    {
+      "id": 5121,
+      "name": "Prairie Wolf Pup",
+      "detailPath": "/data/wow/pet/5121"
+    },
+    {
+      "id": 5075,
+      "name": "Excitable Slime",
+      "detailPath": "/data/wow/pet/5075"
+    },
+    {
+      "id": 5018,
+      "name": "Snowy Wolf Pup",
+      "detailPath": "/data/wow/pet/5018"
+    },
+    {
+      "id": 5138,
+      "name": "Pachimari",
+      "detailPath": "/data/wow/pet/5138"
+    },
+    {
+      "id": 5140,
+      "name": "Black Furbolg Pet",
+      "detailPath": "/data/wow/pet/5140"
+    },
+    {
+      "id": 5141,
+      "name": "Brown Furbolg Pet",
+      "detailPath": "/data/wow/pet/5141"
+    },
+    {
+      "id": 5142,
+      "name": "Gray Furbolg Pet",
+      "detailPath": "/data/wow/pet/5142"
+    },
+    {
+      "id": 5143,
+      "name": "Tan Furbolg Pet",
+      "detailPath": "/data/wow/pet/5143"
+    },
+    {
+      "id": 5144,
+      "name": "White Furbolg Pet",
+      "detailPath": "/data/wow/pet/5144"
+    },
+    {
+      "id": 5145,
+      "name": "Purple Ent Pet",
+      "detailPath": "/data/wow/pet/5145"
+    },
+    {
+      "id": 5146,
+      "name": "Red Ent Pet",
+      "detailPath": "/data/wow/pet/5146"
+    },
+    {
+      "id": 5147,
+      "name": "Blue Ent Pet",
+      "detailPath": "/data/wow/pet/5147"
+    },
+    {
+      "id": 5148,
+      "name": "Gray Ent Pet",
+      "detailPath": "/data/wow/pet/5148"
+    },
+    {
+      "id": 5149,
+      "name": "Orange Ent Pet",
+      "detailPath": "/data/wow/pet/5149"
+    },
+    {
+      "id": 5150,
+      "name": "Yellow Ent Pet",
+      "detailPath": "/data/wow/pet/5150"
+    },
+    {
+      "id": 5004,
+      "name": "Prairie Chicken",
+      "detailPath": "/data/wow/pet/5004"
+    },
+    {
+      "id": 5135,
+      "name": "Shadowgale Squirrel",
+      "detailPath": "/data/wow/pet/5135"
+    },
+    {
+      "id": 5047,
+      "name": "Child of By'zaali",
+      "detailPath": "/data/wow/pet/5047"
+    },
+    {
+      "id": 5139,
+      "name": "Galestrider Chick",
+      "detailPath": "/data/wow/pet/5139"
+    },
+    {
+      "id": 5151,
+      "name": "Plagued Cockroach",
+      "detailPath": "/data/wow/pet/5151"
+    },
+    {
+      "id": 5152,
+      "name": "Undercity Cockroach",
+      "detailPath": "/data/wow/pet/5152"
+    },
+    {
+      "id": 5153,
+      "name": "Jungle Boa",
+      "detailPath": "/data/wow/pet/5153"
+    },
+    {
+      "id": 39,
+      "name": "Mechanical Squirrel",
+      "detailPath": "/data/wow/pet/39"
+    },
+    {
+      "id": 40,
+      "name": "Bombay",
+      "detailPath": "/data/wow/pet/40"
+    },
+    {
+      "id": 41,
+      "name": "Cornish Rex",
+      "detailPath": "/data/wow/pet/41"
+    },
+    {
+      "id": 42,
+      "name": "Black Tabby",
+      "detailPath": "/data/wow/pet/42"
+    },
+    {
+      "id": 43,
+      "name": "Orange Tabby",
+      "detailPath": "/data/wow/pet/43"
+    },
+    {
+      "id": 44,
+      "name": "Siamese",
+      "detailPath": "/data/wow/pet/44"
+    },
+    {
+      "id": 45,
+      "name": "Silver Tabby",
+      "detailPath": "/data/wow/pet/45"
+    },
+    {
+      "id": 46,
+      "name": "White Kitten",
+      "detailPath": "/data/wow/pet/46"
+    },
+    {
+      "id": 47,
+      "name": "Cockatiel",
+      "detailPath": "/data/wow/pet/47"
+    },
+    {
+      "id": 49,
+      "name": "Hyacinth Macaw",
+      "detailPath": "/data/wow/pet/49"
+    },
+    {
+      "id": 50,
+      "name": "Green Wing Macaw",
+      "detailPath": "/data/wow/pet/50"
+    },
+    {
+      "id": 51,
+      "name": "Senegal",
+      "detailPath": "/data/wow/pet/51"
+    },
+    {
+      "id": 52,
+      "name": "Ancona Chicken",
+      "detailPath": "/data/wow/pet/52"
+    },
+    {
+      "id": 55,
+      "name": "Cockroach",
+      "detailPath": "/data/wow/pet/55"
+    },
+    {
+      "id": 56,
+      "name": "Dark Whelpling",
+      "detailPath": "/data/wow/pet/56"
+    },
+    {
+      "id": 57,
+      "name": "Azure Whelpling",
+      "detailPath": "/data/wow/pet/57"
+    },
+    {
+      "id": 58,
+      "name": "Crimson Whelpling",
+      "detailPath": "/data/wow/pet/58"
+    },
+    {
+      "id": 59,
+      "name": "Emerald Whelpling",
+      "detailPath": "/data/wow/pet/59"
+    },
+    {
+      "id": 64,
+      "name": "Wood Frog",
+      "detailPath": "/data/wow/pet/64"
+    },
+    {
+      "id": 65,
+      "name": "Tree Frog",
+      "detailPath": "/data/wow/pet/65"
+    },
+    {
+      "id": 67,
+      "name": "Hawk Owl",
+      "detailPath": "/data/wow/pet/67"
+    },
+    {
+      "id": 68,
+      "name": "Great Horned Owl",
+      "detailPath": "/data/wow/pet/68"
+    },
+    {
+      "id": 70,
+      "name": "Brown Prairie Dog",
+      "detailPath": "/data/wow/pet/70"
+    },
+    {
+      "id": 72,
+      "name": "Snowshoe Rabbit",
+      "detailPath": "/data/wow/pet/72"
+    },
+    {
+      "id": 74,
+      "name": "Albino Snake",
+      "detailPath": "/data/wow/pet/74"
+    },
+    {
+      "id": 75,
+      "name": "Black Kingsnake",
+      "detailPath": "/data/wow/pet/75"
+    },
+    {
+      "id": 78,
+      "name": "Crimson Snake",
+      "detailPath": "/data/wow/pet/78"
+    },
+    {
+      "id": 83,
+      "name": "Mechanical Chicken",
+      "detailPath": "/data/wow/pet/83"
+    },
+    {
+      "id": 85,
+      "name": "Tiny Walking Bomb",
+      "detailPath": "/data/wow/pet/85"
+    },
+    {
+      "id": 86,
+      "name": "Lil' Smoky",
+      "detailPath": "/data/wow/pet/86"
+    },
+    {
+      "id": 87,
+      "name": "Sprite Darter Hatchling",
+      "detailPath": "/data/wow/pet/87"
+    },
+    {
+      "id": 89,
+      "name": "Worg Pup",
+      "detailPath": "/data/wow/pet/89"
+    },
+    {
+      "id": 90,
+      "name": "Smolderweb Hatchling",
+      "detailPath": "/data/wow/pet/90"
+    },
+    {
+      "id": 92,
+      "name": "Panda Cub",
+      "detailPath": "/data/wow/pet/92"
+    },
+    {
+      "id": 93,
+      "name": "Mini Diablo",
+      "detailPath": "/data/wow/pet/93"
+    },
+    {
+      "id": 94,
+      "name": "Zergling",
+      "detailPath": "/data/wow/pet/94"
+    },
+    {
+      "id": 95,
+      "name": "Lifelike Toad",
+      "detailPath": "/data/wow/pet/95"
+    },
+    {
+      "id": 106,
+      "name": "Jubling",
+      "detailPath": "/data/wow/pet/106"
+    },
+    {
+      "id": 107,
+      "name": "Murky",
+      "detailPath": "/data/wow/pet/107"
+    },
+    {
+      "id": 111,
+      "name": "White Baby Murloc",
+      "detailPath": "/data/wow/pet/111"
+    },
+    {
+      "id": 114,
+      "name": "Disgusting Oozeling",
+      "detailPath": "/data/wow/pet/114"
+    },
+    {
+      "id": 116,
+      "name": "Tranquil Mechanical Yeti",
+      "detailPath": "/data/wow/pet/116"
+    },
+    {
+      "id": 117,
+      "name": "Tiny Snowman",
+      "detailPath": "/data/wow/pet/117"
+    },
+    {
+      "id": 118,
+      "name": "Winter Reindeer",
+      "detailPath": "/data/wow/pet/118"
+    },
+    {
+      "id": 119,
+      "name": "Father Winter's Helper",
+      "detailPath": "/data/wow/pet/119"
+    },
+    {
+      "id": 120,
+      "name": "Winter's Little Helper",
+      "detailPath": "/data/wow/pet/120"
+    },
+    {
+      "id": 121,
+      "name": "Gurky",
+      "detailPath": "/data/wow/pet/121"
+    },
+    {
+      "id": 122,
+      "name": "Peddlefeet",
+      "detailPath": "/data/wow/pet/122"
+    },
+    {
+      "id": 124,
+      "name": "Poley",
+      "detailPath": "/data/wow/pet/124"
+    },
+    {
+      "id": 125,
+      "name": "Speedy",
+      "detailPath": "/data/wow/pet/125"
+    },
+    {
+      "id": 126,
+      "name": "Mr. Wiggles",
+      "detailPath": "/data/wow/pet/126"
+    },
+    {
+      "id": 127,
+      "name": "Whiskers the Rat",
+      "detailPath": "/data/wow/pet/127"
+    },
+    {
+      "id": 128,
+      "name": "Spirit of Summer",
+      "detailPath": "/data/wow/pet/128"
+    },
+    {
+      "id": 130,
+      "name": "Hippogryph Hatchling",
+      "detailPath": "/data/wow/pet/130"
+    },
+    {
+      "id": 77,
+      "name": "Brown Snake",
+      "detailPath": "/data/wow/pet/77"
+    },
+    {
+      "id": 757,
+      "name": "Tiny Green Dragon",
+      "detailPath": "/data/wow/pet/757"
+    },
+    {
+      "id": 758,
+      "name": "Tiny Red Dragon",
+      "detailPath": "/data/wow/pet/758"
+    },
+    {
+      "id": 1168,
+      "name": "Murki",
+      "detailPath": "/data/wow/pet/1168"
+    },
+    {
+      "id": 1927,
+      "name": "White Tiger Cub",
+      "detailPath": "/data/wow/pet/1927"
+    },
+    {
+      "id": 4180,
+      "name": "Arctic Hare",
+      "detailPath": "/data/wow/pet/4180"
+    },
+    {
+      "id": 5094,
+      "name": "Bitter Baitling",
+      "detailPath": "/data/wow/pet/5094"
+    },
+    {
+      "id": 5136,
+      "name": "Weevil K. Neevil",
+      "detailPath": "/data/wow/pet/5136"
+    },
+    {
+      "id": 5167,
+      "name": "Condor Hatchling",
+      "detailPath": "/data/wow/pet/5167"
+    },
+    {
+      "id": 5163,
+      "name": "Shen'dorei Wisp",
+      "detailPath": "/data/wow/pet/5163"
+    },
+    {
+      "id": 162,
+      "name": "Sinister Squashling",
+      "detailPath": "/data/wow/pet/162"
+    },
+    {
+      "id": 341,
+      "name": "Lunar Lantern",
+      "detailPath": "/data/wow/pet/341"
+    },
+    {
+      "id": 342,
+      "name": "Festival Lantern",
+      "detailPath": "/data/wow/pet/342"
+    },
+    {
+      "id": 5172,
+      "name": "Tallstrider Hatchling",
+      "detailPath": "/data/wow/pet/5172"
+    },
+    {
+      "id": 5174,
+      "name": "Minfernal",
+      "detailPath": "/data/wow/pet/5174"
+    },
+    {
+      "id": 5159,
+      "name": "Panda Cub",
+      "detailPath": "/data/wow/pet/5159"
+    },
+    {
+      "id": 5160,
+      "name": "Zergling",
+      "detailPath": "/data/wow/pet/5160"
+    },
+    {
+      "id": 5161,
+      "name": "Mini Diablo",
+      "detailPath": "/data/wow/pet/5161"
+    },
+    {
+      "id": 5176,
+      "name": "Minimule",
+      "detailPath": "/data/wow/pet/5176"
+    },
+    {
+      "id": 5162,
+      "name": "Baby Crocolisk",
+      "detailPath": "/data/wow/pet/5162"
+    },
+    {
+      "id": 5183,
+      "name": "Spawn of Grubthor",
+      "detailPath": "/data/wow/pet/5183"
+    },
+    {
+      "id": 5200,
+      "name": "Viridian Lashling",
+      "detailPath": "/data/wow/pet/5200"
+    },
+    {
+      "id": 5201,
+      "name": "Frosty Lashling",
+      "detailPath": "/data/wow/pet/5201"
+    },
+    {
+      "id": 5202,
+      "name": "Wilted Lashling",
+      "detailPath": "/data/wow/pet/5202"
+    },
+    {
+      "id": 5203,
+      "name": "Flowery Lashling",
+      "detailPath": "/data/wow/pet/5203"
+    }
+  ],
+  "detailChecks": [
+    {
+      "kind": "profession",
+      "requestedId": 197,
+      "status": "received",
+      "id": 197,
+      "name": "Tailoring",
+      "skillTiers": [
+        {
+          "id": 2948,
+          "name": "Tailoring"
+        }
+      ]
+    },
+    {
+      "kind": "profession",
+      "requestedId": 185,
+      "status": "received",
+      "id": 185,
+      "name": "Cooking",
+      "skillTiers": [
+        {
+          "id": 2939,
+          "name": "Cooking"
+        }
+      ]
+    },
+    {
+      "kind": "profession",
+      "requestedId": 165,
+      "status": "received",
+      "id": 165,
+      "name": "Leatherworking",
+      "skillTiers": [
+        {
+          "id": 2945,
+          "name": "Leatherworking"
+        }
+      ]
+    },
+    {
+      "kind": "pet",
+      "requestedId": 5154,
+      "status": "received",
+      "id": 5154,
+      "name": "Brown Ground Squirrel",
+      "fields": [
+        "id",
+        "name",
+        "battle_pet_type",
+        "description",
+        "is_capturable",
+        "is_tradable",
+        "is_battlepet",
+        "is_alliance_only",
+        "is_horde_only",
+        "icon",
+        "creature",
+        "is_random_creature_display",
+        "media"
+      ],
+      "source": "not-supplied"
+    },
+    {
+      "kind": "pet",
+      "requestedId": 5155,
+      "status": "received",
+      "id": 5155,
+      "name": "Red Ground Squirrel",
+      "fields": [
+        "id",
+        "name",
+        "battle_pet_type",
+        "description",
+        "is_capturable",
+        "is_tradable",
+        "is_battlepet",
+        "is_alliance_only",
+        "is_horde_only",
+        "icon",
+        "creature",
+        "is_random_creature_display",
+        "media"
+      ],
+      "source": "not-supplied"
+    },
+    {
+      "kind": "pet",
+      "requestedId": 5157,
+      "status": "received",
+      "id": 5157,
+      "name": "Brown Rabbit",
+      "fields": [
+        "id",
+        "name",
+        "battle_pet_type",
+        "description",
+        "is_capturable",
+        "is_tradable",
+        "is_battlepet",
+        "is_alliance_only",
+        "is_horde_only",
+        "icon",
+        "creature",
+        "is_random_creature_display",
+        "media"
+      ],
+      "source": "not-supplied"
+    }
+  ]
+}

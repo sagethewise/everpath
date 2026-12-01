@@ -1,0 +1,14 @@
+{
+  "id": 269671,
+  "name": "Swift Empyrean Galestrider",
+  "requiredLevel": 60,
+  "binding": "Binds when picked up",
+  "newInForever": true,
+  "speedPercent": 100,
+  "quality": "Epic",
+  "status": "saved-reference",
+  "checkedAt": "2026-11-13",
+  "sourceUrl": "https://foreverdb.net/item/269671",
+  "sources": [{"vendorId": null,"name":"Genn Fairweather","zone":"Zephras Isle","priceCopper":2000000,"stack":1,"pricePerItemCopper":2000000,"seenInForever":null,"sourceLabel":"Seen in WoW Forever, according to ForeverDB's public item page","sourceKind":"saved-reference","x":null,"y":null}],
+  "note": "Attributed public item-page reference. This is one documented acquisition guide, not a complete mount catalog or an authenticated API result. Exact vendor coordinates are not supplied."
+}

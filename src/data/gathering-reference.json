@@ -1,0 +1,92 @@
+{
+  "status": "saved-reference",
+  "recordedAt": "2026-11-13",
+  "meta": {
+    "build": "1.60.1.70888"
+  },
+  "data": {
+    "profession": "herbalism",
+    "url": "https://foreverdb.net/profession/herbalism/nodes",
+    "note": "Partial public reference, checked 13 Nov 2026. Counts are Classic references, not calibrated Forever spawn positions. Only four herbs in Teldrassil and Durotar are saved here.",
+    "nodes": [
+      {
+        "name": "Peacebloom",
+        "item": {
+          "id": 2447,
+          "name": "Peacebloom"
+        },
+        "skill": 1
+      },
+      {
+        "name": "Silverleaf",
+        "item": {
+          "id": 765,
+          "name": "Silverleaf"
+        },
+        "skill": 1
+      },
+      {
+        "name": "Earthroot",
+        "item": {
+          "id": 2449,
+          "name": "Earthroot"
+        },
+        "skill": 15
+      },
+      {
+        "name": "Mageroyal",
+        "item": {
+          "id": 785,
+          "name": "Mageroyal"
+        },
+        "skill": 50
+      }
+    ],
+    "zones": [
+      {
+        "name": "Teldrassil",
+        "mapId": 1438,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "spawnPoints": 51
+          },
+          {
+            "name": "Peacebloom",
+            "spawnPoints": 46
+          },
+          {
+            "name": "Earthroot",
+            "spawnPoints": 29
+          },
+          {
+            "name": "Mageroyal",
+            "spawnPoints": 13
+          }
+        ]
+      },
+      {
+        "name": "Durotar",
+        "mapId": 1411,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "spawnPoints": 161
+          },
+          {
+            "name": "Peacebloom",
+            "spawnPoints": 65
+          },
+          {
+            "name": "Earthroot",
+            "spawnPoints": 41
+          },
+          {
+            "name": "Mageroyal",
+            "spawnPoints": 16
+          }
+        ]
+      }
+    ]
+  }
+}

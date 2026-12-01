@@ -1,0 +1,22 @@
+/* v2.2.5: Keep map pins clickable; reduce persistent label collisions. */
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin-name,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin-label,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin__title,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin__new{
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin:hover .ep-ga-realmap__pin-name,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin:focus-visible .ep-ga-realmap__pin-name,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin.is-active .ep-ga-realmap__pin-name,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin:hover .ep-ga-realmap__pin-label,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin:focus-visible .ep-ga-realmap__pin-label,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin.is-active .ep-ga-realmap__pin-label,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin:hover .ep-ga-reference-pin__title,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin:focus-visible .ep-ga-reference-pin__title,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin.is-selected .ep-ga-reference-pin__title{
+ opacity:1!important;visibility:visible!important;
+}
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin.is-selected .ep-ga-reference-pin__new,
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin:hover .ep-ga-reference-pin__new{opacity:1!important;visibility:visible!important}
+.ep-ga-realmap--labels-compact .ep-ga-reference-pin:hover,
+.ep-ga-realmap--labels-compact .ep-ga-realmap__pin:hover{z-index:30}

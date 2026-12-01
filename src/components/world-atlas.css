@@ -1,0 +1,32 @@
+.ep-world-atlas{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;max-width:1900px;margin:auto;padding:14px}
+.ep-world-atlas .ep-atlas-sidebar{max-height:950px;display:flex;flex-direction:column}
+.ep-world-atlas h2{font:22px Georgia,serif}
+.ep-world-zone-list{overflow:auto;display:grid;gap:3px;min-height:100px}
+.ep-world-zone-list button{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 0;text-align:left}
+.ep-world-zone-list button>span{flex:1}.ep-world-zone-list button>svg{flex-shrink:0}
+.ep-world-zone-list strong,.ep-world-zone-list small{display:block}.ep-world-zone-list strong{font-size:12px}.ep-world-zone-list small{font-size:10px;color:var(--mute);margin-top:5px}
+.ep-world-zone-list em{max-width:76px;font:600 10px/1.4 system-ui,sans-serif;color:var(--gold);text-align:right}
+.ep-world-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ep-world-main .ep-explore-actions{flex-wrap:wrap}.ep-world-main .ep-explore-actions button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.ep-world-level-key{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:11px;line-height:1.5;color:var(--mute)}
+.ep-world-level-key strong{color:var(--ink)}.ep-world-level-key a{color:var(--gold);text-underline-offset:3px;margin-left:auto}
+.ep-world-islands{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.ep-world-islands>span{font-size:11px;color:var(--mute);margin-right:5px}
+.ep-world-islands button{display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;text-align:left}
+.ep-world-islands small{color:var(--gold);font-size:11px}
+.ep-world-art-shell{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;min-width:0}
+.ep-world-art-shell:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ep-world-art{position:relative;overflow:hidden;width:100%;min-width:950px;border-radius:6px}
+.ep-world-art[data-scope=Kalimdor],.ep-world-art[data-scope="Eastern Kingdoms"]{min-width:480px;max-width:calc(75vh * var(--world-aspect));margin:auto}
+.ep-world-art>img{position:absolute;display:block;max-width:none;object-fit:fill;pointer-events:none}
+.ep-world-region-pin{position:absolute;transform:translate(-50%,-50%);background:transparent;border:0;min-width:44px;height:26px;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;z-index:2}
+.ep-world-pin-level{display:block;min-width:35px;padding:2px 5px;border:1px solid #9bddf5;border-radius:5px;background:#102836;color:#c9edff;font:700 11px/1.1 system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 3px #0009}
+.ep-world-region-pin[data-level-kind=middle] .ep-world-pin-level{background:#15372e;border-color:#96d7b7;color:#d2f8df}
+.ep-world-region-pin[data-level-kind=high] .ep-world-pin-level{background:#352a17;border-color:#efd494;color:#ffedbb}
+.ep-world-region-pin[data-level-kind=unknown] .ep-world-pin-level{background:#293039;border-color:#d2d5d9;color:#f1f2f4}
+.ep-world-region-pin b{display:none;position:absolute;bottom:28px;white-space:nowrap;font-size:11px;background:#07151ef2;border:1px solid #d5b777;padding:5px 8px;border-radius:4px}
+.ep-world-region-pin:hover,.ep-world-region-pin:focus-visible{z-index:4}.ep-world-region-pin:hover b,.ep-world-region-pin:focus-visible b{display:block}
+.ep-world-region-pin:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:5px}
+.ep-world-art-error{position:relative;background:var(--panel);color:var(--ink);padding:25px}
+.ep-world-level-note{font-size:11px;color:var(--mute);line-height:1.6;margin:0}
+@media(max-width:800px){.ep-world-atlas{grid-template-columns:1fr}.ep-world-atlas .ep-atlas-sidebar{max-height:330px}.ep-world-main .ep-atlas-map-heading{flex-wrap:wrap}.ep-world-level-key a{margin-left:0}.ep-world-islands>span{width:100%}.ep-world-islands button{flex:1;min-width:235px}}

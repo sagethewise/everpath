@@ -1,0 +1,20 @@
+/* Everpath v2.2.9: clickable hit targets on a user-annotated local Azeroth map. */
+.ep-ga-realmap--annotated-v229:not(.is-expanded) .ep-ga-realmap__viewport {height:auto!important;aspect-ratio:1448/1086!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__canvas {width:100%!important;height:100%!important;aspect-ratio:1448/1086!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__world-art {width:100%!important;height:100%!important;object-fit:fill!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin {width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;transform:translate(-50%,-50%)!important;border:0!important;background:transparent!important;box-shadow:none!important;opacity:1!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin-dot,
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin-level,
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin-label,
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin-name {display:none!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin:hover,
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin:focus-visible,
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin.is-active {outline:2px solid #ffe7a5!important;outline-offset:1px;border-radius:50%!important;box-shadow:0 0 14px #ffe4a5!important;z-index:40!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin {width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;transform:translate(-50%,-50%)!important;background:transparent!important;box-shadow:none!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin__star,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin__dot,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin__title,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin__new {display:none!important;}
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin:hover,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin:focus-visible,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin.is-selected {outline:2px solid #ffe7a5!important;border-radius:50%!important;z-index:40!important;}

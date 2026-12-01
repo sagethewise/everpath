@@ -1,0 +1,10 @@
+/* Everpath v2.2.11: safe zone-panel controls; approved map/pins untouched. */
+.ep-ga-v231-controls{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;margin:14px 0 13px;padding:12px;border:1px solid rgba(181,205,214,.28);border-radius:10px;background:rgba(9,28,40,.45)}
+.ep-ga-v231-controls label{display:flex;flex-direction:column;gap:6px;min-width:0;color:inherit;font-size:.8rem}
+.ep-ga-v231-controls .ep-ga-v231-profession{grid-column:1/-1}
+.ep-ga-v231-controls select,.ep-ga-v231-controls input[type=number]{display:block;box-sizing:border-box;width:100%;min-width:0;padding:9px 10px;border:1px solid rgba(181,205,214,.4);border-radius:7px;background:#102f40;color:#f5e8d5;font:inherit}
+.ep-ga-v231-controls input[type=range]{width:100%;min-width:0;accent-color:#e6bd72}
+.ep-ga-v231-controls label strong{display:inline;color:#e6bd72}
+.ep-ga-v231-more{display:inline-block;margin:8px 0 5px;padding:7px 9px;border:1px solid rgba(230,189,114,.4);border-radius:6px;background:rgba(230,189,114,.08);color:#f4d39a;font:inherit;font-size:.8rem;text-align:left;cursor:pointer}
+.ep-ga-v231-more:hover,.ep-ga-v231-more:focus-visible{background:rgba(230,189,114,.18);outline:2px solid rgba(230,189,114,.5);outline-offset:1px}
+@media(max-width:520px){.ep-ga-v231-controls{grid-template-columns:minmax(0,1fr)}.ep-ga-v231-controls .ep-ga-v231-profession{grid-column:auto}}

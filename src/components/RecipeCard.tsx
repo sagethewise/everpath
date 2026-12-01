@@ -1,0 +1,72 @@
+// Everpath v1.7 unified
+import {useCollection} from '../lib/collection';
+import {AcquisitionInsight} from './AcquisitionInsight';
+import {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {Package,Plus,MapPin,X,ArrowUpRight} from 'lucide-react';
+import {itemIcon} from '../data/material-media';
+import {canPlanReal} from '../lib/real-crafting.mjs';
+import type {LiveRecipe} from '../data/recipes-imported';
+import {ForeverDbRecipe} from './ForeverDbRecipe';
+import {MaterialPriceOverview} from './MaterialPriceOverview';
+
+/** Fixed-size recipe tile; full details render in a portal so the grid never reflows. */
+export function RecipeCard({recipe,onAdd,onFind}:{recipe:LiveRecipe;onAdd:(quantity?:number)=>void;onFind:(id:number,name:string)=>void}){
+ const saved=useCollection('recipe');
+ const [open,setOpen]=useState(false),[crafts,setCrafts]=useState(1);
+ const triggerRef=useRef<HTMLButtonElement>(null);
+ const dialogRef=useRef<HTMLDivElement>(null);
+ const canCraft=canPlanReal(recipe);
+ const preview=canCraft?recipe.reagents.slice(0,4):[];
+ const outputIcon=recipe.craftedItemId?itemIcon(recipe.craftedItemId):null;
+ const modalTitle=`recipe-modal-title-${recipe.id}`;
+
+ useEffect(()=>{
+  if(!open)return;
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  const dialog=dialogRef.current;
+  dialog?.querySelector<HTMLButtonElement>('.ep-recipe-modal__close')?.focus();
+  const handleKey=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.stopPropagation();setOpen(false);return;}
+   if(event.key!=='Tab'||!dialog)return;
+   const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input:not([disabled]),[tabindex]:not([tabindex="-1"])'));
+   if(focusable.length===0)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  };
+  document.addEventListener('keydown',handleKey,true);
+  return ()=>{document.body.style.overflow=previousOverflow;document.removeEventListener('keydown',handleKey,true);triggerRef.current?.focus();};
+ },[open]);
+ const find=(id:number,name:string)=>{setOpen(false);onFind(id,name)};
+ return <article className="ep-recipe-tile">
+  <button ref={triggerRef} type="button" className="ep-recipe-tile__header" aria-haspopup="dialog" onClick={()=>setOpen(true)} aria-label={`View details for ${recipe.name}`}>
+   <span className="ep-recipe-tile__product">{outputIcon?<img src={outputIcon} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}}/>:<Package size={23} aria-hidden="true"/>}</span>
+   <span className="ep-recipe-tile__title"><strong>{recipe.name}</strong><small>{recipe.skillRequirement!==null?`Required skill ${recipe.skillRequirement}`:'Skill requirement unavailable'} · {recipe.tierName}</small></span>
+   <ArrowUpRight className="ep-recipe-tile__chevron" size={19} aria-hidden="true"/>
+  </button>
+  <div className="ep-recipe-tile__preview" aria-label="Material preview">
+   {canCraft?<><div className="ep-recipe-tile__icons">{preview.map(m=><span className="ep-recipe-material-icon" key={m.itemId} title={`${m.name} × ${m.quantity}`} aria-label={`${m.name} × ${m.quantity}`}>
+    {itemIcon(m.itemId)?<img src={itemIcon(m.itemId)!} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<Package size={18} aria-hidden="true"/>}
+    <small>×{m.quantity}</small>
+   </span>)}</div><span className="ep-recipe-tile__count">{recipe.reagents.length} materials{recipe.reagents.length>4?' · +'+(recipe.reagents.length-4):''}</span></>:<span className="ep-recipe-tile__unavailable">Materials not confirmed</span>}
+  </div>
+  {open&&createPortal(<div className="ep-recipe-modal__backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
+   <div ref={dialogRef} className="ep-recipe-modal" role="dialog" aria-modal="true" aria-labelledby={modalTitle}>
+    <div className="ep-recipe-modal__top"><span className="ep-recipe-modal__kicker">BLIZZARD RECIPE · {recipe.tierName}</span><button type="button" className="ep-recipe-modal__close" onClick={()=>setOpen(false)} aria-label="Close recipe details"><X size={21}/></button></div>
+    <div className="ep-recipe-modal__body">
+     <div className="ep-recipe-modal__heading"><span className="ep-recipe-modal__product">{outputIcon?<img src={outputIcon} alt="" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<Package size={27}/>}</span><div><h2 id={modalTitle}>{recipe.name}</h2><p>{recipe.category||'Crafting recipe'} · {recipe.skillRequirement!==null?`Required skill ${recipe.skillRequirement}`:'Skill requirement unavailable'}</p></div></div>
+     <div className="ep-recipe-tile__metadata"><span>Blizzard recipe #{recipe.id}</span><span>Skill-up color thresholds not provided by this import</span></div>
+     <label className="ep-craft-quantity">Crafts to calculate<input aria-label={`Craft quantity for ${recipe.name}`} type="number" min={1} max={999} value={crafts} onChange={e=>setCrafts(Math.max(1,Math.min(999,Number(e.target.value)||1)))}/></label><h3>Required materials</h3>
+     {canCraft?<ul className="ep-recipe-tile__materials">{recipe.reagents.map(m=><li key={m.itemId}>
+       <span className="ep-recipe-tile__material-name">{itemIcon(m.itemId)?<img src={itemIcon(m.itemId)!} alt="" width="34" height="34" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<span className="ep-recipe-material-icon ep-recipe-material-icon--fallback"><Package size={17}/></span>}<span>{m.name}</span></span>
+       <strong>×{m.quantity*crafts}</strong><button type="button" className="ep-find-inline" onClick={()=>find(m.itemId,m.name)} aria-label={`Find ${m.name}`}><MapPin size={14}/> Find</button>
+     </li>)}</ul>:<p className="ep-recipe-tile__unavailable">{recipe.status==='unavailable'?'Recipe details unavailable':'Ingredient quantities not confirmed'}</p>}
+     {canCraft&&<MaterialPriceOverview recipeId={recipe.id} crafts={crafts} items={recipe.reagents.map(m=>({itemId:m.itemId,name:m.name,quantity:m.quantity*crafts}))}/>}
+     <AcquisitionInsight entityType="item" id={recipe.craftedItemId} heading="Crafted item · documented sources"/><button type="button" className="ep-collect-inline" aria-pressed={saved.has('wishlist',recipe.id)} onClick={()=>saved.toggle('wishlist',recipe.id)}>{saved.has('wishlist',recipe.id)?'♥ Saved to recipe wishlist':'♡ Save recipe to wishlist'}</button><p className="ep-recipe-tile__source">Blizzard supplies the recipe and material records. The panel below checks ForeverDB for trainers and recipe-scroll vendors, quests or drops where documented.</p>
+    <ForeverDbRecipe recipe={recipe} open={open}/></div><div className="ep-recipe-modal__footer">{recipe.craftedItemId&&<a className="ep-ah-recipe-link" href="#/auction" onClick={()=>{try{sessionStorage.setItem('everpath:auction-search',String(recipe.craftedItemId))}catch{}setOpen(false)}}>Check crafted item on Auction House ↗</a>}<button type="button" className="ep-recipe-modal__cancel" onClick={()=>setOpen(false)}>Close</button>{canCraft&&<button type="button" className="ep-recipe-tile__add" onClick={()=>{onAdd(crafts);setOpen(false)}}><Plus size={17}/> Add to shopping list</button>}</div>
+   </div>
+  </div>,document.body)}
+ </article>;
+}

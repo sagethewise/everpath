@@ -1,0 +1,42 @@
+/* Everpath v2.0.1: fluid navigation; never squeeze labels into each other. */
+.everpath-shell .ep-header-inner{max-width:none;box-sizing:border-box;min-width:0;gap:clamp(8px,1.1vw,18px)}
+.everpath-shell .ep-header-inner .brand-button{flex:0 1 auto;min-width:0}
+.everpath-shell .ep-header-inner .desktop-nav{min-width:0;flex:1 1 auto;gap:clamp(1px,.4vw,8px);justify-content:center}
+.everpath-shell .ep-header-inner .desktop-nav .nav-link{min-width:0;max-width:100%;font-size:clamp(11px,.84vw,14px);padding:clamp(6px,.6vw,10px);gap:clamp(3px,.4vw,8px);white-space:nowrap;line-height:1.2}
+.everpath-shell .ep-header-inner .desktop-nav .nav-link svg{width:clamp(14px,1.05vw,19px);height:clamp(14px,1.05vw,19px);flex-shrink:0}
+.everpath-shell .ep-header-inner .head-actions{flex:0 0 auto;min-width:max-content;gap:6px;margin-left:auto}
+.everpath-shell .ep-header-inner .faction-switch{flex-shrink:0}
+.everpath-shell .ep-header-inner .faction-switch .faction-option{white-space:nowrap}
+/* With seven routes, the desktop bar must give way before labels overlap. */
+@media(max-width:1370px){
+ .everpath-shell .ep-header-inner .desktop-nav{display:none!important}
+ .everpath-shell .ep-header-inner .menu-btn{display:grid!important;place-items:center}
+ .everpath-shell .ep-header-inner{justify-content:space-between}
+ .everpath-shell .mobile-nav{max-height:min(68vh,570px);overflow-y:auto}
+}
+@media(max-width:610px){
+ .everpath-shell .ep-header-inner{width:calc(100% - 24px);gap:5px}
+ .everpath-shell .ep-header-inner .head-actions{gap:4px}
+ .everpath-shell .ep-header-inner .faction-switch .faction-option{padding:7px 8px;font-size:11px;gap:4px}
+ .everpath-shell .ep-header-inner .faction-switch svg{width:13px;height:13px}
+ .everpath-shell .ep-header-inner .brand-subline{display:none}
+}
+@media(max-width:370px){
+ .everpath-shell .ep-header-inner .faction-switch .faction-option{padding:6px 5px;font-size:10px}
+ .everpath-shell .ep-header-inner .brand-button .brand{font-size:18px}
+}
+/* A selectable, data-backed zone resource layer, not fabricated spawn coordinates. */
+.ep-ga-zone-layer{margin-top:14px;padding:15px;background:#163747;border:1px solid #63818d;border-radius:13px;min-width:0}
+.ep-ga-zone-layer__top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.ep-ga-zone-layer__top h3{font-size:16px;color:#f8dfb0;margin:0}
+.ep-ga-zone-layer__top p{margin:4px 0 0;color:#c9dce2;font-size:12px;line-height:1.5}
+.ep-ga-zone-layer__legend{display:flex;gap:9px;flex-wrap:wrap;color:#d5e2e8;font-size:11px}
+.ep-ga-zone-layer__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:270px;overflow:auto}
+.ep-ga-zone-layer__item{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:10px;border:1px solid #597481;background:#10303f;border-radius:9px;min-width:0}
+.ep-ga-zone-layer__item strong{color:#f1eadd;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.ep-ga-zone-layer__item span{font-size:11px;color:#b6d4de;white-space:nowrap}
+.ep-ga-zone-layer__item[data-ready="yes"]{border-left:3px solid #85d5a0}
+.ep-ga-zone-layer__item[data-ready="no"]{border-left:3px solid #e3a98a}
+.ep-ga-zone-layer__item[data-ready="unknown"]{border-left:3px solid #9baebd}
+.ep-ga-zone-layer__empty{font-size:13px;color:#d1dce1;line-height:1.6}
+@media(max-width:570px){.ep-ga-zone-layer__list{grid-template-columns:1fr}}

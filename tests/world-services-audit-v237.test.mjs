@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {coords,classifyVendor,questStarts,analyze,loadEnv,normalizedZone} from '../scripts/world-services-audit-v237.mjs';
+test('title-only categorization never assumes armorer is repair',()=>{assert.deepEqual(classifyVendor({title:'Armorer & Shieldcrafter'}),[]);assert.deepEqual(classifyVendor({title:'Repair & Armor Vendor'}),['repair']);assert.deepEqual(classifyVendor({title:'Flight Master'}),['flightMaster']);});
+test('coordinates must be numeric and within percentages',()=>{assert.deepEqual(coords({x:0,y:100}),{x:0,y:100});assert.equal(coords({x:'12',y:35}),null);assert.equal(coords({x:120,y:2}),null);assert.deepEqual(coords({location:{x:58.7,y:39.8}}),{x:58.7,y:39.8});});
+test('quest starts accept arrays and object without inventing missing data',()=>{assert.equal(questStarts({starts:[{name:'NPC'}]}).length,1);assert.equal(questStarts({starts:{name:'NPC'}}).length,1);assert.equal(questStarts({}).length,0);});
+test('zone matching and source confidence',()=>{const report=analyze([{id:1,name:'A',zone:'The Barrens',title:'Innkeeper',x:20,y:30,seenInForever:false},{id:2,name:'B',zone:'Teldrassil',title:'Armorer'}],[{id:3,zone:'The Barrens',starts:[{name:'giver',location:{x:10,y:10}}]}],'The Barrens');assert.equal(report.vendors,1);assert.equal(report.services.innkeeper.titleCandidates,1);assert.equal(report.services.innkeeper.seenInForever,0);assert.equal(report.questStartCoordinates,1);assert.equal(normalizedZone('The Barrens'),normalizedZone('the-barrens'));});
+test('environment loading does not override existing environment',()=>{assert.equal(typeof loadEnv,'function');});

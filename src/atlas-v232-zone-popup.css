@@ -1,0 +1,52 @@
+/* Everpath v2.2.12 – Selected Zone as a floating, independently scrollable pop-up.
+   Approved map/pin artwork is intentionally not modified. */
+[data-everpath-zone-popup="true"] {
+  position: fixed !important;
+  inset: auto !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%,-50%) !important;
+  z-index: 2147482000 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  width: min(680px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  max-height: min(82dvh, 820px) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(16px, 2.2vw, 26px) !important;
+  border: 1px solid rgba(228, 193, 131, .55) !important;
+  border-radius: 16px !important;
+  background: #102d3c !important;
+  color: #f0e7d8 !important;
+  box-shadow: 0 24px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(245,210,148,.12) !important;
+  scrollbar-width: thin;
+  scrollbar-color: #7c9ba4 #102d3c;
+}
+[data-everpath-zone-popup="true"]::-webkit-scrollbar { width: 9px; }
+[data-everpath-zone-popup="true"]::-webkit-scrollbar-thumb { background: #607f8d; border-radius: 9px; }
+[data-everpath-zone-popup="true"]::-webkit-scrollbar-track { background: #102d3c; }
+[data-everpath-zone-popup="true"] .ep-ga-v231-controls {
+  grid-template-columns: minmax(0,1fr) minmax(112px, 145px);
+}
+[data-everpath-zone-popup="true"] .ep-ga-zonefocus__back {
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  [data-everpath-zone-popup="true"] {
+    top: auto !important;
+    bottom: 10px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-height: min(78dvh, 760px) !important;
+    transform: none !important;
+    padding: 16px !important;
+  }
+  [data-everpath-zone-popup="true"] .ep-ga-v231-controls { grid-template-columns: minmax(0,1fr); }
+}

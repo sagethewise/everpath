@@ -1,0 +1,4208 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-12T14:36:17.053Z",
+  "source": "ForeverDB.net",
+  "sourceUrl": "https://foreverdb.net",
+  "status": "PROVISIONAL - NOT APPROVED AS VERIFIED LOCATIONS",
+  "coordinatePolicy": "Raw percentage coordinates; image calibration is untested",
+  "maps": [
+    {
+      "id": 1411,
+      "name": "Durotar",
+      "imagePath": "/maps/durotar.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1413,
+      "name": "The Barrens",
+      "imagePath": "/maps/the-barrens.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1438,
+      "name": "Teldrassil",
+      "imagePath": "/maps/teldrassil.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1454,
+      "name": "Orgrimmar",
+      "imagePath": "/maps/orgrimmar.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1456,
+      "name": "Thunder Bluff",
+      "imagePath": "/maps/thunder-bluff.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1457,
+      "name": "Darnassus",
+      "imagePath": "/maps/darnassus.webp",
+      "continent": "Kalimdor"
+    },
+    {
+      "id": 1458,
+      "name": "Undercity",
+      "imagePath": "/maps/undercity.webp",
+      "continent": "Eastern Kingdoms"
+    }
+  ],
+  "points": [
+    {
+      "id": "1438|npc|2079|58.7|44.3",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2079,
+      "name": "Conservator Ilthalaine",
+      "x": 58.7,
+      "y": 44.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 456,
+          "name": "The Balance of Nature"
+        },
+        {
+          "id": 457,
+          "name": "The Balance of Nature"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2077|59.9|42.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2077,
+      "name": "Melithar Staghelm",
+      "x": 59.9,
+      "y": 42.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 458,
+          "name": "The Woodland Protector"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|1992|57.8|45.1",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 1992,
+      "name": "Tarindrella",
+      "x": 57.8,
+      "y": 45.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 459,
+          "name": "The Woodland Protector"
+        },
+        {
+          "id": 97977,
+          "name": "Nature's Call"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2078|55.9|57.3",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2078,
+      "name": "Athridas Bearmantle",
+      "x": 55.9,
+      "y": 57.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 475,
+          "name": "A Troubling Breeze"
+        },
+        {
+          "id": 483,
+          "name": "The Relics of Wakening"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2107|66.3|58.6",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2107,
+      "name": "Gaerolas Talvethren",
+      "x": 66.3,
+      "y": 58.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 476,
+          "name": "Gnarlpine Corruption"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2078|56|57.3",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2078,
+      "name": "Athridas Bearmantle",
+      "x": 56,
+      "y": 57.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 486,
+          "name": "Ursal the Mauler"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2151|54.9|58.3",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2151,
+      "name": "Moon Priestess Amara",
+      "x": 54.9,
+      "y": 58.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 487,
+          "name": "The Road to Darnassus"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2150|60.4|56.4",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2150,
+      "name": "Zenn Foulhoof",
+      "x": 60.4,
+      "y": 56.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 488,
+          "name": "Zenn's Bidding"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2083|56.1|57.8",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2083,
+      "name": "Syral Bladeleaf",
+      "x": 56.1,
+      "y": 57.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 489,
+          "name": "Seek Redemption!"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2155|39.9|51.2",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2155,
+      "name": "Sentinel Shayla Nightbreeze",
+      "x": 39.9,
+      "y": 51.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 490,
+          "name": "Bounty: Gnarlpine Furbolg"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2082|57.8|41.7",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2082,
+      "name": "Gilshalan Windwalker",
+      "x": 57.8,
+      "y": 41.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 916,
+          "name": "Webwood Venom"
+        },
+        {
+          "id": 917,
+          "name": "Webwood Egg"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2080|60.9|68.4",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2080,
+      "name": "Denalan",
+      "x": 60.9,
+      "y": 68.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 918,
+          "name": "Timberling Seeds"
+        },
+        {
+          "id": 919,
+          "name": "Timberling Sprouts"
+        },
+        {
+          "id": 922,
+          "name": "Rellian Greenspyre"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2082|57.8|41.6",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2082,
+      "name": "Gilshalan Windwalker",
+      "x": 57.8,
+      "y": 41.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 920,
+          "name": "Tenaron's Summons"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3514|59.1|39.4",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3514,
+      "name": "Tenaron Stormgrip",
+      "x": 59.1,
+      "y": 39.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 921,
+          "name": "Crown of the Earth"
+        },
+        {
+          "id": 928,
+          "name": "Crown of the Earth"
+        }
+      ]
+    },
+    {
+      "id": "1457|npc|3517|38.4|21.7",
+      "mapId": 1457,
+      "mapName": "Darnassus",
+      "type": "npc",
+      "starterId": 3517,
+      "name": "Rellian Greenspyre",
+      "x": 38.4,
+      "y": 21.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 923,
+          "name": "Tumors"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3515|56.2|61.7",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3515,
+      "name": "Corithras Moonrage",
+      "x": 56.2,
+      "y": 61.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 929,
+          "name": "Crown of the Earth"
+        },
+        {
+          "id": 933,
+          "name": "Crown of the Earth"
+        },
+        {
+          "id": 935,
+          "name": "Crown of the Earth"
+        },
+        {
+          "id": 7383,
+          "name": "Crown of the Earth"
+        }
+      ]
+    },
+    {
+      "id": "1438|object|6751|42.6|76",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "object",
+      "starterId": 6751,
+      "name": "Strange Fruited Plant",
+      "x": 42.6,
+      "y": 76,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 930,
+          "name": "The Glowing Fruit"
+        }
+      ]
+    },
+    {
+      "id": "1438|object|6752|34.8|28.9",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "object",
+      "starterId": 6752,
+      "name": "Strange Fronded Plant",
+      "x": 34.8,
+      "y": 28.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 931,
+          "name": "The Shimmering Frond"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3567|55.5|56.9",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3567,
+      "name": "Tallonkai Swiftroot",
+      "x": 55.5,
+      "y": 56.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 932,
+          "name": "Twisted Hatred"
+        },
+        {
+          "id": 2438,
+          "name": "The Emerald Dreamcatcher"
+        },
+        {
+          "id": 2459,
+          "name": "Ferocitas the Dream Eater"
+        },
+        {
+          "id": 98403,
+          "name": "Twisted Hatred"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3519|38.3|34.4",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3519,
+      "name": "Sentinel Arynia Cloudsbreak",
+      "x": 38.3,
+      "y": 34.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 937,
+          "name": "The Enchanted Glade"
+        },
+        {
+          "id": 98392,
+          "name": "Darkness in the Glade"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3568|31.6|31.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3568,
+      "name": "Mist",
+      "x": 31.6,
+      "y": 31.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 938,
+          "name": "Mist"
+        }
+      ]
+    },
+    {
+      "id": "1438|object|673378|37|34.1",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "object",
+      "starterId": 673378,
+      "name": "Oracle Tree Bark",
+      "x": 37,
+      "y": 34.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 940,
+          "name": "Teldrassil"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2080|60.9|68.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2080,
+      "name": "Denalan",
+      "x": 60.9,
+      "y": 68.5,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)",
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 941,
+          "name": "Planting the Heart"
+        },
+        {
+          "id": 2499,
+          "name": "Oakenscowl"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|7916|55.5|92",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 7916,
+      "name": "Erelas Ambersky",
+      "x": 55.5,
+      "y": 92,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 978,
+          "name": "Moontouched Wildkin"
+        },
+        {
+          "id": 979,
+          "name": "Find Ranshalla"
+        },
+        {
+          "id": 3661,
+          "name": "Favored of Elune?"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2083|56.1|57.7",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2083,
+      "name": "Syral Bladeleaf",
+      "x": 56.1,
+      "y": 57.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 997,
+          "name": "Denalan's Earth"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|6780|61.2|47.6",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 6780,
+      "name": "Porthannius",
+      "x": 61.2,
+      "y": 47.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 2159,
+          "name": "Dolanaar Delivery"
+        }
+      ]
+    },
+    {
+      "id": "1438|object|7510|60.7|68.6",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "object",
+      "starterId": 7510,
+      "name": "Sprouted Frond",
+      "x": 60.7,
+      "y": 68.6,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 2399,
+          "name": "The Sprouted Fronds"
+        }
+      ]
+    },
+    {
+      "id": "1457|npc|3517|38.4|21.5",
+      "mapId": 1457,
+      "mapName": "Darnassus",
+      "type": "npc",
+      "starterId": 3517,
+      "name": "Rellian Greenspyre",
+      "x": 38.4,
+      "y": 21.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 2498,
+          "name": "Return to Denalan"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|7317|44.9|61.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 7317,
+      "name": "Oben Rageclaw",
+      "x": 44.9,
+      "y": 61.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 2541,
+          "name": "The Sleeping Druid"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|7317|45|61.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 7317,
+      "name": "Oben Rageclaw",
+      "x": 45,
+      "y": 61.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 2561,
+          "name": "Druid of the Claw"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|8584|54.6|33",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 8584,
+      "name": "Iverron",
+      "x": 54.6,
+      "y": 33,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 3519,
+          "name": "A Friend in Need"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|8583|60.8|41.9",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 8583,
+      "name": "Dirania Silvershine",
+      "x": 60.8,
+      "y": 41.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 3521,
+          "name": "Iverron's Antidote"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|8583|60.8|42",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 8583,
+      "name": "Dirania Silvershine",
+      "x": 60.8,
+      "y": 42,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 3522,
+          "name": "Iverron's Antidote"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|8583|60.9|42",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 8583,
+      "name": "Dirania Silvershine",
+      "x": 60.9,
+      "y": 42,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 4495,
+          "name": "A Good Friend"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|7907|55.4|92.2",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 7907,
+      "name": "Daryn Lightwind",
+      "x": 55.4,
+      "y": 92.2,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 5250,
+          "name": "Starfall"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|15624|37.6|47.9",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 15624,
+      "name": "Forest Wisp",
+      "x": 37.6,
+      "y": 47.9,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 8734,
+          "name": "Tyrande and Remulos"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3608|55.5|57.1",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3608,
+      "name": "Aldia",
+      "x": 55.5,
+      "y": 57.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 87288,
+          "name": "Soft Saber Pelts"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|265811|57.6|56.6",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 265811,
+      "name": "Lyreena Duskblade",
+      "x": 57.6,
+      "y": 56.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 96606,
+          "name": "The Great Outdoors"
+        }
+      ]
+    },
+    {
+      "id": "1438|object|654846|59.1|39.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "object",
+      "starterId": 654846,
+      "name": "Lost Journal",
+      "x": 59.1,
+      "y": 39.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 96630,
+          "name": "The Adventurer"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|265811|57.6|56.7",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 265811,
+      "name": "Lyreena Duskblade",
+      "x": 57.6,
+      "y": 56.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 96634,
+          "name": "Camping 101: Cooking"
+        },
+        {
+          "id": 97944,
+          "name": "Camping 101: Herbalism"
+        },
+        {
+          "id": 97949,
+          "name": "Camping 101: Skinning"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|265811|57.5|56.7",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 265811,
+      "name": "Lyreena Duskblade",
+      "x": 57.5,
+      "y": 56.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 97938,
+          "name": "Camping 101: Alchemy"
+        },
+        {
+          "id": 97942,
+          "name": "Camping 101: First Aid"
+        },
+        {
+          "id": 97943,
+          "name": "Camping 101: Fishing"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3595|59.2|40.5",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3595,
+      "name": "Shanda",
+      "x": 59.2,
+      "y": 40.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 97979,
+          "name": "The Goddess Provides"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3600|55.6|56.8",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3600,
+      "name": "Laurna Morninglight",
+      "x": 55.6,
+      "y": 56.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 98391,
+          "name": "The Sisterhood of Elune"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|3519|38.3|34.3",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 3519,
+      "name": "Sentinel Arynia Cloudsbreak",
+      "x": 38.3,
+      "y": 34.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 98398,
+          "name": "The Oracle Tree"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|2081|56|59.4",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 2081,
+      "name": "Sentinel Kyra Starsong",
+      "x": 56,
+      "y": 59.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 99046,
+          "name": "The Lost Runner"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|275683|37.6|36.9",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 275683,
+      "name": "Sentinel Eralya Leafshadow",
+      "x": 37.6,
+      "y": 36.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 99047,
+          "name": "Not Dead Yet"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|6094|55.3|56.8",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 6094,
+      "name": "Byancie",
+      "x": 55.3,
+      "y": 56.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 99050,
+          "name": "The Great Tree Provides"
+        },
+        {
+          "id": 99073,
+          "name": "Easing Suffering"
+        }
+      ]
+    },
+    {
+      "id": "1438|npc|275744|44.7|59",
+      "mapId": 1438,
+      "mapName": "Teldrassil",
+      "type": "npc",
+      "starterId": 275744,
+      "name": "Sentinel Lynessa Duskblossom",
+      "x": 44.7,
+      "y": 59,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Teldrassil"
+      ],
+      "quests": [
+        {
+          "id": 99053,
+          "name": "Escaping Ban'ethil"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3139|52|43.5",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3139,
+      "name": "Gar'Thok",
+      "x": 52,
+      "y": 43.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 784,
+          "name": "Vanquish the Betrayers"
+        },
+        {
+          "id": 825,
+          "name": "From The Wreckage...."
+        },
+        {
+          "id": 837,
+          "name": "Encroachment"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3140|54.5|75",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3140,
+      "name": "Lar Prowltusk",
+      "x": 54.5,
+      "y": 75,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 786,
+          "name": "Thwarting Kolkar Aggression"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|3144|34.3|39.4",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 3144,
+      "name": "Eitrigg",
+      "x": 34.3,
+      "y": 39.4,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 787,
+          "name": "The New Horde"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3143|42.1|68.4",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3143,
+      "name": "Gornek",
+      "x": 42.1,
+      "y": 68.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 788,
+          "name": "Cutting Teeth"
+        },
+        {
+          "id": 789,
+          "name": "Sting of the Scorpid"
+        },
+        {
+          "id": 97279,
+          "name": "Wayward Weapons"
+        },
+        {
+          "id": 98576,
+          "name": "Glyphic Parchment"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3287|40.6|62.6",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3287,
+      "name": "Hana'zua",
+      "x": 40.6,
+      "y": 62.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 790,
+          "name": "Sarkoth"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3147|49.9|40.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3147,
+      "name": "Furl Scornbrow",
+      "x": 49.9,
+      "y": 40.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 791,
+          "name": "Carry Your Weight"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3145|42.9|69.1",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3145,
+      "name": "Zureetha Fargaze",
+      "x": 42.9,
+      "y": 69.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 792,
+          "name": "Vile Familiars"
+        },
+        {
+          "id": 794,
+          "name": "Burning Blade Medallion"
+        },
+        {
+          "id": 805,
+          "name": "Report to Sen'jin Village"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3287|40.6|62.7",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3287,
+      "name": "Hana'zua",
+      "x": 40.6,
+      "y": 62.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 804,
+          "name": "Sarkoth"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3142|52.3|43.2",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3142,
+      "name": "Orgnil Soulscar",
+      "x": 52.3,
+      "y": 43.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 806,
+          "name": "Dark Storms"
+        },
+        {
+          "id": 99051,
+          "name": "Threat from Below"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3188|56|74.7",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3188,
+      "name": "Master Gadrin",
+      "x": 56,
+      "y": 74.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 808,
+          "name": "Minshina's Skull"
+        },
+        {
+          "id": 823,
+          "name": "Report to Orgnil"
+        },
+        {
+          "id": 826,
+          "name": "Zalazane"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|3216|49.5|50.5",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 3216,
+      "name": "Neeru Fireblade",
+      "x": 49.5,
+      "y": 50.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 809,
+          "name": "Ak'Zeloth"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3190|41.6|18.6",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3190,
+      "name": "Rhinag",
+      "x": 41.6,
+      "y": 18.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 812,
+          "name": "Need for a Cure"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|3189|47|53.5",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 3189,
+      "name": "Kor'ghan",
+      "x": 47,
+      "y": 53.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 813,
+          "name": "Finding the Antidote"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3191|51.2|42.5",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3191,
+      "name": "Cook Torka",
+      "x": 51.2,
+      "y": 42.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 815,
+          "name": "Break a Few Eggs"
+        },
+        {
+          "id": 96825,
+          "name": "This Fruit Could Bite Back"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3193|43.1|30.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3193,
+      "name": "Misha Tor'kren",
+      "x": 43.1,
+      "y": 30.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 816,
+          "name": "Lost But Not Forgotten"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3194|55.9|74",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3194,
+      "name": "Vel'rin Fang",
+      "x": 55.9,
+      "y": 74,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 817,
+          "name": "Practical Prey"
+        },
+        {
+          "id": 96821,
+          "name": "Legging It"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3304|55.9|74.4",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3304,
+      "name": "Master Vornal",
+      "x": 55.9,
+      "y": 74.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 818,
+          "name": "A Solvent Spirit"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3208|56.4|20.1",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3208,
+      "name": "Margoz",
+      "x": 56.4,
+      "y": 20.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 827,
+          "name": "Skull Rock"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3142|52.2|43.1",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3142,
+      "name": "Orgnil Soulscar",
+      "x": 52.2,
+      "y": 43.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 828,
+          "name": "Margoz"
+        },
+        {
+          "id": 99048,
+          "name": "A Missing Hand"
+        },
+        {
+          "id": 99052,
+          "name": "Threat from Below"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3208|56.4|20",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3208,
+      "name": "Margoz",
+      "x": 56.4,
+      "y": 20,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 829,
+          "name": "Neeru Fireblade"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3139|52|43.4",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3139,
+      "name": "Gar'Thok",
+      "x": 52,
+      "y": 43.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 831,
+          "name": "The Admiral's Orders"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3293|46.4|22.9",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3293,
+      "name": "Rezlak",
+      "x": 46.4,
+      "y": 22.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 834,
+          "name": "Winds in the Desert"
+        },
+        {
+          "id": 835,
+          "name": "Securing the Lines"
+        },
+        {
+          "id": 97282,
+          "name": "Stormy Potential"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3336|50.9|43.5",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3336,
+      "name": "Takrin Pathseeker",
+      "x": 50.9,
+      "y": 43.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 840,
+          "name": "Conscript of the Horde"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3337|62.3|19.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3337,
+      "name": "Kargal Battlescar",
+      "x": 62.3,
+      "y": 19.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 842,
+          "name": "Crossroads Conscription"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3521|62.4|20",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3521,
+      "name": "Ak'Zeloth",
+      "x": 62.4,
+      "y": 20,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 924,
+          "name": "The Demon Seed"
+        }
+      ]
+    },
+    {
+      "id": "1413|object|5619|62.3|20",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "object",
+      "starterId": 5619,
+      "name": "Flawed Power Stone",
+      "x": 62.3,
+      "y": 20,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 926,
+          "name": "Flawed Power Stone"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3446|62.4|37.7",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3446,
+      "name": "Mebok Mizzyrix",
+      "x": 62.4,
+      "y": 37.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar",
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 1221,
+          "name": "Blueleaf Tubers"
+        },
+        {
+          "id": 865,
+          "name": "Raptor Horns"
+        },
+        {
+          "id": 1069,
+          "name": "Deepmoss Spider Eggs"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|6786|52|68.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 6786,
+      "name": "Ukor",
+      "x": 52,
+      "y": 68.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 2161,
+          "name": "A Peon's Burden"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|9796|42.7|67.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 9796,
+      "name": "Galgar",
+      "x": 42.7,
+      "y": 67.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 4402,
+          "name": "Galgar's Cactus Apple Surprise"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|10176|43.3|68.6",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 10176,
+      "name": "Kaltunk",
+      "x": 43.3,
+      "y": 68.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 4641,
+          "name": "Your Place in the World"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|11378|44.6|68.6",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 11378,
+      "name": "Foreman Thazz'ril",
+      "x": 44.6,
+      "y": 68.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 5441,
+          "name": "Lazy Peons"
+        },
+        {
+          "id": 6394,
+          "name": "Thazz'ril's Pick"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|4949|32|37.8",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 4949,
+      "name": "Thrall",
+      "x": 32,
+      "y": 37.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 5728,
+          "name": "Hidden Enemies"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|265809|52|47.2",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 265809,
+      "name": "Brakk",
+      "x": 52,
+      "y": 47.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96102,
+          "name": "Camping 101: Tailoring"
+        },
+        {
+          "id": 97901,
+          "name": "Camping 101: Enchanting"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|265809|52|47.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 265809,
+      "name": "Brakk",
+      "x": 52,
+      "y": 47.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96604,
+          "name": "The Great Outdoors"
+        },
+        {
+          "id": 97905,
+          "name": "Camping 101: Herbalism"
+        },
+        {
+          "id": 97906,
+          "name": "Camping 101: Leatherworking"
+        }
+      ]
+    },
+    {
+      "id": "1411|object|654925|42.8|69.1",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "object",
+      "starterId": 654925,
+      "name": "Lost Journal",
+      "x": 42.8,
+      "y": 69.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96652,
+          "name": "The Adventurer"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|265809|52.1|47.3",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 265809,
+      "name": "Brakk",
+      "x": 52.1,
+      "y": 47.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96655,
+          "name": "Camping 101: Cooking"
+        },
+        {
+          "id": 97900,
+          "name": "Camping 101: Blacksmithing"
+        },
+        {
+          "id": 97904,
+          "name": "Camping 101: Fishing"
+        },
+        {
+          "id": 97907,
+          "name": "Camping 101: Mining"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|266940|54|42.7",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 266940,
+      "name": "Turroc",
+      "x": 54,
+      "y": 42.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96822,
+          "name": "For Honor"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|266881|56.6|73.7",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 266881,
+      "name": "Pa'zula",
+      "x": 56.6,
+      "y": 73.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 96873,
+          "name": "A Pain in the Neck"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|7953|55.2|75.5",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 7953,
+      "name": "Xar'Ti",
+      "x": 55.2,
+      "y": 75.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 97223,
+          "name": "Bloodtalon Matriarch"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|3304|56|74.5",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 3304,
+      "name": "Master Vornal",
+      "x": 56,
+      "y": 74.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 97225,
+          "name": "Forgotten Loa Idols"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|265809|52.1|47.2",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 265809,
+      "name": "Brakk",
+      "x": 52.1,
+      "y": 47.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 97903,
+          "name": "Camping 101: First Aid"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|265809|52.1|47.4",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 265809,
+      "name": "Brakk",
+      "x": 52.1,
+      "y": 47.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 97908,
+          "name": "Camping 101: Skinning"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|275657|58.6|45.6",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 275657,
+      "name": "Heglan Shadeeye",
+      "x": 58.6,
+      "y": 45.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 99049,
+          "name": "Threat from Below"
+        }
+      ]
+    },
+    {
+      "id": "1411|npc|275811|46.3|78.8",
+      "mapId": 1411,
+      "mapName": "Durotar",
+      "type": "npc",
+      "starterId": 275811,
+      "name": "Pal'juh",
+      "x": 46.3,
+      "y": 78.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "Durotar"
+      ],
+      "quests": [
+        {
+          "id": 99123,
+          "name": "Lost in the Shadows"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3292|62.3|38.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3292,
+      "name": "Brewmaster Drohn",
+      "x": 62.3,
+      "y": 38.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 821,
+          "name": "Chen's Empty Keg"
+        },
+        {
+          "id": 822,
+          "name": "Chen's Empty Keg"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3341|46.1|78.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3341,
+      "name": "Gann Stonespire",
+      "x": 46.1,
+      "y": 78.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 843,
+          "name": "Gann's Reclamation"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3338|52.2|31",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3338,
+      "name": "Sergra Darkthorn",
+      "x": 52.2,
+      "y": 31,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 844,
+          "name": "Plainstrider Menace"
+        },
+        {
+          "id": 845,
+          "name": "The Zhevra"
+        },
+        {
+          "id": 881,
+          "name": "Echeyakee"
+        },
+        {
+          "id": 903,
+          "name": "Prowlers of the Barrens"
+        },
+        {
+          "id": 905,
+          "name": "The Angry Scytheclaws"
+        },
+        {
+          "id": 3261,
+          "name": "Jorn Skyseer"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3341|46.1|81.3",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3341,
+      "name": "Gann Stonespire",
+      "x": 46.1,
+      "y": 81.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 846,
+          "name": "Revenge of Gann"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3390|51.5|30.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3390,
+      "name": "Apothecary Helbrim",
+      "x": 51.5,
+      "y": 30.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 848,
+          "name": "Fungal Spores"
+        },
+        {
+          "id": 853,
+          "name": "Apothecary Zamah"
+        },
+        {
+          "id": 1492,
+          "name": "Wharfmaster Dizzywig"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3341|46.1|81.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3341,
+      "name": "Gann Stonespire",
+      "x": 46.1,
+      "y": 81.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 849,
+          "name": "Revenge of Gann"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3389|45.3|28.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3389,
+      "name": "Regthar Deathgate",
+      "x": 45.3,
+      "y": 28.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 850,
+          "name": "Kolkar Leaders"
+        },
+        {
+          "id": 851,
+          "name": "Verog the Dervish"
+        },
+        {
+          "id": 852,
+          "name": "Hezrul Bloodmark"
+        },
+        {
+          "id": 855,
+          "name": "Centaur Bracers"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3421|48.9|86.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3421,
+      "name": "Feegly the Exiled",
+      "x": 48.9,
+      "y": 86.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 857,
+          "name": "The Tear of the Moons"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3439|56.5|7.5",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3439,
+      "name": "Wizzlecrank's Shredder",
+      "x": 56.5,
+      "y": 7.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 858,
+          "name": "Ignition"
+        },
+        {
+          "id": 863,
+          "name": "The Escape"
+        }
+      ]
+    },
+    {
+      "id": "1456|npc|3441|61.4|80.5",
+      "mapId": 1456,
+      "mapName": "Thunder Bluff",
+      "type": "npc",
+      "starterId": 3441,
+      "name": "Melor Stonehoof",
+      "x": 61.4,
+      "y": 80.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 860,
+          "name": "Sergra Darkthorn"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3449|51.6|30.9",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3449,
+      "name": "Darsok Swiftdagger",
+      "x": 51.6,
+      "y": 30.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 867,
+          "name": "Harpy Raiders"
+        },
+        {
+          "id": 875,
+          "name": "Harpy Lieutenants"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3428|51.1|29.6",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3428,
+      "name": "Korran",
+      "x": 51.1,
+      "y": 29.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 868,
+          "name": "Egg Hunt"
+        },
+        {
+          "id": 1145,
+          "name": "The Swarm Grows"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3464|51.9|30.3",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3464,
+      "name": "Gazrog",
+      "x": 51.9,
+      "y": 30.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 869,
+          "name": "Raptor Thieves"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3448|52.2|31.9",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3448,
+      "name": "Tonga Runetotem",
+      "x": 52.2,
+      "y": 31.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 870,
+          "name": "The Forgotten Pools"
+        },
+        {
+          "id": 877,
+          "name": "The Stagnant Oasis"
+        },
+        {
+          "id": 880,
+          "name": "Altered Beings"
+        },
+        {
+          "id": 1489,
+          "name": "Hamuul Runetotem"
+        },
+        {
+          "id": 3301,
+          "name": "Mura Runetotem"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3429|51.5|30.8",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3429,
+      "name": "Thork",
+      "x": 51.5,
+      "y": 30.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 871,
+          "name": "Disrupt the Attacks"
+        },
+        {
+          "id": 872,
+          "name": "The Disruption Ends"
+        },
+        {
+          "id": 5041,
+          "name": "Supplies for the Crossroads"
+        },
+        {
+          "id": 6541,
+          "name": "Report to Kadrak"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3388|65.8|43.8",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3388,
+      "name": "Mahren Skyseer",
+      "x": 65.8,
+      "y": 43.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 873,
+          "name": "Isha Awak"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3387|44.8|59.1",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3387,
+      "name": "Jorn Skyseer",
+      "x": 44.8,
+      "y": 59.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 874,
+          "name": "Mahren Skyseer"
+        },
+        {
+          "id": 6382,
+          "name": "The Ashenvale Hunt"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3449|51.7|30.9",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3449,
+      "name": "Darsok Swiftdagger",
+      "x": 51.7,
+      "y": 30.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 876,
+          "name": "Serena Bloodfeather"
+        },
+        {
+          "id": 1060,
+          "name": "Letter to Jin'Zil"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3430|44.6|59.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3430,
+      "name": "Mangletooth",
+      "x": 44.6,
+      "y": 59.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 878,
+          "name": "Tribes at War"
+        },
+        {
+          "id": 879,
+          "name": "Betrayal from Within"
+        },
+        {
+          "id": 906,
+          "name": "Betrayal from Within"
+        },
+        {
+          "id": 5052,
+          "name": "Blood Shards of Agamaggan"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3387|44.9|59.1",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3387,
+      "name": "Jorn Skyseer",
+      "x": 44.9,
+      "y": 59.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 882,
+          "name": "Ishamuhale"
+        },
+        {
+          "id": 907,
+          "name": "Enraged Thunder Lizards"
+        },
+        {
+          "id": 913,
+          "name": "Cry of the Thunderhawk"
+        }
+      ]
+    },
+    {
+      "id": "1456|npc|5769|78.3|28.6",
+      "mapId": 1456,
+      "mapName": "Thunder Bluff",
+      "type": "npc",
+      "starterId": 5769,
+      "name": "Arch Druid Hamuul Runetotem",
+      "x": 78.3,
+      "y": 28.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 886,
+          "name": "The Barrens Oases"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3391|62.7|36.3",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3391,
+      "name": "Gazlowe",
+      "x": 62.7,
+      "y": 36.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 887,
+          "name": "Southsea Freebooters"
+        },
+        {
+          "id": 888,
+          "name": "Stolen Booty"
+        },
+        {
+          "id": 890,
+          "name": "The Missing Shipment"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3430|44.5|59.3",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3430,
+      "name": "Mangletooth",
+      "x": 44.5,
+      "y": 59.3,
+      "sourceLabels": [
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 889,
+          "name": "Spirit of the Wind"
+        },
+        {
+          "id": 5042,
+          "name": "Agamaggan's Strength"
+        },
+        {
+          "id": 5043,
+          "name": "Agamaggan's Agility"
+        },
+        {
+          "id": 5044,
+          "name": "Wisdom of Agamaggan"
+        },
+        {
+          "id": 5045,
+          "name": "Rising Spirit"
+        },
+        {
+          "id": 5046,
+          "name": "Razorhide"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3339|62.3|39",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3339,
+      "name": "Captain Thalo'thas Brightsun",
+      "x": 62.3,
+      "y": 39,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 891,
+          "name": "The Guns of Northwatch"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3453|63.3|38.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3453,
+      "name": "Wharfmaster Dizzywig",
+      "x": 63.3,
+      "y": 38.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 892,
+          "name": "The Missing Shipment"
+        },
+        {
+          "id": 896,
+          "name": "Miner's Fortune"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3433|45.1|57.7",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3433,
+      "name": "Tatternack Steelforge",
+      "x": 45.1,
+      "y": 57.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 893,
+          "name": "Weapons of Choice"
+        },
+        {
+          "id": 1153,
+          "name": "A New Ore Sample"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3442|63|37.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3442,
+      "name": "Sputtervalve",
+      "x": 63,
+      "y": 37.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 894,
+          "name": "Samophlange"
+        },
+        {
+          "id": 1483,
+          "name": "Ziz Fizziks"
+        },
+        {
+          "id": 3921,
+          "name": "Wenikee Boltbucket"
+        }
+      ]
+    },
+    {
+      "id": "1413|object|3972|62.6|37.5",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "object",
+      "starterId": 3972,
+      "name": "WANTED",
+      "x": 62.6,
+      "y": 37.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 895,
+          "name": "WANTED: Baron Longshore"
+        },
+        {
+          "id": 92706,
+          "name": "WANTED: Bruuz"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3465|61.9|54.9",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3465,
+      "name": "Gilthares Firebough",
+      "x": 61.9,
+      "y": 54.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 898,
+          "name": "Free From the Hold"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3432|52|31.6",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3432,
+      "name": "Mankrik",
+      "x": 52,
+      "y": 31.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 899,
+          "name": "Consumed by Hatred"
+        },
+        {
+          "id": 4921,
+          "name": "Lost in Battle"
+        },
+        {
+          "id": 95774,
+          "name": "Her Name Is Olgra"
+        }
+      ]
+    },
+    {
+      "id": "1413|object|4141|52.4|11.7",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "object",
+      "starterId": 4141,
+      "name": "Control Console",
+      "x": 52.4,
+      "y": 11.7,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 900,
+          "name": "Samophlange"
+        },
+        {
+          "id": 901,
+          "name": "Samophlange"
+        }
+      ]
+    },
+    {
+      "id": "1413|object|4141|52.4|11.6",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "object",
+      "starterId": 4141,
+      "name": "Control Console",
+      "x": 52.4,
+      "y": 11.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 902,
+          "name": "Samophlange"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3446|62.4|37.6",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3446,
+      "name": "Mebok Mizzyrix",
+      "x": 62.4,
+      "y": 37.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 1491,
+          "name": "Smart Drinks"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3464|51.9|30.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3464,
+      "name": "Gazrog",
+      "x": 51.9,
+      "y": 30.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 3281,
+          "name": "Stolen Silver"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|8418|48.2|32.8",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 8418,
+      "name": "Falla Sagewind",
+      "x": 48.2,
+      "y": 32.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 3369,
+          "name": "In Nightmares"
+        },
+        {
+          "id": 3370,
+          "name": "In Nightmares"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|8582|48.1|5.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 8582,
+      "name": "Kadrak",
+      "x": 48.1,
+      "y": 5.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 3514,
+          "name": "Horde Presence"
+        },
+        {
+          "id": 6543,
+          "name": "The Warsong Reports"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|9316|49|11.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 9316,
+      "name": "Wenikee Boltbucket",
+      "x": 49,
+      "y": 11.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 3922,
+          "name": "Nugget Slugs"
+        },
+        {
+          "id": 3923,
+          "name": "Rilli Greasygob"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|9317|76.3|24.6",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 9317,
+      "name": "Rilli Greasygob",
+      "x": 76.3,
+      "y": 24.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 3924,
+          "name": "Samophlange Manual"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3389|45.4|28.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3389,
+      "name": "Regthar Deathgate",
+      "x": 45.4,
+      "y": 28.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 4021,
+          "name": "Counterattack!"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3483|51.2|29.1",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3483,
+      "name": "Jahan Hawkwing",
+      "x": 51.2,
+      "y": 29.1,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6361,
+          "name": "A Bundle of Hides"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3615|51.5|30.3",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3615,
+      "name": "Devrak",
+      "x": 51.5,
+      "y": 30.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6362,
+          "name": "Ride to Thunder Bluff"
+        },
+        {
+          "id": 6384,
+          "name": "Ride to Orgrimmar"
+        }
+      ]
+    },
+    {
+      "id": "1456|npc|8359|45.6|55.8",
+      "mapId": 1456,
+      "mapName": "Thunder Bluff",
+      "type": "npc",
+      "starterId": 8359,
+      "name": "Ahanu",
+      "x": 45.6,
+      "y": 55.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6363,
+          "name": "Tal the Wind Rider Master"
+        }
+      ]
+    },
+    {
+      "id": "1456|npc|2995|47|50",
+      "mapId": 1456,
+      "mapName": "Thunder Bluff",
+      "type": "npc",
+      "starterId": 2995,
+      "name": "Tal",
+      "x": 47,
+      "y": 50,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6364,
+          "name": "Return to Jahan"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3489|52.6|29.9",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3489,
+      "name": "Zargh",
+      "x": 52.6,
+      "y": 29.9,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6365,
+          "name": "Meats to Orgrimmar"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|6929|54.1|68.6",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 6929,
+      "name": "Innkeeper Gryshka",
+      "x": 54.1,
+      "y": 68.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6385,
+          "name": "Doras the Wind Rider Master"
+        }
+      ]
+    },
+    {
+      "id": "1454|npc|3310|45.2|63.8",
+      "mapId": 1454,
+      "mapName": "Orgrimmar",
+      "type": "npc",
+      "starterId": 3310,
+      "name": "Doras",
+      "x": 45.2,
+      "y": 63.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6386,
+          "name": "Return to the Crossroads"
+        }
+      ]
+    },
+    {
+      "id": "1458|npc|2425|56.4|92.3",
+      "mapId": 1458,
+      "mapName": "Undercity",
+      "type": "npc",
+      "starterId": 2425,
+      "name": "Varimathras",
+      "x": 56.4,
+      "y": 92.3,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 6521,
+          "name": "An Unholy Alliance"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|15350|46.7|8.7",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 15350,
+      "name": "Horde Warbringer",
+      "x": 46.7,
+      "y": 8.7,
+      "sourceLabels": [
+        "seen in WoW Forever",
+        "Classic data (CMaNGOS)"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 8368,
+          "name": "Battle of Warsong Gulch"
+        },
+        {
+          "id": 8369,
+          "name": "Invaders of Alterac Valley"
+        },
+        {
+          "id": 8427,
+          "name": "Battle of Warsong Gulch"
+        },
+        {
+          "id": 8428,
+          "name": "Battle of Warsong Gulch"
+        },
+        {
+          "id": 8429,
+          "name": "Battle of Warsong Gulch"
+        },
+        {
+          "id": 8430,
+          "name": "Battle of Warsong Gulch"
+        },
+        {
+          "id": 8436,
+          "name": "Conquering Arathi Basin"
+        },
+        {
+          "id": 8437,
+          "name": "Conquering Arathi Basin"
+        },
+        {
+          "id": 8438,
+          "name": "Conquering Arathi Basin"
+        },
+        {
+          "id": 8439,
+          "name": "Conquering Arathi Basin"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|15350|46.7|8.6",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 15350,
+      "name": "Horde Warbringer",
+      "x": 46.7,
+      "y": 8.6,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 8370,
+          "name": "Conquering Arathi Basin"
+        }
+      ]
+    },
+    {
+      "id": "1456|npc|15350|57.7|76.8",
+      "mapId": 1456,
+      "mapName": "Thunder Bluff",
+      "type": "npc",
+      "starterId": 15350,
+      "name": "Horde Warbringer",
+      "x": 57.7,
+      "y": 76.8,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 8426,
+          "name": "Battle of Warsong Gulch"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|3682|43.8|12.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 3682,
+      "name": "Vrang Wildgore",
+      "x": 43.8,
+      "y": 12.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 95494,
+          "name": "Bruised Pride and Lion Hides"
+        },
+        {
+          "id": 95495,
+          "name": "The Hermit Tanner"
+        },
+        {
+          "id": 95507,
+          "name": "Vrang's Game"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|261366|42|11.5",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 261366,
+      "name": "Walton",
+      "x": 42,
+      "y": 11.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 95508,
+          "name": "Unwelcome Guests"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|261366|42|11.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 261366,
+      "name": "Walton",
+      "x": 42,
+      "y": 11.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 95621,
+          "name": "Trouble in the Valley"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|267310|52.6|29",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 267310,
+      "name": "Gur'ak",
+      "x": 52.6,
+      "y": 29,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 97003,
+          "name": "Chol'aruk the Ravener"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|5911|44.6|59.2",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 5911,
+      "name": "Grunt Logmar",
+      "x": 44.6,
+      "y": 59.2,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 97250,
+          "name": "Wrongly Blamed, Justly Corrected"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|7161|63.1|36.4",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 7161,
+      "name": "Wrenix the Wretched",
+      "x": 63.1,
+      "y": 36.4,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 97253,
+          "name": "Parts and Pieces"
+        }
+      ]
+    },
+    {
+      "id": "1413|npc|14242|48|77.5",
+      "mapId": 1413,
+      "mapName": "The Barrens",
+      "type": "npc",
+      "starterId": 14242,
+      "name": "Sulhasa",
+      "x": 48,
+      "y": 77.5,
+      "sourceLabels": [
+        "seen in WoW Forever"
+      ],
+      "seenInForever": null,
+      "verification": "candidate_unverified",
+      "coordinateStatus": "raw_not_calibrated",
+      "questZones": [
+        "The Barrens"
+      ],
+      "quests": [
+        {
+          "id": 98093,
+          "name": "Field to Clear"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "examined": 265,
+    "excluded": 0,
+    "skippedUnknownMap": 11,
+    "points": 149
+  }
+}

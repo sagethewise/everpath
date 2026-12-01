@@ -1,0 +1,29 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {normalizeGathering,createGatheringService} from '../scripts/gathering-atlas.mjs';
+test('skill, resource and zone extraction preserves unknown values',()=>{const r=normalizeGathering({meta:{client:'dev-0200',build:'1.60'},data:{herbs:[{name:'Peacebloom',requiredSkill:1,zones:['Elwynn Forest']}],bestZones:[{zone:'Elwynn Forest',count:15}],skillRanges:[{minSkill:1,maxSkill:50,bestZones:['Elwynn Forest']}]}},'herbalism');assert.equal(r.resources[0].skill,1);assert.equal(r.zones[0].name,'Elwynn Forest');assert.equal(r.ranges[0].zones[0],'Elwynn Forest');});
+test('no fictional coordinates',()=>{const d=normalizeGathering({data:{zones:[{zone:'Some Zone',spawnCount:23}]}},'mining');assert.equal(d.zones[0].count,23);assert.equal('x'in d.zones[0],false);});
+test('reject unsupported professions without network calls',async()=>{let calls=0;const svc=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:()=>{calls++}});await assert.rejects(()=>svc('alchemy'),/Unsupported/);assert.equal(calls,0);});
+test('client identity is checked and key is not exposed',async()=>{const svc=createGatheringService({env:{FOREVERDB_API_KEY:'private'},fetchImpl:async(url,options)=>{assert.match(url,/foreverdb\.net\/api\/v1\/gathering\/herbalism/);assert.equal(options.headers['X-API-Key'],'private');return {ok:true,json:async()=>({meta:{client:'dev-0200'},data:{herbs:[{name:'Silverleaf',skill:1}]}})}}});const r=await svc('herbalism');assert.equal(r.resources[0].name,'Silverleaf');assert.equal(JSON.stringify(r).includes('private'),false);});
+test('nullable skills remain unknown instead of throwing or becoming skill zero',()=>{
+ const result=normalizeGathering({data:{herbs:[{name:'Unknown herb',skill:null}],zones:[{zone:'Feralas',nodes:null}]}},'herbalism');
+ assert.equal(result.resources[0].skill,null);
+ assert.equal(result.zones[0].count,null);
+});
+test('observed zone.nodes schema preserves resource membership and exact item identity',()=>{
+ const raw={data:{nodes:[{name:'Copper Vein',objectIds:[1731],item:{id:2770,name:'Copper Ore'},skill:1},{name:'Tin Vein',objectIds:[1732],item:{id:2771,name:'Tin Ore'},skill:65}],zones:[{mapId:1411,name:'Durotar',nodes:[{name:'Copper Vein',spawnPoints:12}]},{mapId:1438,name:'Teldrassil',nodes:[{name:'Tin Vein',spawnPoints:2}]}],bestZones:[{fromSkill:1,toSkill:65,zones:['Durotar']}]}};
+ const scoped=normalizeGathering(raw,'mining','Durotar');
+ assert.equal(scoped.resources.length,1);assert.equal(scoped.resources[0].id,2770);assert.deepEqual(scoped.resources[0].zones,['Durotar']);assert.equal(scoped.resources[0].zoneCounts[0].count,12);assert.equal(scoped.ranges[0].min,1);
+ assert.equal(normalizeGathering(raw,'mining','Elwynn Forest').resources.length,0);
+ assert.equal('x' in scoped.resources[0],false);
+});
+test('unassociated global nodes are never assigned to the requested zone',()=>{
+ const response=normalizeGathering({data:{nodes:[{name:'Peacebloom',item:{id:2447},skill:1}],zones:[]}},'herbalism','Durotar');assert.equal(response.resources.length,0);
+});
+test('no-key gathering serves a labelled partial reference without network access',async()=>{
+ const get=createGatheringService({env:{},fetchImpl:()=>{throw Error('Unexpected network')}});
+ const result=await get('herbalism','Teldrassil');assert.equal(result.status,'saved-reference');assert.equal(result.resources.length,4);assert.equal(result.resources.find(r=>r.name==='Peacebloom').zoneCounts.find(z=>z.zone==='Teldrassil').count,46);
+ assert.equal((await get('herbalism','Feralas')).resources.length,0);assert.equal((await get('mining','Durotar')).resources.length,0);
+});
+test('partial arrays preserve distinct node variants sharing a material ID',()=>{
+ const result=normalizeGathering({data:{nodes:[null,{name:'Small Thorium Vein',item:{id:10620},skill:245},{name:'Rich Thorium Vein',item:{id:10620},skill:275}],zones:[null,{name:'Winterspring',nodes:[null,{name:'Small Thorium Vein',spawnPoints:3},{name:'Rich Thorium Vein',spawnPoints:4}]}],bestZones:[null]}},'mining','Winterspring');
+ assert.equal(result.resources.length,2);assert.deepEqual(result.resources.map(r=>r.skill),[245,275]);assert.deepEqual(result.resources.map(r=>r.id),[10620,10620]);
+});

@@ -1,3 +1,49 @@
-import {useEffect,useState} from 'react';import {createRoot} from 'react-dom/client';import{Layout,type Page}from './components/Layout';import{Home}from './views/Home';import{Professions}from './views/Professions';import{Pets}from './views/Pets';import{Story}from './views/Story';import{readState,writeState}from './lib/storage';import type{PlanItem}from './lib/planner';import './legacy.css';import './app.css';import './factions.css';import './home-polish.css';
+// v1.7.1 site search
+// Everpath v1.7 unified
+import {lazy,Suspense,useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Layout,type Page} from './components/Layout';
+import {Home} from './views/Home';
+import {readState,writeState} from './lib/storage';
+import type {PlanItem} from './lib/planner';
+const Professions=lazy(()=>import('./views/Professions').then(m=>({default:m.Professions})));
+const Pets=lazy(()=>import('./views/Pets').then(m=>({default:m.Pets})));
+const Mounts=lazy(()=>import('./views/Mounts').then(m=>({default:m.Mounts})));
+const Story=lazy(()=>import('./views/Story').then(m=>({default:m.Story})));
+const AuctionExplorer=lazy(()=>import('./views/AuctionExplorer').then(m=>({default:m.AuctionExplorer})));
+import {normalizeAtlasHash} from './lib/atlas-route.mjs';
+function currentPage():Page{const hash=normalizeAtlasHash(location.hash);if(hash!==location.hash)history.replaceState(null,'',hash);const p=hash.slice(2).split('?')[0];return ['professions','pets','mounts','auction','atlas','story'].includes(p)?p as Page:'home'}
+const LivingAtlas=lazy(()=>import('./components/LivingAtlas'));
+import './legacy.css';import './app.css';import './factions.css';import './home-polish.css';import './recipe-cards.css';import './material-price.css';import './foreverdb-recipe.css';
+import './styles/atlas-explorer.css';
 type Faction='alliance'|'horde';
-const initial=readState();function App(){const [faction,setFaction]=useState<Faction>(()=>(()=>{try{return localStorage.getItem('everpath:faction')==='horde'?'horde':'alliance'}catch{return 'alliance'}})());useEffect(()=>{try{localStorage.setItem('everpath:faction',faction)}catch{}document.documentElement.dataset.faction=faction},[faction]);const[page,setPage]=useState<Page>(()=>{const p=location.hash.slice(2);return p==='professions'||p==='pets'||p==='story'?p:'home'});const[profession,setProfession]=useState(initial.profession);const[skill,setSkill]=useState(initial.skill);const[owned,setOwned]=useState(initial.owned);const[plan,setPlan]=useState<PlanItem[]>(initial.plan);useEffect(()=>{writeState({profession,skill,owned,plan,checked:[]})},[profession,skill,owned,plan]);useEffect(()=>{const handler=()=>{const p=location.hash.slice(2);setPage(p==='professions'||p==='pets'||p==='story'?p:'home')};window.addEventListener('hashchange',handler);return()=>window.removeEventListener('hashchange',handler)},[]);useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){document.querySelector<HTMLButtonElement>('.close-modal')?.click()}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[]);const navigate=(p:Page)=>{location.hash=p==='home'?'/':`/${p}`;setPage(p);window.scrollTo(0,0)};return <Layout page={page} navigate={navigate} faction={faction} setFaction={setFaction}>{page==='professions'?<Professions profession={profession} setProfession={setProfession} skill={skill} setSkill={setSkill} plan={plan} setPlan={setPlan}/>:page==='pets'?<Pets owned={owned} setOwned={setOwned}/>:page==='story'?<Story navigate={navigate}/>:<Home navigate={navigate}/>}</Layout>};createRoot(document.getElementById('root')!).render(<App/>);
+const initial=readState();function App(){const [faction,setFaction]=useState<Faction>(()=>(()=>{try{return localStorage.getItem('everpath:faction')==='horde'?'horde':'alliance'}catch{return 'alliance'}})());useEffect(()=>{try{localStorage.setItem('everpath:faction',faction)}catch{}document.documentElement.dataset.faction=faction},[faction]);const[page,setPage]=useState<Page>(currentPage);const[profession,setProfession]=useState(initial.profession);const[skill,setSkill]=useState(initial.skill);const[owned,setOwned]=useState(initial.owned);const[plan,setPlan]=useState<PlanItem[]>(initial.plan);useEffect(()=>{writeState({profession,skill,owned,plan,checked:[]})},[profession,skill,owned,plan]);useEffect(()=>{const handler=()=>{setPage(currentPage())};window.addEventListener('hashchange',handler);return()=>window.removeEventListener('hashchange',handler)},[]);useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){document.querySelector<HTMLButtonElement>('.close-modal')?.click()}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[]);const navigate=(p:Page)=>{location.hash=p==='gathering'?'/atlas?mode=gathering':p==='home'?'/':`/${p}`;setPage(p==='gathering'?'atlas':p);window.scrollTo(0,0)};return <Layout page={page} navigate={navigate} faction={faction} setFaction={setFaction}>{<Suspense fallback={<main className="ep-page-loading" role="status">Loading your Everpath tools…</main>}>{page==='professions'?<Professions profession={profession} setProfession={setProfession} skill={skill} setSkill={setSkill} plan={plan} setPlan={setPlan}/>:page==='pets'?<Pets owned={owned} setOwned={setOwned}/>:page==='mounts'?<Mounts/>:page==='auction'?<AuctionExplorer/>:page==='atlas'?<LivingAtlas/>:page==='story'?<Story navigate={navigate}/>:<Home navigate={navigate}/>}</Suspense>}</Layout>};createRoot(document.getElementById('root')!).render(<App/>);
+
+import './collection-explorer.css';
+
+import './site-search-mounts.css';
+
+import './auction-explorer.css';
+
+import './gathering-atlas.css';
+
+import './responsive-header.css';
+
+import './atlas-map.css';
+
+import './atlas-real-map.css';
+
+import './atlas-ingame-map.css';
+
+import './atlas-authentic-map.css';
+
+import './atlas-pin-alignment.css';
+
+import './atlas-zone-levels.css';
+
+import './atlas-zonefocus.css';
+
+import './atlas-map-first.css';
+
+import './atlas-zone-intelligence.css';
+import './faction-new-modules.css';

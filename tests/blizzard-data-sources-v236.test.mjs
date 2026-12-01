@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {sourceConfig,dataUrl,itemSummary,compareItems,provenance,query} from '../scripts/lib/blizzard-data-sources-v236.mjs';
+test('isolates the four namespaces',()=>{const c=sourceConfig({BLIZZARD_CLASSIC_STATIC_NAMESPACE:'static-classic1x-eu'});assert.equal(c.namespaces.foreverStatic,'static-forever-eu');assert.equal(c.namespaces.classicStatic,'static-classic1x-eu');});
+test('namespace and resource guard',()=>{const c=sourceConfig({});assert.match(dataUrl(c,'classicStatic','/item/19019'),/static-classic1x-eu/);assert.throws(()=>dataUrl(c,'classicStatic','/../../secrets'));assert.throws(()=>dataUrl(c,'foreverDynamic','/item/1'));assert.throws(()=>sourceConfig({BLIZZARD_CLASSIC_STATIC_NAMESPACE:'static-forever-eu'}));});
+test('makes no claims about Classic reference data',()=>assert.equal(provenance('classicStatic').verifiedInForever,false));
+test('only compare shared ids; nulls are not changes',()=>{assert.deepEqual(compareItems({id:1,name:'a',level:null,quality:null},{id:2,name:'b',level:2,quality:null}),{match:'unmatched'});assert.deepEqual(compareItems({id:1,name:'A',level:null,quality:null},{id:1,name:'B',level:2,quality:null}).changedFields,['name']);});
+test('summary only retains allowlisted item fields',()=>assert.deepEqual(itemSummary({id:5,name:'x',level:10,quality:{type:'RARE'},secret:'never'}),{id:5,name:'x',level:10,quality:'RARE'}));
+test('handles missing Classic entries without replacing Forever',async()=>{const config=sourceConfig({});const r=await query({config,source:'classicStatic',resource:'/item/1',token:'mock',fetcher:async()=>({ok:false,status:404})});assert.deepEqual(r,{ok:false,status:404});});

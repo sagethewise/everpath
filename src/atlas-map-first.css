@@ -1,0 +1,20 @@
+/* v2.0.9 - map-first layout: remove redundant sidebar, promote zone chooser. */
+.ep-ga-page .ep-ga-map-layout.ep-ga-map-layout--map-first{display:block;grid-template-columns:none;width:100%;max-width:none}
+.ep-ga-page .ep-ga-map-layout--map-first>.ep-ga-map-card{width:100%;max-width:none;min-width:0}
+.ep-ga-page .ep-ga-map-layout--map-first .ep-ga-realmap{width:100%;max-width:none}
+.ep-ga-page .ep-ga-map-layout--map-first .ep-ga-realmap__viewport{height:clamp(490px,64vw,780px)}
+.ep-ga-page .ep-ga-zones-top{margin:14px 0 10px;padding:12px 14px;border:1px solid #567788;background:#133547;border-radius:12px}
+.ep-ga-page .ep-ga-zones-top__heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+.ep-ga-page .ep-ga-zones-top__heading h3{color:#f7ddab;font-size:15px;margin:0}
+.ep-ga-page .ep-ga-zones-top__heading small{color:#c6dbe4;font-size:12px}
+.ep-ga-page .ep-ga-zones-top__select{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ep-ga-page .ep-ga-zones-top__select select{background:#0b293b;border:1px solid #7b98a7;border-radius:8px;color:#fff0d3;padding:10px 12px;min-height:42px;min-width:200px;max-width:100%;flex:1;cursor:pointer;font:inherit}
+.ep-ga-page .ep-ga-zones-top__select select:focus-visible{outline:2px solid #eec680;outline-offset:2px}
+.ep-ga-page .ep-ga-zones-top__select button{background:#264759;color:#f4e8d5;border:1px solid #6c8998;border-radius:8px;padding:10px 13px;min-height:42px;cursor:pointer}
+.ep-ga-page .ep-ga-resources-drawer{border:1px solid #557888;border-radius:12px;background:#102e3f;margin-top:12px;padding:0 16px 15px;color:#d7e5e9}
+.ep-ga-page .ep-ga-resources-drawer>summary{color:#f4dcab;cursor:pointer;padding:15px 0;font-size:14px;font-weight:700}
+.ep-ga-page .ep-ga-resources-drawer>summary:focus-visible{outline:2px solid #efca91}
+.ep-ga-page .ep-ga-resources-drawer .ep-ga-resource-list{max-height:350px;overflow:auto}
+.ep-ga-page .ep-ga-resources-drawer .ep-ga-search{margin-top:4px}
+.ep-ga-page .ep-ga-resources-drawer__status{color:#c4dce6;font-size:12px}
+@media(max-width:640px){.ep-ga-page .ep-ga-map-layout--map-first .ep-ga-realmap__viewport{height:clamp(420px,95vw,600px)}.ep-ga-page .ep-ga-zones-top{padding:10px}.ep-ga-page .ep-ga-zones-top__select select{min-width:0;width:100%}}

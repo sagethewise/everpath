@@ -1,0 +1,7 @@
+/* Everpath v2.3.3: optional locate button in the existing vendor / NPC directory */
+.ep-zdm__npc-card .ep-npc-locate-action{margin-top:9px;padding:6px 12px;border:1px solid #bca36d;border-radius:7px;background:#143a4b;color:#fff0ce;font:inherit;font-size:12px;cursor:pointer}
+.ep-zdm__npc-card .ep-npc-locate-action:hover:not(:disabled),.ep-zdm__npc-card .ep-npc-locate-action:focus-visible{background:#23556a;outline:2px solid #edce85;outline-offset:2px}
+.ep-zdm__npc-card .ep-npc-locate-action:disabled{cursor:not-allowed;opacity:.55}
+.ep-kal-marker--active .ep-kal-dot{background:#f4bf4b!important;box-shadow:0 0 0 3px #102735,0 0 18px 5px #ffdb6c}
+.ep-kal-marker-label{min-width:140px;white-space:normal;text-align:left;line-height:1.3}
+.ep-kal-marker-label strong{display:block}

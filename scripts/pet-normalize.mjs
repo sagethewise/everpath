@@ -1,3 +1,4 @@
+import {collectionFields} from './collection-fields.mjs';
 /** Source-aware normalization; never fabricates pet acquisition or coordinates. */
 const text=x=>typeof x==='string'?x.trim().slice(0,500):'';
 export function resolvePetMedia(body){
@@ -9,8 +10,6 @@ export function resolvePetMedia(body){
  return null;
 }
 export function normalizePet(index,detail,mediaUrl){
- const valid=detail && (!Number.isInteger(detail.id)||detail.id===index.id);
- const source=valid?(text(detail.source?.name)||text(detail.source)||text(detail.source_description)):'';
- const zone=valid?(text(detail.zone?.name)||text(detail.location?.name)):'';
- return {id:index.id,name:text(valid&&detail.name)||index.name,imageUrl:mediaUrl,source:source||null,zone:zone||null,description:valid?(text(detail.description)||null):null,verifiedDetail:Boolean(valid),provenance:'Blizzard Game Data API',companionEligibility:'unverified'};
+ const fields=collectionFields(index,detail);
+ return {id:index.id,name:index.name,imageUrl:mediaUrl,source:fields?.source??null,zone:fields?.zone??null,description:fields?.description??null,sourceType:fields?.sourceType??null,sourceDescription:fields?.sourceDescription??null,itemId:fields?.itemId??null,requirements:fields?.requirements??null,verifiedDetail:Boolean(fields),provenance:'Blizzard Game Data API',companionEligibility:'unverified'};
 }

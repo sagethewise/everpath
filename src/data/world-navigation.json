@@ -1,0 +1,296 @@
+{
+  "imagePath": "/maps/azeroth-approved-v230.png",
+  "width": 1448,
+  "height": 1086,
+  "note": "Existing user-approved region navigation centers; not NPC or resource spawn coordinates.",
+  "pins": [
+    {
+      "name": "Teldrassil",
+      "x": 14.1575,
+      "y": 7.7348,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Moonglade",
+      "x": 25.2072,
+      "y": 11.7864,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Darkshore",
+      "x": 18.3702,
+      "y": 16.1142,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Winterspring",
+      "x": 29.2127,
+      "y": 16.7587,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Felwood",
+      "x": 19.8895,
+      "y": 21.547,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Mount Hyjal",
+      "x": 25.7597,
+      "y": 22.8361,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Azshara",
+      "x": 35.1519,
+      "y": 25.4144,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Ashenvale",
+      "x": 22.5829,
+      "y": 28.1768,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Orgrimmar",
+      "x": 29.2818,
+      "y": 30.663,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Stonetalon Mountains",
+      "x": 15.953,
+      "y": 31.3076,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Durotar",
+      "x": 30.0414,
+      "y": 36.0037,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Desolace",
+      "x": 13.1215,
+      "y": 41.8048,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Thunder Bluff",
+      "x": 19.8204,
+      "y": 41.4365,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "The Barrens",
+      "x": 26.9337,
+      "y": 43.0018,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Shen\u2019Dralas",
+      "x": 15.8149,
+      "y": 46.5009,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Mulgore",
+      "x": 21.0635,
+      "y": 49.4475,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Dustwallow Marsh",
+      "x": 27.1409,
+      "y": 52.4862,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Feralas",
+      "x": 14.9171,
+      "y": 53.407,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Thousand Needles",
+      "x": 20.2348,
+      "y": 57.3665,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Silithus",
+      "x": 13.674,
+      "y": 64.9171,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Un'Goro Crater",
+      "x": 20.5801,
+      "y": 65.1013,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Tanaris",
+      "x": 27.4171,
+      "y": 65.1013,
+      "continent": "Kalimdor"
+    },
+    {
+      "name": "Western Plaguelands",
+      "x": 81.4227,
+      "y": 10.8656,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Undercity",
+      "x": 72.8591,
+      "y": 13.628,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Eastern Plaguelands",
+      "x": 87.3619,
+      "y": 15.7459,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Tirisfal Glades",
+      "x": 77.4862,
+      "y": 16.3904,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Silverpine Forest",
+      "x": 70.3729,
+      "y": 18.6924,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "The Hinterlands",
+      "x": 86.1878,
+      "y": 21.3628,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Alterac Mountains",
+      "x": 77.3481,
+      "y": 22.4678,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Arathi Highlands",
+      "x": 83.011,
+      "y": 26.9797,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Hillsbrad Foothills",
+      "x": 74.1022,
+      "y": 27.9006,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Wetlands",
+      "x": 81.6989,
+      "y": 32.4125,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Ironforge",
+      "x": 73.2044,
+      "y": 36.6483,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Loch Modan",
+      "x": 84.9448,
+      "y": 37.5691,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Dun Morogh",
+      "x": 77.4171,
+      "y": 39.5948,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Riverglades",
+      "x": 89.9862,
+      "y": 44.8435,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Badlands",
+      "x": 83.011,
+      "y": 49.4475,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Searing Gorge",
+      "x": 76.105,
+      "y": 50.7366,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Burning Steppes",
+      "x": 80.8011,
+      "y": 54.6041,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Stormwind City",
+      "x": 69.4751,
+      "y": 55.2486,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Elwynn Forest",
+      "x": 75.2762,
+      "y": 59.0239,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Redridge Mountains",
+      "x": 84.3232,
+      "y": 59.3923,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Duskwood",
+      "x": 72.3066,
+      "y": 64.733,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Deadwind Pass",
+      "x": 79.9724,
+      "y": 64.733,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Swamp of Sorrows",
+      "x": 87.2928,
+      "y": 64.825,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Blasted Lands",
+      "x": 85.2901,
+      "y": 70.5341,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Stranglethorn Vale",
+      "x": 77.6934,
+      "y": 71.0866,
+      "continent": "Eastern Kingdoms"
+    },
+    {
+      "name": "Westfall",
+      "x": 70.7182,
+      "y": 71.1786,
+      "continent": "Eastern Kingdoms"
+    }
+  ]
+}

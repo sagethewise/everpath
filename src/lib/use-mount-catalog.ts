@@ -1,0 +1,8 @@
+import {useState} from 'react';
+import {mountData,type ForeverMount} from '../data/mounts-imported';
+let current:ForeverMount[]|null=null;
+export function useMountCatalog(){
+ const [mounts,setMounts]=useState(current??mountData.mounts),[loading,setLoading]=useState(false),[catalogMessage,setMessage]=useState(current?'Latest Forever index loaded this session.':mountData.limited?`${mountData.mounts.length} saved entries / ${mountData.coverage?.discovered??'more'} discovered. Refresh to load the full Forever index.`:'Saved Forever catalog.');
+ async function refresh(){if(loading)return;setLoading(true);try{const response=await fetch('/__everpath/collection-catalog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'mount'})});if(!response.ok)throw Error('Catalog unavailable');const result=await response.json() as {configured:boolean;entries:{id:number;name:string}[]};if(!result.configured){setMessage('Live catalog is not connected yet. Saved entries remain available.');return}const known=new Map(mountData.mounts.map(m=>[m.id,m]));current=result.entries.map(entry=>{const saved=known.get(entry.id);return saved?.name===entry.name?saved:{...entry,description:null,imageUrl:null,source:null,faction:null,requirements:null,mountItemId:null}});setMounts(current);setMessage(`${current.length} mounts from the latest Forever index. Open a mount to check acquisition details.`)}catch{setMessage('Catalog refresh unavailable. Your saved catalog and collection are still available.')}finally{setLoading(false)}}
+ return {mounts,loading,refresh,catalogMessage};
+}

@@ -1,0 +1,13 @@
+/* Everpath v2.2.10 — actual user-approved map PNG. The PNG itself is NEVER edited. */
+.ep-ga-realmap--annotated-v229 .ep-ga-realmap__pin,
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin { pointer-events:none!important; visibility:hidden!important; }
+.ep-ga-realmap--annotated-v229 .ep-ga-v230-hit {position:absolute; z-index:55; display:block; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:transparent; transform:translate(-50%,-50%); cursor:pointer; touch-action:manipulation; }
+.ep-ga-realmap--annotated-v229 .ep-ga-v230-hit:hover,
+.ep-ga-realmap--annotated-v229 .ep-ga-v230-hit:focus-visible,
+.ep-ga-realmap--annotated-v229 .ep-ga-v230-hit.is-active {outline:2px solid #ffe5ab; outline-offset:1px; box-shadow:0 0 0 5px rgba(255,229,171,.20);}
+
+/* Hide legacy city labels and markers.
+   The approved Azeroth image already contains them. */
+.ep-ga-realmap--annotated-v229 .ep-ga-reference-pin {
+  display: none !important;
+}

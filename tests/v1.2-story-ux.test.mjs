@@ -23,7 +23,7 @@ test('profession guided planning keeps skill claims qualified',()=>{
 });
 test('pet collection has how-to and ownership filters',()=>{
  const pets=read('src/views/Pets.tsx');
- assert.match(pets,/How to use Companion Pets/);
+ assert.match(pets,/How to use Pets/);
  assert.match(pets,/ownershipFilter==='missing'/);
  assert.match(pets,/ownershipFilter==='owned'/);
  assert.match(pets,/validateCollection/);

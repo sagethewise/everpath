@@ -1,0 +1,143 @@
+{
+  "checkedAt": "2026-11-13",
+  "records": [
+    {
+      "id": null,
+      "name": "Malorne Bladeleaf",
+      "zone": "Teldrassil",
+      "coordinates": {
+        "x": 57.7,
+        "y": 60.6
+      },
+      "training": [
+        "Herbalism"
+      ],
+      "title": "Herbalism Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/herbalism"
+    },
+    {
+      "id": null,
+      "name": "Firodren Mooncaller",
+      "zone": "Darnassus",
+      "coordinates": {
+        "x": 47.9,
+        "y": 68.5
+      },
+      "training": [
+        "Herbalism"
+      ],
+      "title": "Herbalism Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/herbalism"
+    },
+    {
+      "id": null,
+      "name": "Mishiki",
+      "zone": "Durotar",
+      "coordinates": {
+        "x": 55.5,
+        "y": 75.1
+      },
+      "training": [
+        "Herbalism"
+      ],
+      "title": "Herbalism Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/herbalism"
+    },
+    {
+      "id": null,
+      "name": "Krunn",
+      "zone": "Durotar",
+      "coordinates": {
+        "x": 51.8,
+        "y": 40.9
+      },
+      "training": [
+        "Mining"
+      ],
+      "title": "Mining Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/mining"
+    },
+    {
+      "id": null,
+      "name": "Makaru",
+      "zone": "Orgrimmar",
+      "coordinates": {
+        "x": 73.0,
+        "y": 26.6
+      },
+      "training": [
+        "Mining"
+      ],
+      "title": "Mining Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/mining"
+    },
+    {
+      "id": null,
+      "name": "Geofram Bouldertoe",
+      "zone": "Ironforge",
+      "coordinates": {
+        "x": 50.3,
+        "y": 26.0
+      },
+      "training": [
+        "Mining"
+      ],
+      "title": "Mining Trainer",
+      "roles": [
+        "Profession trainer"
+      ],
+      "categories": [
+        "trainer"
+      ],
+      "isVendor": false,
+      "seenInForever": false,
+      "source": "ForeverDB public-page reference \u00b7 Classic trainer location, not confirmed in Forever",
+      "sourceUrl": "https://foreverdb.net/profession/mining"
+    }
+  ]
+}

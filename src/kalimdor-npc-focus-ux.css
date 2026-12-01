@@ -1,0 +1,20 @@
+/* v2.3.4 - Focused NPC selection. No changes to the approved world map. */
+.ep-kal-marker--active{z-index:9}
+.ep-kal-marker--active .ep-kal-dot{width:17px;height:17px;border:3px solid #fff0c9;animation:ep-locate-pulse 1.3s ease-in-out 2}
+@keyframes ep-locate-pulse{50%{box-shadow:0 0 0 6px #132b38,0 0 24px 10px #ffd572}}
+.ep-kal-marker-label{min-width:184px;max-width:270px;white-space:normal;overflow-wrap:break-word;padding:12px 13px;border-radius:12px;background:#102b3b;box-shadow:0 10px 30px #000b}
+.ep-kal-controls{padding:11px 14px;max-width:min(360px,calc(100% - 24px))}
+.ep-kal-controls label{font-size:12px;font-weight:600}
+.ep-zdm__npcs{margin-top:20px}
+.ep-zdm__npcs-heading{margin:12px 0}
+.ep-zdm__npcs-heading h3{margin:0}
+.ep-zdm__npc-list{gap:10px;max-height:min(48vh,520px);padding-right:6px}
+.ep-zdm__npc-card{padding:14px 15px;border-radius:12px;transition:border-color .16s ease,background .16s ease}
+.ep-zdm__npc-card:hover,.ep-zdm__npc-card:focus-within{border-color:#bda46e;background:color-mix(in srgb,var(--f-surface,#132f40),white 5%)}
+.ep-zdm__npc-top strong{font-size:.97rem;line-height:1.4}
+.ep-zdm__npc-card p{font-size:.84rem;line-height:1.5;margin:7px 0 9px}
+.ep-zdm__npc-card small{display:block;line-height:1.45}
+.ep-zdm__npc-card .ep-npc-locate-action{margin-top:12px;min-height:36px;padding:8px 14px;display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.ep-zdm__npc-filters{position:sticky;top:-1px;z-index:3;background:var(--f-card,#1a3b4d);padding:8px 0 10px;margin:0}
+@media(max-width:820px){.ep-zdm__npc-list{max-height:310px}.ep-zdm__npc-card{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.ep-kal-marker--active .ep-kal-dot{animation:none}}

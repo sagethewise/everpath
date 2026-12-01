@@ -1,0 +1,23 @@
+/* Everpath v2.2.6 — sparse world zone pins + permanently named capitals */
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital { z-index:16; display:flex; flex-direction:column; align-items:center; gap:1px; transform:translate(-50%,-50%); min-width:max-content; padding:0; background:transparent; border:0; cursor:pointer; }
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital .ep-ga-reference-pin__dot{display:none!important}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin__star {display:block; color:#e6c276; font-size:24px; line-height:1; text-shadow:0 1px 3px #21150a,0 0 6px #0a1521; transition:transform .15s ease}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital .ep-ga-reference-pin__title {opacity:1!important;visibility:visible!important;pointer-events:none!important;position:static!important;display:block!important;transform:none!important;white-space:nowrap;max-width:none; border:0!important; padding:0!important; background:transparent!important; box-shadow:none!important; color:#f7e2ac!important; font-family:Georgia,serif; font-size:clamp(9px,1vw,13px)!important;letter-spacing:.04em; text-shadow:0 1px 3px #12151b, 0 0 6px #111!important}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital:hover .ep-ga-reference-pin__star,.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital.is-selected .ep-ga-reference-pin__star {transform:scale(1.25);color:#ffe9a9}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--capital:focus-visible{outline:2px solid #edc879;outline-offset:4px}
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin { z-index:7; }
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin:hover,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin.is-active,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin:focus-visible{z-index:32}
+/* A normal zone is always only a marker until the user interacts. */
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin-level,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin-name,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin-label {opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin:hover .ep-ga-realmap__pin-name,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin:focus-visible .ep-ga-realmap__pin-name,.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin.is-active .ep-ga-realmap__pin-name {opacity:1!important;visibility:visible!important;}
+/* Use a single name + character-level tooltip; no duplicated badges. */
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin-label {display:none!important}
+.ep-ga-realmap--landmark-mode .ep-ga-realmap__pin-level {display:none!important}
+
+/* Everpath v2.2.8: Mount Hyjal is a selectable zone-style dot, not a capital. */
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal {position:absolute;z-index:12;transform:translate(-50%,-50%);cursor:pointer;}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal .ep-ga-reference-pin__star {display:none!important;}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal .ep-ga-reference-pin__title {opacity:0;visibility:hidden;pointer-events:none;}
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal:hover .ep-ga-reference-pin__title,
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal:focus-visible .ep-ga-reference-pin__title,
+.ep-ga-realmap--landmark-mode .ep-ga-reference-pin--hyjal.is-selected .ep-ga-reference-pin__title {opacity:1!important;visibility:visible!important;}

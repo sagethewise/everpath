@@ -1,0 +1,30 @@
+/* v2.1 - interactive zone intelligence, non-fictional markers */
+.ep-ga-intel-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-top:12px;padding:12px 14px;background:#102f42;border:1px solid #557789;border-radius:11px}
+.ep-ga-intel-controls label{display:grid;gap:5px;font-size:12px;font-weight:650;color:#f5e4c5}
+.ep-ga-intel-controls select,.ep-ga-intel-controls input{height:38px;padding:7px 10px;border-radius:7px;border:1px solid #8199a8;background:#091f2f;color:#f6e9d9;font:inherit}
+.ep-ga-intel-controls input{max-width:110px}
+.ep-ga-intel-controls p{margin:0;flex:1;min-width:180px;color:#c2d4dd;font-size:12px}
+.ep-ga-realmap__pin.ep-ga-pin--dimmed{opacity:.20!important}
+.ep-ga-realmap__pin.ep-ga-pin--dimmed.is-active{opacity:1!important}
+.ep-ga-realmap__pin .ep-ga-realmap__pin-name{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-weight:800;font-size:10px;line-height:1.1;text-shadow:0 1px 4px #000,0 1px 2px #000;background:#071a28dd;color:#f9eedb;border-radius:3px;padding:2px 4px;pointer-events:none;display:none}
+.ep-ga-realmap__pin:hover .ep-ga-realmap__pin-name,.ep-ga-realmap__pin:focus-visible .ep-ga-realmap__pin-name,.ep-ga-realmap__pin.is-active .ep-ga-realmap__pin-name,.ep-ga-realmap__pin.ep-ga-pin--show-name .ep-ga-realmap__pin-name{display:block}
+.ep-ga-realmap__pin.ep-ga-pin--show-name{z-index:5}
+.ep-ga-realmap__pin.ep-ga-pin--dimmed .ep-ga-realmap__pin-name{display:none}
+.ep-ga-zonefocus__faction{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.ep-ga-zonefocus__faction strong{padding:3px 8px;border-radius:6px;background:#274658;color:#f5d492;font-size:12px}
+.ep-ga-zonefocus__faction strong[data-side='alliance']{background:#21446b;color:#9fd0ff}
+.ep-ga-zonefocus__faction strong[data-side='horde']{background:#63302d;color:#ffc0a5}
+.ep-ga-zonefocus__faction strong[data-side='contested']{background:#5b4b25;color:#ffe4a1}
+.ep-ga-zonefocus__faction span{font-size:11px;color:#c5d5df}
+.ep-ga-zonefocus__level-by-faction{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.ep-ga-zonefocus__level-by-faction div{border:1px solid #48677c;border-radius:7px;background:#102f43;padding:7px}
+.ep-ga-zonefocus__level-by-faction span{display:block;color:#afc7d4;font-size:10px}
+.ep-ga-zonefocus__level-by-faction b{color:#f4d59c;font-size:12px}
+.ep-ga-zonefocus__services{margin-top:10px;border-top:1px solid #405a6a;padding-top:9px}
+.ep-ga-zonefocus__services h4{margin:0 0 7px}
+.ep-ga-zonefocus__services p{font-size:11px;color:#bbd0da}
+.ep-ga-zonefocus__service-types{display:flex;flex-wrap:wrap;gap:6px}
+.ep-ga-zonefocus__service-types span{font-size:10px;border:1px solid #607887;color:#d9e5eb;border-radius:6px;padding:4px 6px}
+.ep-ga-zonefocus__services a{display:inline-flex;margin:9px 0 0;color:#f5cd83;text-decoration:underline}
+.ep-ga-realmap__legend{flex-wrap:wrap}
+@media(max-width:700px){.ep-ga-intel-controls{padding:9px;gap:8px}.ep-ga-realmap__pin .ep-ga-realmap__pin-name{font-size:9px}.ep-ga-zonefocus__level-by-faction{grid-template-columns:1fr}}

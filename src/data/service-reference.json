@@ -1,0 +1,99 @@
+{
+  "records": [
+    {
+      "id": 6736,
+      "name": "Innkeeper Keldamyr",
+      "zone": "Teldrassil",
+      "coordinates": {
+        "x": 55.6,
+        "y": 59.8
+      },
+      "title": "Innkeeper",
+      "roles": [
+        "Vendor"
+      ],
+      "isVendor": true,
+      "categories": [
+        "innkeeper"
+      ],
+      "seenInForever": false,
+      "source": "Classic data (CMaNGOS), not confirmed in Forever \u00b7 saved local API audit"
+    },
+    {
+      "id": 6928,
+      "name": "Innkeeper Grosk",
+      "zone": "Durotar",
+      "coordinates": {
+        "x": 51.6,
+        "y": 41.7
+      },
+      "title": "Innkeeper",
+      "roles": [
+        "Vendor"
+      ],
+      "isVendor": true,
+      "categories": [
+        "innkeeper"
+      ],
+      "seenInForever": true,
+      "source": "Seen in WoW Forever by ForeverDB players \u00b7 saved local API audit"
+    },
+    {
+      "id": 3934,
+      "name": "Innkeeper Boorand Plainswind",
+      "zone": "The Barrens",
+      "coordinates": {
+        "x": 52,
+        "y": 29.9
+      },
+      "title": "Innkeeper",
+      "roles": [
+        "Vendor"
+      ],
+      "isVendor": true,
+      "categories": [
+        "innkeeper"
+      ],
+      "seenInForever": true,
+      "source": "Seen in WoW Forever by ForeverDB players \u00b7 saved local API audit"
+    },
+    {
+      "id": 6791,
+      "name": "Innkeeper Wiley",
+      "zone": "The Barrens",
+      "coordinates": {
+        "x": 62,
+        "y": 39.4
+      },
+      "title": "Innkeeper",
+      "roles": [
+        "Vendor"
+      ],
+      "isVendor": true,
+      "categories": [
+        "innkeeper"
+      ],
+      "seenInForever": true,
+      "source": "Seen in WoW Forever by ForeverDB players \u00b7 saved local API audit"
+    },
+    {
+      "id": 7714,
+      "name": "Innkeeper Byula",
+      "zone": "The Barrens",
+      "coordinates": {
+        "x": 45.6,
+        "y": 59
+      },
+      "title": "Innkeeper",
+      "roles": [
+        "Vendor"
+      ],
+      "isVendor": true,
+      "categories": [
+        "innkeeper"
+      ],
+      "seenInForever": true,
+      "source": "Seen in WoW Forever by ForeverDB players \u00b7 saved local API audit"
+    }
+  ]
+}

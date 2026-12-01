@@ -1,0 +1,4 @@
+/* Higher specificity keeps lazy-loaded Atlas styles on the shared faction palette. */
+.ep-atlas-app.ep-explore{--bg:var(--f-base);--panel:var(--f-panel);--panel2:var(--f-base2);--ink:var(--f-text);--mute:var(--f-muted);--gold:var(--f-primary);--teal:var(--f-highlight);--line:var(--f-stroke);background:var(--f-base);color:var(--f-text)}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar,.ep-atlas-app.ep-explore .ep-atlas-details{background:var(--f-panel);border-color:var(--f-stroke)}
+.ep-atlas-app.ep-explore .ep-atlas-leaflet .leaflet-control-zoom a{background:var(--f-panel);color:var(--f-text);border-color:var(--f-stroke)}

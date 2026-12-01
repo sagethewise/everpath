@@ -1,0 +1,15 @@
+/* Candidate-only overlay for already installed Kalimdor zone WebPs. */
+.ep-zdm__viewport>.ep-kal-stage{position:relative;width:100%;height:100%;flex:0 0 100%;transform-origin:center;transition:transform 70ms linear;overflow:visible;pointer-events:none}
+.ep-zdm__viewport>.ep-kal-stage>img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none!important;pointer-events:none}
+.ep-kal-overlay{position:absolute;pointer-events:none}
+.ep-kal-marker{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;display:grid;place-items:center;z-index:3}
+.ep-kal-dot{width:12px;height:12px;border:2px solid #fff0ce;border-radius:50%;background:#1988a7;box-shadow:0 0 0 2px #092935,0 2px 7px #000c}
+.ep-kal-marker.is-quest .ep-kal-dot{background:#b68b28}
+.ep-kal-marker-label{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#102b38;color:#fff4d7;border:1px solid #dbc18a;padding:7px 11px;white-space:nowrap;border-radius:7px;font-size:12px;box-shadow:0 8px 24px #000b;z-index:5;pointer-events:none}
+.ep-kal-marker-label small{display:block;font-size:10px;color:#ffcb77}
+.ep-kal-controls{position:absolute;left:12px;bottom:12px;pointer-events:auto;max-width:min(360px,calc(100% - 24px));z-index:10;background:rgba(10,37,51,.94);border:1px solid #b89c67;border-radius:10px;color:#f9ecd0;padding:10px 12px;display:flex;flex-direction:column;gap:6px;font-size:12px;box-shadow:0 6px 24px #0009}
+.ep-kal-controls label{display:flex;align-items:center;gap:7px;cursor:pointer}
+.ep-kal-controls input{accent-color:#d7b879}
+.ep-kal-controls b{font-size:10px;color:#ffcf77}
+.ep-kal-controls select{background:#163847;color:#f9ecd0;border:1px solid #6b8585;padding:5px;border-radius:5px}
+.ep-kal-controls small{font-size:10px;line-height:1.35;color:#c1d3d6}

@@ -1,0 +1,57 @@
+import {useEffect,useRef,useState} from 'react';
+import type {Map as LeafletMap,LayerGroup,Marker,LatLngBoundsExpression} from 'leaflet';
+import {entryCategory} from '../lib/atlas-categories.mjs';
+import {hasAtlasCoordinates} from '../lib/atlas-model.mjs';
+import type {AtlasZone,AtlasEntry} from '../data/atlas';
+import 'leaflet/dist/leaflet.css';
+type Props={zone:AtlasZone;entries:AtlasEntry[];selectedId:string|null;onSelect:(id:string)=>void;reset:number};
+export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
+ const container=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),layer=useRef<LayerGroup|null>(null);
+ const dimensions=useRef({width:0,height:0});
+ const markers=useRef(new Map<string,Marker>()),onSelectRef=useRef(onSelect);onSelectRef.current=onSelect;
+ const [ready,setReady]=useState(false),[failure,setFailure]=useState('');
+ useEffect(()=>{
+  if(!container.current)return;
+  let disposed=false;let observer:ResizeObserver|undefined;const image=new Image();
+  setReady(false);setFailure('');
+  image.onload=()=>{void import('leaflet').then(L=>{
+   if(disposed||!container.current)return;
+   const width=image.naturalWidth,height=image.naturalHeight;dimensions.current={width,height};
+   const bounds:LatLngBoundsExpression=[[0,0],[height,width]];
+   const instance=L.map(container.current,{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,scrollWheelZoom:false,zoomSnap:0.1,zoomDelta:0.5,attributionControl:false});
+   map.current=instance;L.imageOverlay(zone.imagePath,bounds,{alt:`${zone.name} zone map`}).addTo(instance);layer.current=L.layerGroup().addTo(instance);
+   instance.fitBounds(bounds,{padding:[10,10]});instance.setMaxBounds([[-height,-width],[height*2,width*2]]);
+   observer=new ResizeObserver(()=>instance.invalidateSize({pan:false}));observer.observe(container.current);
+   setReady(true);
+  }).catch(()=>{if(!disposed)setFailure('The interactive map could not load. The location list remains available.')})};
+  image.onerror=()=>{if(!disposed)setFailure('This zone artwork is unavailable. Choose another zone or use the location list.')};image.src=zone.imagePath;
+  return()=>{disposed=true;image.onload=null;image.onerror=null;observer?.disconnect();map.current?.remove();map.current=null;layer.current=null;markers.current.clear()};
+ },[zone.name,zone.imagePath]);
+ useEffect(()=>{
+  if(!ready||!layer.current)return;
+  let disposed=false;
+  void import('leaflet').then(L=>{
+   if(disposed||!layer.current)return;
+   layer.current.clearLayers();markers.current.clear();
+   for(const entry of entries){
+    if(!hasAtlasCoordinates(entry,zone.name))continue;
+    const category=entryCategory(entry),glyph=document.createElement('span');glyph.className='ep-atlas-pin';glyph.style.backgroundColor=category.color;glyph.dataset.category=category.id;glyph.setAttribute('aria-label',`${entry.name} · ${category.label}`);const glyphText=document.createElement('span');glyphText.textContent=category.glyph;glyph.appendChild(glyphText);
+    const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
+    const marker=L.marker(point,{title:`${entry.name} · ${category.label}`,alt:`${entry.name} · ${category.label}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
+    const label=document.createElement('span');label.textContent=`${entry.name} · ${category.label}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
+    marker.on('click',()=>onSelectRef.current(entry.id));marker.addTo(layer.current);markers.current.set(entry.id,marker);
+   }
+  });
+  return()=>{disposed=true};
+ },[entries,zone.name,ready]);
+ useEffect(()=>{
+  if(!ready||!selectedId)return;
+  const entry=entries.find(e=>e.id===selectedId||e.ownerId===selectedId);if(!entry||!hasAtlasCoordinates(entry,zone.name))return;
+  // Selection changes the camera; filtering alone preserves it.
+  const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
+  map.current?.setView(point,Math.max(map.current.getZoom(),0),{animate:false});
+  for(const [id,marker] of markers.current)marker.getElement()?.classList.toggle('ep-atlas-selected-pin',id===selectedId||entries.find(e=>e.id===id)?.ownerId===selectedId);
+ },[selectedId,ready,entries,zone.name]);
+ useEffect(()=>{map.current?.fitBounds([[0,0],[dimensions.current.height,dimensions.current.width]],{padding:[10,10]})},[reset]);
+ return <><div className="ep-atlas-leaflet" ref={container} role="region" aria-label={`${zone.name} interactive map`}/>{failure?<div className="ep-atlas-error" role="alert">{failure}</div>:!ready?<div className="ep-atlas-loading" role="status">Loading {zone.name} map…</div>:null}</>;
+}

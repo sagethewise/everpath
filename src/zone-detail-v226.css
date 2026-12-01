@@ -1,0 +1,6 @@
+/* Hover/focus provenance icon, aligned on right, tooltip portaled above scroll panels. */
+.ep-zdm__source{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ep-zdm__source .ep-zdm__info-trigger{margin-left:auto;flex:0 0 28px;width:28px;height:28px;border:1px solid var(--f-line,#466577);border-radius:50%;display:grid;place-items:center;color:var(--f-gold,#e5c483);background:var(--f-surface,#132f40);font-weight:800;cursor:help}
+.ep-zdm__source .ep-zdm__info-trigger:hover,.ep-zdm__source .ep-zdm__info-trigger:focus-visible{outline:2px solid var(--f-gold,#e5c483);outline-offset:2px}
+.ep-zdm__floating-tooltip{position:fixed!important;z-index:2147483000!important;width:min(345px,calc(100vw - 24px));max-height:min(280px,65vh);overflow:auto;transform:translate(-100%,-100%);pointer-events:none;background:var(--f-surface,#132f40);border:1px solid var(--f-line,#466577);color:var(--f-text,#f5e8d5);border-radius:9px;padding:13px 15px;box-shadow:0 14px 32px #000b;font-size:.81rem;line-height:1.5}
+.ep-zdm__floating-tooltip p{margin:8px 0 0;color:var(--f-muted,#b4c9d0)}

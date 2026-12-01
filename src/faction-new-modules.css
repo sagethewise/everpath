@@ -1,0 +1,26 @@
+/* v2.1.1: zoning & shared faction skin: appended AFTER the existing page styles. */
+/* Source: user-supplied ForeverDB screenshots; supplementary coordinates are approximate. */
+.ep-ga-reference-pin{position:absolute;z-index:8;transform:translate(-50%,-50%);border:0;background:transparent;color:#fff4df;display:flex;align-items:center;flex-direction:column;gap:1px;cursor:pointer;text-align:center;text-shadow:0 1px 3px #000,0 0 5px #000;max-width:110px}
+.ep-ga-reference-pin__dot{width:10px;height:10px;border-radius:3px;background:#f5c66a;border:2px solid #151922;transform:rotate(45deg)}
+.ep-ga-reference-pin__title{font-weight:800;font-size:9px;line-height:1.12;padding:2px 4px;white-space:normal;overflow-wrap:normal;background:#071521bd;border-radius:4px}
+.ep-ga-reference-pin__new{padding:1px 4px;background:#17764d;border-radius:4px;font-size:9px;color:#e8fff5}
+.ep-ga-reference-pin.is-selected .ep-ga-reference-pin__dot{box-shadow:0 0 0 4px #ffd17d8c}
+.ep-ga-reference-pin:focus-visible{outline:2px solid #ffe6b4;outline-offset:4px;border-radius:4px}
+.ep-ga-reference-note{background:color-mix(in srgb,var(--f-card-accent) 70%,transparent);padding:10px;border:1px solid var(--f-hairline);border-radius:9px;margin:8px 0;color:var(--f-text)}
+.ep-ga-reference-note p{font-size:12px;line-height:1.45;margin:6px 0;color:var(--f-muted)}
+/* The base theme is in factions.css; new modules must use those same tokens. */
+.ep-auction-page,.ep-ga-page,.ep-explorer-dialog,.ep-explorer-card{color:var(--f-text)}
+.ep-auction-page .ep-auction-tools,.ep-auction-page .ep-auction-results,.ep-auction-page .ep-ah-table-head,.ep-auction-page .ep-ah-result,.ep-auction-page .ep-ah-loading,.ep-auction-page .ep-ah-empty,.ep-auction-page .ep-ah-warning,.ep-ah-dialog,
+.ep-ga-page .ep-ga-hero,.ep-ga-page .ep-ga-toolbar,.ep-ga-page .ep-ga-map-card,.ep-ga-page .ep-ga-summary>div,.ep-ga-page .ep-ga-intel-controls,.ep-ga-page .ep-ga-zones-top,.ep-ga-page .ep-ga-resources-drawer,.ep-ga-page .ep-ga-notice,
+.ep-explorer-card,.ep-explorer-dialog,.ep-collection-stats>div,.ep-explorer-evidence{background:var(--f-panel);color:var(--f-text);border-color:var(--f-hairline)}
+.ep-auction-page .ep-ah-search,.ep-auction-page .ep-ah-labeled select,.ep-ga-page .ep-ga-intel-controls select,.ep-ga-page .ep-ga-intel-controls input,.ep-ga-page .ep-ga-zones-top select,.ep-ga-page .ep-ga-search,
+.ep-ga-zonefocus__panel,.ep-ga-zonefocus__level-by-faction>div,.ep-ga-zonefocus__stats>div,.ep-ga-zonefocus__items,.ep-explorer-evidence__entry{background:var(--f-base2);border-color:var(--f-hairline);color:var(--f-text)}
+.ep-auction-page .ep-ah-result:hover,.ep-auction-page .ep-ah-result:focus-visible,.ep-ga-page .ep-ga-tabs button:hover,.ep-explorer-card__actions button:hover,.ep-explorer-status button:hover{background:var(--f-panel-hover)}
+.ep-auction-page .ep-ah-result,.ep-auction-page .ep-ah-offer,.ep-auction-page .ep-ah-offer-heading{border-color:var(--f-hairline)}
+.ep-ga-page .ep-ga-realmap__toolbar button,.ep-ga-page .ep-ga-zones-top button,.ep-auction-page .ep-ah-refresh,.ep-auction-page .ep-ah-pages button,.ep-explorer-status button,.ep-explorer-card__actions button{background:var(--f-panel-hover);border-color:var(--f-stroke);color:var(--f-text)}
+.ep-ga-page .ep-ga-realmap__toolbar button[aria-pressed=true],.ep-ga-page .ep-ga-tabs button[aria-pressed=true],.ep-explorer-status button.active{background:var(--f-card-accent);border-color:var(--f-primary);color:var(--f-primary)}
+.ep-ga-page :is(.ep-ga-section-title h2,.ep-ga-zones-top__heading h3,.ep-ga-intel-controls label,.ep-ga-zonefocus__heading h3),.ep-auction-page :is(h1,h2,.ep-ah-item strong){color:var(--f-text)}
+.ep-ga-page :is(.ep-ga-intel-controls p,.ep-ga-zones-top__heading small,.ep-ga-realmap__hint),.ep-auction-page :is(.ep-auction-header p,.ep-ah-state,.ep-ah-disclaimer){color:var(--f-muted)}
+.ep-ga-realmap__viewport{border-color:var(--f-hairline)} /* Do NOT recolor the actual Azeroth map artwork. */
+.ep-ga-page a,.ep-auction-page a{color:var(--f-primary)}
+@media(max-width:720px){.ep-ga-reference-pin__title{font-size:8px}.ep-ga-page .ep-ga-intel-controls{gap:8px}}

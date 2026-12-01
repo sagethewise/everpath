@@ -1,22 +1,21 @@
-@"
-
-# Credentials
+# Local credentials
 .env
 .env.*
 !.env.example
 
-# Dependencies and builds
+# Dependencies and build output
 node_modules/
 dist/
 *.tsbuildinfo
 
-# Local API data and cache
+# Local imports and caches
 imports/
 src/data/blizzard-import.json
 src/data/blizzard-recipes.json
 src/data/blizzard-pets.json
 src/data/material-media.json
-
-# Local acquisition records
 src/data/acquisition.json
-"@ | Add-Content .gitignore
+
+# Vercel local metadata / credentials
+.vercel/
+.openai/
