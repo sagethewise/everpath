@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /__everpath/
+
+Sitemap: https://everpath.zindangunlukleri.com/sitemap.xml
