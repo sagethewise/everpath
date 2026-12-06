@@ -21,9 +21,13 @@ test('unassociated global nodes are never assigned to the requested zone',()=>{
 test('no-key gathering serves a labelled partial reference without network access',async()=>{
  const get=createGatheringService({env:{},fetchImpl:()=>{throw Error('Unexpected network')}});
  const result=await get('herbalism','Teldrassil');assert.equal(result.status,'saved-reference');assert.equal(result.resources.length,4);assert.equal(result.resources.find(r=>r.name==='Peacebloom').zoneCounts.find(z=>z.zone==='Teldrassil').count,46);
- assert.equal((await get('herbalism','Feralas')).resources.length,0);assert.equal((await get('mining','Durotar')).resources.length,0);
+ assert.equal((await get('herbalism','Unlisted Zone')).resources.length,0);assert.equal((await get('mining','Durotar')).resources.length,0);
 });
 test('partial arrays preserve distinct node variants sharing a material ID',()=>{
  const result=normalizeGathering({data:{nodes:[null,{name:'Small Thorium Vein',item:{id:10620},skill:245},{name:'Rich Thorium Vein',item:{id:10620},skill:275}],zones:[null,{name:'Winterspring',nodes:[null,{name:'Small Thorium Vein',spawnPoints:3},{name:'Rich Thorium Vein',spawnPoints:4}]}],bestZones:[null]}},'mining','Winterspring');
  assert.equal(result.resources.length,2);assert.deepEqual(result.resources.map(r=>r.skill),[245,275]);assert.deepEqual(result.resources.map(r=>r.id),[10620,10620]);
 });
+
+test('saved herb reference includes labelled search areas and additional zones',async()=>{const get=createGatheringService({env:{}});const r=await get('herbalism','The Barrens',1413);assert.equal(r.resources.length,5);assert.ok(r.resources.some(n=>n.name==='Briarthorn'&&n.positions.some(p=>p.positionKind==='search-area')));assert.equal(r.resources.find(n=>n.name==='Peacebloom').positions[0].x,53.8);assert.equal((await get('herbalism','Elwynn Forest')).resources.length,3);});
+test('API failure and empty response fall back to saved herbs',async()=>{for(const fetchImpl of [async()=>({ok:false,status:429}),async()=>({ok:true,json:async()=>({data:{nodes:[],zones:[]}})})]){const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl});const r=await get('herbalism','Durotar',1411);assert.equal(r.resources.length,4);assert.equal(r.status,'saved-reference');assert.ok(r.resources.every(n=>n.positions.length>0));}});
+test('live coordinates take precedence and counts remain unchanged',async()=>{const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:true,json:async()=>({data:{nodes:[{name:'Peacebloom',skill:1,item:{id:2447}}],zones:[{name:'Durotar',mapId:1411,nodes:[{name:'Peacebloom',spawnPoints:99,positions:[{x:12,y:34}]}]}]}})})});const r=await get('herbalism','Durotar',1411);const p=r.resources.find(n=>n.name==='Peacebloom');assert.equal(p.positions.length,1);assert.equal(p.positions[0].positionKind,'source-position');assert.equal(p.zoneCounts[0].count,99);assert.equal(r.resources.length,4);});

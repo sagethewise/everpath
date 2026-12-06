@@ -25,7 +25,7 @@ export function normalizeGathering(raw,slug,selectedZone='',selectedMapId=null){
  const explicitZones=[...list(data.zones),...(contextualZone?[contextualZone]:[])];
  for(const zone of explicitZones){
   if(!zone||typeof zone!=='object')continue;
-  const title=name(zone)||(number(zone.mapId??zone.uiMapId)===selectedMapId&&selectedMapId!==null?selectedZone:'');if(!title)continue;
+  const title=selectedMapId!==null&&number(zone.mapId??zone.uiMapId)===selectedMapId&&selectedZone?selectedZone:name(zone);if(!title)continue;
   const mapId=number(zone.mapId??zone.uiMapId),zoneSource=text(zone.source)||source;
   zones.push({name:title,zoneId:mapId,count:number(zone.spawnPoints??zone.spawnCount??zone.spawns??zone.count??zone.nodes),minSkill:skill(zone),maxSkill:number(zone.skill?.max),noEscapeSkill:number(zone.noEscapeSkill),levels:range(zone.levels),loot:items(rows(zone.loot??zone.catches)),pools:rows(zone.pools).map(p=>({name:name(p),products:items(p?.loot??p?.gives??p?.catches)})).filter(p=>p.name),source:zoneSource,notes:'',best:false});
   for(const type of ['nodes','herbs','veins','resources','beasts','loot','fish','catches','pools'])for(const node of rows(zone[type])){
@@ -41,7 +41,7 @@ export function normalizeGathering(raw,slug,selectedZone='',selectedMapId=null){
    // Individual positions are retained only with an explicit zone association and numeric coordinates.
    const positions=[...list(node?.positions),...list(node?.locations),...list(node?.spots)];
    if(typeof node?.x==='number'&&typeof node?.y==='number')positions.push(node);
-   for(const p of positions){const x=p?.x,y=p?.y,pZone=name(p?.zone)||title;if(p?.instance)continue;if(typeof x==='number'&&typeof y==='number'&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100&&key(pZone)===key(title))resource.positions.push({zone:title,x,y,source:text(p.source)||zoneSource})}
+   for(const p of positions){const x=p?.x,y=p?.y,pZone=name(p?.zone)||title;if(p?.instance)continue;if(typeof x==='number'&&typeof y==='number'&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100&&key(pZone)===key(title))resource.positions.push({zone:title,x,y,source:text(p.source)||zoneSource,positionKind:p.kind==='search-area'?'search-area':'source-position'})}
    if(!resource.zoneCounts.some(z=>key(z.zone)===key(title)))resource.zoneCounts.push({zone:title,mapId,count:number(node.spawnPoints??node.spawns??node.count),source:text(node.source)||zoneSource,seenInForever:node.seenInForever===true,observedSpots:number(node.spotsSeenInForever)});
   }
  }
