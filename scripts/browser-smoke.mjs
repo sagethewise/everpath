@@ -1,0 +1,43 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+const base=process.env.EVERPATH_BROWSER_URL||'http://127.0.0.1:4173';
+const widths=[320,375,768,1024,1440,1920];
+const labels={en:'Home',tr:'Ana sayfa',de:'Startseite'};
+const hero={en:'Less Searching.',tr:'Daha az arama.',de:'Weniger suchen.'};
+const errors=[];
+try{
+ for(const width of widths)for(const language of ['en','tr','de'])for(const faction of ['alliance','horde']){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await context.addInitScript(({language,faction})=>{localStorage.setItem('everpath:language',language);localStorage.setItem('everpath:faction',faction)},{language,faction});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({width,language,faction,error:e.message}));
+   await page.goto(base,{waitUntil:'domcontentloaded'});
+   const select=page.locator('.ep-language-select');
+   await select.waitFor({timeout:15000});
+   assert.equal(await select.inputValue(),language);
+   assert.equal(await page.locator('html').getAttribute('lang'),language);
+   assert.equal(await page.locator('html').getAttribute('data-faction'),faction);
+   assert.ok((await page.locator('h1').innerText()).includes(hero[language]));
+   const nav=page.locator('.desktop-nav');
+   if(!(await nav.isVisible())){await page.locator('.menu-btn').click();assert.ok((await page.locator('.mobile-nav').innerText()).includes(labels[language]));await page.locator('.menu-btn').click();}
+   else assert.ok((await nav.innerText()).includes(labels[language]));
+   const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.ep-header-inner')?.scrollWidth,headerClient:document.querySelector('.ep-header-inner')?.clientWidth}));
+   if(metrics.document>metrics.viewport+2||metrics.header>metrics.headerClient+2)errors.push({width,language,faction,overflow:metrics});
+   if(width===1440&&faction==='alliance'){
+    const next=language==='en'?'tr':language==='tr'?'de':'en';
+    await select.selectOption(next);
+    await page.waitForFunction(v=>document.documentElement.lang===v,next);
+    assert.ok((await page.locator('h1').innerText()).includes(hero[next]));
+    assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
+    for(const route of ['professions','mounts','auction','story']){
+     await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
+     await page.locator('main h1').waitFor({timeout:15000});
+    }
+   }
+   console.log('PASS',width,language,faction,JSON.stringify(metrics));
+  }catch(e){errors.push({width,language,faction,error:e.message})}finally{await context.close()}
+ }
+}finally{await browser.close()}
+if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
