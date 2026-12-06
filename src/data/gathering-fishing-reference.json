@@ -435,11 +435,24 @@
       {
         "name": "Hillsbrad Foothills",
         "mapId": 1424,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Southshore · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever guide trainer reference near water; not a verified cast location or fishing pool spawn.",
+            "positions": [
+              {
+                "x": 50.3,
+                "y": 64.3,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
           }
         ],
         "loot": [
@@ -511,11 +524,24 @@
       {
         "name": "Mulgore",
         "mapId": 1412,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Bloodhoof Village · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever guide trainer reference near water; not a verified cast location or fishing pool spawn.",
+            "positions": [
+              {
+                "x": 44.2,
+                "y": 63.9,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -540,11 +566,24 @@
       {
         "name": "Redridge Mountains",
         "mapId": 1433,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Lakeshire · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever guide trainer reference near water; not a verified cast location or fishing pool spawn.",
+            "positions": [
+              {
+                "x": 21.5,
+                "y": 51,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -651,7 +690,7 @@
       {
         "name": "Stranglethorn Vale",
         "mapId": 1434,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
@@ -660,6 +699,19 @@
           {
             "name": "Savage Coast · Savage Coast Blue Sailfin (Artisan quest)",
             "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          },
+          {
+            "name": "Booty Bay · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever guide trainer reference near water; not a verified cast location or fishing pool spawn.",
+            "positions": [
+              {
+                "x": 27.5,
+                "y": 77.2,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
           }
         ],
         "loot": [
@@ -797,11 +849,24 @@
       {
         "name": "Tirisfal Glades",
         "mapId": 1420,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Brightwater Lake · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever guide trainer reference near water; not a verified cast location or fishing pool spawn.",
+            "positions": [
+              {
+                "x": 67.1,
+                "y": 51,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
           }
         ],
         "loot": [],
