@@ -26,6 +26,24 @@ try{
    const beforeErrors=errors.length;
    const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.ep-header-inner')?.scrollWidth,headerClient:document.querySelector('.ep-header-inner')?.clientWidth}));
    if(metrics.document>metrics.viewport+2||metrics.header>metrics.headerClient+2)errors.push({width,language,faction,overflow:metrics});
+   if(width===375||width===1440){
+    await page.goto(base+'/#/atlas?mode=gathering&zone=Ashenvale&profession=fishing&skill=425',{waitUntil:'domcontentloaded'});
+    const profession=page.locator('select[aria-label="Atlas gathering profession"]');
+    await profession.waitFor({timeout:15000});
+    const skill=page.locator('input[aria-label="Your gathering skill"]');
+    assert.equal(await profession.inputValue(),'fishing');
+    assert.equal(await skill.inputValue(),'425');
+    assert.equal(await skill.getAttribute('max'),'425');
+    for(const p of ['herbalism','mining','skinning','fishing']){
+     await profession.selectOption(p);
+     assert.equal(await skill.getAttribute('max'),p==='fishing'?'425':'300');
+     assert.ok(Number(await skill.inputValue())<=Number(await skill.getAttribute('max')));
+     await page.waitForFunction(p=>new URLSearchParams(location.hash.split('?')[1]).get('profession')===p,p);
+    }
+    await page.locator('select[aria-label="Atlas zone"]').selectOption('Teldrassil');
+    await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('zone')==='Teldrassil');
+    await page.goto(base,{waitUntil:'domcontentloaded'});await select.waitFor();
+   }
    if(width===1440&&faction==='alliance'){
     const next=language==='en'?'tr':language==='tr'?'de':'en';
     await select.selectOption(next);
