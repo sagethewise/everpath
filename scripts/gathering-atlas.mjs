@@ -56,6 +56,7 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
    cache.set(key,{at:now(),data});return data;
   }catch(error){
+   if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;
    const data=savedGathering(slug,zone,mapId,'live-unavailable');cache.set(key,{at:now(),data});return data;
   }
  };
