@@ -1,0 +1,46 @@
+name: Everloot connectivity probe
+on:
+  push:
+    branches: [preview/shared-recipe-finder]
+    paths:
+      - '.github/workflows/everloot-probe.yml'
+      - 'scripts/everloot-client.mjs'
+      - 'tests/everloot-client.test.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adapter unit tests
+        run: node --test tests/everloot-client.test.mjs
+      - name: Probe public endpoint
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          const url = new URL('https://everloot.app/api/tools/get_by_name');
+          url.searchParams.set('name','Wild Buck');
+          url.searchParams.set('kind','npc');
+          try {
+            const response = await fetch(url,{headers:{Accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(20000)});
+            console.log('HTTP',response.status);
+            for(const key of ['content-type','retry-after','x-ratelimit-limit','x-ratelimit-remaining','x-everloot-licence','x-everloot-credit']) console.log(key, response.headers.get(key));
+            const raw = await response.text();
+            try {
+              const data = JSON.parse(raw);
+              console.log('Top-level fields:',Object.keys(data));
+              console.log('Answer fields:',Object.keys(data.answer??{}));
+              console.log('Tool:',data.tool??null);
+            } catch { console.log('Response is not valid JSON; length:',raw.length); process.exitCode=1; }
+            if (!response.ok) process.exitCode=1;
+          } catch(error) {
+            console.error('Network failure:',error.name,error.message,error.cause?.code??'');
+            process.exitCode=1;
+          }
+          JS
