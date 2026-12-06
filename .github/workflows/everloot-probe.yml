@@ -28,6 +28,9 @@ on:
       - 'src/views/Mounts.tsx'
       - 'src/views/AuctionExplorer.tsx'
       - 'src/components/SiteSearch.tsx'
+      - 'src/views/Home.tsx'
+      - 'src/views/Story.tsx'
+      - 'src/components/AuctionBasket.tsx'
   workflow_dispatch:
 permissions:
   contents: read
