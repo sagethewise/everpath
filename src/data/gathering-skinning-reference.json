@@ -8,8 +8,23 @@
       {
         "name": "Alterac Mountains",
         "mapId": 1416,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Snapjaw farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic 1.12 density reference; approximate search area, not a confirmed Forever spawn.",
+            "positions": [
+              {
+                "x": 31,
+                "y": 46,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Arathi Highlands",
@@ -190,8 +205,23 @@
       {
         "name": "Blasted Lands",
         "mapId": 1419,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Scorpok Stinger",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference; approximate search area, not a confirmed Forever spawn.",
+            "positions": [
+              {
+                "x": 49,
+                "y": 25,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Burning Steppes",
@@ -475,7 +505,7 @@
       {
         "name": "Duskwood",
         "mapId": 1431,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Medium leather leveling wildlife",
@@ -508,6 +538,20 @@
             ],
             "source": "https://wowforeverinfo.com/guides/skinning/",
             "positions": []
+          },
+          {
+            "name": "Nightbane wildlife farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/",
+            "notes": "Classic 1.12 density reference; approximate search area, not a confirmed Forever spawn.",
+            "positions": [
+              {
+                "x": 64,
+                "y": 68,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/"
+              }
+            ]
           }
         ]
       },
@@ -1081,8 +1125,23 @@
       {
         "name": "Swamp of Sorrows",
         "mapId": 1435,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Swamp Jaguar",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic 1.12 density reference; approximate search area, not a confirmed Forever spawn.",
+            "positions": [
+              {
+                "x": 35,
+                "y": 43,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Tanaris",
@@ -1442,8 +1501,23 @@
       {
         "name": "Western Plaguelands",
         "mapId": 1422,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Diseased Wolf",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference; approximate search area, not a confirmed Forever spawn.",
+            "positions": [
+              {
+                "x": 47,
+                "y": 45,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Westfall",
