@@ -31,6 +31,9 @@ on:
       - 'src/views/Home.tsx'
       - 'src/views/Story.tsx'
       - 'src/components/AuctionBasket.tsx'
+      - 'src/components/AcquisitionExplorer.tsx'
+      - 'src/components/ForeverDbRecipe.tsx'
+      - 'src/components/CollectionAcquisition.tsx'
   workflow_dispatch:
 permissions:
   contents: read
