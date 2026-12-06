@@ -64,3 +64,15 @@ jobs:
             catch(e){console.error(tool,e.message);process.exitCode=1;}
           }
           JS
+      - name: Survey gathering candidates
+        env:
+          EVERLOOT_OFFSET: '0'
+          EVERLOOT_LIMIT: '40'
+        run: node scripts/everloot-coverage.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: everloot-coverage-batch-0
+          path: imports/everloot-coverage.json
+          if-no-files-found: warn
+          retention-days: 7
