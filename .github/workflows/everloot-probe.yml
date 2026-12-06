@@ -17,6 +17,12 @@ on:
       - 'src/data/gathering*-reference.json'
       - 'src/components/AtlasCanvas.tsx'
       - 'src/components/LivingAtlas.tsx'
+      - 'src/lib/language.tsx'
+      - 'src/main.tsx'
+      - 'src/components/Layout.tsx'
+      - 'src/responsive-header.css'
+      - 'src/views/Professions.tsx'
+      - 'src/views/LiveRecipes.tsx'
   workflow_dispatch:
 permissions:
   contents: read
