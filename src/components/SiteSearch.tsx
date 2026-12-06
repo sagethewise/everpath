@@ -1,3 +1,4 @@
+import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Search,X,BookOpen,Hammer,ArrowRight} from 'lucide-react';
 import {liveRecipeData} from '../data/recipes-imported';
@@ -29,20 +30,22 @@ function makeIndex():Result[]{
 const catalog=makeIndex();
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
+ const t=useTranslation();
+ const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
  const dialog=useRef<HTMLElement>(null);useDialogFocus(dialog,open,onClose);
  const [query,setQuery]=useState('');const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
  useEffect(()=>{if(!open)return;setActive(0);input.current?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onClose();}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[open]);
- const results=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)).sort((a,b)=>{
+ const results=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
   const startA=matchesSearch(a.name.slice(0,q.length),q)?0:1;const startB=matchesSearch(b.name.slice(0,q.length),q)?0:1;return startA-startB||a.name.localeCompare(b.name);
- }).slice(0,40)},[query]);
+ }).slice(0,40)},[query,t]);
  const select=(r:Result)=>{saveSearchDestination(r);navigate(r.page);onClose();setQuery('');window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
-  <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label="Search all of Everpath">
-   <div className="ep-global-search__input"><Search size={22}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder="Search recipes, materials, mounts…" aria-label="Search all Everpath content"/><button onClick={onClose} aria-label="Close site search"><X size={20}/></button></div>
-   <p className="ep-global-search__caption">{query.trim()?`${results.length} matching results (up to 40)`:'Explore Everpath pages'} · ↑ ↓ Navigate · Enter Open · Esc Close</p>
-   <div className="ep-global-search__results" role="listbox" aria-label="Search results">{results.length?results.map((r,i)=><button type="button" role="option" aria-selected={active===i} key={`${r.kind}:${r.id}`} className={active===i?'is-active':''} onMouseEnter={()=>setActive(i)} onClick={()=>select(r)}><span className="ep-global-search__icon"><ResultIcon kind={r.kind}/></span><span className="ep-global-search__result-text"><strong>{r.name}</strong><small>{r.meta}</small></span><ArrowRight size={15}/></button>):<div className="ep-global-search__empty">Nothing found. Try an item name, profession or collection category.</div>}</div>
-   <div className="ep-global-search__foot">Searches imported Blizzard catalogs and Everpath tools on this device. No personal data is sent to an external search service.</div>
+  <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label={t("Search all of Everpath","Everpath genelinde ara","Ganz Everpath durchsuchen")}>
+   <div className="ep-global-search__input"><Search size={22}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder={t("Search recipes, materials, mounts…","Tarif, malzeme, binek ara…","Rezepte, Materialien, Reittiere suchen…")} aria-label={t("Search all Everpath content","Tüm Everpath içeriğinde ara","Alle Everpath-Inhalte durchsuchen")}/><button onClick={onClose} aria-label={t("Close site search","Aramayı kapat","Suche schließen")}><X size={20}/></button></div>
+   <p className="ep-global-search__caption">{query.trim()?t(`${results.length} matching results (up to 40)`,`${results.length} eşleşen sonuç (en fazla 40)`,`${results.length} Treffer (bis zu 40)`):t("Explore Everpath pages","Everpath sayfalarını keşfet","Everpath-Seiten entdecken")} · {t('↑ ↓ Navigate · Enter Open · Esc Close','↑ ↓ Gezin · Enter Aç · Esc Kapat','↑ ↓ Navigieren · Enter Öffnen · Esc Schließen')}</p>
+   <div className="ep-global-search__results" role="listbox" aria-label={t("Search results","Arama sonuçları","Suchergebnisse")}>{results.length?results.map((r,i)=><button type="button" role="option" aria-selected={active===i} key={`${r.kind}:${r.id}`} className={active===i?'is-active':''} onMouseEnter={()=>setActive(i)} onClick={()=>select(r)}><span className="ep-global-search__icon"><ResultIcon kind={r.kind}/></span><span className="ep-global-search__result-text"><strong>{pageLabel(r)}</strong><small>{r.meta}</small></span><ArrowRight size={15}/></button>):<div className="ep-global-search__empty">{t("Nothing found. Try an item name, profession or collection category.","Sonuç bulunamadı. Bir eşya adı, meslek veya koleksiyon kategorisi dene.","Nichts gefunden. Versuche einen Gegenstandsnamen, Beruf oder eine Sammlungskategorie.")}</div>}</div>
+   <div className="ep-global-search__foot">{t("Searches imported Blizzard catalogs and Everpath tools on this device. No personal data is sent to an external search service.","Bu cihazdaki Blizzard katalogları ve Everpath araçlarında arar. Harici arama hizmetine kişisel veri gönderilmez.","Durchsucht importierte Blizzard-Kataloge und Everpath-Werkzeuge auf diesem Gerät. Keine personenbezogenen Daten werden an externe Suchdienste gesendet.")}</div>
   </section>
  </div>
 }
