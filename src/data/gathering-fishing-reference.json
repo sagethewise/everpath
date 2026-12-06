@@ -264,11 +264,24 @@
       {
         "name": "Durotar",
         "mapId": 1411,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Sen’jin coast — fishing trainer access",
+            "source": "https://classic.goldgoblin.net/en/fishing-forever/",
+            "positions": [
+              {
+                "x": 53.2,
+                "y": 81.6,
+                "kind": "search-area",
+                "source": "https://classic.goldgoblin.net/en/fishing-forever/"
+              }
+            ],
+            "notes": "Trainer location beside fishable water; not a pool or exact catch location."
           }
         ],
         "loot": [],
@@ -353,6 +366,19 @@
                 "source": "https://utils.im/en/wowforever/quests/97920"
               }
             ]
+          },
+          {
+            "name": "Crystal Lake — fishing trainer access",
+            "source": "https://classic.goldgoblin.net/en/fishing-forever/",
+            "positions": [
+              {
+                "x": 47.6,
+                "y": 62.2,
+                "kind": "search-area",
+                "source": "https://classic.goldgoblin.net/en/fishing-forever/"
+              }
+            ],
+            "notes": "Trainer location beside fishable water; not a pool or exact catch location."
           }
         ],
         "loot": [],
@@ -684,11 +710,24 @@
       {
         "name": "Teldrassil",
         "mapId": 1438,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Rut’theran Village — fishing trainer access",
+            "source": "https://classic.goldgoblin.net/en/fishing-forever/",
+            "positions": [
+              {
+                "x": 56,
+                "y": 93.6,
+                "kind": "search-area",
+                "source": "https://classic.goldgoblin.net/en/fishing-forever/"
+              }
+            ],
+            "notes": "Trainer location beside fishable water; not a pool or exact catch location."
           }
         ],
         "loot": [],
