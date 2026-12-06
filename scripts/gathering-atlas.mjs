@@ -17,7 +17,7 @@ const savedGathering=(slug,zone,mapId,reason='not-configured')=>{
 /** Merge only matching zone resources. Reference search areas are not live spawn positions. */
 export function mergeGatheringReference(live,saved){
  if(!saved.resources.length)return {...live,referenceCoverage:saved.referenceCoverage};
- if(!live.resources.length)return {...saved,liveAvailable:true,fallbackReason:'no-zone-resources'};
+ if(!live.resources.length&&!live.zones.length)return {...saved,liveAvailable:true,fallbackReason:'no-zone-resources'};
  const normalizedName=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const byName=new Map(live.resources.map(r=>[normalizedName(r.name),r]));
  for(const fallback of saved.resources){
@@ -31,7 +31,7 @@ export function mergeGatheringReference(live,saved){
   if(current.id==null&&fallback.id!=null)current.id=fallback.id;
  }
  const resources=[...byName.values()];
- const zones=live.zones.map(z=>{const ref=saved.zones.find(s=>normalizedName(s.name)===normalizedName(z.name));return ref?{...z,minSkill:z.minSkill??ref.minSkill,noEscapeSkill:z.noEscapeSkill??ref.noEscapeSkill,loot:z.loot?.length?z.loot:ref.loot,pools:z.pools?.length?z.pools:ref.pools}:z});
+ const zones=live.zones.map(z=>{const ref=saved.zones.find(s=>normalizedName(s.name)===normalizedName(z.name));return ref?{...z,minSkill:z.minSkill??ref.minSkill,noEscapeSkill:z.noEscapeSkill??ref.noEscapeSkill,observedSpots:z.observedSpots??ref.observedSpots,loot:z.loot?.length?z.loot:ref.loot,pools:z.pools?.length?z.pools:ref.pools}:z});
  for(const z of saved.zones)if(!zones.some(v=>normalizedName(v.name)===normalizedName(z.name)))zones.push(z);
  return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,zones,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
 }
