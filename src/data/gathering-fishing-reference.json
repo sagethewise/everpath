@@ -324,6 +324,19 @@
                 "source": "https://foreverspec.com/professions/fishing/"
               }
             ]
+          },
+          {
+            "name": "Inland marsh fishing",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 47,
+                "y": 47,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -379,6 +392,19 @@
               }
             ],
             "notes": "Trainer location beside fishable water; not a pool or exact catch location."
+          },
+          {
+            "name": "Stonecairn Lake · open water",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 73,
+                "y": 52,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -425,6 +451,19 @@
           {
             "name": "Verdantis River · Feralas Ahi (Artisan quest)",
             "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          },
+          {
+            "name": "River near Camp Mojache",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 74,
+                "y": 46,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -451,6 +490,32 @@
                 "y": 64.3,
                 "kind": "search-area",
                 "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
+          },
+          {
+            "name": "Western Strand · Firefin search area",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 43,
+                "y": 73,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
+              }
+            ]
+          },
+          {
+            "name": "Eastern Strand · Firefin search area",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 61,
+                "y": 79,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
               }
             ]
           }
@@ -584,6 +649,19 @@
                 "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
               }
             ]
+          },
+          {
+            "name": "Lake Everstill · waterfront",
+            "source": "https://www.wow-farming.info/classic/fishing/",
+            "notes": "Classic fishing access reference, not a confirmed Forever catch or pool spawn.",
+            "positions": [
+              {
+                "x": 31,
+                "y": 49,
+                "kind": "search-area",
+                "source": "https://www.wow-farming.info/classic/fishing/"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -593,8 +671,22 @@
       },
       {
         "name": "Riverglades",
-        "coverage": "listed",
-        "resources": [],
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Powderfuse Port · fishing trainer access",
+            "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/",
+            "notes": "Forever fishing trainer reference; not a verified cast location.",
+            "positions": [
+              {
+                "x": 79.3,
+                "y": 54.7,
+                "kind": "search-area",
+                "source": "https://www.warcrafttavern.com/forever/guides/fishing-leveling/"
+              }
+            ]
+          }
+        ],
         "loot": [
           {
             "id": 21153,
