@@ -4,11 +4,15 @@ const ALLOWED=new Set(['herbalism','mining','skinning','fishing']);
 
 import {normalizeGathering} from './gathering-normalize.mjs';
 import reference from '../src/data/gathering-reference.json' with {type:'json'};
+import miningReference from '../src/data/gathering-mining-reference.json' with {type:'json'};
+import skinningReference from '../src/data/gathering-skinning-reference.json' with {type:'json'};
+import fishingReference from '../src/data/gathering-fishing-reference.json' with {type:'json'};
+const references={herbalism:reference,mining:miningReference,skinning:skinningReference,fishing:fishingReference};
 export {normalizeGathering};
 const savedGathering=(slug,zone,mapId,reason='not-configured')=>{
- const raw=slug==='herbalism'?reference:{status:'saved-reference',data:{nodes:[],zones:[],note:'No saved resource reference for this profession.'}};
- const zoneReference=slug==='herbalism'?reference.data.zones.find(z=>String(z.name).toLowerCase().replace(/[^a-z0-9]/g,'')===String(zone).toLowerCase().replace(/[^a-z0-9]/g,'')):null;
- return {...normalizeGathering(raw,slug,zone,mapId),referenceCoverage:zoneReference?.coverage??'unknown',liveAvailable:false,fallbackReason:reason,recordedAt:reference.recordedAt,fetchedAt:new Date(reference.recordedAt).toISOString()};
+ const raw=references[slug];
+ const zoneReference=raw.data.zones.find(z=>String(z.name).toLowerCase().replace(/[^a-z0-9]/g,'')===String(zone).toLowerCase().replace(/[^a-z0-9]/g,''));
+ return {...normalizeGathering(raw,slug,zone,mapId),referenceCoverage:zoneReference?.coverage??'unknown',liveAvailable:false,fallbackReason:reason,recordedAt:raw.recordedAt,fetchedAt:new Date(raw.recordedAt).toISOString()};
 };
 /** Merge only matching zone resources. Reference search areas are not live spawn positions. */
 export function mergeGatheringReference(live,saved){
@@ -27,7 +31,9 @@ export function mergeGatheringReference(live,saved){
   if(current.id==null&&fallback.id!=null)current.id=fallback.id;
  }
  const resources=[...byName.values()];
- return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
+ const zones=live.zones.map(z=>{const ref=saved.zones.find(s=>normalizedName(s.name)===normalizedName(z.name));return ref?{...z,minSkill:z.minSkill??ref.minSkill,noEscapeSkill:z.noEscapeSkill??ref.noEscapeSkill,loot:z.loot?.length?z.loot:ref.loot,pools:z.pools?.length?z.pools:ref.pools}:z});
+ for(const z of saved.zones)if(!zones.some(v=>normalizedName(v.name)===normalizedName(z.name)))zones.push(z);
+ return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,zones,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
 }
 export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
  const cache=new Map();
@@ -47,10 +53,9 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    const json=await r.json();
    if(env.FOREVERDB_DEVELOPER_ID&&json?.meta?.client&&json.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');
    const live=normalizeGathering(json,slug,zone,mapId);
-   const data=slug==='herbalism'?mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources')):live;
+   const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
    cache.set(key,{at:now(),data});return data;
   }catch(error){
-   if(slug!=='herbalism')throw error;
    const data=savedGathering(slug,zone,mapId,'live-unavailable');cache.set(key,{at:now(),data});return data;
   }
  };

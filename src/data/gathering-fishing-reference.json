@@ -1,0 +1,897 @@
+{
+  "status": "saved-reference",
+  "recordedAt": "2026-12-06",
+  "data": {
+    "profession": "fishing",
+    "note": "Fishing zone requirements and selected catches/shoreline leads. Effective skill includes equipment and lures. Subzones can have different requirements.",
+    "zones": [
+      {
+        "name": "Alterac Mountains",
+        "mapId": 1416,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21153,
+            "name": "Raw Greater Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Arathi Highlands",
+        "mapId": 1417,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Ashenvale",
+        "mapId": 1440,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21071,
+            "name": "Raw Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Azshara",
+        "mapId": 1447,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Badlands",
+        "mapId": 1418,
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Blasted Lands",
+        "mapId": 1419,
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Burning Steppes",
+        "mapId": 1428,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 330,
+        "noEscapeSkill": 425,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Darkshore",
+        "mapId": 1439,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Darkspear Islands",
+        "coverage": "battleground",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Darnassus",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Deadwind Pass",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 330,
+        "noEscapeSkill": 425,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Desolace",
+        "mapId": 1443,
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Shadowprey Village · shoreline access",
+            "source": "https://www.icy-veins.com/wow-forever/fishing-leveling-guide",
+            "positions": [
+              {
+                "x": 22.6,
+                "y": 72.6,
+                "kind": "search-area",
+                "source": "https://www.icy-veins.com/wow-forever/fishing-leveling-guide"
+              }
+            ]
+          },
+          {
+            "name": "Sar'theris Strand · Sar'theris Striker (Artisan quest)",
+            "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          }
+        ],
+        "loot": [],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Dun Morogh",
+        "mapId": 1426,
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Iceflow Lake · fishing trainer shore",
+            "source": "https://foreverspec.com/professions/fishing/",
+            "positions": [
+              {
+                "x": 35.5,
+                "y": 40.2,
+                "kind": "search-area",
+                "source": "https://foreverspec.com/professions/fishing/"
+              }
+            ]
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Durotar",
+        "mapId": 1411,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Duskwood",
+        "mapId": 1431,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Dustwallow Marsh",
+        "mapId": 1445,
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Tidefury Cove · Nat Pagle fishing area",
+            "source": "https://foreverspec.com/professions/fishing/",
+            "positions": [
+              {
+                "x": 58.6,
+                "y": 60.1,
+                "kind": "search-area",
+                "source": "https://foreverspec.com/professions/fishing/"
+              }
+            ]
+          }
+        ],
+        "loot": [],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Eastern Plaguelands",
+        "mapId": 1423,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 330,
+        "noEscapeSkill": 425,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Elwynn Forest",
+        "mapId": 1429,
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Crystal Lake · east of Goldshire",
+            "source": "https://utils.im/en/wowforever/quests/97920",
+            "positions": [
+              {
+                "x": 47.6,
+                "y": 62.3,
+                "kind": "search-area",
+                "source": "https://utils.im/en/wowforever/quests/97920"
+              }
+            ]
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Felwood",
+        "mapId": 1448,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Feralas",
+        "mapId": 1444,
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Feathermoon Stronghold · shoreline access",
+            "source": "https://www.icy-veins.com/wow-forever/fishing-leveling-guide",
+            "positions": [
+              {
+                "x": 32.2,
+                "y": 41.6,
+                "kind": "search-area",
+                "source": "https://www.icy-veins.com/wow-forever/fishing-leveling-guide"
+              }
+            ]
+          },
+          {
+            "name": "Verdantis River · Feralas Ahi (Artisan quest)",
+            "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Hillsbrad Foothills",
+        "mapId": 1424,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21071,
+            "name": "Raw Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Ironforge",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Loch Modan",
+        "mapId": 1432,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21071,
+            "name": "Raw Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Moonglade",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Mount Hyjal",
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Mulgore",
+        "mapId": 1412,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Orgrimmar",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Redridge Mountains",
+        "mapId": 1433,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Riverglades",
+        "coverage": "listed",
+        "resources": [],
+        "loot": [
+          {
+            "id": 21153,
+            "name": "Raw Greater Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ]
+      },
+      {
+        "name": "Searing Gorge",
+        "mapId": 1427,
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Shen’Dralas",
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      },
+      {
+        "name": "Silithus",
+        "mapId": 1451,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 330,
+        "noEscapeSkill": 425,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Silverpine Forest",
+        "mapId": 1421,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21071,
+            "name": "Raw Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Stonetalon Mountains",
+        "mapId": 1442,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21071,
+            "name": "Raw Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Stormwind City",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Stranglethorn Vale",
+        "mapId": 1434,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Savage Coast · Savage Coast Blue Sailfin (Artisan quest)",
+            "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          }
+        ],
+        "loot": [
+          {
+            "id": 21153,
+            "name": "Raw Greater Sagefish",
+            "source": "https://wowforeverdb.net/en/guides/fishing"
+          }
+        ],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Swamp of Sorrows",
+        "mapId": 1435,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Misty Reed Strand · Misty Reed Mahi Mahi (Artisan quest)",
+            "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          }
+        ],
+        "loot": [],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Tanaris",
+        "mapId": 1446,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Teldrassil",
+        "mapId": 1438,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "The Barrens",
+        "mapId": 1413,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "The Hinterlands",
+        "mapId": 1425,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Thousand Needles",
+        "mapId": 1441,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 130,
+        "noEscapeSkill": 225,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Thunder Bluff",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Tirisfal Glades",
+        "mapId": 1420,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Un'Goro Crater",
+        "mapId": 1449,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Undercity",
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Western Plaguelands",
+        "mapId": 1422,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 205,
+        "noEscapeSkill": 300,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Westfall",
+        "mapId": 1436,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          }
+        ],
+        "loot": [],
+        "minSkill": null,
+        "noEscapeSkill": 75,
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+      },
+      {
+        "name": "Wetlands",
+        "mapId": 1437,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 55,
+        "noEscapeSkill": 150,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Winterspring",
+        "mapId": 1452,
+        "coverage": "listed",
+        "resources": [
+          {
+            "name": "Open water fishing",
+            "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          }
+        ],
+        "loot": [],
+        "minSkill": 330,
+        "noEscapeSkill": 425,
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+      },
+      {
+        "name": "Zephras Isle",
+        "coverage": "unknown",
+        "resources": [],
+        "loot": []
+      }
+    ],
+    "skillRanges": [
+      {
+        "minSkill": 25,
+        "maxSkill": 300,
+        "zones": [
+          "Dun Morogh",
+          "Durotar",
+          "Elwynn Forest",
+          "Mulgore",
+          "Teldrassil",
+          "Tirisfal Glades"
+        ],
+        "notes": "Reliable catches at the indicated effective skill; check individual waters."
+      },
+      {
+        "minSkill": 75,
+        "maxSkill": 300,
+        "zones": [
+          "Darkshore",
+          "Darnassus",
+          "Ironforge",
+          "Loch Modan",
+          "Silverpine Forest",
+          "Stormwind City",
+          "The Barrens",
+          "Orgrimmar",
+          "Thunder Bluff",
+          "Undercity",
+          "Westfall"
+        ],
+        "notes": "Reliable catches at the indicated effective skill; check individual waters."
+      },
+      {
+        "minSkill": 150,
+        "maxSkill": 300,
+        "zones": [
+          "Ashenvale",
+          "Duskwood",
+          "Hillsbrad Foothills",
+          "Redridge Mountains",
+          "Stonetalon Mountains",
+          "Wetlands"
+        ],
+        "notes": "Reliable catches at the indicated effective skill; check individual waters."
+      },
+      {
+        "minSkill": 225,
+        "maxSkill": 300,
+        "zones": [
+          "Alterac Mountains",
+          "Arathi Highlands",
+          "Desolace",
+          "Dustwallow Marsh",
+          "Stranglethorn Vale",
+          "Swamp of Sorrows",
+          "Thousand Needles"
+        ],
+        "notes": "Reliable catches at the indicated effective skill; check individual waters."
+      },
+      {
+        "minSkill": 300,
+        "maxSkill": 300,
+        "zones": [
+          "Azshara",
+          "Felwood",
+          "Feralas",
+          "Moonglade",
+          "Tanaris",
+          "The Hinterlands",
+          "Un'Goro Crater",
+          "Western Plaguelands"
+        ],
+        "notes": "Reliable catches at the indicated effective skill; check individual waters."
+      }
+    ]
+  }
+}

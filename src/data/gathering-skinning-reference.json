@@ -1,0 +1,1045 @@
+{
+  "status": "saved-reference",
+  "recordedAt": "2026-12-06",
+  "data": {
+    "profession": "skinning",
+    "note": "Suggested wildlife leveling areas, not an exhaustive creature or drop catalog. Creature levels and skill requirements vary.",
+    "zones": [
+      {
+        "name": "Alterac Mountains",
+        "mapId": 1416,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Arathi Highlands",
+        "mapId": 1417,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Mid-level skinnable wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              },
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 150–200; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Ashenvale",
+        "mapId": 1440,
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Medium leather leveling wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 100–150; not a specific mob requirement."
+          },
+          {
+            "name": "Wild Buck",
+            "creatureId": 3816,
+            "levels": [
+              18,
+              19
+            ],
+            "skill": 80,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "source": "https://www.elitegrindlab.com/warcraft-forever/npcs/wild-buck/",
+            "positions": [
+              {
+                "x": 18.4,
+                "y": 37.4,
+                "kind": "search-area",
+                "source": "https://www.elitegrindlab.com/warcraft-forever/npcs/wild-buck/"
+              },
+              {
+                "x": 27.4,
+                "y": 33.9,
+                "kind": "search-area",
+                "source": "https://wow-forever.gg/db/npcs/3816-wild-buck/"
+              }
+            ]
+          },
+          {
+            "name": "Ghostpaw Runner",
+            "levels": [
+              19,
+              20
+            ],
+            "skill": 90,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforeverinfo.com/guides/skinning/",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Azshara",
+        "mapId": 1447,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Badlands",
+        "mapId": 1418,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Blasted Lands",
+        "mapId": 1419,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Burning Steppes",
+        "mapId": 1428,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Darkshore",
+        "mapId": 1439,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Darkspear Islands",
+        "coverage": "battleground",
+        "beasts": []
+      },
+      {
+        "name": "Darnassus",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Deadwind Pass",
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Desolace",
+        "mapId": 1443,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Mid-level skinnable wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              },
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 150–200; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Dun Morogh",
+        "mapId": 1426,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Durotar",
+        "mapId": 1411,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Duskwood",
+        "mapId": 1431,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Medium leather leveling wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 100–150; not a specific mob requirement."
+          },
+          {
+            "name": "Starving Dire Wolf",
+            "levels": [
+              19,
+              20
+            ],
+            "skill": 90,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforeverinfo.com/guides/skinning/",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Dustwallow Marsh",
+        "mapId": 1445,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Mid-level skinnable wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              },
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 150–200; not a specific mob requirement."
+          },
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Eastern Plaguelands",
+        "mapId": 1423,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Endgame skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              },
+              {
+                "id": 8170,
+                "name": "Rugged Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 250–300; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Elwynn Forest",
+        "mapId": 1429,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Felwood",
+        "mapId": 1448,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Endgame skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              },
+              {
+                "id": 8170,
+                "name": "Rugged Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 250–300; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Feralas",
+        "mapId": 1444,
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Feral Scar Yeti",
+            "creatureId": 5292,
+            "levels": [
+              43,
+              44
+            ],
+            "skill": 215,
+            "materials": [],
+            "source": "https://zephras.com/forever/enUS/npc/5292/",
+            "positions": [
+              {
+                "x": 55.1,
+                "y": 56.3,
+                "kind": "search-area",
+                "source": "https://zephras.com/forever/enUS/npc/5292/"
+              }
+            ]
+          },
+          {
+            "name": "Longtooth Runner / Ironfur Bear",
+            "levels": [
+              40,
+              42
+            ],
+            "skill": 200,
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "source": "https://forevergoblin.trade/farming/skinning",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Hillsbrad Foothills",
+        "mapId": 1424,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Medium leather leveling wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 100–150; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Ironforge",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Loch Modan",
+        "mapId": 1432,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Moonglade",
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Mount Hyjal",
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Mulgore",
+        "mapId": 1412,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Orgrimmar",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Redridge Mountains",
+        "mapId": 1433,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Great Goretusk",
+            "levels": [
+              16,
+              17
+            ],
+            "skill": 60,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Riverglades",
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Searing Gorge",
+        "mapId": 1427,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Shen’Dralas",
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Silithus",
+        "mapId": 1451,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Silverpine Forest",
+        "mapId": 1421,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Stonetalon Mountains",
+        "mapId": 1442,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Stormwind City",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Stranglethorn Vale",
+        "mapId": 1434,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Mid-level skinnable wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              },
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 150–200; not a specific mob requirement."
+          },
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Elder Mistvale Gorilla",
+            "levels": [
+              40,
+              41
+            ],
+            "skill": 200,
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          },
+          {
+            "name": "Jungle Stalker",
+            "levels": [
+              40,
+              41
+            ],
+            "skill": 200,
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Swamp of Sorrows",
+        "mapId": 1435,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Tanaris",
+        "mapId": 1446,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Teldrassil",
+        "mapId": 1438,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "The Barrens",
+        "mapId": 1413,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Sunscale Scytheclaw",
+            "levels": [
+              16,
+              18
+            ],
+            "skill": 60,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          },
+          {
+            "name": "Greater Plainstrider",
+            "levels": [
+              11,
+              12
+            ],
+            "skill": 10,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "The Hinterlands",
+        "mapId": 1425,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "High-level skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              },
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Silvermane Stalker",
+            "levels": [
+              47,
+              48
+            ],
+            "skill": 235,
+            "materials": [],
+            "source": "https://wowforeverinfo.com/guides/skinning/",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Thousand Needles",
+        "mapId": 1441,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Medium leather leveling wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 100–150; not a specific mob requirement."
+          },
+          {
+            "name": "Mid-level skinnable wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              },
+              {
+                "id": 4234,
+                "name": "Heavy Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 150–200; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Thunder Bluff",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Tirisfal Glades",
+        "mapId": 1420,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Un'Goro Crater",
+        "mapId": 1449,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Endgame skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              },
+              {
+                "id": 8170,
+                "name": "Rugged Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 250–300; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Undercity",
+        "coverage": "city",
+        "beasts": []
+      },
+      {
+        "name": "Western Plaguelands",
+        "mapId": 1422,
+        "coverage": "unknown",
+        "beasts": []
+      },
+      {
+        "name": "Westfall",
+        "mapId": 1436,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Light leather wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Great Goretusk",
+            "levels": [
+              16,
+              17
+            ],
+            "skill": 60,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
+            "positions": []
+          }
+        ]
+      },
+      {
+        "name": "Wetlands",
+        "mapId": 1437,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Medium leather leveling wildlife",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 100–150; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Winterspring",
+        "mapId": 1452,
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Endgame skinning route",
+            "source": "https://wow-forever.gg/guides/professions/skinning/",
+            "materials": [
+              {
+                "id": 4304,
+                "name": "Thick Leather"
+              },
+              {
+                "id": 8170,
+                "name": "Rugged Leather"
+              }
+            ],
+            "skill": null,
+            "notes": "Suggested training band 250–300; not a specific mob requirement."
+          }
+        ]
+      },
+      {
+        "name": "Zephras Isle",
+        "coverage": "unknown",
+        "beasts": []
+      }
+    ],
+    "skillRanges": [
+      {
+        "minSkill": 1,
+        "maxSkill": 100,
+        "zones": [
+          "Dun Morogh",
+          "Elwynn Forest",
+          "Teldrassil",
+          "Mulgore",
+          "Durotar",
+          "Tirisfal Glades",
+          "The Barrens",
+          "Loch Modan",
+          "Darkshore",
+          "Westfall"
+        ]
+      },
+      {
+        "minSkill": 100,
+        "maxSkill": 150,
+        "zones": [
+          "Ashenvale",
+          "Duskwood",
+          "Hillsbrad Foothills",
+          "Wetlands",
+          "Thousand Needles"
+        ]
+      },
+      {
+        "minSkill": 150,
+        "maxSkill": 200,
+        "zones": [
+          "Desolace",
+          "Arathi Highlands",
+          "Stranglethorn Vale",
+          "Thousand Needles",
+          "Dustwallow Marsh"
+        ]
+      },
+      {
+        "minSkill": 200,
+        "maxSkill": 250,
+        "zones": [
+          "Feralas",
+          "Tanaris",
+          "The Hinterlands",
+          "Azshara",
+          "Stranglethorn Vale",
+          "Dustwallow Marsh"
+        ]
+      },
+      {
+        "minSkill": 250,
+        "maxSkill": 300,
+        "zones": [
+          "Un'Goro Crater",
+          "Winterspring",
+          "Felwood",
+          "Eastern Plaguelands"
+        ]
+      }
+    ]
+  }
+}
