@@ -37,8 +37,11 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
     if(!hasAtlasCoordinates(entry,zone.name))continue;
     const category=entryCategory(entry),glyph=document.createElement('span');glyph.className='ep-atlas-pin';glyph.style.backgroundColor=category.color;glyph.dataset.category=category.id;glyph.setAttribute('aria-label',`${entry.name} · ${category.label}`);const glyphText=document.createElement('span');glyphText.textContent=category.glyph;glyph.appendChild(glyphText);
     const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
-    const marker=L.marker(point,{title:`${entry.name} · ${category.label}`,alt:`${entry.name} · ${category.label}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
-    const label=document.createElement('span');label.textContent=`${entry.name} · ${entry.positionKind==='search-area'?'Suggested gathering area':category.label}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
+    const approximate=entry.positionKind==='search-area';
+    if(approximate){glyph.style.borderStyle='dashed';glyph.style.opacity='0.82';glyph.style.outline='2px dashed '+category.color;glyph.style.outlineOffset='3px';}
+    const evidence=approximate?'Suggested gathering area':entry.kind==='resource'?'Explicit source position (not necessarily Forever-verified)':category.label;
+    const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
+    const label=document.createElement('span');label.textContent=`${entry.name} · ${evidence}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
     marker.on('click',()=>onSelectRef.current(entry.id));marker.addTo(layer.current);markers.current.set(entry.id,marker);
    }
   });
