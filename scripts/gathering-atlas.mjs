@@ -27,7 +27,7 @@ export function mergeGatheringReference(live,saved){
   const zone=live.scope.zone;
   const positioned=current.positions?.some(p=>!zone||normalizedName(p.zone)===normalizedName(zone));
   if(!positioned&&fallback.positions?.length)current.positions=[...(current.positions??[]),...fallback.positions];
-  if(current.skill==null&&fallback.skill!=null){current.skill=fallback.skill;current.skillScope='resource';current.skillReference=true;}
+  if(current.skill==null&&fallback.skill!=null){current.skill=fallback.skill;current.skillScope=fallback.skillScope;current.skillReference=true;}
   if(current.id==null&&fallback.id!=null)current.id=fallback.id;
  }
  const resources=[...byName.values()];
