@@ -29,11 +29,24 @@
       {
         "name": "Arathi Highlands",
         "mapId": 1417,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Faldir's Cove",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 33,
+                "y": 82,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -157,15 +170,41 @@
       {
         "name": "Darkshore",
         "mapId": 1439,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          },
+          {
+            "name": "Auberdine coast",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 37,
+                "y": 56.4,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "South coast",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 39,
+                "y": 81,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -185,7 +224,7 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -292,11 +331,24 @@
       {
         "name": "Duskwood",
         "mapId": 1431,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Darkshire stream",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 77,
+                "y": 49,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -415,11 +467,24 @@
       {
         "name": "Felwood",
         "mapId": 1448,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Northern lakes",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 50,
+                "y": 25,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -541,18 +606,31 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
       {
         "name": "Loch Modan",
         "mapId": 1432,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          },
+          {
+            "name": "The Loch",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 40.5,
+                "y": 39.7,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [
@@ -562,7 +640,7 @@
             "source": "https://wowforeverdb.net/en/guides/fishing"
           }
         ],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -624,7 +702,7 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -726,11 +804,37 @@
       {
         "name": "Silverpine Forest",
         "mapId": 1421,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          },
+          {
+            "name": "Lordamere Lake",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 64,
+                "y": 40,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "Pyrewood river",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 40,
+                "y": 70,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [
@@ -740,7 +844,7 @@
             "source": "https://wowforeverdb.net/en/guides/fishing"
           }
         ],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -775,7 +879,7 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -820,7 +924,7 @@
       {
         "name": "Swamp of Sorrows",
         "mapId": 1435,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
@@ -829,6 +933,19 @@
           {
             "name": "Misty Reed Strand · Misty Reed Mahi Mahi (Artisan quest)",
             "source": "https://forever-tavern.com/guides/fishing-cooking-1-300/"
+          },
+          {
+            "name": "Pool of Tears",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 66,
+                "y": 75,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -839,11 +956,24 @@
       {
         "name": "Tanaris",
         "mapId": 1446,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Steamwheedle Port",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 66.6,
+                "y": 22.1,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -882,26 +1012,91 @@
       {
         "name": "The Barrens",
         "mapId": 1413,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          },
+          {
+            "name": "Ratchet docks",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 62.8,
+                "y": 38.2,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "Lushwater Oasis",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 46,
+                "y": 36.5,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "The Stagnant Oasis",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 55.5,
+                "y": 42,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "The Forgotten Pools",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 45,
+                "y": 23.5,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
       {
         "name": "The Hinterlands",
         "mapId": 1425,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Revantusk Village",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 80.3,
+                "y": 81.5,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -934,7 +1129,7 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -991,7 +1186,7 @@
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
@@ -1013,26 +1208,65 @@
       {
         "name": "Westfall",
         "mapId": 1436,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+          },
+          {
+            "name": "Longshore",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 30,
+                "y": 40,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "South coast",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 36.2,
+                "y": 90.2,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
-        "minSkill": null,
+        "minSkill": 1,
         "noEscapeSkill": 75,
         "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
       },
       {
         "name": "Wetlands",
         "mapId": 1437,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Menethil Harbor",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 8.1,
+                "y": 58.6,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
           }
         ],
         "loot": [],
@@ -1057,9 +1291,39 @@
       },
       {
         "name": "Zephras Isle",
-        "coverage": "unknown",
-        "resources": [],
-        "loot": []
+        "coverage": "mapped",
+        "resources": [
+          {
+            "name": "Windsong Lake",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 45,
+                "y": 48.4,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          },
+          {
+            "name": "Valanaar shore",
+            "source": "https://wowcz.com/profese/fishing",
+            "notes": "Reported fishing access area from community Forever guide; not independently verified or a fixed pool spawn.",
+            "positions": [
+              {
+                "x": 63.3,
+                "y": 75.7,
+                "kind": "search-area",
+                "source": "https://wowcz.com/profese/fishing"
+              }
+            ]
+          }
+        ],
+        "loot": [],
+        "minSkill": 1,
+        "noEscapeSkill": 25,
+        "source": "https://wowforeverdb.net/en/guides/fishing"
       }
     ],
     "skillRanges": [
