@@ -151,7 +151,7 @@
       {
         "name": "Darkshore",
         "mapId": 1439,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -164,6 +164,58 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Rabid Thistle Bear",
+            "levels": [
+              13,
+              14
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 44,
+                "y": 57,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/"
+              }
+            ]
+          },
+          {
+            "name": "Giant Foreststrider",
+            "levels": [
+              17,
+              19
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 39,
+                "y": 89,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/"
+              }
+            ]
           }
         ]
       },
@@ -724,8 +776,33 @@
       {
         "name": "Silverpine Forest",
         "mapId": 1421,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Giant Grizzled Bear",
+            "levels": [
+              12,
+              13
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 49,
+                "y": 52,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Stonetalon Mountains",
@@ -860,7 +937,7 @@
       {
         "name": "The Barrens",
         "mapId": 1413,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -905,6 +982,30 @@
             ],
             "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
             "positions": []
+          },
+          {
+            "name": "Sunscale Screecher",
+            "levels": [
+              13,
+              15
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 56,
+                "y": 30,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/"
+              }
+            ]
           }
         ]
       },
@@ -1122,7 +1223,7 @@
       {
         "name": "Wetlands",
         "mapId": 1437,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Medium leather leveling wildlife",
@@ -1139,6 +1240,62 @@
             ],
             "skill": null,
             "notes": "Suggested training band 100–150; not a specific mob requirement."
+          },
+          {
+            "name": "Young Wetlands Crocolisk",
+            "levels": [
+              21,
+              22
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 52,
+                "y": 47,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/"
+              }
+            ]
+          },
+          {
+            "name": "Wetlands Crocolisk",
+            "levels": [
+              23,
+              24
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2319,
+                "name": "Medium Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/",
+            "notes": "Classic 1.12 density reference; not a verified Forever spawn or skill requirement.",
+            "positions": [
+              {
+                "x": 34,
+                "y": 31,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/75/"
+              }
+            ]
           }
         ]
       },
