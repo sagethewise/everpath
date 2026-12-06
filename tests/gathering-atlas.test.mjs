@@ -44,3 +44,12 @@ import fishingReference from '../src/data/gathering-fishing-reference.json' with
 test('all gathering professions retain explicit coverage for every registered local map',async()=>{const get=createGatheringService({env:{}});for(const [slug,ref] of [['mining',miningReference],['skinning',skinningReference],['fishing',fishingReference]]){assert.deepEqual(ref.data.zones.map(z=>z.name).sort(),herbReference.data.zones.map(z=>z.name).sort());for(const z of ref.data.zones){const r=await get(slug,z.name,z.mapId??null);assert.equal(r.referenceCoverage,z.coverage);assert.equal(r.resources.some(n=>n.positions.length>0),z.coverage==='mapped',slug+': '+z.name);assert.ok(r.resources.every(n=>n.positions.every(p=>p.zone===z.name&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100)));}}});
 test('Ashenvale has mining, skinning and fishing data without API access',async()=>{const get=createGatheringService({env:{}});const m=await get('mining','Ashenvale',1440);assert.ok(m.resources.find(r=>r.name==='Copper Vein').positions.length);const s=await get('skinning','Ashenvale',1440);assert.ok(s.resources.find(r=>r.name==='Wild Buck').positions.length);const f=await get('fishing','Ashenvale',1440);assert.equal(f.zones.find(z=>z.name==='Ashenvale').minSkill,55);assert.equal(f.zones.find(z=>z.name==='Ashenvale').noEscapeSkill,150);assert.ok(f.resources.some(r=>r.name==='Raw Sagefish'));});
 test('offline and failed upstream gathering lookups preserve references for all professions',async()=>{const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:false,status:429})});for(const slug of ['mining','skinning','fishing']){const r=await get(slug,'Ashenvale',1440);assert.equal(r.status,'saved-reference');assert.ok(r.resources.length>0);}});
+
+test('live fishing zone metadata survives empty resource list without inventing pins',async()=>{
+ const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:true,json:async()=>({data:{zones:[{name:'Ashenvale',mapId:1440,minSkill:60,noEscapeSkill:160,spotsSeenInForever:5}]}})})});
+ const r=await get('fishing','Ashenvale',1440);
+ const z=r.zones.find(z=>z.name==='Ashenvale');
+ assert.equal(z.minSkill,60);assert.equal(z.noEscapeSkill,160);assert.equal(z.observedSpots,5);
+ assert.ok(r.resources.some(v=>v.name==='Raw Sagefish'));
+ assert.equal(r.resources.reduce((n,v)=>n+v.positions.length,0),0);
+});
