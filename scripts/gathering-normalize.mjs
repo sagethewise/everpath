@@ -27,7 +27,7 @@ export function normalizeGathering(raw,slug,selectedZone='',selectedMapId=null){
   if(!zone||typeof zone!=='object')continue;
   const title=selectedMapId!==null&&number(zone.mapId??zone.uiMapId)===selectedMapId&&selectedZone?selectedZone:name(zone);if(!title)continue;
   const mapId=number(zone.mapId??zone.uiMapId),zoneSource=text(zone.source)||source;
-  zones.push({name:title,zoneId:mapId,count:number(zone.spawnPoints??zone.spawnCount??zone.spawns??zone.count??zone.nodes),minSkill:skill(zone),maxSkill:number(zone.skill?.max),noEscapeSkill:number(zone.noEscapeSkill),levels:range(zone.levels),loot:items(rows(zone.loot??zone.catches)),pools:rows(zone.pools).map(p=>({name:name(p),products:items(p?.loot??p?.gives??p?.catches)})).filter(p=>p.name),source:zoneSource,notes:'',best:false});
+  zones.push({name:title,zoneId:mapId,count:number(zone.spawnPoints??zone.spawnCount??zone.spawns??zone.count??zone.nodes),minSkill:skill(zone),maxSkill:number(zone.skill?.max),noEscapeSkill:number(zone.noEscapeSkill),observedSpots:number(zone.spotsSeenInForever),levels:range(zone.levels),loot:items(rows(zone.loot??zone.catches)),pools:rows(zone.pools).map(p=>({name:name(p),products:items(p?.loot??p?.gives??p?.catches)})).filter(p=>p.name),source:zoneSource,notes:'',best:false});
   for(const type of ['nodes','herbs','veins','resources','beasts','loot','fish','catches','pools'])for(const node of rows(zone[type])){
    if(node===null||node===undefined)continue;
    const nodeName=name(node);const itemId=number(node?.itemId??node?.item?.id),objectId=number(node?.objectId??node?.gameObjectId);
