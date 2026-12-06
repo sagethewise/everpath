@@ -790,8 +790,13 @@
       },
       {
         "name": "Mount Hyjal",
-        "coverage": "unknown",
-        "nodes": []
+        "coverage": "listed",
+        "nodes": [
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://playfulls.com/professions/zones/mount-hyjal"
+          }
+        ]
       },
       {
         "name": "Mulgore",
