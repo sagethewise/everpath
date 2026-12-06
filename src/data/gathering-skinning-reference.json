@@ -14,7 +14,7 @@
       {
         "name": "Arathi Highlands",
         "mapId": 1417,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Mid-level skinnable wildlife",
@@ -31,6 +31,24 @@
             ],
             "skill": null,
             "notes": "Suggested training band 150–200; not a specific mob requirement."
+          },
+          {
+            "name": "Highland Strider",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/",
+            "notes": "Classic reference; approximate farming area, not a verified Forever spawn.",
+            "levels": [
+              30,
+              31
+            ],
+            "positions": [
+              {
+                "x": 48,
+                "y": 42,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/"
+              }
+            ]
           }
         ]
       },
@@ -147,8 +165,27 @@
       {
         "name": "Badlands",
         "mapId": 1418,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Ridge Huntress",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic reference; approximate farming area, not a verified Forever spawn.",
+            "levels": [
+              38,
+              39
+            ],
+            "positions": [
+              {
+                "x": 43,
+                "y": 57,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Blasted Lands",
@@ -159,8 +196,28 @@
       {
         "name": "Burning Steppes",
         "mapId": 1428,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Black Broodling",
+            "skill": null,
+            "source": "https://thewowdb.com/classic/npc/black-broodling-7047/",
+            "notes": "Classic reference; approximate farming area, not a verified Forever spawn.",
+            "creatureId": 7047,
+            "levels": [
+              51,
+              52
+            ],
+            "positions": [
+              {
+                "x": 88.8,
+                "y": 34.5,
+                "kind": "search-area",
+                "source": "https://thewowdb.com/classic/npc/black-broodling-7047/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Darkshore",
@@ -829,7 +886,7 @@
       {
         "name": "Redridge Mountains",
         "mapId": 1433,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Great Goretusk",
@@ -845,7 +902,15 @@
               }
             ],
             "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
-            "positions": []
+            "positions": [
+              {
+                "x": 22,
+                "y": 77,
+                "kind": "search-area",
+                "source": "https://forevergoblin.trade/farming/redridge-mountains/great-goretusk-22-77"
+              }
+            ],
+            "creatureId": 547
           }
         ]
       },
@@ -1059,7 +1124,7 @@
       {
         "name": "Teldrassil",
         "mapId": 1438,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -1072,6 +1137,25 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Nightsaber",
+            "skill": null,
+            "source": "https://keldurn.com/en/classic/db/npc/2042-nightsaber",
+            "notes": "Classic reference; approximate farming area, not a verified Forever spawn.",
+            "creatureId": 2042,
+            "levels": [
+              5,
+              6
+            ],
+            "positions": [
+              {
+                "x": 51.3,
+                "y": 60.8,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/db/npc/2042-nightsaber"
+              }
+            ]
           }
         ]
       },
@@ -1153,7 +1237,7 @@
       {
         "name": "The Hinterlands",
         "mapId": 1425,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "High-level skinning route",
@@ -1181,6 +1265,24 @@
             "materials": [],
             "source": "https://wowforeverinfo.com/guides/skinning/",
             "positions": []
+          },
+          {
+            "name": "Saltwater Snapjaw",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic reference; approximate farming area, not a verified Forever spawn.",
+            "levels": [
+              49,
+              50
+            ],
+            "positions": [
+              {
+                "x": 82,
+                "y": 60,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
