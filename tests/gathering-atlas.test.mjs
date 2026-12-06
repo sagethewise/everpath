@@ -21,9 +21,56 @@ test('unassociated global nodes are never assigned to the requested zone',()=>{
 test('no-key gathering serves a labelled partial reference without network access',async()=>{
  const get=createGatheringService({env:{},fetchImpl:()=>{throw Error('Unexpected network')}});
  const result=await get('herbalism','Teldrassil');assert.equal(result.status,'saved-reference');assert.equal(result.resources.length,4);assert.equal(result.resources.find(r=>r.name==='Peacebloom').zoneCounts.find(z=>z.zone==='Teldrassil').count,46);
- assert.equal((await get('herbalism','Feralas')).resources.length,0);assert.equal((await get('mining','Durotar')).resources.length,0);
+ assert.equal((await get('herbalism','Unlisted Zone')).resources.length,0);assert.ok((await get('mining','Durotar')).resources.some(r=>r.name==='Copper Vein'));
 });
 test('partial arrays preserve distinct node variants sharing a material ID',()=>{
  const result=normalizeGathering({data:{nodes:[null,{name:'Small Thorium Vein',item:{id:10620},skill:245},{name:'Rich Thorium Vein',item:{id:10620},skill:275}],zones:[null,{name:'Winterspring',nodes:[null,{name:'Small Thorium Vein',spawnPoints:3},{name:'Rich Thorium Vein',spawnPoints:4}]}],bestZones:[null]}},'mining','Winterspring');
  assert.equal(result.resources.length,2);assert.deepEqual(result.resources.map(r=>r.skill),[245,275]);assert.deepEqual(result.resources.map(r=>r.id),[10620,10620]);
+});
+
+test('saved herb reference includes labelled search areas and additional zones',async()=>{const get=createGatheringService({env:{}});const r=await get('herbalism','The Barrens',1413);assert.equal(r.resources.length,10);assert.ok(r.resources.some(n=>n.name==='Briarthorn'&&n.positions.some(p=>p.positionKind==='search-area')));assert.equal(r.resources.find(n=>n.name==='Peacebloom').positions[0].x,53.8);assert.equal((await get('herbalism','Elwynn Forest')).resources.length,3);});
+test('API failure and empty response fall back to saved herbs',async()=>{for(const fetchImpl of [async()=>({ok:false,status:429}),async()=>({ok:true,json:async()=>({data:{nodes:[],zones:[]}})})]){const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl});const r=await get('herbalism','Durotar',1411);assert.equal(r.resources.length,4);assert.equal(r.status,'saved-reference');assert.ok(r.resources.every(n=>n.positions.length>0));}});
+test('live coordinates take precedence and counts remain unchanged',async()=>{const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:true,json:async()=>({data:{nodes:[{name:'Peacebloom',skill:1,item:{id:2447}}],zones:[{name:'Durotar',mapId:1411,nodes:[{name:'Peacebloom',spawnPoints:99,positions:[{x:12,y:34}]}]}]}})})});const r=await get('herbalism','Durotar',1411);const p=r.resources.find(n=>n.name==='Peacebloom');assert.equal(p.positions.length,1);assert.equal(p.positions[0].positionKind,'source-position');assert.equal(p.zoneCounts[0].count,99);assert.equal(r.resources.length,4);});
+
+import herbReference from '../src/data/gathering-reference.json' with {type:'json'};
+test('herbalism reference has unique region names, valid resources and no herb-as-zone records',()=>{const {nodes,zones}=herbReference.data;const names=new Set(nodes.map(n=>n.name));assert.equal(new Set(zones.map(z=>z.name)).size,zones.length);for(const zone of zones){assert.ok(!names.has(zone.name),zone.name);assert.ok(zone.nodes.length>0||['city','battleground','unknown'].includes(zone.coverage),zone.name);for(const node of zone.nodes){assert.ok(names.has(node.name),node.name);for(const p of node.positions??[]){assert.ok(p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100);assert.equal(p.kind,'search-area');assert.match(p.source,/^https:\/\//)}}}});
+test('Ashenvale fallback has nine herbs and 27 zone-scoped reference positions',async()=>{const get=createGatheringService({env:{}});const result=await get('herbalism','Ashenvale',1440);assert.equal(result.resources.length,9);assert.equal(result.resources.reduce((n,r)=>n+r.positions.length,0),27);assert.ok(result.resources.every(r=>r.positions.every(p=>p.zone==='Ashenvale'&&p.positionKind==='search-area')));});
+
+test('all 51 local maps have explicit coverage; mapped rows have valid coordinates, listed rows do not invent them',async()=>{const get=createGatheringService({env:{}});const {zones}=herbReference.data;assert.equal(zones.length,51);for(const z of zones){const result=await get('herbalism',z.name,z.mapId??null);assert.equal(result.referenceCoverage,z.coverage);assert.equal(result.resources.length,z.nodes.length);const count=result.resources.reduce((sum,r)=>sum+r.positions.length,0);assert.equal(count>0,z.coverage==='mapped',z.name);assert.ok(result.resources.every(r=>r.positions.every(p=>p.zone===z.name)),z.name)}});
+
+import miningReference from '../src/data/gathering-mining-reference.json' with {type:'json'};
+import skinningReference from '../src/data/gathering-skinning-reference.json' with {type:'json'};
+import fishingReference from '../src/data/gathering-fishing-reference.json' with {type:'json'};
+test('all gathering professions retain explicit coverage for every registered local map',async()=>{const get=createGatheringService({env:{}});for(const [slug,ref] of [['mining',miningReference],['skinning',skinningReference],['fishing',fishingReference]]){assert.deepEqual(ref.data.zones.map(z=>z.name).sort(),herbReference.data.zones.map(z=>z.name).sort());for(const z of ref.data.zones){const r=await get(slug,z.name,z.mapId??null);assert.equal(r.referenceCoverage,z.coverage);assert.equal(r.resources.some(n=>n.positions.length>0),z.coverage==='mapped',slug+': '+z.name);assert.ok(r.resources.every(n=>n.positions.every(p=>p.zone===z.name&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=100)));}}});
+test('Ashenvale has mining, skinning and fishing data without API access',async()=>{const get=createGatheringService({env:{}});const m=await get('mining','Ashenvale',1440);assert.ok(m.resources.find(r=>r.name==='Copper Vein').positions.length);const s=await get('skinning','Ashenvale',1440);assert.ok(s.resources.find(r=>r.name==='Wild Buck').positions.length);const f=await get('fishing','Ashenvale',1440);assert.equal(f.zones.find(z=>z.name==='Ashenvale').minSkill,55);assert.equal(f.zones.find(z=>z.name==='Ashenvale').noEscapeSkill,150);assert.ok(f.resources.some(r=>r.name==='Raw Sagefish'));});
+test('offline and failed upstream gathering lookups preserve references for all professions',async()=>{const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:false,status:429})});for(const slug of ['mining','skinning','fishing']){const r=await get(slug,'Ashenvale',1440);assert.equal(r.status,'saved-reference');assert.ok(r.resources.length>0);}});
+
+test('live fishing zone metadata survives empty resource list without inventing pins',async()=>{
+ const get=createGatheringService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>({ok:true,json:async()=>({data:{zones:[{name:'Ashenvale',mapId:1440,minSkill:60,noEscapeSkill:160,spotsSeenInForever:5}]}})})});
+ const r=await get('fishing','Ashenvale',1440);
+ const z=r.zones.find(z=>z.name==='Ashenvale');
+ assert.equal(z.minSkill,60);assert.equal(z.noEscapeSkill,160);assert.equal(z.observedSpots,5);
+ assert.ok(r.resources.some(v=>v.name==='Raw Sagefish'));
+ assert.equal(r.resources.flatMap(v=>v.positions).filter(p=>p.positionKind==='source-position').length,0);
+ assert.equal(r.resources.flatMap(v=>v.positions).filter(p=>p.positionKind==='search-area').length,3);
+});
+
+test('Ashenvale fishing access references and named pool do not imply verified spawn positions',async()=>{
+ const get=createGatheringService({env:{}});const r=await get('fishing','Ashenvale',1440);
+ assert.equal(r.referenceCoverage,'mapped');
+ for(const name of ['Mystral Lake','Lake Falathim','The Zoram Strand']){
+  const row=r.resources.find(v=>v.name===name);assert.ok(row);assert.equal(row.positions.length,1);assert.equal(row.positions[0].positionKind,'search-area');
+ }
+ const pool=r.resources.find(v=>v.name==='Sagefish School');assert.ok(pool);assert.equal(pool.positions.length,0);
+});
+
+test('fishing pool loot retains material IDs and does not fabricate spawn coordinates',()=>{
+ const r=normalizeGathering({data:{zones:[{name:'Ashenvale',pools:[{name:'Example School',loot:[{id:21071,name:'Raw Sagefish'}]}]}]}},'fishing','Ashenvale');
+ const pool=r.resources.find(v=>v.name==='Example School');
+ assert.ok(pool);assert.equal(pool.products[0].id,21071);assert.equal(pool.positions.length,0);
+ assert.equal(r.zones[0].pools[0].products[0].id,21071);
+});
+test('explicit client mismatch cannot be masked by saved gathering fallback',async()=>{
+ const get=createGatheringService({env:{FOREVERDB_API_KEY:'test',FOREVERDB_DEVELOPER_ID:'expected'},fetchImpl:async()=>({ok:true,json:async()=>({meta:{client:'different'},data:{zones:[]}})})});
+ await assert.rejects(()=>get('fishing','Ashenvale'),/mismatch/);
 });

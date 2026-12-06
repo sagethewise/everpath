@@ -11,7 +11,7 @@ test('story page uses official narrative with source references',()=>{
 });
 test('home has story teaser and direct story navigation',()=>{
  assert.match(read('src/views/Home.tsx'),/navigate\('story'\)/);
- assert.match(read('src/components/Layout.tsx'),/\['story','Our Story'/);
+ assert.match(read('src/components/Layout.tsx'),/\['story',t\('Our Story','Hikâyemiz','Unsere Geschichte'\)/);
  assert.match(read('src/main.tsx'),/page==='story'/);
 });
 test('profession guided planning keeps skill claims qualified',()=>{

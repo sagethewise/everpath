@@ -1,0 +1,25 @@
+name: Everloot connectivity probe
+on:
+  push:
+    branches: [preview/shared-recipe-finder]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Adapter unit tests
+        run: node --test tests/everloot-client.test.mjs tests/everloot-gathering.test.mjs
+      - name: Install dependencies
+        run: npm ci
+      - name: Full regression suite
+        run: npm test
+      - name: Production build validation
+        if: success() || failure()
+        run: npm run build

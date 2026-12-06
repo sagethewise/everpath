@@ -22,7 +22,7 @@ export const ATLAS_CATEGORIES=[
  {id:'profession-supplies',label:'Profession supplies',color:'#a4bfe3',glyph:'S'},
  {id:'vendor',label:'Other vendors',color:'#9cc4c9',glyph:'V'},
  {id:'npc',label:'Other NPCs',color:'#a7b5bb',glyph:'N'},
- {id:'herbalism',label:'Herbs',color:'#8bd19e',glyph:'H'},
+ {id:'herbalism',label:'Herbs',color:'#8bd19e',glyph:'✿'},
  {id:'mining',label:'Ore / veins',color:'#e5ad70',glyph:'O'},
  {id:'skinning',label:'Skinning',color:'#d2ac7e',glyph:'S'},
  {id:'fishing',label:'Fishing',color:'#7bcce5',glyph:'F'},

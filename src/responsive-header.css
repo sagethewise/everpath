@@ -60,3 +60,21 @@
 .ep-ga-zone-layer__item[data-ready="unknown"]{border-left:3px solid #9baebd}
 .ep-ga-zone-layer__empty{font-size:13px;color:#d1dce1;line-height:1.6}
 @media(max-width:570px){.ep-ga-zone-layer__list{grid-template-columns:1fr}}
+
+/* Language switch: native accessible control, reserved arrow space and compact mobile header. */
+.everpath-shell .ep-header-inner .ep-language-select{appearance:none;flex:0 0 auto;width:64px;min-height:36px;padding:6px 24px 6px 10px;border:1px solid var(--f-muted,#8797a0);border-radius:8px;color:var(--f-text,#eee);background-color:var(--f-panel,#20313c);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%23b7b7b7' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:14px;background-repeat:no-repeat;background-position:right 6px center;font:inherit;font-size:12px;cursor:pointer}
+.everpath-shell .ep-language-select:focus-visible{outline:2px solid var(--f-highlight,#d5b67c);outline-offset:2px}
+@media(max-width:1550px){.everpath-shell .ep-header-inner .desktop-nav{display:none!important}.everpath-shell .ep-header-inner .menu-btn{display:grid!important;place-items:center}.everpath-shell .mobile-nav{display:flex;flex-direction:column;padding:12px 20px;gap:0;max-height:min(68vh,570px);overflow-y:auto}.everpath-shell .mobile-nav button{display:flex;align-items:center;gap:12px;padding:13px;color:var(--f-text)}}
+@media(max-width:610px){.everpath-shell .ep-header-inner .faction-switch .faction-option span{display:none}.everpath-shell .ep-header-inner .faction-switch .faction-option{min-width:30px;min-height:34px;justify-content:center}.everpath-shell .ep-header-inner .ep-language-select{width:53px;padding-left:7px;padding-right:19px;background-position:right 3px center}}
+@media(max-width:370px){.everpath-shell .topbar .ep-header-inner{--ep-brand-mark:30px;--ep-brand-gap:5px;--ep-brand-text:16px}.everpath-shell .topbar .ep-header-inner .logo-mark,.everpath-shell .topbar .ep-header-inner .logo-mark .ep-monogram{width:30px;height:23px}.everpath-shell .ep-parent-link{font-size:10px}}
+
+/* Narrow phones: use two balanced rows rather than squeezing all controls beside the brand. */
+@media(max-width:480px){
+ .everpath-shell .topbar .ep-header-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto;min-height:100px;padding:8px 0;row-gap:8px;justify-items:start;align-items:center}
+ .everpath-shell .ep-header-inner .head-actions{grid-row:2;width:100%;min-width:0;max-width:100%;margin:0;display:flex;justify-content:space-between;gap:6px}
+ .everpath-shell .topbar .ep-header-inner .ep-header-brand{grid-row:1;max-width:100%;justify-self:start}
+ .everpath-shell .ep-header-inner .head-actions .faction-switch{margin:0;min-width:0}
+ .everpath-shell .ep-header-inner .head-actions .faction-option{min-width:36px;min-height:36px}
+ .everpath-shell .ep-header-inner .head-actions .ep-header-search,.everpath-shell .ep-header-inner .head-actions .menu-btn{min-width:36px;min-height:36px;margin:0}
+ .everpath-shell .ep-header-inner .head-actions .ep-language-select{width:64px;padding-right:24px;background-position:right 6px center}
+}

@@ -1,0 +1,1612 @@
+{
+  "status": "saved-reference",
+  "recordedAt": "2026-12-06",
+  "data": {
+    "profession": "mining",
+    "note": "Selected Classic-compatible mining references and published search areas. Not a live Forever spawn catalog.",
+    "nodes": [
+      {
+        "name": "Copper Vein",
+        "item": {
+          "id": 2770,
+          "name": "Copper Ore"
+        },
+        "skill": 1,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Tin Vein",
+        "item": {
+          "id": 2771,
+          "name": "Tin Ore"
+        },
+        "skill": 65,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Silver Vein",
+        "item": {
+          "id": 2775,
+          "name": "Silver Ore"
+        },
+        "skill": 75,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Iron Deposit",
+        "item": {
+          "id": 2772,
+          "name": "Iron Ore"
+        },
+        "skill": 125,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Gold Vein",
+        "item": {
+          "id": 2776,
+          "name": "Gold Ore"
+        },
+        "skill": 155,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Mithril Deposit",
+        "item": {
+          "id": 3858,
+          "name": "Mithril Ore"
+        },
+        "skill": 175,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Truesilver Deposit",
+        "item": {
+          "id": 7911,
+          "name": "Truesilver Ore"
+        },
+        "skill": 230,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Dark Iron Deposit",
+        "item": {
+          "id": 11370,
+          "name": "Dark Iron Ore"
+        },
+        "skill": 230,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Small Thorium Vein",
+        "item": {
+          "id": 10620,
+          "name": "Thorium Ore"
+        },
+        "skill": 245,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      },
+      {
+        "name": "Rich Thorium Vein",
+        "item": {
+          "id": 10620,
+          "name": "Thorium Ore"
+        },
+        "skill": 275,
+        "source": "https://www.neverff.com/wow-forever/professions/mining"
+      }
+    ],
+    "zones": [
+      {
+        "name": "Alterac Mountains",
+        "mapId": 1416,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/alterac-mountains/map/",
+            "positions": [
+              {
+                "x": 24.5,
+                "y": 26.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Arathi Highlands",
+        "mapId": 1417,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 32.8,
+                "y": 43.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 53.6,
+                "y": 77.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 68.2,
+                "y": 77.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Ashenvale",
+        "mapId": 1440,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 26.5,
+                "y": 17.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 36.7,
+                "y": 58.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 82.2,
+                "y": 49.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 62.8,
+                "y": 46.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 64.5,
+                "y": 51.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 68.7,
+                "y": 68.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Azshara",
+        "mapId": 1447,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://keldurn.com/en/classic/map/azshara",
+            "positions": [
+              {
+                "x": 75.7,
+                "y": 17.7,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              },
+              {
+                "x": 60,
+                "y": 84.6,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Badlands",
+        "mapId": 1418,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Copper Vein",
+            "source": "https://keldurn.com/en/classic/map/badlands",
+            "positions": [
+              {
+                "x": 61.6,
+                "y": 2.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/badlands"
+              },
+              {
+                "x": 71.1,
+                "y": 1,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/badlands"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Blasted Lands",
+        "mapId": 1419,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://wowfdb.com/zones/blasted-lands/map/",
+            "positions": [
+              {
+                "x": 66.9,
+                "y": 31.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              },
+              {
+                "x": 57.7,
+                "y": 13.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              },
+              {
+                "x": 62.2,
+                "y": 57.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Burning Steppes",
+        "mapId": 1428,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Dark Iron Deposit",
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 81.7,
+                "y": 42.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 77.8,
+                "y": 43.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 47,
+                "y": 42.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Darkshore",
+        "mapId": 1439,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://wowfdb.com/zones/darkshore/map/",
+            "positions": [
+              {
+                "x": 61.7,
+                "y": 17.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/darkshore/map/"
+              },
+              {
+                "x": 60.2,
+                "y": 20.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/darkshore/map/"
+              },
+              {
+                "x": 45,
+                "y": 86.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/darkshore/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Darkspear Islands",
+        "coverage": "battleground",
+        "nodes": []
+      },
+      {
+        "name": "Darnassus",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Deadwind Pass",
+        "coverage": "unknown",
+        "nodes": []
+      },
+      {
+        "name": "Desolace",
+        "mapId": 1443,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://keldurn.com/en/classic/map/desolace",
+            "positions": [
+              {
+                "x": 50,
+                "y": 61.3,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/desolace"
+              },
+              {
+                "x": 40.3,
+                "y": 15.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/desolace"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dun Morogh",
+        "mapId": 1426,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming",
+            "positions": [
+              {
+                "x": 49.4,
+                "y": 51,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/dun-morogh"
+              },
+              {
+                "x": 81.2,
+                "y": 36.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/dun-morogh"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Durotar",
+        "mapId": 1411,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/durotar/map/",
+            "positions": [
+              {
+                "x": 52.5,
+                "y": 27.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/durotar/map/"
+              },
+              {
+                "x": 52.7,
+                "y": 18.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/durotar/map/"
+              },
+              {
+                "x": 38.4,
+                "y": 27.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/durotar/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Duskwood",
+        "mapId": 1431,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/duskwood/map/",
+            "positions": [
+              {
+                "x": 73.4,
+                "y": 77.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/duskwood/map/"
+              },
+              {
+                "x": 36.7,
+                "y": 82.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/duskwood/map/"
+              },
+              {
+                "x": 32.6,
+                "y": 76.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/duskwood/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Dustwallow Marsh",
+        "mapId": 1445,
+        "coverage": "unknown",
+        "nodes": []
+      },
+      {
+        "name": "Eastern Plaguelands",
+        "mapId": 1423,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://wowfdb.com/zones/eastern-plaguelands/map/",
+            "positions": [
+              {
+                "x": 67.6,
+                "y": 53,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 48.7,
+                "y": 57.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 53,
+                "y": 22.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Elwynn Forest",
+        "mapId": 1429,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/elwynn-forest/map/",
+            "positions": [
+              {
+                "x": 61,
+                "y": 48.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              },
+              {
+                "x": 40.9,
+                "y": 78.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              },
+              {
+                "x": 38.9,
+                "y": 81.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Felwood",
+        "mapId": 1448,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://keldurn.com/en/classic/map/felwood",
+            "positions": [
+              {
+                "x": 39,
+                "y": 55.2,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/felwood"
+              },
+              {
+                "x": 45.4,
+                "y": 86.9,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/felwood"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Feralas",
+        "mapId": 1444,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining",
+            "positions": [
+              {
+                "x": 53.8,
+                "y": 57.4,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/feralas"
+              },
+              {
+                "x": 70.6,
+                "y": 37.6,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/feralas"
+              }
+            ]
+          },
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Hillsbrad Foothills",
+        "mapId": 1424,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining",
+            "positions": [
+              {
+                "x": 29.6,
+                "y": 55.3,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/hillsbrad-foothills"
+              },
+              {
+                "x": 68.4,
+                "y": 35,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/hillsbrad-foothills"
+              }
+            ]
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Ironforge",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Loch Modan",
+        "mapId": 1432,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/loch-modan/map/",
+            "positions": [
+              {
+                "x": 36.1,
+                "y": 22.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              },
+              {
+                "x": 26.6,
+                "y": 57.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              },
+              {
+                "x": 36,
+                "y": 88.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://wowfdb.com/zones/loch-modan/map/",
+            "positions": [
+              {
+                "x": 36.1,
+                "y": 22.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              }
+            ]
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Moonglade",
+        "coverage": "unknown",
+        "nodes": []
+      },
+      {
+        "name": "Mount Hyjal",
+        "coverage": "listed",
+        "nodes": [
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://playfulls.com/professions/zones/mount-hyjal"
+          }
+        ]
+      },
+      {
+        "name": "Mulgore",
+        "mapId": 1412,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming",
+            "positions": [
+              {
+                "x": 59.9,
+                "y": 32,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/mulgore"
+              },
+              {
+                "x": 33.8,
+                "y": 61.9,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/mulgore"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Orgrimmar",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Redridge Mountains",
+        "mapId": 1433,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/redridge-mountains/map/",
+            "positions": [
+              {
+                "x": 12.1,
+                "y": 17.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/redridge-mountains/map/"
+              },
+              {
+                "x": 23,
+                "y": 10.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/redridge-mountains/map/"
+              },
+              {
+                "x": 54.8,
+                "y": 47,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/redridge-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Riverglades",
+        "coverage": "listed",
+        "nodes": [
+          {
+            "name": "Tin Vein",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://playfulls.com/professions/zones/riverglades"
+          }
+        ]
+      },
+      {
+        "name": "Searing Gorge",
+        "mapId": 1427,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://wowfdb.com/zones/searing-gorge/map/",
+            "positions": [
+              {
+                "x": 73.4,
+                "y": 82,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              },
+              {
+                "x": 49.4,
+                "y": 33.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              },
+              {
+                "x": 57.1,
+                "y": 31.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Dark Iron Deposit",
+            "source": "https://wowfdb.com/zones/searing-gorge/map/",
+            "positions": [
+              {
+                "x": 22.8,
+                "y": 78,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              },
+              {
+                "x": 22.9,
+                "y": 37.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              },
+              {
+                "x": 42.2,
+                "y": 37.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/searing-gorge/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Shen’Dralas",
+        "coverage": "listed",
+        "nodes": [
+          {
+            "name": "Silver Vein",
+            "source": "https://playfulls.com/professions/zones/shendralas"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://playfulls.com/professions/zones/shendralas"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://playfulls.com/professions/zones/shendralas"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://playfulls.com/professions/zones/shendralas"
+          }
+        ]
+      },
+      {
+        "name": "Silithus",
+        "mapId": 1451,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Ooze Covered Rich Thorium Vein",
+            "source": "https://keldurn.com/en/classic/map/silithus",
+            "positions": [
+              {
+                "x": 44.1,
+                "y": 20.6,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/silithus"
+              },
+              {
+                "x": 27,
+                "y": 66.6,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/silithus"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Silverpine Forest",
+        "mapId": 1421,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/silverpine-forest/map/",
+            "positions": [
+              {
+                "x": 58.9,
+                "y": 71.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              },
+              {
+                "x": 35.5,
+                "y": 12.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              },
+              {
+                "x": 57.4,
+                "y": 45.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Stonetalon Mountains",
+        "mapId": 1442,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming",
+            "positions": [
+              {
+                "x": 61.3,
+                "y": 45.2,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/stonetalon-mountains"
+              },
+              {
+                "x": 88.7,
+                "y": 10.9,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/stonetalon-mountains"
+              }
+            ]
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Stormwind City",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Stranglethorn Vale",
+        "mapId": 1434,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 51.2,
+                "y": 27.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 48.3,
+                "y": 7.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 42.7,
+                "y": 47.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Swamp of Sorrows",
+        "mapId": 1435,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Mithril Deposit",
+            "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/",
+            "positions": [
+              {
+                "x": 28.2,
+                "y": 65.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 62.4,
+                "y": 82.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 37.8,
+                "y": 28.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              }
+            ]
+          },
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Tanaris",
+        "mapId": 1446,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://wowfdb.com/zones/tanaris/map/",
+            "positions": [
+              {
+                "x": 31.7,
+                "y": 43.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 56.1,
+                "y": 73.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 63.6,
+                "y": 47.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Teldrassil",
+        "mapId": 1438,
+        "coverage": "unknown",
+        "nodes": []
+      },
+      {
+        "name": "The Barrens",
+        "mapId": 1413,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/the-barrens/map/",
+            "positions": [
+              {
+                "x": 47.9,
+                "y": 85.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-barrens/map/"
+              },
+              {
+                "x": 47.5,
+                "y": 84.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-barrens/map/"
+              },
+              {
+                "x": 57.6,
+                "y": 26.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-barrens/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "The Hinterlands",
+        "mapId": 1425,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Silver Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 57.4,
+                "y": 43.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 52.8,
+                "y": 66.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 57,
+                "y": 83.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Mithril Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Truesilver Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Thousand Needles",
+        "mapId": 1441,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://www.neverff.com/wow-forever/professions/mining",
+            "positions": [
+              {
+                "x": 22,
+                "y": 44,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/thousand-needles"
+              },
+              {
+                "x": 39.2,
+                "y": 33.1,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/thousand-needles"
+              }
+            ]
+          },
+          {
+            "name": "Gold Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Thunder Bluff",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Tirisfal Glades",
+        "mapId": 1420,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming",
+            "positions": [
+              {
+                "x": 61.7,
+                "y": 44.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/tirisfal-glades"
+              },
+              {
+                "x": 72.4,
+                "y": 69.3,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/tirisfal-glades"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Un'Goro Crater",
+        "mapId": 1449,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://wowfdb.com/professions/mining/route/",
+            "positions": [
+              {
+                "x": 68.2,
+                "y": 16.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/professions/mining/route/"
+              }
+            ]
+          },
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          }
+        ]
+      },
+      {
+        "name": "Undercity",
+        "coverage": "city",
+        "nodes": []
+      },
+      {
+        "name": "Western Plaguelands",
+        "mapId": 1422,
+        "coverage": "unknown",
+        "nodes": []
+      },
+      {
+        "name": "Westfall",
+        "mapId": 1436,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          },
+          {
+            "name": "Silver Vein",
+            "source": "https://wowfdb.com/zones/westfall/map/",
+            "positions": [
+              {
+                "x": 46,
+                "y": 18.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/westfall/map/"
+              },
+              {
+                "x": 44.3,
+                "y": 22.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/westfall/map/"
+              },
+              {
+                "x": 45.4,
+                "y": 21.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/westfall/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Wetlands",
+        "mapId": 1437,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 67.8,
+                "y": 32,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 68.3,
+                "y": 37.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 68.5,
+                "y": 28.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Tin Vein",
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 47.7,
+                "y": 62.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 67.8,
+                "y": 32,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 51.1,
+                "y": 61.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Iron Deposit",
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 67.7,
+                "y": 31.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 68.3,
+                "y": 37.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 68.5,
+                "y": 28.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Winterspring",
+        "mapId": 1452,
+        "coverage": "mapped",
+        "nodes": [
+          {
+            "name": "Small Thorium Vein",
+            "source": "https://www.neverff.com/wow-forever/professions/mining"
+          },
+          {
+            "name": "Rich Thorium Vein",
+            "source": "https://wowfdb.com/zones/winterspring/map/",
+            "positions": [
+              {
+                "x": 68.6,
+                "y": 37.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/winterspring/map/"
+              },
+              {
+                "x": 48.2,
+                "y": 7.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/winterspring/map/"
+              },
+              {
+                "x": 52.4,
+                "y": 43.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/winterspring/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Zephras Isle",
+        "coverage": "listed",
+        "nodes": [
+          {
+            "name": "Copper Vein",
+            "source": "https://khorium.pro/guide-view.html?slug=wow-forever-mining-farming"
+          }
+        ]
+      }
+    ],
+    "skillRanges": [
+      {
+        "minSkill": 1,
+        "maxSkill": 64,
+        "zones": [
+          "Durotar",
+          "Elwynn Forest",
+          "Dun Morogh"
+        ]
+      },
+      {
+        "minSkill": 65,
+        "maxSkill": 124,
+        "zones": [
+          "The Barrens",
+          "Wetlands",
+          "Loch Modan",
+          "Silverpine Forest"
+        ]
+      },
+      {
+        "minSkill": 125,
+        "maxSkill": 174,
+        "zones": [
+          "Arathi Highlands",
+          "Thousand Needles",
+          "Ashenvale"
+        ]
+      },
+      {
+        "minSkill": 175,
+        "maxSkill": 244,
+        "zones": [
+          "Badlands",
+          "Tanaris",
+          "The Hinterlands"
+        ]
+      },
+      {
+        "minSkill": 245,
+        "maxSkill": 274,
+        "zones": [
+          "Blasted Lands",
+          "Felwood",
+          "Un'Goro Crater"
+        ]
+      },
+      {
+        "minSkill": 275,
+        "maxSkill": 300,
+        "zones": [
+          "Un'Goro Crater",
+          "Winterspring",
+          "Eastern Plaguelands",
+          "Silithus"
+        ]
+      }
+    ]
+  }
+}

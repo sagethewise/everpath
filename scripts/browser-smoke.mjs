@@ -1,0 +1,67 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+const base=process.env.EVERPATH_BROWSER_URL||'http://127.0.0.1:4173';
+const widths=[320,375,768,1024,1440,1920];
+const labels={en:'Home',tr:'Ana sayfa',de:'Startseite'};
+const hero={en:'Less Searching.',tr:'Daha az arama.',de:'Weniger suchen.'};
+const errors=[];
+try{
+ for(const width of widths)for(const language of ['en','tr','de'])for(const faction of ['alliance','horde']){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await context.addInitScript(({language,faction})=>{if(!localStorage.getItem('everpath:language'))localStorage.setItem('everpath:language',language);if(!localStorage.getItem('everpath:faction'))localStorage.setItem('everpath:faction',faction)},{language,faction});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({width,language,faction,error:e.message}));
+   await page.goto(base,{waitUntil:'domcontentloaded'});
+   const select=page.locator('.ep-language-select');
+   await select.waitFor({timeout:15000});
+   assert.equal(await select.inputValue(),language);
+   assert.equal(await page.locator('html').getAttribute('lang'),language);
+   assert.equal(await page.locator('html').getAttribute('data-faction'),faction);
+   assert.ok((await page.locator('h1').innerText()).includes(hero[language]));
+   const nav=page.locator('.desktop-nav');
+   if(!(await nav.isVisible())){await page.locator('.menu-btn').click();assert.ok((await page.locator('.mobile-nav').innerText()).includes(labels[language]));await page.locator('.menu-btn').click();}
+   else assert.ok((await nav.innerText()).includes(labels[language]));
+   const beforeErrors=errors.length;
+   const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.ep-header-inner')?.scrollWidth,headerClient:document.querySelector('.ep-header-inner')?.clientWidth}));
+   if(metrics.document>metrics.viewport+2||metrics.header>metrics.headerClient+2)errors.push({width,language,faction,overflow:metrics});
+   if(width===375||width===1440){
+    await page.goto(base+'/#/atlas?mode=gathering&zone=Ashenvale&profession=fishing&skill=425',{waitUntil:'domcontentloaded'});
+    const profession=page.locator('select[aria-label="Atlas gathering profession"]');
+    await profession.waitFor({timeout:15000});
+    const skill=page.locator('input[aria-label="Your gathering skill"]');
+    assert.equal(await profession.inputValue(),'fishing');
+    assert.equal(await skill.inputValue(),'425');
+    assert.equal(await skill.getAttribute('max'),'425');
+    for(const p of ['herbalism','mining','skinning','fishing']){
+     await profession.selectOption(p);
+     assert.equal(await skill.getAttribute('max'),p==='fishing'?'425':'300');
+     assert.ok(Number(await skill.inputValue())<=Number(await skill.getAttribute('max')));
+     await page.waitForFunction(p=>new URLSearchParams(location.hash.split('?')[1]).get('profession')===p,p);
+    }
+    await page.locator('select[aria-label="Atlas zone"]').selectOption('Teldrassil');
+    await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('zone')==='Teldrassil');
+    await page.goto(base,{waitUntil:'domcontentloaded'});await select.waitFor();
+   }
+   if(width===1440&&faction==='alliance'){
+    const next=language==='en'?'tr':language==='tr'?'de':'en';
+    await select.selectOption(next);
+    await page.waitForFunction(v=>document.documentElement.lang===v,next);
+    assert.ok((await page.locator('h1').innerText()).includes(hero[next]));
+    assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select.waitFor();assert.equal(await select.inputValue(),next);
+    const opposite=page.locator('.faction-option[aria-pressed="false"]').first();await opposite.click();
+    await page.waitForFunction(()=>document.documentElement.dataset.faction==='horde');
+    await page.reload({waitUntil:'domcontentloaded'});await select.waitFor();assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
+    for(const route of ['professions','mounts','auction','story']){
+     await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
+     await page.locator('main h1').waitFor({timeout:15000});
+    }
+   }
+   console.log(errors.length===beforeErrors?'PASS':'FAIL',width,language,faction,JSON.stringify(metrics));
+  }catch(e){errors.push({width,language,faction,error:e.message})}finally{await context.close()}
+ }
+}finally{await browser.close()}
+if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}

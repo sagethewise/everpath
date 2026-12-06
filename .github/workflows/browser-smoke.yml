@@ -1,0 +1,30 @@
+name: Browser smoke QA
+on:
+  push:
+    branches: [preview/shared-recipe-finder]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/everpath-browser" --no-save --package-lock=false playwright@1.56.1
+          ln -s "$RUNNER_TEMP/everpath-browser/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/everpath-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser matrix
+        run: |
+          npm run preview -- --port 4173 > /tmp/everpath-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/browser-smoke.mjs

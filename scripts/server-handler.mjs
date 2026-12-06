@@ -1,4 +1,5 @@
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
+import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
 const VERSION='2.12.0';
 const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','ah-explorer','ah-quote']);
@@ -24,6 +25,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
  let routes=null;
  return async request=>{
   const route=requestRoute(request);
+  if(route==='recipe-catalog')return sharedRecipeCatalog(request);
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});
