@@ -44,3 +44,20 @@ jobs:
             process.exitCode=1;
           }
           JS
+      - name: Discover gathering entity contracts
+        run: |
+          node --input-type=module <<'JS'
+          import {createEverlootClient} from './scripts/everloot-client.mjs';
+          const get=createEverlootClient({maxPerHour:20});
+          const shape=(v,depth=0)=>depth>4?typeof v:Array.isArray(v)?{count:v.length,example:v.length?shape(v[0],depth+1):null}:v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,shape(x,depth+1)])):typeof v;
+          for(const [tool,args] of [
+            ['get_by_name',{name:'Wild Buck',kind:'npc'}],
+            ['npc_page',{npcId:3816}],
+            ['get_by_name',{name:'Copper Vein',kind:'object'}],
+            ['get_by_name',{name:'Peacebloom',kind:'object'}],
+            ['get_by_name',{name:'Oily Blackmouth School',kind:'object'}]
+          ]){
+            try{const r=await get(tool,args);console.log(tool,JSON.stringify(args),JSON.stringify(shape(r.answer)), 'schema',JSON.stringify(r.schema));}
+            catch(e){console.error(tool,e.message);process.exitCode=1;}
+          }
+          JS
