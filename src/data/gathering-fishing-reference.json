@@ -44,11 +44,47 @@
       {
         "name": "Ashenvale",
         "mapId": 1440,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
             "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+          },
+          {
+            "name": "Mystral Lake",
+            "source": "https://foreverfishing.co/fishing/ashenvale/",
+            "positions": [
+              {
+                "x": 50.4,
+                "y": 72.8,
+                "kind": "search-area",
+                "source": "https://foreverfishing.co/fishing/ashenvale/"
+              }
+            ]
+          },
+          {
+            "name": "Lake Falathim",
+            "source": "https://foreverfishing.co/fishing/ashenvale/",
+            "positions": [
+              {
+                "x": 20.4,
+                "y": 41.4,
+                "kind": "search-area",
+                "source": "https://foreverfishing.co/fishing/ashenvale/"
+              }
+            ]
+          },
+          {
+            "name": "The Zoram Strand",
+            "source": "https://foreverfishing.co/fishing/ashenvale/",
+            "positions": [
+              {
+                "x": 13,
+                "y": 21.4,
+                "kind": "search-area",
+                "source": "https://foreverfishing.co/fishing/ashenvale/"
+              }
+            ]
           }
         ],
         "loot": [
@@ -60,7 +96,19 @@
         ],
         "minSkill": 55,
         "noEscapeSkill": 150,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Sagefish School",
+            "source": "https://foreverfishing.co/fishing/ashenvale/",
+            "loot": [
+              {
+                "id": 21071,
+                "name": "Raw Sagefish"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Azshara",
