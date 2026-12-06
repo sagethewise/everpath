@@ -1,6 +1,6 @@
 // Independent read-only adapter; no provider code or game assets copied.
 const BASE='https://everloot.app';
-const TOOLS=new Set(['get_by_name','npc_page','object_page','item_page','entity_relations','world_map_near','coverage']);
+const TOOLS=new Set(['get_by_name','npc_page','object_page','item_page','entity_relations','world_map_near','search_knowledge']);
 export function createEverlootClient({fetchImpl=globalThis.fetch,now=Date.now,maxPerHour=120}={}){
  if(!Number.isSafeInteger(maxPerHour)||maxPerHour<1||maxPerHour>200)throw Error('Invalid hourly budget');
  const calls=[],cache=new Map(),pending=new Map();let blockedUntil=0;
