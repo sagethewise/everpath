@@ -7,7 +7,7 @@
   "data": {
     "profession": "herbalism",
     "url": "https://foreverdb.net/profession/herbalism/nodes",
-    "note": "Partial herb reference. Original Nov 13 counts remain Classic reference counts; Dec 6 additions are suggested gathering areas and documented zone associations, not live spawns. No coordinates are generated from counts.",
+    "note": "Partial public gathering reference, reviewed Dec 6 2026. Published best spots are suggested search areas, not live spawn positions. Counts are source reference counts, not verified current Forever spawns. Coverage varies by zone.",
     "nodes": [
       {
         "name": "Peacebloom",
@@ -128,82 +128,915 @@
           "name": "Black Lotus"
         },
         "skill": 300
+      },
+      {
+        "name": "Bruiseweed",
+        "item": {
+          "id": 2453,
+          "name": "Bruiseweed"
+        },
+        "skill": 100
+      },
+      {
+        "name": "Stranglekelp",
+        "item": {
+          "id": 3820,
+          "name": "Stranglekelp"
+        },
+        "skill": 85
+      },
+      {
+        "name": "Kingsblood",
+        "item": {
+          "id": 3356,
+          "name": "Kingsblood"
+        },
+        "skill": 125
+      },
+      {
+        "name": "Wild Steelbloom",
+        "item": {
+          "id": 3355,
+          "name": "Wild Steelbloom"
+        },
+        "skill": 115
+      },
+      {
+        "name": "Purple Lotus",
+        "item": {
+          "id": 8831,
+          "name": "Purple Lotus"
+        },
+        "skill": 210
+      },
+      {
+        "name": "Liferoot",
+        "item": {
+          "id": 3357,
+          "name": "Liferoot"
+        },
+        "skill": 150
+      },
+      {
+        "name": "Grave Moss",
+        "item": {
+          "id": 3369,
+          "name": "Grave Moss"
+        },
+        "skill": 120
+      },
+      {
+        "name": "Firebloom",
+        "item": {
+          "id": 4625,
+          "name": "Firebloom"
+        },
+        "skill": 205
+      },
+      {
+        "name": "Sungrass",
+        "item": {
+          "id": 8838,
+          "name": "Sungrass"
+        },
+        "skill": 230
+      },
+      {
+        "name": "Ghost Mushroom",
+        "item": {
+          "id": 8845,
+          "name": "Ghost Mushroom"
+        },
+        "skill": 245
       }
     ],
     "zones": [
       {
-        "name": "Teldrassil",
-        "mapId": 1438,
+        "name": "Alterac Mountains",
+        "mapId": 1416,
         "nodes": [
           {
-            "name": "Silverleaf",
-            "spawnPoints": 51,
+            "name": "Goldthorn",
+            "spawnPoints": 82,
+            "source": "https://wowfdb.com/zones/alterac-mountains/map/",
             "positions": [
               {
-                "x": 68.1,
+                "x": 53.8,
+                "y": 46.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 43.7,
+                "y": 39.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 46.8,
+                "y": 57.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Fadeleaf",
+            "spawnPoints": 45,
+            "source": "https://wowfdb.com/zones/alterac-mountains/map/",
+            "positions": [
+              {
+                "x": 40.9,
+                "y": 21,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 42.2,
+                "y": 17.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 79.5,
+                "y": 52.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Bruiseweed",
+            "spawnPoints": 24,
+            "source": "https://wowfdb.com/zones/alterac-mountains/map/",
+            "positions": [
+              {
+                "x": 61.9,
+                "y": 43.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 41.3,
+                "y": 38.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 19.4,
+                "y": 58.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Wild Steelbloom",
+            "spawnPoints": 17,
+            "source": "https://wowfdb.com/zones/alterac-mountains/map/",
+            "positions": [
+              {
+                "x": 48.1,
+                "y": 38.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 51.8,
+                "y": 39,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              },
+              {
+                "x": 53.8,
+                "y": 41.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/alterac-mountains/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Arathi Highlands",
+        "mapId": 1417,
+        "nodes": [
+          {
+            "name": "Wild Steelbloom",
+            "spawnPoints": 139,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 37,
+                "y": 22.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 47.6,
+                "y": 32.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 58.5,
+                "y": 32,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Goldthorn",
+            "spawnPoints": 132,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 72.6,
+                "y": 28.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 51.1,
+                "y": 37.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 79.1,
+                "y": 36.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Khadgar's Whisker",
+            "spawnPoints": 79,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 51.7,
+                "y": 35.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 63.2,
+                "y": 72.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 56,
+                "y": 32.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Fadeleaf",
+            "spawnPoints": 58,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 57.5,
+                "y": 67,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 67.4,
+                "y": 33.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 29.5,
+                "y": 41.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Liferoot",
+            "spawnPoints": 54,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 67.4,
+                "y": 63,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 67.9,
+                "y": 67.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 23.5,
+                "y": 52.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Kingsblood",
+            "spawnPoints": 30,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 27.3,
+                "y": 38.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 47.2,
+                "y": 39.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 67.5,
+                "y": 37.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Bruiseweed",
+            "spawnPoints": 26,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 27.9,
+                "y": 63.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 31.3,
+                "y": 26,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              },
+              {
+                "x": 22.1,
+                "y": 59.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Grave Moss",
+            "spawnPoints": 8,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 28.1,
+                "y": 57.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Stranglekelp",
+            "spawnPoints": 2,
+            "source": "https://wowfdb.com/zones/arathi-highlands/map/",
+            "positions": [
+              {
+                "x": 22.9,
+                "y": 84.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/arathi-highlands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Ashenvale",
+        "mapId": 1440,
+        "nodes": [
+          {
+            "name": "Bruiseweed",
+            "spawnPoints": 105,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 56.6,
+                "y": 62.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 18.6,
+                "y": 17.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 81.8,
+                "y": 47.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Stranglekelp",
+            "spawnPoints": 76,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 12.7,
+                "y": 26.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 78.6,
                 "y": 52.6,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               },
               {
-                "x": 63.8,
-                "y": 71.5,
+                "x": 13,
+                "y": 17.6,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               }
             ]
           },
           {
-            "name": "Peacebloom",
-            "spawnPoints": 46,
+            "name": "Briarthorn",
+            "spawnPoints": 71,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
             "positions": [
               {
-                "x": 62.3,
-                "y": 61.9,
+                "x": 66.5,
+                "y": 75.7,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               },
               {
-                "x": 53,
-                "y": 62.8,
+                "x": 22.5,
+                "y": 36.2,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
-              }
-            ]
-          },
-          {
-            "name": "Earthroot",
-            "spawnPoints": 29,
-            "positions": [
-              {
-                "x": 44.6,
-                "y": 47.7,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               },
               {
-                "x": 46.5,
-                "y": 55.9,
+                "x": 38.3,
+                "y": 38.2,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               }
             ]
           },
           {
             "name": "Mageroyal",
-            "spawnPoints": 13,
+            "spawnPoints": 70,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
             "positions": [
               {
-                "x": 66.5,
-                "y": 53.2,
+                "x": 17.3,
+                "y": 35.5,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
               },
               {
-                "x": 41.8,
-                "y": 34.1,
+                "x": 21.3,
+                "y": 43,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/teldrassil/map/"
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 82.9,
+                "y": 47.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Kingsblood",
+            "spawnPoints": 35,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 18.2,
+                "y": 32.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 21.3,
+                "y": 38.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 38.1,
+                "y": 37.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Wild Steelbloom",
+            "spawnPoints": 23,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 53.9,
+                "y": 29.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 41.7,
+                "y": 39.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 47.7,
+                "y": 42.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Purple Lotus",
+            "spawnPoints": 15,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 23.4,
+                "y": 31.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 34.2,
+                "y": 38.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 81.6,
+                "y": 49.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Liferoot",
+            "spawnPoints": 12,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 78.7,
+                "y": 62.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 74.5,
+                "y": 51,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 78.7,
+                "y": 53.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Gromsblood",
+            "spawnPoints": 8,
+            "source": "https://wowfdb.com/zones/ashenvale/map/",
+            "positions": [
+              {
+                "x": 81.1,
+                "y": 67.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 83.7,
+                "y": 78.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              },
+              {
+                "x": 88.8,
+                "y": 77.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/ashenvale/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Azshara",
+        "mapId": 1447,
+        "nodes": [
+          {
+            "name": "Dreamfoil",
+            "positions": [
+              {
+                "x": 81.4,
+                "y": 18.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/azshara/map/"
+              },
+              {
+                "x": 27.8,
+                "y": 57.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/azshara/map/"
+              }
+            ]
+          },
+          {
+            "name": "Golden Sansam",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          },
+          {
+            "name": "Mountain Silversage",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          }
+        ]
+      },
+      {
+        "name": "Badlands",
+        "mapId": 1418,
+        "nodes": [
+          {
+            "name": "Goldthorn",
+            "spawnPoints": 39,
+            "source": "https://wowfdb.com/zones/badlands/map/",
+            "positions": [
+              {
+                "x": 42.7,
+                "y": 56.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/badlands/map/"
+              },
+              {
+                "x": 8,
+                "y": 78.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/badlands/map/"
+              },
+              {
+                "x": 14.4,
+                "y": 75.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/badlands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Blasted Lands",
+        "mapId": 1419,
+        "nodes": [
+          {
+            "name": "Firebloom",
+            "spawnPoints": 45,
+            "source": "https://wowfdb.com/zones/blasted-lands/map/",
+            "positions": [
+              {
+                "x": 43.5,
+                "y": 43,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              },
+              {
+                "x": 48.6,
+                "y": 36.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              },
+              {
+                "x": 38.8,
+                "y": 33.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/blasted-lands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Burning Steppes",
+        "mapId": 1428,
+        "nodes": [
+          {
+            "name": "Dreamfoil",
+            "spawnPoints": 57,
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 66.9,
+                "y": 47,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 91.1,
+                "y": 33.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 57.4,
+                "y": 42.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          },
+          {
+            "name": "Black Lotus",
+            "spawnPoints": 33,
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 76.5,
+                "y": 47.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 43.1,
+                "y": 34.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 20.9,
+                "y": 46.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          },
+          {
+            "name": "Golden Sansam",
+            "spawnPoints": 30,
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 22.4,
+                "y": 47.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 46.4,
+                "y": 58.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 76.6,
+                "y": 63.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mountain Silversage",
+            "spawnPoints": 28,
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 74.4,
+                "y": 67.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 38.2,
+                "y": 28.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 78.9,
+                "y": 38.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          },
+          {
+            "name": "Sungrass",
+            "spawnPoints": 21,
+            "source": "https://wowfdb.com/zones/burning-steppes/map/",
+            "positions": [
+              {
+                "x": 59.3,
+                "y": 34.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 91.3,
+                "y": 33.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              },
+              {
+                "x": 73.6,
+                "y": 36.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/burning-steppes/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Darkshore",
+        "mapId": 1439,
+        "nodes": [
+          {
+            "name": "Peacebloom",
+            "positions": [
+              {
+                "x": 56.5,
+                "y": 22.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/darkshore/map/"
+              },
+              {
+                "x": 61.1,
+                "y": 12.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/darkshore/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dun Morogh",
+        "mapId": 1426,
+        "nodes": [
+          {
+            "name": "Peacebloom",
+            "positions": [
+              {
+                "x": 42.4,
+                "y": 56.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/dun-morogh/map/"
+              },
+              {
+                "x": 66,
+                "y": 51.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/dun-morogh/map/"
+              }
+            ]
+          },
+          {
+            "name": "Silverleaf",
+            "positions": [
+              {
+                "x": 46.8,
+                "y": 42.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/dun-morogh/map/"
+              },
+              {
+                "x": 32.7,
+                "y": 56.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/dun-morogh/map/"
               }
             ]
           }
@@ -282,6 +1115,992 @@
                 "y": 27.4,
                 "kind": "search-area",
                 "source": "https://wowfdb.com/zones/durotar/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Eastern Plaguelands",
+        "mapId": 1423,
+        "nodes": [
+          {
+            "name": "Dreamfoil",
+            "positions": [
+              {
+                "x": 45.8,
+                "y": 45.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 41.9,
+                "y": 19.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 41.7,
+                "y": 31.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              }
+            ],
+            "spawnPoints": 96,
+            "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+          },
+          {
+            "name": "Golden Sansam",
+            "source": "https://wowfdb.com/zones/eastern-plaguelands/map/",
+            "spawnPoints": 52,
+            "positions": [
+              {
+                "x": 57.2,
+                "y": 42.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 73.4,
+                "y": 73.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 62.1,
+                "y": 12.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mountain Silversage",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          },
+          {
+            "name": "Plaguebloom",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          },
+          {
+            "name": "Black Lotus",
+            "source": "https://wowfdb.com/zones/eastern-plaguelands/map/",
+            "spawnPoints": 25,
+            "positions": [
+              {
+                "x": 13.2,
+                "y": 26.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 75.7,
+                "y": 38,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              },
+              {
+                "x": 36.5,
+                "y": 41.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Elwynn Forest",
+        "mapId": 1429,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "positions": [
+              {
+                "x": 42,
+                "y": 56.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              },
+              {
+                "x": 32.2,
+                "y": 66.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              }
+            ]
+          },
+          {
+            "name": "Peacebloom",
+            "positions": [
+              {
+                "x": 63,
+                "y": 63.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              },
+              {
+                "x": 61.5,
+                "y": 76.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              }
+            ]
+          },
+          {
+            "name": "Earthroot",
+            "positions": [
+              {
+                "x": 80.8,
+                "y": 38.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              },
+              {
+                "x": 82.2,
+                "y": 52.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Felwood",
+        "mapId": 1448,
+        "nodes": [
+          {
+            "name": "Dreamfoil",
+            "positions": [
+              {
+                "x": 48,
+                "y": 22.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/felwood/map/"
+              },
+              {
+                "x": 40.9,
+                "y": 57.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/felwood/map/"
+              }
+            ]
+          },
+          {
+            "name": "Gromsblood",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          },
+          {
+            "name": "Golden Sansam",
+            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+          },
+          {
+            "name": "Plaguebloom",
+            "source": "https://wowfdb.com/zones/felwood/map/",
+            "spawnPoints": 71,
+            "positions": [
+              {
+                "x": 43.5,
+                "y": 42.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/felwood/map/"
+              },
+              {
+                "x": 56.3,
+                "y": 22.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/felwood/map/"
+              },
+              {
+                "x": 41.9,
+                "y": 67.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/felwood/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Feralas",
+        "mapId": 1444,
+        "nodes": [
+          {
+            "name": "Sungrass",
+            "spawnPoints": 53,
+            "source": "https://wowfdb.com/zones/feralas/map/",
+            "positions": [
+              {
+                "x": 56.8,
+                "y": 48.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/feralas/map/"
+              },
+              {
+                "x": 70.9,
+                "y": 39.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/feralas/map/"
+              },
+              {
+                "x": 69.7,
+                "y": 43.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/feralas/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Loch Modan",
+        "mapId": 1432,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "positions": [
+              {
+                "x": 56.8,
+                "y": 27.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              },
+              {
+                "x": 53.9,
+                "y": 23.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/loch-modan/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Mulgore",
+        "mapId": 1412,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "positions": [
+              {
+                "x": 57.9,
+                "y": 62.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              },
+              {
+                "x": 61.3,
+                "y": 62.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              }
+            ]
+          },
+          {
+            "name": "Peacebloom",
+            "positions": [
+              {
+                "x": 47.9,
+                "y": 41.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              },
+              {
+                "x": 37.3,
+                "y": 47.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              }
+            ]
+          },
+          {
+            "name": "Earthroot",
+            "positions": [
+              {
+                "x": 52.3,
+                "y": 75.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              },
+              {
+                "x": 53.8,
+                "y": 27.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/mulgore/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Silithus",
+        "mapId": 1451,
+        "nodes": [
+          {
+            "name": "Black Lotus",
+            "spawnPoints": 35,
+            "source": "https://wowfdb.com/zones/silithus/map/",
+            "positions": [
+              {
+                "x": 51.5,
+                "y": 50.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 45.4,
+                "y": 91.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 20.6,
+                "y": 23.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              }
+            ]
+          },
+          {
+            "name": "Golden Sansam",
+            "spawnPoints": 27,
+            "source": "https://wowfdb.com/zones/silithus/map/",
+            "positions": [
+              {
+                "x": 31.7,
+                "y": 61.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 16.2,
+                "y": 89.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 35.6,
+                "y": 55.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              }
+            ]
+          },
+          {
+            "name": "Dreamfoil",
+            "spawnPoints": 26,
+            "source": "https://wowfdb.com/zones/silithus/map/",
+            "positions": [
+              {
+                "x": 51,
+                "y": 29.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 43.1,
+                "y": 47.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              },
+              {
+                "x": 47.2,
+                "y": 63.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silithus/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Silverpine Forest",
+        "mapId": 1421,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "positions": [
+              {
+                "x": 52.3,
+                "y": 18.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              },
+              {
+                "x": 63.2,
+                "y": 7.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              }
+            ]
+          },
+          {
+            "name": "Earthroot",
+            "positions": [
+              {
+                "x": 52.6,
+                "y": 47.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              },
+              {
+                "x": 52.3,
+                "y": 29.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stonetalon Mountains",
+        "mapId": 1442,
+        "nodes": [
+          {
+            "name": "Bruiseweed",
+            "spawnPoints": 139,
+            "source": "https://wowfdb.com/zones/stonetalon-mountains/map/",
+            "positions": [
+              {
+                "x": 82.4,
+                "y": 87.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 37.4,
+                "y": 18.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 77.3,
+                "y": 93.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Wild Steelbloom",
+            "spawnPoints": 99,
+            "source": "https://wowfdb.com/zones/stonetalon-mountains/map/",
+            "positions": [
+              {
+                "x": 38.2,
+                "y": 21.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 54.1,
+                "y": 37,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 68.5,
+                "y": 42,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Kingsblood",
+            "spawnPoints": 27,
+            "source": "https://wowfdb.com/zones/stonetalon-mountains/map/",
+            "positions": [
+              {
+                "x": 33.4,
+                "y": 61.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 29,
+                "y": 66.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 32.5,
+                "y": 67.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Briarthorn",
+            "spawnPoints": 23,
+            "source": "https://wowfdb.com/zones/stonetalon-mountains/map/",
+            "positions": [
+              {
+                "x": 44.3,
+                "y": 22.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 32.3,
+                "y": 62.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 53.5,
+                "y": 63.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mageroyal",
+            "spawnPoints": 11,
+            "source": "https://wowfdb.com/zones/stonetalon-mountains/map/",
+            "positions": [
+              {
+                "x": 82.5,
+                "y": 86.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 32.1,
+                "y": 10.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              },
+              {
+                "x": 35.5,
+                "y": 14.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stonetalon-mountains/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Stranglethorn Vale",
+        "mapId": 1434,
+        "nodes": [
+          {
+            "name": "Goldthorn",
+            "spawnPoints": 205,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 47.2,
+                "y": 37.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 41.7,
+                "y": 37.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 38,
+                "y": 42.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Khadgar's Whisker",
+            "spawnPoints": 192,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 38.3,
+                "y": 17.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 33.2,
+                "y": 13.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 46.3,
+                "y": 31.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Stranglekelp",
+            "spawnPoints": 83,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 28.4,
+                "y": 86.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 27.7,
+                "y": 32.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 26.9,
+                "y": 83.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Kingsblood",
+            "spawnPoints": 65,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 46.2,
+                "y": 37.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 47.1,
+                "y": 33.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 31.1,
+                "y": 43,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Liferoot",
+            "spawnPoints": 63,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 36.2,
+                "y": 23.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 28.8,
+                "y": 67.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 34.3,
+                "y": 22.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Wild Steelbloom",
+            "spawnPoints": 53,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 27.3,
+                "y": 62.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 28,
+                "y": 8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 28.8,
+                "y": 13.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Fadeleaf",
+            "spawnPoints": 41,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 35.9,
+                "y": 57.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 33.1,
+                "y": 67.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 37.7,
+                "y": 17,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          },
+          {
+            "name": "Purple Lotus",
+            "spawnPoints": 25,
+            "source": "https://wowfdb.com/zones/stranglethorn-vale/map/",
+            "positions": [
+              {
+                "x": 42.7,
+                "y": 37.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 47.6,
+                "y": 42.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              },
+              {
+                "x": 22.9,
+                "y": 9.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/stranglethorn-vale/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Swamp of Sorrows",
+        "mapId": 1435,
+        "nodes": [
+          {
+            "name": "Goldthorn",
+            "spawnPoints": 98,
+            "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/",
+            "positions": [
+              {
+                "x": 12.5,
+                "y": 45.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 67,
+                "y": 76.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 27.8,
+                "y": 63.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              }
+            ]
+          },
+          {
+            "name": "Fadeleaf",
+            "spawnPoints": 49,
+            "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/",
+            "positions": [
+              {
+                "x": 39.4,
+                "y": 44.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 48,
+                "y": 34.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              },
+              {
+                "x": 33.1,
+                "y": 49.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/swamp-of-sorrows/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Tanaris",
+        "mapId": 1446,
+        "nodes": [
+          {
+            "name": "Firebloom",
+            "spawnPoints": 72,
+            "source": "https://wowfdb.com/zones/tanaris/map/",
+            "positions": [
+              {
+                "x": 62.5,
+                "y": 35.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 48.9,
+                "y": 42.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 58.5,
+                "y": 43.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              }
+            ]
+          },
+          {
+            "name": "Purple Lotus",
+            "spawnPoints": 44,
+            "source": "https://wowfdb.com/zones/tanaris/map/",
+            "positions": [
+              {
+                "x": 53.7,
+                "y": 46.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 38.9,
+                "y": 20.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 60.5,
+                "y": 23.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              }
+            ]
+          },
+          {
+            "name": "Stranglekelp",
+            "spawnPoints": 9,
+            "source": "https://wowfdb.com/zones/tanaris/map/",
+            "positions": [
+              {
+                "x": 68.2,
+                "y": 37.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 68.3,
+                "y": 25.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              },
+              {
+                "x": 68.6,
+                "y": 30.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/tanaris/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Teldrassil",
+        "mapId": 1438,
+        "nodes": [
+          {
+            "name": "Silverleaf",
+            "spawnPoints": 51,
+            "positions": [
+              {
+                "x": 68.1,
+                "y": 52.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              },
+              {
+                "x": 63.8,
+                "y": 71.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              }
+            ]
+          },
+          {
+            "name": "Peacebloom",
+            "spawnPoints": 46,
+            "positions": [
+              {
+                "x": 62.3,
+                "y": 61.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              },
+              {
+                "x": 53,
+                "y": 62.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              }
+            ]
+          },
+          {
+            "name": "Earthroot",
+            "spawnPoints": 29,
+            "positions": [
+              {
+                "x": 44.6,
+                "y": 47.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              },
+              {
+                "x": 46.5,
+                "y": 55.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mageroyal",
+            "spawnPoints": 13,
+            "positions": [
+              {
+                "x": 66.5,
+                "y": 53.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
+              },
+              {
+                "x": 41.8,
+                "y": 34.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/teldrassil/map/"
               }
             ]
           }
@@ -379,154 +2198,262 @@
         ]
       },
       {
-        "name": "Mulgore",
-        "mapId": 1412,
+        "name": "The Hinterlands",
+        "mapId": 1425,
         "nodes": [
           {
-            "name": "Silverleaf",
+            "name": "Sungrass",
+            "spawnPoints": 90,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
             "positions": [
               {
-                "x": 57.9,
-                "y": 62.3,
+                "x": 40.9,
+                "y": 46.3,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
               },
               {
-                "x": 61.3,
-                "y": 62.5,
+                "x": 53.2,
+                "y": 42.1,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 18.1,
+                "y": 52.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
               }
             ]
           },
           {
-            "name": "Peacebloom",
+            "name": "Goldthorn",
+            "spawnPoints": 59,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 66.6,
+                "y": 52.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 76.5,
+                "y": 58.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 56.8,
+                "y": 39.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Purple Lotus",
+            "spawnPoints": 47,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 67.1,
+                "y": 68.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 63.2,
+                "y": 67.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 32,
+                "y": 58.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Golden Sansam",
+            "spawnPoints": 32,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 67.7,
+                "y": 48.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 76.3,
+                "y": 55.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 48.6,
+                "y": 62.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Fadeleaf",
+            "spawnPoints": 30,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 34,
+                "y": 52.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 31.8,
+                "y": 63.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 26.5,
+                "y": 54.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Khadgar's Whisker",
+            "spawnPoints": 29,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 43.4,
+                "y": 45.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 74.5,
+                "y": 51,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 52.5,
+                "y": 37.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Ghost Mushroom",
+            "spawnPoints": 22,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 57.3,
+                "y": 42.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 57.3,
+                "y": 81.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 57.5,
+                "y": 39.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Liferoot",
+            "spawnPoints": 13,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 57.6,
+                "y": 37.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 30.2,
+                "y": 43.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 57.4,
+                "y": 56.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Stranglekelp",
+            "spawnPoints": 9,
+            "source": "https://wowfdb.com/zones/the-hinterlands/map/",
+            "positions": [
+              {
+                "x": 86,
+                "y": 62.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 85.3,
+                "y": 40.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              },
+              {
+                "x": 84.3,
+                "y": 48.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/the-hinterlands/map/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Western Plaguelands",
+        "mapId": 1422,
+        "nodes": [
+          {
+            "name": "Sungrass",
+            "spawnPoints": 19,
+            "source": "https://wowfdb.com/zones/western-plaguelands/map/",
             "positions": [
               {
                 "x": 47.9,
-                "y": 41.2,
+                "y": 38.4,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
+                "source": "https://wowfdb.com/zones/western-plaguelands/map/"
               },
-              {
-                "x": 37.3,
-                "y": 47.1,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
-              }
-            ]
-          },
-          {
-            "name": "Earthroot",
-            "positions": [
-              {
-                "x": 52.3,
-                "y": 75.2,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
-              },
-              {
-                "x": 53.8,
-                "y": 27.4,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/mulgore/map/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Elwynn Forest",
-        "mapId": 1429,
-        "nodes": [
-          {
-            "name": "Silverleaf",
-            "positions": [
               {
                 "x": 42,
-                "y": 56.5,
+                "y": 53.5,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
+                "source": "https://wowfdb.com/zones/western-plaguelands/map/"
               },
               {
-                "x": 32.2,
-                "y": 66.8,
+                "x": 41.4,
+                "y": 18.8,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
-              }
-            ]
-          },
-          {
-            "name": "Peacebloom",
-            "positions": [
-              {
-                "x": 63,
-                "y": 63.2,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
-              },
-              {
-                "x": 61.5,
-                "y": 76.5,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
-              }
-            ]
-          },
-          {
-            "name": "Earthroot",
-            "positions": [
-              {
-                "x": 80.8,
-                "y": 38.2,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
-              },
-              {
-                "x": 82.2,
-                "y": 52.3,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/elwynn-forest/map/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Dun Morogh",
-        "mapId": 1426,
-        "nodes": [
-          {
-            "name": "Peacebloom",
-            "positions": [
-              {
-                "x": 42.4,
-                "y": 56.6,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/dun-morogh/map/"
-              },
-              {
-                "x": 66,
-                "y": 51.7,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/dun-morogh/map/"
-              }
-            ]
-          },
-          {
-            "name": "Silverleaf",
-            "positions": [
-              {
-                "x": 46.8,
-                "y": 42.3,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/dun-morogh/map/"
-              },
-              {
-                "x": 32.7,
-                "y": 56.9,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/dun-morogh/map/"
+                "source": "https://wowfdb.com/zones/western-plaguelands/map/"
               }
             ]
           }
@@ -584,123 +2511,208 @@
         ]
       },
       {
-        "name": "Silverpine Forest",
-        "mapId": 1421,
+        "name": "Wetlands",
+        "mapId": 1437,
         "nodes": [
           {
-            "name": "Silverleaf",
+            "name": "Bruiseweed",
+            "spawnPoints": 107,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
             "positions": [
               {
-                "x": 52.3,
-                "y": 18.1,
+                "x": 47.8,
+                "y": 16.8,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+                "source": "https://wowfdb.com/zones/wetlands/map/"
               },
               {
-                "x": 63.2,
-                "y": 7.2,
+                "x": 12.5,
+                "y": 66.2,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 42.6,
+                "y": 22,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
               }
             ]
           },
           {
-            "name": "Earthroot",
+            "name": "Stranglekelp",
+            "spawnPoints": 79,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
             "positions": [
               {
-                "x": 52.6,
-                "y": 47.3,
+                "x": 26.6,
+                "y": 16.6,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
+                "source": "https://wowfdb.com/zones/wetlands/map/"
               },
               {
-                "x": 52.3,
-                "y": 29.2,
+                "x": 12.1,
+                "y": 42.1,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/silverpine-forest/map/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Darkshore",
-        "mapId": 1439,
-        "nodes": [
-          {
-            "name": "Peacebloom",
-            "positions": [
-              {
-                "x": 56.5,
-                "y": 22.6,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/darkshore/map/"
+                "source": "https://wowfdb.com/zones/wetlands/map/"
               },
               {
-                "x": 61.1,
-                "y": 12.6,
+                "x": 7.4,
+                "y": 47.8,
                 "kind": "search-area",
-                "source": "https://wowfdb.com/zones/darkshore/map/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Loch Modan",
-        "mapId": 1432,
-        "nodes": [
-          {
-            "name": "Silverleaf",
-            "positions": [
-              {
-                "x": 56.8,
-                "y": 27.3,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/loch-modan/map/"
-              },
-              {
-                "x": 53.9,
-                "y": 23.6,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/loch-modan/map/"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "Felwood",
-        "mapId": 1448,
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "positions": [
-              {
-                "x": 48,
-                "y": 22.4,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/felwood/map/"
-              },
-              {
-                "x": 40.9,
-                "y": 57.7,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/felwood/map/"
+                "source": "https://wowfdb.com/zones/wetlands/map/"
               }
             ]
           },
           {
-            "name": "Gromsblood",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+            "name": "Liferoot",
+            "spawnPoints": 62,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 47.2,
+                "y": 32.3,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 41.9,
+                "y": 32,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 42,
+                "y": 28.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
           },
           {
-            "name": "Golden Sansam",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+            "name": "Wild Steelbloom",
+            "spawnPoints": 49,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 47,
+                "y": 17.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 68.3,
+                "y": 33.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 37,
+                "y": 17.2,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
           },
           {
-            "name": "Plaguebloom",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
+            "name": "Briarthorn",
+            "spawnPoints": 39,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 23.4,
+                "y": 24.6,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 42.1,
+                "y": 26.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 52.9,
+                "y": 26.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Kingsblood",
+            "spawnPoints": 35,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 23.2,
+                "y": 28,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 16.8,
+                "y": 33.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 27.6,
+                "y": 32.7,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Mageroyal",
+            "spawnPoints": 23,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 62.3,
+                "y": 66.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 32.3,
+                "y": 15.5,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 24.9,
+                "y": 23.9,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
+          },
+          {
+            "name": "Grave Moss",
+            "spawnPoints": 18,
+            "source": "https://wowfdb.com/zones/wetlands/map/",
+            "positions": [
+              {
+                "x": 43.7,
+                "y": 26.1,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 44.3,
+                "y": 24.4,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              },
+              {
+                "x": 77.8,
+                "y": 48.8,
+                "kind": "search-area",
+                "source": "https://wowfdb.com/zones/wetlands/map/"
+              }
+            ]
           }
         ]
       },
@@ -734,247 +2746,6 @@
             "source": "https://www.icy-veins.com/wow-forever/herbalism/"
           }
         ]
-      },
-      {
-        "name": "Eastern Plaguelands",
-        "mapId": 1423,
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "positions": [
-              {
-                "x": 45.8,
-                "y": 45.7,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
-              },
-              {
-                "x": 41.9,
-                "y": 19.2,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/eastern-plaguelands/map/"
-              }
-            ]
-          },
-          {
-            "name": "Golden Sansam",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          },
-          {
-            "name": "Mountain Silversage",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          },
-          {
-            "name": "Plaguebloom",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          },
-          {
-            "name": "Black Lotus",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Azshara",
-        "mapId": 1447,
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "positions": [
-              {
-                "x": 81.4,
-                "y": 18.4,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/azshara/map/"
-              },
-              {
-                "x": 27.8,
-                "y": 57.4,
-                "kind": "search-area",
-                "source": "https://wowfdb.com/zones/azshara/map/"
-              }
-            ]
-          },
-          {
-            "name": "Golden Sansam",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          },
-          {
-            "name": "Mountain Silversage",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Goldthorn",
-        "nodes": [
-          {
-            "name": "Goldthorn",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Goldthorn",
-        "nodes": [
-          {
-            "name": "Goldthorn",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Fadeleaf",
-        "nodes": [
-          {
-            "name": "Fadeleaf",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Fadeleaf",
-        "nodes": [
-          {
-            "name": "Fadeleaf",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Khadgar's Whisker",
-        "nodes": [
-          {
-            "name": "Khadgar's Whisker",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Khadgar's Whisker",
-        "nodes": [
-          {
-            "name": "Khadgar's Whisker",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Gromsblood",
-        "nodes": [
-          {
-            "name": "Gromsblood",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Gromsblood",
-        "nodes": [
-          {
-            "name": "Gromsblood",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Golden Sansam",
-        "nodes": [
-          {
-            "name": "Golden Sansam",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Golden Sansam",
-        "nodes": [
-          {
-            "name": "Golden Sansam",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Dreamfoil",
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Dreamfoil",
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Dreamfoil",
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Dreamfoil",
-        "nodes": [
-          {
-            "name": "Dreamfoil",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Mountain Silversage",
-        "nodes": [
-          {
-            "name": "Mountain Silversage",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Mountain Silversage",
-        "nodes": [
-          {
-            "name": "Mountain Silversage",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Plaguebloom",
-        "nodes": [
-          {
-            "name": "Plaguebloom",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Black Lotus",
-        "nodes": [
-          {
-            "name": "Black Lotus",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
-      },
-      {
-        "name": "Black Lotus",
-        "nodes": [
-          {
-            "name": "Black Lotus",
-            "source": "https://www.icy-veins.com/wow-forever/herbalism/"
-          }
-        ]
       }
     ],
     "skillRanges": [
@@ -994,26 +2765,37 @@
         "maxSkill": 150,
         "zones": [
           "The Barrens",
+          "Ashenvale",
+          "Stonetalon Mountains",
+          "Wetlands",
           "Westfall",
           "Silverpine Forest"
         ]
       },
       {
-        "minSkill": 160,
+        "minSkill": 150,
         "maxSkill": 225,
         "zones": [
           "Arathi Highlands",
-          "Stranglethorn Vale"
+          "Stranglethorn Vale",
+          "Alterac Mountains",
+          "Badlands",
+          "Swamp of Sorrows",
+          "Tanaris"
         ]
       },
       {
-        "minSkill": 250,
+        "minSkill": 225,
         "maxSkill": 300,
         "zones": [
+          "The Hinterlands",
+          "Feralas",
           "Felwood",
           "Azshara",
           "Eastern Plaguelands",
-          "Winterspring"
+          "Winterspring",
+          "Silithus",
+          "Burning Steppes"
         ]
       }
     ]
