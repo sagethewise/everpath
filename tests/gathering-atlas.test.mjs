@@ -51,5 +51,15 @@ test('live fishing zone metadata survives empty resource list without inventing 
  const z=r.zones.find(z=>z.name==='Ashenvale');
  assert.equal(z.minSkill,60);assert.equal(z.noEscapeSkill,160);assert.equal(z.observedSpots,5);
  assert.ok(r.resources.some(v=>v.name==='Raw Sagefish'));
- assert.equal(r.resources.reduce((n,v)=>n+v.positions.length,0),0);
+ assert.equal(r.resources.flatMap(v=>v.positions).filter(p=>p.positionKind==='source-position').length,0);
+ assert.equal(r.resources.flatMap(v=>v.positions).filter(p=>p.positionKind==='search-area').length,3);
+});
+
+test('Ashenvale fishing access references and named pool do not imply verified spawn positions',async()=>{
+ const get=createGatheringService({env:{}});const r=await get('fishing','Ashenvale',1440);
+ assert.equal(r.referenceCoverage,'mapped');
+ for(const name of ['Mystral Lake','Lake Falathim','The Zoram Strand']){
+  const row=r.resources.find(v=>v.name===name);assert.ok(row);assert.equal(row.positions.length,1);assert.equal(row.positions[0].positionKind,'search-area');
+ }
+ const pool=r.resources.find(v=>v.name==='Sagefish School');assert.ok(pool);assert.equal(pool.positions.length,0);
 });
