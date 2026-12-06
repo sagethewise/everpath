@@ -2211,6 +2211,14 @@
           {
             "name": "Black Lotus",
             "source": "https://playfulls.com/professions/zones/mount-hyjal"
+          },
+          {
+            "name": "Dreamfoil",
+            "source": "https://playfulls.com/professions/zones/mount-hyjal"
+          },
+          {
+            "name": "Mountain Silversage",
+            "source": "https://playfulls.com/professions/zones/mount-hyjal"
           }
         ],
         "coverage": "listed"
@@ -2508,6 +2516,10 @@
         "nodes": [
           {
             "name": "Grave Moss",
+            "source": "https://playfulls.com/professions/zones/shendralas"
+          },
+          {
+            "name": "Bruiseweed",
             "source": "https://playfulls.com/professions/zones/shendralas"
           }
         ],
@@ -4335,6 +4347,10 @@
           {
             "name": "Silverleaf",
             "source": "https://wowcamp.fun/en/guides/herbalism/"
+          },
+          {
+            "name": "Mageroyal",
+            "source": "https://playfulls.com/professions/zones/zephras-isle"
           }
         ],
         "coverage": "mapped"
