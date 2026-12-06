@@ -6,6 +6,9 @@ on:
       - '.github/workflows/everloot-probe.yml'
       - 'scripts/everloot-client.mjs'
       - 'tests/everloot-client.test.mjs'
+      - 'tests/everloot-gathering.test.mjs'
+      - 'scripts/everloot-gathering.mjs'
+      - 'scripts/everloot-coverage.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +22,7 @@ jobs:
         with:
           node-version: '24'
       - name: Adapter unit tests
-        run: node --test tests/everloot-client.test.mjs
+        run: node --test tests/everloot-client.test.mjs tests/everloot-gathering.test.mjs
       - name: Probe public endpoint
         if: always()
         run: |
