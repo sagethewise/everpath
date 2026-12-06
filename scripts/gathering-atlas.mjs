@@ -7,11 +7,12 @@ import reference from '../src/data/gathering-reference.json' with {type:'json'};
 export {normalizeGathering};
 const savedGathering=(slug,zone,mapId,reason='not-configured')=>{
  const raw=slug==='herbalism'?reference:{status:'saved-reference',data:{nodes:[],zones:[],note:'No saved resource reference for this profession.'}};
- return {...normalizeGathering(raw,slug,zone,mapId),liveAvailable:false,fallbackReason:reason,recordedAt:reference.recordedAt,fetchedAt:new Date(reference.recordedAt).toISOString()};
+ const zoneReference=slug==='herbalism'?reference.data.zones.find(z=>String(z.name).toLowerCase().replace(/[^a-z0-9]/g,'')===String(zone).toLowerCase().replace(/[^a-z0-9]/g,'')):null;
+ return {...normalizeGathering(raw,slug,zone,mapId),referenceCoverage:zoneReference?.coverage??'unknown',liveAvailable:false,fallbackReason:reason,recordedAt:reference.recordedAt,fetchedAt:new Date(reference.recordedAt).toISOString()};
 };
 /** Merge only matching zone resources. Reference search areas are not live spawn positions. */
 export function mergeGatheringReference(live,saved){
- if(!saved.resources.length)return live;
+ if(!saved.resources.length)return {...live,referenceCoverage:saved.referenceCoverage};
  if(!live.resources.length)return {...saved,liveAvailable:true,fallbackReason:'no-zone-resources'};
  const normalizedName=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const byName=new Map(live.resources.map(r=>[normalizedName(r.name),r]));
@@ -26,7 +27,7 @@ export function mergeGatheringReference(live,saved){
   if(current.id==null&&fallback.id!=null)current.id=fallback.id;
  }
  const resources=[...byName.values()];
- return {...live,status:'live-with-reference',referenceRecordedAt:saved.recordedAt,resources,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
+ return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
 }
 export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
  const cache=new Map();
