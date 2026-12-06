@@ -63,3 +63,14 @@ test('Ashenvale fishing access references and named pool do not imply verified s
  }
  const pool=r.resources.find(v=>v.name==='Sagefish School');assert.ok(pool);assert.equal(pool.positions.length,0);
 });
+
+test('fishing pool loot retains material IDs and does not fabricate spawn coordinates',()=>{
+ const r=normalizeGathering({data:{zones:[{name:'Ashenvale',pools:[{name:'Example School',loot:[{id:21071,name:'Raw Sagefish'}]}]}]}},'fishing','Ashenvale');
+ const pool=r.resources.find(v=>v.name==='Example School');
+ assert.ok(pool);assert.equal(pool.products[0].id,21071);assert.equal(pool.positions.length,0);
+ assert.equal(r.zones[0].pools[0].products[0].id,21071);
+});
+test('explicit client mismatch cannot be masked by saved gathering fallback',async()=>{
+ const get=createGatheringService({env:{FOREVERDB_API_KEY:'test',FOREVERDB_DEVELOPER_ID:'expected'},fetchImpl:async()=>({ok:true,json:async()=>({meta:{client:'different'},data:{zones:[]}})})});
+ await assert.rejects(()=>get('fishing','Ashenvale'),/mismatch/);
+});
