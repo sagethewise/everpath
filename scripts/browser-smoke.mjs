@@ -10,7 +10,7 @@ try{
  for(const width of widths)for(const language of ['en','tr','de'])for(const faction of ['alliance','horde']){
   const context=await browser.newContext({viewport:{width,height:900}});
   try{
-   await context.addInitScript(({language,faction})=>{localStorage.setItem('everpath:language',language);localStorage.setItem('everpath:faction',faction)},{language,faction});
+   await context.addInitScript(({language,faction})=>{if(!localStorage.getItem('everpath:language'))localStorage.setItem('everpath:language',language);if(!localStorage.getItem('everpath:faction'))localStorage.setItem('everpath:faction',faction)},{language,faction});
    const page=await context.newPage();
    page.on('pageerror',e=>errors.push({width,language,faction,error:e.message}));
    await page.goto(base,{waitUntil:'domcontentloaded'});
@@ -23,6 +23,7 @@ try{
    const nav=page.locator('.desktop-nav');
    if(!(await nav.isVisible())){await page.locator('.menu-btn').click();assert.ok((await page.locator('.mobile-nav').innerText()).includes(labels[language]));await page.locator('.menu-btn').click();}
    else assert.ok((await nav.innerText()).includes(labels[language]));
+   const beforeErrors=errors.length;
    const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.ep-header-inner')?.scrollWidth,headerClient:document.querySelector('.ep-header-inner')?.clientWidth}));
    if(metrics.document>metrics.viewport+2||metrics.header>metrics.headerClient+2)errors.push({width,language,faction,overflow:metrics});
    if(width===1440&&faction==='alliance'){
@@ -31,12 +32,17 @@ try{
     await page.waitForFunction(v=>document.documentElement.lang===v,next);
     assert.ok((await page.locator('h1').innerText()).includes(hero[next]));
     assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await select.waitFor();assert.equal(await select.inputValue(),next);
+    const opposite=page.locator('.faction-option[aria-pressed="false"]').first();await opposite.click();
+    await page.waitForFunction(()=>document.documentElement.dataset.faction==='horde');
+    await page.reload({waitUntil:'domcontentloaded'});await select.waitFor();assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
     for(const route of ['professions','mounts','auction','story']){
      await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
      await page.locator('main h1').waitFor({timeout:15000});
     }
    }
-   console.log('PASS',width,language,faction,JSON.stringify(metrics));
+   console.log(errors.length===beforeErrors?'PASS':'FAIL',width,language,faction,JSON.stringify(metrics));
   }catch(e){errors.push({width,language,faction,error:e.message})}finally{await context.close()}
  }
 }finally{await browser.close()}
