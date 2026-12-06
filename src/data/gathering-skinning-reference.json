@@ -696,7 +696,7 @@
       {
         "name": "Felwood",
         "mapId": 1448,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Endgame skinning route",
@@ -713,6 +713,25 @@
             ],
             "skill": null,
             "notes": "Suggested training band 250–300; not a specific mob requirement."
+          },
+          {
+            "name": "Angerclaw Bear",
+            "creatureId": 8956,
+            "levels": [
+              47,
+              48
+            ],
+            "skill": null,
+            "source": "https://thewowdb.com/classic/npc/angerclaw-bear-8956/",
+            "notes": "Classic 1.12 reference; zone spawn centre, not confirmed Forever location.",
+            "positions": [
+              {
+                "x": 46.3,
+                "y": 79.7,
+                "kind": "search-area",
+                "source": "https://thewowdb.com/classic/npc/angerclaw-bear-8956/"
+              }
+            ]
           }
         ]
       },
@@ -1029,8 +1048,47 @@
       {
         "name": "Stonetalon Mountains",
         "mapId": 1442,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Blackened Basilisk",
+            "creatureId": 4044,
+            "levels": [
+              23,
+              24
+            ],
+            "skill": null,
+            "source": "https://thewowdb.com/wow-forever/npc/blackened-basilisk-4044/",
+            "notes": "Classic 1.12 reference; zone spawn centre, not confirmed Forever location.",
+            "positions": [
+              {
+                "x": 37,
+                "y": 47.7,
+                "kind": "search-area",
+                "source": "https://thewowdb.com/wow-forever/npc/blackened-basilisk-4044/"
+              }
+            ]
+          },
+          {
+            "name": "Scorched Basilisk",
+            "creatureId": 4041,
+            "levels": [
+              27,
+              28
+            ],
+            "skill": null,
+            "source": "https://thewowdb.com/wow-forever/npc/scorched-basilisk-4041/",
+            "notes": "Classic 1.12 reference; zone spawn centre, not confirmed Forever location.",
+            "positions": [
+              {
+                "x": 33.3,
+                "y": 72.1,
+                "kind": "search-area",
+                "source": "https://thewowdb.com/wow-forever/npc/scorched-basilisk-4041/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Stormwind City",
@@ -1697,8 +1755,42 @@
       },
       {
         "name": "Zephras Isle",
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "listed",
+        "beasts": [
+          {
+            "name": "Juvenile Vuldren",
+            "levels": [
+              1,
+              1
+            ],
+            "skill": null,
+            "source": "https://guide.wow4ever.se/en/professions/skinning?fraktion=horde&hus=neutral",
+            "notes": "Reported in Forever by source; exact location and individual yields not established.",
+            "positions": []
+          },
+          {
+            "name": "Scrawny Ursera",
+            "levels": [
+              3,
+              4
+            ],
+            "skill": null,
+            "source": "https://guide.wow4ever.se/en/professions/skinning?fraktion=horde&hus=neutral",
+            "notes": "Reported in Forever by source; exact location and individual yields not established.",
+            "positions": []
+          },
+          {
+            "name": "Shadowgale Shriekling",
+            "levels": [
+              10,
+              11
+            ],
+            "skill": null,
+            "source": "https://guide.wow4ever.se/en/professions/skinning?fraktion=horde&hus=neutral",
+            "notes": "Reported in Forever by source; exact location and individual yields not established.",
+            "positions": []
+          }
+        ]
       }
     ],
     "skillRanges": [
