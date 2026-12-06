@@ -23,6 +23,11 @@ on:
       - 'src/responsive-header.css'
       - 'src/views/Professions.tsx'
       - 'src/views/LiveRecipes.tsx'
+      - 'src/components/RecipeCard.tsx'
+      - 'src/components/MaterialPriceOverview.tsx'
+      - 'src/views/Mounts.tsx'
+      - 'src/views/AuctionExplorer.tsx'
+      - 'src/components/SiteSearch.tsx'
   workflow_dispatch:
 permissions:
   contents: read
