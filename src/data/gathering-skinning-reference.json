@@ -208,7 +208,7 @@
       {
         "name": "Dun Morogh",
         "mapId": 1426,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -221,6 +221,26 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Crag Boar and Snow Leopard farming area",
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/",
+            "notes": "Classic-based shared farming area; not an individual NPC spawn or Forever-verified location.",
+            "positions": [
+              {
+                "x": 45,
+                "y": 50,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/"
+              }
+            ]
           }
         ]
       },
@@ -566,7 +586,7 @@
       {
         "name": "Loch Modan",
         "mapId": 1432,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -579,6 +599,26 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Silver Stream Mine wildlife farming area",
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://forevergoblin.trade/farming/loch-modan/forest-lurker-33-31",
+            "notes": "Classic-based shared farming area; not an individual NPC spawn or Forever-verified location.",
+            "positions": [
+              {
+                "x": 33,
+                "y": 31,
+                "kind": "search-area",
+                "source": "https://forevergoblin.trade/farming/loch-modan/forest-lurker-33-31"
+              }
+            ]
           }
         ]
       },
@@ -595,7 +635,7 @@
       {
         "name": "Mulgore",
         "mapId": 1412,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -608,6 +648,26 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Prairie wildlife farming area",
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/",
+            "notes": "Classic-based shared farming area; not an individual NPC spawn or Forever-verified location.",
+            "positions": [
+              {
+                "x": 50,
+                "y": 45,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/"
+              }
+            ]
           }
         ]
       },
@@ -929,7 +989,7 @@
       {
         "name": "Tirisfal Glades",
         "mapId": 1420,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -942,6 +1002,26 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Darkhound and Duskbat farming area",
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/",
+            "notes": "Classic-based shared farming area; not an individual NPC spawn or Forever-verified location.",
+            "positions": [
+              {
+                "x": 66,
+                "y": 58,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/1/"
+              }
+            ]
           }
         ]
       },
