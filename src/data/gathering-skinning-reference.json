@@ -110,7 +110,7 @@
       {
         "name": "Azshara",
         "mapId": 1447,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "High-level skinning route",
@@ -127,6 +127,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Mosshoof Courser farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 53,
+                "y": 69,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
@@ -443,7 +457,7 @@
       {
         "name": "Dustwallow Marsh",
         "mapId": 1445,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Mid-level skinnable wildlife",
@@ -476,13 +490,27 @@
             ],
             "skill": null,
             "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Drywallow farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 42,
+                "y": 50,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
       {
         "name": "Eastern Plaguelands",
         "mapId": 1423,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Endgame skinning route",
@@ -499,6 +527,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 250–300; not a specific mob requirement."
+          },
+          {
+            "name": "Plaguebat farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 53,
+                "y": 36,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
@@ -632,6 +674,20 @@
             ],
             "source": "https://forevergoblin.trade/farming/skinning",
             "positions": []
+          },
+          {
+            "name": "Longtooth Runner farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 72,
+                "y": 44,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
@@ -812,8 +868,23 @@
       {
         "name": "Silithus",
         "mapId": 1451,
-        "coverage": "unknown",
-        "beasts": []
+        "coverage": "mapped",
+        "beasts": [
+          {
+            "name": "Stonelash farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 38,
+                "y": 78,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "Silverpine Forest",
@@ -951,7 +1022,7 @@
       {
         "name": "Tanaris",
         "mapId": 1446,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "High-level skinning route",
@@ -968,6 +1039,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 200–250; not a specific mob requirement."
+          },
+          {
+            "name": "Surf Glider farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 58,
+                "y": 89,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
@@ -1213,7 +1298,7 @@
       {
         "name": "Un'Goro Crater",
         "mapId": 1449,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Endgame skinning route",
@@ -1230,6 +1315,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 250–300; not a specific mob requirement."
+          },
+          {
+            "name": "Diemetradon farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 33,
+                "y": 45,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
@@ -1386,7 +1485,7 @@
       {
         "name": "Winterspring",
         "mapId": 1452,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Endgame skinning route",
@@ -1403,6 +1502,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 250–300; not a specific mob requirement."
+          },
+          {
+            "name": "Elder Shardtooth farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/",
+            "notes": "Classic 1.12 density reference: approximate farming area, not a verified Forever spawn or individual material yield.",
+            "positions": [
+              {
+                "x": 60,
+                "y": 21,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/300/"
+              }
+            ]
           }
         ]
       },
