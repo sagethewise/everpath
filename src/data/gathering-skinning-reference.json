@@ -237,7 +237,7 @@
       {
         "name": "Desolace",
         "mapId": 1443,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Mid-level skinnable wildlife",
@@ -254,6 +254,34 @@
             ],
             "skill": null,
             "notes": "Suggested training band 150–200; not a specific mob requirement."
+          },
+          {
+            "name": "Gritjaw Basilisk and Scorpashi Snapper farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 66,
+                "y": 29,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/"
+              }
+            ]
+          },
+          {
+            "name": "Hulking Gritjaw Basilisk farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 50,
+                "y": 48,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
           }
         ]
       },
@@ -610,7 +638,7 @@
       {
         "name": "Hillsbrad Foothills",
         "mapId": 1424,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Medium leather leveling wildlife",
@@ -627,6 +655,20 @@
             ],
             "skill": null,
             "notes": "Suggested training band 100–150; not a specific mob requirement."
+          },
+          {
+            "name": "Elder Gray Bear and Cave Yeti farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 43,
+                "y": 50,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/"
+              }
+            ]
           }
         ]
       },
@@ -818,7 +860,7 @@
       {
         "name": "Stranglethorn Vale",
         "mapId": 1434,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Mid-level skinnable wildlife",
@@ -883,6 +925,20 @@
             ],
             "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
             "positions": []
+          },
+          {
+            "name": "Shadowmaw Panther and Jungle Thunderer farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 41,
+                "y": 35,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
           }
         ]
       },
@@ -1046,7 +1102,7 @@
       {
         "name": "Thousand Needles",
         "mapId": 1441,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Medium leather leveling wildlife",
@@ -1079,6 +1135,34 @@
             ],
             "skill": null,
             "notes": "Suggested training band 150–200; not a specific mob requirement."
+          },
+          {
+            "name": "Scorpid Reaver and Pesterhide Hyena farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 76,
+                "y": 61,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/150/"
+              }
+            ]
+          },
+          {
+            "name": "Saltstone Crystalhide farming area",
+            "skill": null,
+            "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/",
+            "notes": "Classic-based regional farming reference; not a verified Forever spawn. Individual material yields and skill requirements remain unverified.",
+            "positions": [
+              {
+                "x": 79,
+                "y": 77,
+                "kind": "search-area",
+                "source": "https://wowgoldfarms.com/farm/gathering/skinning/225/"
+              }
+            ]
           }
         ]
       },
