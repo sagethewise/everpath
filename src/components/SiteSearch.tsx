@@ -1,7 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Search,X,BookOpen,Hammer,PawPrint,ArrowRight} from 'lucide-react';
+import {Search,X,BookOpen,Hammer,ArrowRight} from 'lucide-react';
 import {liveRecipeData} from '../data/recipes-imported';
-import {blizzardSnapshot} from '../data/imported';
 import mountReference from '../data/mount-acquisition-reference.json';
 import {mountData} from '../data/mounts-imported';
 import {matchesSearch,saveSearchDestination,SEARCH_EVENT,type SearchDestination} from '../lib/site-search';
@@ -12,7 +11,6 @@ type Result=SearchDestination & {meta:string};
 const pages:Result[]=[
  {kind:'page',page:'home',id:1,name:'Home',query:'',meta:'Page'},
  {kind:'page',page:'professions',id:2,name:'Professions',query:'',meta:'Page'},
- {kind:'page',page:'pets',id:3,name:'Pets',query:'',meta:'Page'},
  {kind:'page',page:'mounts',id:4,name:'Mount Explorer',query:'',meta:'Page'},
  {kind:'page',page:'story',id:5,name:'Our Story',query:'',meta:'Page'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
@@ -25,12 +23,11 @@ function makeIndex():Result[]{
   ...Array.from(new Map(liveRecipeData.recipes.flatMap(r=>r.reagents.map(m=>[m.itemId,{kind:'material' as const,page:'professions' as const,id:m.itemId,name:m.name,query:m.name,professionId:r.professionId,meta:'Material · recipes that use it'}] as const))).values()),
   ...liveRecipeData.professions.map(p=>({kind:'profession' as const,page:'professions' as const,id:p.id,name:p.name,query:p.name,professionId:p.id,meta:'Profession'})),
   ...liveRecipeData.recipes.map(r=>({kind:'recipe' as const,page:'professions' as const,id:r.id,name:r.name,query:r.name,professionId:r.professionId,meta:`Recipe · ${professions.get(r.professionId)||'Profession'}`})),
-  ...blizzardSnapshot.pets.map(p=>({kind:'pet' as const,page:'pets' as const,id:p.id,name:p.name,query:p.name,meta:'Companion collection checklist'})),
   ...mountData.mounts.map(m=>({kind:'mount' as const,page:'mounts' as const,id:m.id,name:m.name,query:m.name,meta:'Mount'}))
  ];
 }
 const catalog=makeIndex();
-function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='pet')return <PawPrint size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
+function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const dialog=useRef<HTMLElement>(null);useDialogFocus(dialog,open,onClose);
  const [query,setQuery]=useState('');const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
@@ -42,7 +39,7 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
   <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label="Search all of Everpath">
-   <div className="ep-global-search__input"><Search size={22}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder="Search recipes, materials, pets, mounts…" aria-label="Search all Everpath content"/><button onClick={onClose} aria-label="Close site search"><X size={20}/></button></div>
+   <div className="ep-global-search__input"><Search size={22}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder="Search recipes, materials, mounts…" aria-label="Search all Everpath content"/><button onClick={onClose} aria-label="Close site search"><X size={20}/></button></div>
    <p className="ep-global-search__caption">{query.trim()?`${results.length} matching results (up to 40)`:'Explore Everpath pages'} · ↑ ↓ Navigate · Enter Open · Esc Close</p>
    <div className="ep-global-search__results" role="listbox" aria-label="Search results">{results.length?results.map((r,i)=><button type="button" role="option" aria-selected={active===i} key={`${r.kind}:${r.id}`} className={active===i?'is-active':''} onMouseEnter={()=>setActive(i)} onClick={()=>select(r)}><span className="ep-global-search__icon"><ResultIcon kind={r.kind}/></span><span className="ep-global-search__result-text"><strong>{r.name}</strong><small>{r.meta}</small></span><ArrowRight size={15}/></button>):<div className="ep-global-search__empty">Nothing found. Try an item name, profession or collection category.</div>}</div>
    <div className="ep-global-search__foot">Searches imported Blizzard catalogs and Everpath tools on this device. No personal data is sent to an external search service.</div>
