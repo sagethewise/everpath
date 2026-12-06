@@ -24,7 +24,21 @@
         ],
         "minSkill": 130,
         "noEscapeSkill": 225,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Greater Sagefish School",
+            "source": "https://www.zockify.com/classic/professions/fishing/",
+            "loot": [
+              {
+                "id": 21153,
+                "name": "Raw Greater Sagefish"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          }
+        ]
       },
       {
         "name": "Arathi Highlands",
@@ -126,7 +140,7 @@
       {
         "name": "Azshara",
         "mapId": 1447,
-        "coverage": "listed",
+        "coverage": "mapped",
         "resources": [
           {
             "name": "Open water fishing",
@@ -148,6 +162,82 @@
               }
             ],
             "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Floating Debris",
+            "source": "https://warcraft.wiki.gg/wiki/Fishing_pool",
+            "loot": [
+              {
+                "name": "Tightly Sealed Trunk"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          },
+          {
+            "name": "Floating Wreckage",
+            "source": "https://keldurn.com/en/classic/map/azshara",
+            "loot": [],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": [
+              {
+                "x": 51.6,
+                "y": 55.7,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              }
+            ]
+          },
+          {
+            "name": "Patch of Elemental Water",
+            "source": "https://keldurn.com/en/classic/map/azshara",
+            "loot": [
+              {
+                "id": 7070,
+                "name": "Elemental Water"
+              },
+              {
+                "id": 7079,
+                "name": "Globe of Water"
+              },
+              {
+                "id": 7080,
+                "name": "Essence of Water"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": [
+              {
+                "x": 56.5,
+                "y": 39.2,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              },
+              {
+                "x": 55.6,
+                "y": 51.1,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              },
+              {
+                "x": 66.3,
+                "y": 68.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              },
+              {
+                "x": 74.6,
+                "y": 72.6,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              },
+              {
+                "x": 79.2,
+                "y": 54.4,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/map/azshara"
+              }
+            ]
           }
         ]
       },
@@ -435,7 +525,21 @@
         "loot": [],
         "minSkill": 330,
         "noEscapeSkill": 425,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Greater Sagefish School",
+            "source": "https://www.zockify.com/classic/professions/fishing/",
+            "loot": [
+              {
+                "id": 21153,
+                "name": "Raw Greater Sagefish"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          }
+        ]
       },
       {
         "name": "Elwynn Forest",
@@ -1088,6 +1192,29 @@
               }
             ],
             "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Greater Sagefish School",
+            "source": "https://www.zockify.com/classic/professions/fishing/",
+            "loot": [
+              {
+                "id": 21153,
+                "name": "Raw Greater Sagefish"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          },
+          {
+            "name": "Floating Wreckage",
+            "source": "https://warcraft.wiki.gg/wiki/Fishing_pool",
+            "loot": [
+              {
+                "name": "Mithril Bound Trunk"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
           }
         ]
       },
@@ -1403,7 +1530,21 @@
         "loot": [],
         "minSkill": 205,
         "noEscapeSkill": 300,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Greater Sagefish School",
+            "source": "https://www.zockify.com/classic/professions/fishing/",
+            "loot": [
+              {
+                "id": 21153,
+                "name": "Raw Greater Sagefish"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          }
+        ]
       },
       {
         "name": "Undercity",
@@ -1432,7 +1573,21 @@
         "loot": [],
         "minSkill": 205,
         "noEscapeSkill": 300,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Greater Sagefish School",
+            "source": "https://www.zockify.com/classic/professions/fishing/",
+            "loot": [
+              {
+                "id": 21153,
+                "name": "Raw Greater Sagefish"
+              }
+            ],
+            "notes": "Classic reference; not independently verified in Forever.",
+            "positions": []
+          }
+        ]
       },
       {
         "name": "Westfall",
