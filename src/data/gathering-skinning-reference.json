@@ -227,7 +227,7 @@
       {
         "name": "Durotar",
         "mapId": 1411,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -240,6 +240,64 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Elder Mottled Boar",
+            "creatureId": 3100,
+            "levels": [
+              8,
+              9
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2934,
+                "name": "Ruined Leather Scraps"
+              }
+            ],
+            "source": "https://keldurn.com/en/classic/db/npc/3100-elder-mottled-boar",
+            "notes": "Classic 1.12 reference; suggested farming area, not verified in Forever.",
+            "positions": [
+              {
+                "x": 44.9,
+                "y": 17.2,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/db/npc/3100-elder-mottled-boar"
+              }
+            ]
+          },
+          {
+            "name": "Dire Mottled Boar",
+            "creatureId": 3099,
+            "levels": [
+              6,
+              7
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2934,
+                "name": "Ruined Leather Scraps"
+              }
+            ],
+            "source": "https://keldurn.com/en/classic/db/npc/3099-dire-mottled-boar",
+            "notes": "Classic 1.12 reference; suggested farming area, not verified in Forever.",
+            "positions": [
+              {
+                "x": 52.8,
+                "y": 47.1,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/db/npc/3099-dire-mottled-boar"
+              }
+            ]
           }
         ]
       },
@@ -347,7 +405,7 @@
       {
         "name": "Elwynn Forest",
         "mapId": 1429,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -360,6 +418,35 @@
             ],
             "skill": null,
             "notes": "Suggested training band 1–100; not a specific mob requirement."
+          },
+          {
+            "name": "Stonetusk Boar",
+            "creatureId": 113,
+            "levels": [
+              5,
+              6
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              },
+              {
+                "id": 2934,
+                "name": "Ruined Leather Scraps"
+              }
+            ],
+            "source": "https://keldurn.com/en/classic/db/npc/113-stonetusk-boar",
+            "notes": "Classic 1.12 reference; suggested farming area, not verified in Forever.",
+            "positions": [
+              {
+                "x": 41.3,
+                "y": 69.5,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/db/npc/113-stonetusk-boar"
+              }
+            ]
           }
         ]
       },
@@ -895,7 +982,7 @@
       {
         "name": "Westfall",
         "mapId": 1436,
-        "coverage": "listed",
+        "coverage": "mapped",
         "beasts": [
           {
             "name": "Light leather wildlife",
@@ -924,6 +1011,31 @@
             ],
             "source": "https://wowforever.kickegg.net/articles/forever-skinning-1-300",
             "positions": []
+          },
+          {
+            "name": "Young Goretusk",
+            "creatureId": 454,
+            "levels": [
+              12,
+              13
+            ],
+            "skill": null,
+            "materials": [
+              {
+                "id": 2318,
+                "name": "Light Leather"
+              }
+            ],
+            "source": "https://keldurn.com/en/classic/db/npc/454-young-goretusk",
+            "notes": "Classic 1.12 reference; suggested farming area, not verified in Forever.",
+            "positions": [
+              {
+                "x": 58.7,
+                "y": 13.1,
+                "kind": "search-area",
+                "source": "https://keldurn.com/en/classic/db/npc/454-young-goretusk"
+              }
+            ]
           }
         ]
       },
