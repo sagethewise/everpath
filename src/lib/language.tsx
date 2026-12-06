@@ -1,4 +1,4 @@
-import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
+import {createContext,useCallback,useContext,useEffect,useState,type ReactNode} from 'react';
 export type Language='en'|'tr'|'de';
 const Context=createContext<{language:Language;setLanguage:(language:Language)=>void}>({language:'en',setLanguage:()=>{}});
 export function LanguageProvider({children}:{children:ReactNode}){
@@ -7,4 +7,4 @@ export function LanguageProvider({children}:{children:ReactNode}){
  return <Context.Provider value={{language,setLanguage}}>{children}</Context.Provider>;
 }
 export function useLanguage(){return useContext(Context)}
-export function useTranslation(){const {language}=useLanguage();return (en:string,tr:string,de:string)=>language==='tr'?tr:language==='de'?de:en}
+export function useTranslation(){const {language}=useLanguage();return useCallback((en:string,tr:string,de:string)=>language==='tr'?tr:language==='de'?de:en,[language])}
