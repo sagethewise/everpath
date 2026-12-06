@@ -2,43 +2,6 @@ name: Everloot connectivity probe
 on:
   push:
     branches: [preview/shared-recipe-finder]
-    paths:
-      - '.github/workflows/everloot-probe.yml'
-      - 'scripts/everloot-client.mjs'
-      - 'tests/everloot-client.test.mjs'
-      - 'tests/everloot-gathering.test.mjs'
-      - 'scripts/everloot-gathering.mjs'
-      - 'scripts/everloot-coverage.mjs'
-      - 'scripts/gathering-atlas.mjs'
-      - 'scripts/gathering-normalize.mjs'
-      - 'tests/gathering-atlas.test.mjs'
-      - 'src/components/GatheringDetails.tsx'
-      - 'src/data/atlas-details.ts'
-      - 'src/data/gathering*-reference.json'
-      - 'src/components/AtlasCanvas.tsx'
-      - 'src/components/LivingAtlas.tsx'
-      - 'src/lib/language.tsx'
-      - 'src/main.tsx'
-      - 'src/components/Layout.tsx'
-      - 'src/responsive-header.css'
-      - 'src/views/Professions.tsx'
-      - 'src/views/LiveRecipes.tsx'
-      - 'src/components/RecipeCard.tsx'
-      - 'src/components/MaterialPriceOverview.tsx'
-      - 'src/views/Mounts.tsx'
-      - 'src/views/AuctionExplorer.tsx'
-      - 'src/components/SiteSearch.tsx'
-      - 'src/views/Home.tsx'
-      - 'src/views/Story.tsx'
-      - 'src/components/AuctionBasket.tsx'
-      - 'src/components/AcquisitionExplorer.tsx'
-      - 'src/components/ForeverDbRecipe.tsx'
-      - 'src/components/CollectionAcquisition.tsx'
-      - 'src/components/QuestDetails.tsx'
-      - 'src/components/NpcInteraction.tsx'
-      - 'src/components/TrainerDetails.tsx'
-      - 'src/components/AtlasDetailParts.tsx'
-      - 'src/components/InstanceDetails.tsx'
   workflow_dispatch:
 permissions:
   contents: read
@@ -58,4 +21,5 @@ jobs:
       - name: Full regression suite
         run: npm test
       - name: Production build validation
+        if: success() || failure()
         run: npm run build
