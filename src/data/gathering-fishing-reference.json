@@ -136,7 +136,20 @@
         "loot": [],
         "minSkill": 205,
         "noEscapeSkill": 300,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Stonescale Eel Swarm",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 13422,
+                "name": "Stonescale Eel"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Badlands",
@@ -206,7 +219,20 @@
         "loot": [],
         "minSkill": 1,
         "noEscapeSkill": 75,
-        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing",
+        "pools": [
+          {
+            "name": "Oily Blackmouth School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6358,
+                "name": "Oily Blackmouth"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Darkspear Islands",
@@ -534,7 +560,31 @@
         "loot": [],
         "minSkill": 205,
         "noEscapeSkill": 300,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Firefin Snapper School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Stonescale Eel Swarm",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 13422,
+                "name": "Stonescale Eel"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Hillsbrad Foothills",
@@ -594,7 +644,31 @@
         ],
         "minSkill": 55,
         "noEscapeSkill": 150,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Firefin Snapper School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Sagefish School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 21071,
+                "name": "Raw Sagefish"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Ironforge",
@@ -642,7 +716,20 @@
         ],
         "minSkill": 1,
         "noEscapeSkill": 75,
-        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing",
+        "pools": [
+          {
+            "name": "Sagefish School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 21071,
+                "name": "Raw Sagefish"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Moonglade",
@@ -846,7 +933,31 @@
         ],
         "minSkill": 1,
         "noEscapeSkill": 75,
-        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing",
+        "pools": [
+          {
+            "name": "Oily Blackmouth School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6358,
+                "name": "Oily Blackmouth"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Sagefish School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 21071,
+                "name": "Raw Sagefish"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Stonetalon Mountains",
@@ -867,7 +978,31 @@
         ],
         "minSkill": 55,
         "noEscapeSkill": 150,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Sagefish School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 21071,
+                "name": "Raw Sagefish"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Oil Spill",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Stormwind City",
@@ -919,7 +1054,42 @@
         ],
         "minSkill": 130,
         "noEscapeSkill": 225,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Oily Blackmouth School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6358,
+                "name": "Oily Blackmouth"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Firefin Snapper School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Stonescale Eel Swarm",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 13422,
+                "name": "Stonescale Eel"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Swamp of Sorrows",
@@ -979,7 +1149,42 @@
         "loot": [],
         "minSkill": 205,
         "noEscapeSkill": 300,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Oily Blackmouth School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6358,
+                "name": "Oily Blackmouth"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Firefin Snapper School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "Stonescale Eel Swarm",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 13422,
+                "name": "Stonescale Eel"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Teldrassil",
@@ -1074,7 +1279,31 @@
         "loot": [],
         "minSkill": 1,
         "noEscapeSkill": 75,
-        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing"
+        "source": "https://timesaver.gg/tools/wow-forever/professions/fishing",
+        "pools": [
+          {
+            "name": "Oily Blackmouth School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6358,
+                "name": "Oily Blackmouth"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          },
+          {
+            "name": "School of Deviate Fish",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6522,
+                "name": "Deviate Fish"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "The Hinterlands",
@@ -1272,7 +1501,20 @@
         "loot": [],
         "minSkill": 55,
         "noEscapeSkill": 150,
-        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling"
+        "source": "https://www.wowhead.com/forever/guide/professions/fishing/overview-leveling",
+        "pools": [
+          {
+            "name": "Firefin Snapper School",
+            "source": "https://forevermastery.com/en/professions/fishing",
+            "loot": [
+              {
+                "id": 6359,
+                "name": "Firefin Snapper"
+              }
+            ],
+            "notes": "Classic database zone association; Forever availability and precise spawn coordinates unconfirmed."
+          }
+        ]
       },
       {
         "name": "Winterspring",
