@@ -63,3 +63,7 @@ Re-running the import preserves the selected historical observations in the upst
 | UI translation | New controls and evidence explanations support TR/EN/DE. Source-native game names/text remain in their supplied language; untranslated legacy interface text remains a separate backlog. |
 
 Official source references: https://github.com/JIVESCORP/eg-link-output-wowf / DATASETS.md, https://foreverdb.net/developers, https://develop.battle.net/documentation/world-of-warcraft .
+
+## Validation record
+
+See [performed checks, exact counts and remaining blockers](VALIDATION.md). The current preview’s ForeverDB metadata request is rejected with HTTP 403 despite a configured key. This is not counted as successful live-source validation; saved EG data remains usable.
