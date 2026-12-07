@@ -1,3 +1,4 @@
+import {completenessPlugin} from './scripts/data-completeness.mjs';
 import {collectionSourcePlugin} from './scripts/collection-source.mjs';
 import {atlasDetailsPlugin} from './scripts/atlas-details.mjs';
 import {mountMediaPlugin} from './scripts/mount-media.mjs';
@@ -35,4 +36,4 @@ function localAuctionPrices(mode:string):Plugin{
   });
  }};
 }
-export default defineConfig(({mode})=>({plugins:[react(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],build:{target:'es2022'}}));
+export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],build:{target:'es2022'}}));

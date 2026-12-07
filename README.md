@@ -75,3 +75,7 @@ Sources: [ForeverDB.net](https://foreverdb.net), [developer docs](https://foreve
 Everpath is the WoW Forever tool by Dungeon Diaries, prepared for `everpath.zindangunlukleri.com`. `api/everpath.mjs` provides all 18 existing local source routes through one Node.js 24 Vercel Function. Existing frontend URLs remain the same; Vercel rewrites `/__everpath/:path` to that function. Local `npm run dev` keeps working.
 
 See [VERCEL-KURULUM.md](VERCEL-KURULUM.md) for the intended project/domain, key names and verification steps. Function files never write a usage ledger to Vercel's read-only filesystem. Short public ForeverDB responses and upstream cooldowns use regional Runtime Cache; process-local 25/minute and 4,500/day counters remain additional safeguards, not an atomic account-wide quota guarantee across serverless instances. The provider remains authoritative for account limits. No database is required.
+
+## Data Completeness Program
+
+The cumulative live-data development branch adds the Data Coverage Dashboard (`#/coverage`), observed travel and Hunter Pets to Living Atlas, and merges licensed EG Link records with existing Blizzard / ForeverDB flows. See [program scope, reproduction and remaining gaps](docs/data/DATA-COMPLETENESS-PROGRAM.md). Production is not updated by this development branch.

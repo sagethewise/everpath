@@ -1,6 +1,6 @@
 import {foreverFetch} from './forever-budget.mjs';
 /** Local-only zone discovery. Secrets and raw upstream responses stay on the server. */
-import {contacts,chain,vendorItem} from './atlas-fields.mjs';
+import {contacts,chain,vendorItem,questSide} from './atlas-fields.mjs';
 import {npcCategories} from '../src/lib/atlas-categories.mjs';
 const text=(v,n=180)=>typeof v==='string'?v.trim().slice(0,n):'';
 const norm=v=>text(v).toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -16,7 +16,7 @@ export function summarizeZoneQuests(raw,zone){
  return entries(raw?.data??raw,'quests').filter(q=>numeric(q?.id)&&text(q.name)).map(q=>{
   const starts=contacts(q.starts),ends=contacts(q.ends);
   const local=starts.find(s=>norm(s.zone)===norm(zone)&&s.coordinates&&!s.instance);
-  return {id:numeric(q.id),name:text(q.name),zone,level:typeof q.level==='number'?q.level:null,requiredLevel:typeof q.requiredLevel==='number'?q.requiredLevel:null,side:text(q.side,40),starts,ends,chain:chain(q.chain),coordinates:local?.coordinates??null,starterType:local?.type??starts[0]?.type??'',source:sourceLabel(local??q),seenInForever:q.seenInForever===true||local?.seenInForever===true};
+  return {id:numeric(q.id),name:text(q.name),zone,level:typeof q.level==='number'?q.level:null,requiredLevel:typeof q.requiredLevel==='number'?q.requiredLevel:null,side:questSide(q.side),starts,ends,chain:chain(q.chain),coordinates:local?.coordinates??null,starterType:local?.type??starts[0]?.type??'',source:sourceLabel(local??q),seenInForever:q.seenInForever===true||local?.seenInForever===true};
  });
 }
 export function summarizeZoneNpcs(vendors,quests,zone){

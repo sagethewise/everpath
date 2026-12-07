@@ -32,7 +32,7 @@ test('unknown routes, invalid JSON, non-object bodies, wrong media and oversized
  assert.equal((await service(request('zone-npcs',{zone:'é'.repeat(700)}))).status,413);assert.equal(n,0);
 });
 test('real route registry keeps catalogs and no-key gathering/trainer/instance references usable without upstream calls',async()=>{
- const routes=createServerRoutes({env:{},fetchImpl:()=>{throw Error('Unexpected network request')}});assert.equal(routes.size,18);
+ const routes=createServerRoutes({env:{},fetchImpl:()=>{throw Error('Unexpected network request')}});assert.equal(routes.size,22);
  const service=createServerHandler({env:{},createRoutes:()=>routes,logger});
  const catalog=await (await service(request('collection-catalog',{kind:'mount'}))).json();assert.equal(catalog.configured,false);assert.equal(catalog.entries.length,75);
  const pet=await (await service(request('collection-source',{kind:'pet',id:46}))).json();assert.equal(pet.name,'White Kitten');assert.equal(pet.reference.contacts.length,2);

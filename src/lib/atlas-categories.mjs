@@ -27,13 +27,14 @@ export const ATLAS_CATEGORIES=[
  {id:'skinning',label:'Skinning',color:'#d2ac7e',glyph:'S'},
  {id:'fishing',label:'Fishing',color:'#7bcce5',glyph:'F'},
  {id:'dungeon',label:'Dungeons',color:'#8eb7fc',glyph:'D'},
+ {id:'hunter-pet',label:'Hunter Pets',color:'#b5d395',glyph:'P'},
  {id:'raid',label:'Raids',color:'#f39cb1',glyph:'R'}
 ];
 const byId=new Map(ATLAS_CATEGORIES.map(c=>[c.id,c]));
 export const atlasCategory=id=>byId.get(id)??byId.get('npc');
 const text=v=>typeof v==='string'?v.toLowerCase():'';
 export function npcCategories(npc){
- const title=[npc.title,npc.specialty,npc.vendorType,...(Array.isArray(npc.services)?npc.services:[])].map(text).join(' '),name=text(npc.name),roles=(npc.roles??[]).map(text),ids=[];
+ const title=[npc.title,npc.specialty,npc.vendorType,...(npc.roles??[]),...(Array.isArray(npc.services)?npc.services:[])].map(text).join(' '),name=text(npc.name),roles=(npc.roles??[]).map(text),ids=[];
  const add=(id,test)=>{if(test&&!ids.includes(id))ids.push(id)};
  add('innkeeper',/inn\s?keeper/.test(title+' '+name));add('auction-house',/auction(eer| house| service)/.test(title));add('bank',/banker|bank services/.test(title));add('flight-master',/flight master|gryphon master|wind rider master|hippogryph master|bat handler/.test(title));add('stable-master',/stable master/.test(title));
  add('trainer',roles.some(r=>r.includes('trainer'))||/\btrainer\b|weapon master/.test(title));

@@ -1,3 +1,5 @@
+> Historical contract draft below. Current runtime integration is active when the existing server key is configured. Keep the project’s stricter 25/minute and 4,500/UTC-day safeguards; do not increase them based on this older document or current paid pricing. Current cumulative behavior is documented in [Data Completeness Program](data/DATA-COMPLETENESS-PROGRAM.md). No subscription upgrade is performed by this program.
+
 # ForeverDB integration contract (2026-11-10)
 
 **State: pending API approval.** No approved ForeverDB records are published. Live import requires an authorized `FOREVERDB_API_KEY` in local `.env` only. This document summarizes the terms and endpoints copied by the project owner from the provider's developer page; verify updates with the provider before release.

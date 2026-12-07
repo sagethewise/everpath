@@ -10,7 +10,7 @@ test('null and string coordinates never become numeric map pins',()=>{
   assert.equal(result[0].coordinates,null);
  }
 });
-test('NPC lookup reads a second page and discloses bounded truncation',async()=>{
+test('NPC lookup reads all three reported pages without a silent display cap',async()=>{
  const offsets=[];
  const get=createZoneNpcService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async u=>{
   offsets.push(`${u.pathname}:${u.searchParams.get('offset')}`);
@@ -21,6 +21,6 @@ test('NPC lookup reads a second page and discloses bounded truncation',async()=>
  }});
  const result=await get('Feralas');
  assert.ok(offsets.includes('/api/v1/vendors:100'));
- assert.equal(result.partial,true);
- assert.equal(result.records.length,140); // display cap remains bounded
+ assert.equal(result.partial,false);
+ assert.equal(result.records.length,300); // all pages are reachable; the UI paginates separately
 });
