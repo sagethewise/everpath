@@ -49,3 +49,15 @@ test('new production routes are same-origin and work with saved observations wit
  for(const [name,body]of [['coverage',{}],['travel',{}],['hunter-pets',{}],['observed-trainer',{id:egWorld.trainers[0].id}],['zone-quests',{zone:'Elwynn Forest'}]]){const r=await service(req(name,body));assert.equal(r.status,200,name);assert.doesNotMatch(await r.text(),/X-API-Key|private-secret/)}
  assert.equal((await service(new Request(`${origin}/__everpath/coverage`,{method:'POST',body:'{}',headers:{'Content-Type':'application/json'}}))).status,403);
 });
+test('quest faction codes are explicit; observer faction never becomes an availability restriction',async()=>{
+ const {questSide}=await import('../scripts/atlas-fields.mjs');assert.equal(questSide('a'),'Alliance');assert.equal(questSide('h'),'Horde');assert.ok(egWorld.quests.every(q=>q.side===''));
+});
+test('an explicitly selected EG inventory never silently queries another provider',async()=>{
+ let calls=0;const routes=createServerRoutes({env:{FOREVERDB_API_KEY:'test'},fetchImpl:()=>{calls++;throw Error('Unexpected')}});const r=await routes.get('vendor')({id:99999999,zone:'Elwynn Forest',source:'eg'});assert.equal(r.hasInventory,false);assert.equal(calls,0);
+});
+test('provider diagnostics whitelist codes and do not expose headers, URLs or credentials',async()=>{
+ const {safeSourceDiagnostic}=await import('../scripts/data-completeness.mjs');const r=safeSourceDiagnostic(Error('ForeverDB HTTP 403 private-secret'));assert.deepEqual(r,{status:'unavailable',providerStatus:403,reason:'upstream-http'});assert.doesNotMatch(JSON.stringify(r),/private-secret/);
+});
+test('large complete vendor responses remain accessible beyond the old 510-line cutoff',async()=>{
+ const {createVendorService}=await import('../scripts/zone-npcs.mjs');const get=createVendorService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>response({id:9,name:'Large vendor',zone:'Elwynn Forest',sells:Array.from({length:650},(_,i)=>({itemId:i+1,name:`Item ${i+1}`}))})});const page=await get({id:9,zone:'Elwynn Forest',offset:510});assert.equal(page.items[0].id,511);assert.equal(page.nextOffset,540);assert.equal(page.partial,false);
+});
