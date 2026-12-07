@@ -31,7 +31,7 @@ export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now
   zone=validZone(zone);if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
   const key=`${type}:${norm(zone)}`,old=cache.get(key);if(old&&now()-old.at<300000)return old.value;if(pending.has(key))return pending.get(key);
   const work=(async()=>{const combined=[];let complete=false;
-   for(let page=0;page<2;page++){
+   for(let page=0;page<5;page++){
     const u=new URL(`https://foreverdb.net/api/v1/${type}`);u.searchParams.set('zone',zone);u.searchParams.set('limit','100');u.searchParams.set('offset',String(page*100));
     try{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached':`ForeverDB ${type}: HTTP ${r.status}`);const j=await r.json(),rows=entries(j.data??j,type);combined.push(...rows);const total=Number(j?.meta?.total??j?.meta?.pagination?.total);if(rows.length<100||(Number.isFinite(total)&&combined.length>=total)){complete=true;break}}catch(e){if(!combined.length)throw e;break}
    }
@@ -42,7 +42,7 @@ export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now
 export function createZoneNpcService(options={}){const repo=options.repository??createZoneRepository(options),now=options.now??Date.now;return async zone=>{
  validZone(zone);const result=await Promise.allSettled([repo.get('vendors',zone),repo.get('quests',zone)]),vendors=result[0].status==='fulfilled'?result[0].value:null,quests=result[1].status==='fulfilled'?result[1].value:null;
  if(!vendors&&!quests)throw Error(options.env&&!options.env.FOREVERDB_API_KEY?'FOREVERDB_API_KEY is missing':'Vendor and quest NPC lookups failed');
- const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records:records.slice(0,140),partial:!vendors||!quests||!vendors.complete||!quests.complete||records.length>140,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
+ const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records,partial:!vendors||!quests||!vendors.complete||!quests.complete,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
 }}
 export function createZoneQuestService(options={}){const repo=options.repository??createZoneRepository(options);return async zone=>{validZone(zone);const raw=await repo.get('quests',zone);return {zone,quests:summarizeZoneQuests(raw,zone),partial:!raw.complete,checkedAt:new Date().toISOString(),attributionUrl:'https://foreverdb.net'}}}
 export function createVendorService({env=process.env,fetchImpl=foreverFetch}={}){const cache=new Map();return async({id,zone,offset=0})=>{
