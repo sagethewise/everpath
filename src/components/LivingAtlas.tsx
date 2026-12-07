@@ -16,7 +16,7 @@ const egSource='Efficient Games / EG Link · CC BY 4.0 · player interaction obs
 function observedNpcs(zone:string,trainersOnly:boolean):AtlasEntry[]{return egLink.records.filter(n=>normalizeAtlas(n.zone)===normalizeAtlas(zone)&&(!trainersOnly||n.roles.includes('Trainer'))).map(n=>{const roles=[...n.roles.map(r=>({Merchant:'Vendor',Trainer:'Trainer',TaxiNode:'Flight master',Binder:'Innkeeper',Banker:'Banker',Auctioneer:'Auctioneer',StableMaster:'Stable master'} as Record<string,string>)[r]??r),...n.quests.map(q=>q.role)];const categories=npcCategories({name:n.name,roles,services:roles,isVendor:n.roles.includes('Merchant')});return {id:`eg:npc:${n.id}:${n.uiMap}`,kind:'npc',name:n.name,zone:n.zone,meta:[...new Set(roles)].join(' · '),roles,categories,category:trainersOnly?'trainer':categories[0],entityId:n.id,x:n.x,y:n.y,source:`${egSource} · ${n.build}`,seenInForever:true,quests:n.quests,isVendor:n.roles.includes('Merchant'),side:n.side,sourceUrl:egLink.source};});}
 function mergeObserved(entries:AtlasEntry[],zone:string,trainersOnly:boolean){const result=[...entries];const keys=new Set(entries.filter(e=>e.entityId!=null).map(e=>`${e.entityId}:${normalizeAtlas(e.zone)}`));for(const n of observedNpcs(zone,trainersOnly)){const key=`${n.entityId}:${normalizeAtlas(n.zone)}`;if(!keys.has(key)){result.push(n);keys.add(key)}}return result;}
 import {WorldAtlas} from './WorldAtlas';
-import {OriginsCollection} from './OriginsCollection';
+import {OriginsCollection,OriginsRegionStrip} from './OriginsCollection';
 import {ZoneLevelSummary} from './ZoneLevelSummary';
 import './atlas-theme.css';
 import {InstanceDetails} from './InstanceDetails';
@@ -197,5 +197,6 @@ export default function LivingAtlas({routeHash=location.hash,routePath='atlas'}:
     <div className="ep-explore-attribution"><a href="https://foreverdb.net" target="_blank" rel="noopener noreferrer">Data from ForeverDB.net <ExternalLink size={12}/></a><small>{mode==='gathering'?remote?.status==='saved-reference'?'Saved gathering reference · Partial coverage':`Gathering data · ${remote?.fetchedAt?new Date(remote.fetchedAt).toLocaleDateString():'not loaded'}`:remote?.checkedAt?`${remote.status==='saved-reference'?'Saved reference':'Live zone lookup'}: ${remote.status==='saved-reference'?new Date(remote.checkedAt).toLocaleDateString():new Date(remote.checkedAt).toLocaleString()}${remote.partial?' · Partial coverage':''}`:`Quest snapshot: ${data?.generatedAt?new Date(data.generatedAt).toLocaleDateString():'not loaded'} · Partial coverage`}</small><small>Blizzard catalog data and existing local artwork. Field notes are your own records.</small></div>
    </aside>
   </div>}
+  {routePath==='atlas'&&mode!=='azeroth'&&!journalOpen&&<OriginsRegionStrip zones={zones} current={zone.name} onExplore={name=>{setZoneName(name);setSelected(null);setQuery('');setConcept(name==='Teldrassil');setMessage('');setReset(v=>v+1)}} onBack={()=>{setLandingTab('origins');changeMode('azeroth');setConcept(false)}}/>}
  </main>;
 }
