@@ -3,7 +3,7 @@ import {useAtlasLookup} from '../lib/use-atlas-lookup';
 import {questContactPin} from '../lib/quest-map.mjs';
 import type {QuestContact,QuestChain,QuestDetail,GatheringInfo,GatheringZone,SkillRange,ProfessionRank,ItemRef} from '../data/atlas-details';
 import {QuestDetails} from './QuestDetails';
-import {TrainerDetails} from './TrainerDetails';
+import {TrainerDetails,hasObservedTrainer} from './TrainerDetails';
 import {GatheringDetails,GatheringSuggestions,GatheringZoneSummary} from './GatheringDetails';
 import {MerchantFavorGuide,ReportedChanges} from './AtlasSourceExtras';
 import './atlas-details.css';
@@ -171,7 +171,7 @@ export default function LivingAtlas(){
      {mode==='instances'&&selected.category&&<InstanceDetails key={`instance:${selected.id}`} entry={selected}/>}
      {selected.kind==='npc'&&<NpcInteraction key={`npc:${selected.id}`} entry={selected}/>}
      {selectedQuestId&&!journalOpen&&<QuestDetails entry={selected} quest={questDetail} loading={questLookup.loading} error={questLookup.error} retry={questLookup.retry} zones={zones} onQuest={openQuest} onContact={focusQuestContact} phase={questFocus?.questId===selectedQuestId?questFocus.phase:'starts'} activeContact={activeQuestContact}/>}
-     {mode==='trainers'&&selected.training?.length&&<TrainerDetails key={`trainer:${selected.id}`} entry={selected} onRecipe={openTrainerRecipe}/>}
+     {(mode==='trainers'||mode==='npcs')&&(!!selected.training?.length||hasObservedTrainer(selected.entityId))&&<TrainerDetails key={`trainer:${selected.id}`} entry={selected} onRecipe={openTrainerRecipe}/>}
      {!journalOpen&&<ReportedChanges key={`changes:${selected.id}`} entry={selectedQuestId?{...selected,questId:selectedQuestId}:selected}/>}
 
      {selected.training?.length&&<p className="ep-explore-data-note">Teaches: {selected.training.join(' · ')}</p>}{selected.sourceUrl&&mode!=='instances'&&<a href={selected.sourceUrl} target="_blank" rel="noreferrer">Provider record ↗</a>}
