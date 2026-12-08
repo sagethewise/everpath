@@ -13,7 +13,7 @@
 ## Doğrulanan
 
 - Başlangıç commit’i `e409b68`: Vercel READY; `tsc -b && vite build` başarılı. Önceki TS2345 hatası kapanmış.
-- `npm run check`: **223 test başarılı, 0 başarısız**; TypeScript strict ve Vite build açık.
+- `npm run check`: **224 test başarılı, 0 başarısız**; TypeScript strict ve Vite build açık.
 - Aynı origin gereksinimleri, bozuk istekleri reddetme, anahtar içermeyen hata yanıtları ve sağlayıcı kota korumaları test edildi.
 - Vite yerel endpoint smoke: coverage (27 alan), Elwynn görevleri (102), tüm sınıf eğitmenleri (96), ulaşım (65 nokta), Hunter Pets (22) HTTP 200.
 - Vercel preview’da kapsam panosu gerçek server function üzerinden yüklendi. TR / EN / DE pano başlıkları ve Horde teması doğrulandı.
@@ -46,5 +46,8 @@
 - Darkshore: Caylais Moonfeather, NPC 3841 / taxi node 26, 11 gözlemlenmiş kalkış. Listeler ve rota adımları bölgeyi NPC adıyla birlikte gösteriyor.
 - Travel altında 8 gemi/feribot, 4 zeplin, 1 hava gemisi, 1 tramvay referansı; duraklar sıralı ve kaynak bağlantılı. Menethil → Southshore → Auberdine ara durağı korunuyor. Kaynak rapor sırası dönüş ayağı olarak çoğaltılmıyor. Belirsiz faction kayıtları filtrede görünür kalıyor.
 - Dört mage portalı eğitmen büyülerinden türetiliyor: Undercity, Thunder Bluff, Orgrimmar, Stormwind. Oyuncunun büyüyü öğrendiği varsayılmıyor; başlangıç dinamik ve mage gerekli olarak sunuluyor.
-- Yerel Vite HTTP kontrolleri dört yeni bölgenin görev/NPC akışlarını ve Travel 14 hat / 4 portal / Darkshore 11 kalkış sonucunu doğruladı. `npm test`: 223/223; `tsc -b && vite build`: başarılı. Mevcut tarif paketinin boyut uyarısı sürüyor.
-- Shen’Dralas’ta kullanıcının belirttiği “kuş” henüz isim veya tür bakımından eşlenmedi. EG gözlemlerinde bu bölgeye bağlı TaxiNode yok; bundan oyunda uçuş görevlisi olmadığı sonucu çıkarılmadı.
+- Yerel Vite HTTP kontrolleri dört yeni bölgenin görev/NPC akışlarını ve Travel 14 hat / 4 portal / Darkshore 11 kalkış sonucunu doğruladı. `npm test`: 224/224; `tsc -b && vite build`: başarılı. Mevcut tarif paketinin boyut uyarısı sürüyor.
+- Shen’Dralas’ta kullanıcının belirttiği “kuş” uçuş görevlisi/noktası olarak netleşti; isim ve kaynak kaydı henüz eşlenmedi. EG gözlemlerinde bu bölgeye bağlı TaxiNode yok; bundan oyunda uçuş görevlisi olmadığı sonucu çıkarılmadı.
+
+- Preview kontrolünde eksik durak zincirinin “−1 uçuş ayağı” göstermesi düzeltildi. Bu kayıtlar belirsiz olarak listeleniyor ve planlama düğmeleri kapalı; kaynak kanıtı silinmiyor.
+- İlk preview’da TR/EN/DE ulaşım başlıkları, 14 hat / 4 portal, Southshore araması ve Shen’Dralas 22 gözlem / 21 istemci filtresi doğrulandı. Shen’Dralas 8 NPC / 22 konum ve Zephras 110 NPC / 317 konum arayüzde doğrulandı.

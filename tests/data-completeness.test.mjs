@@ -90,3 +90,13 @@ test('Darkshore flight master remains reachable with recorded outgoing connectio
  const data=travelData({from:26}),master=data.nodes.find(n=>n.id===26);
  assert.equal(master.npcId,3841);assert.equal(master.zone,'Darkshore');assert.equal(master.name,'Caylais Moonfeather');assert.equal(data.routes.length,11);
 });
+
+test('incomplete hop sequences are unplannable and cannot render a negative flight-leg count',async()=>{
+ const {flightRouteLegs}=await import('../src/lib/flight-routes.mjs');
+ assert.equal(flightRouteLegs({from:26,to:27,hops:[]}),null);
+ assert.equal(flightRouteLegs({from:26,to:27,hops:[26]}),null);
+ assert.equal(flightRouteLegs({from:26,to:27,hops:[26,28]}),null);
+ assert.equal(flightRouteLegs({from:26,to:27,hops:[26,27]}),1);
+ assert.equal(flightRouteLegs({from:26,to:27,hops:[26,28,27]}),2);
+ for(const r of travelData({from:26}).routes)assert.ok(flightRouteLegs(r)===null||flightRouteLegs(r)>0);
+});

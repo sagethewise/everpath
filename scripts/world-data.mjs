@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 const data=JSON.parse(gunzipSync(readFileSync(new URL('../src/data/eg-world.json.gz',import.meta.url))).toString('utf8'));
+import {flightRouteLegs} from '../src/lib/flight-routes.mjs';
 import {npcCategories} from '../src/lib/atlas-categories.mjs';
 export const egWorld=data;
 const transit=JSON.parse(readFileSync(new URL('../src/data/transit-reference.json',import.meta.url),'utf8'));
@@ -41,7 +42,7 @@ export function flightNodes(){
 export function findObservedFlightPath(routes,from,to,{standing='4',rank=0}={}){
  if(from===to)return {segments:[],hops:[from],totalCopper:0,minSeconds:0,maxSeconds:0};
  const queue=[{node:from,segments:[]}],visited=new Set([from]);
- while(queue.length){const current=queue.shift();for(const r of routes.filter(r=>r.from===current.node&&r.frequentFlierRank===rank&&r.hops[0]===r.from&&r.hops.at(-1)===r.to)){if(visited.has(r.to))continue;const segments=[...current.segments,r];if(r.to===to){const times=segments.map(s=>Object.keys(s.seconds).map(Number).filter(n=>Number.isFinite(n)&&n>0));return {segments,hops:segments.flatMap((s,i)=>i?s.hops.slice(1):s.hops),totalCopper:segments.every(s=>typeof s.costs[standing]==='number')?segments.reduce((sum,s)=>sum+s.costs[standing],0):null,minSeconds:times.every(t=>t.length)?times.reduce((n,t)=>n+Math.min(...t),0):null,maxSeconds:times.every(t=>t.length)?times.reduce((n,t)=>n+Math.max(...t),0):null}}visited.add(r.to);queue.push({node:r.to,segments})}}
+ while(queue.length){const current=queue.shift();for(const r of routes.filter(r=>r.from===current.node&&r.frequentFlierRank===rank&&flightRouteLegs(r)!==null)){if(visited.has(r.to))continue;const segments=[...current.segments,r];if(r.to===to){const times=segments.map(s=>Object.keys(s.seconds).map(Number).filter(n=>Number.isFinite(n)&&n>0));return {segments,hops:segments.flatMap((s,i)=>i?s.hops.slice(1):s.hops),totalCopper:segments.every(s=>typeof s.costs[standing]==='number')?segments.reduce((sum,s)=>sum+s.costs[standing],0):null,minSeconds:times.every(t=>t.length)?times.reduce((n,t)=>n+Math.min(...t),0):null,maxSeconds:times.every(t=>t.length)?times.reduce((n,t)=>n+Math.max(...t),0):null}}visited.add(r.to);queue.push({node:r.to,segments})}}
  return null;
 }
 export function travelData({from,to,standing='4',rank=0}={}){
