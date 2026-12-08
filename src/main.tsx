@@ -49,3 +49,5 @@ import './atlas-map-first.css';
 
 import './atlas-zone-intelligence.css';
 import './faction-new-modules.css';
+
+import './ux2-glass-shell.css';
