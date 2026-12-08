@@ -320,11 +320,11 @@
       ],
       "sourceRecords": 69,
       "imported": 69,
-      "eligible": 67,
+      "eligible": 65,
       "mapped": 57,
       "unmapped": 12,
       "status": "partial",
-      "note": "69 exact taxi identities: 57 observed NPC masters, 8 prior route points, 2 class-restricted Nighthaven points and 2 battleground references. UI eligibility includes Druid choices but excludes battleground routing. No NPC identities or coordinates invented."
+      "note": "69 exact taxi identities: 57 observed NPC masters, 8 prior route points, 2 class-restricted Nighthaven points and 2 battleground references. The regional all-unlocked interface uses 65 ordinary points; class-specific and battleground identities remain in the source catalog. No NPC identities or coordinates invented."
     },
     {
       "id": "client-flight-routes",
@@ -335,11 +335,11 @@
       ],
       "sourceRecords": 290,
       "imported": 290,
-      "eligible": 288,
+      "eligible": 286,
       "mapped": 0,
       "unmapped": 290,
       "status": "partial",
-      "note": "290 explicit client paths; 288 eligible outside battlegrounds, including 2 Druid paths. Base fares are unmodified client references, never observed standing prices. No flight times inferred from path lengths."
+      "note": "290 explicit client paths; 286 eligible in the ordinary regional network. Class-specific and battleground paths remain archived. Base fares are unmodified client references, never observed standing prices. No flight times inferred from path lengths."
     },
     {
       "id": "flight-routes",

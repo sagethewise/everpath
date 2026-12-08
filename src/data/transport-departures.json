@@ -2705,7 +2705,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Elwynn",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 4,
@@ -2714,7 +2715,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Westfall",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 5,
@@ -2723,7 +2725,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Redridge",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 6,
@@ -2732,7 +2735,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Dun Morogh",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 7,
@@ -2741,7 +2745,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Wetlands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 8,
@@ -2750,7 +2755,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Loch Modan",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 10,
@@ -2759,7 +2765,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Silverpine Forest",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 11,
@@ -2768,7 +2775,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Tirisfal",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 12,
@@ -2777,7 +2785,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Duskwood",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 13,
@@ -2786,7 +2795,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Hillsbrad",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 14,
@@ -2795,7 +2805,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Hillsbrad",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 16,
@@ -2804,7 +2815,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Arathi",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 17,
@@ -2813,7 +2825,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Arathi",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 18,
@@ -2822,7 +2835,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Stranglethorn",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 19,
@@ -2831,7 +2845,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Stranglethorn",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 20,
@@ -2840,7 +2855,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Stranglethorn",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 21,
@@ -2849,7 +2865,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Badlands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 22,
@@ -2858,7 +2875,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Mulgore",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 23,
@@ -2867,7 +2885,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Durotar",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 25,
@@ -2876,7 +2895,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "The Barrens",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 26,
@@ -2885,7 +2905,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Darkshore",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 27,
@@ -2894,7 +2915,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Teldrassil",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 28,
@@ -2903,7 +2925,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Ashenvale",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 29,
@@ -2912,7 +2935,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Stonetalon Mountains",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 30,
@@ -2921,7 +2945,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Thousand Needles",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 31,
@@ -2930,7 +2955,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Feralas",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 32,
@@ -2939,7 +2965,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Dustwallow Marsh",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 33,
@@ -2948,7 +2975,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Stonetalon Mountains",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 37,
@@ -2957,7 +2985,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Desolace",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 38,
@@ -2966,7 +2995,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Desolace",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 39,
@@ -2975,7 +3005,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Tanaris",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 40,
@@ -2984,7 +3015,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Tanaris",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 41,
@@ -2993,7 +3025,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Feralas",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 42,
@@ -3002,7 +3035,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Feralas",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 43,
@@ -3011,7 +3045,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "The Hinterlands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 44,
@@ -3020,7 +3055,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Azshara",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 45,
@@ -3029,7 +3065,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Blasted Lands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 48,
@@ -3038,7 +3075,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Felwood",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 49,
@@ -3047,7 +3085,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 52,
@@ -3056,7 +3095,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Winterspring",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 53,
@@ -3065,7 +3105,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Winterspring",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 55,
@@ -3074,7 +3115,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Dustwallow Marsh",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 56,
@@ -3083,7 +3125,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Swamp of Sorrows",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 58,
@@ -3092,7 +3135,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Ashenvale",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 59,
@@ -3101,7 +3145,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Alterac Valley",
-      "scope": "battleground"
+      "scope": "battleground",
+      "continent": 30
     },
     {
       "id": 60,
@@ -3110,7 +3155,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Alterac Valley",
-      "scope": "battleground"
+      "scope": "battleground",
+      "continent": 30
     },
     {
       "id": 61,
@@ -3119,7 +3165,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Ashenvale",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 62,
@@ -3128,7 +3175,8 @@
       "side": "alliance",
       "classRestriction": "DRUID",
       "zone": "Moonglade",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 63,
@@ -3137,7 +3185,8 @@
       "side": "horde",
       "classRestriction": "DRUID",
       "zone": "Moonglade",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 64,
@@ -3146,7 +3195,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Azshara",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 65,
@@ -3155,7 +3205,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Felwood",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 66,
@@ -3164,7 +3215,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Western Plaguelands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 67,
@@ -3173,7 +3225,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Eastern Plaguelands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 68,
@@ -3182,7 +3235,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Eastern Plaguelands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 69,
@@ -3191,7 +3245,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 70,
@@ -3200,7 +3255,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Burning Steppes",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 71,
@@ -3209,7 +3265,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Burning Steppes",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 72,
@@ -3218,7 +3275,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Silithus",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 73,
@@ -3227,7 +3285,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Silithus",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 74,
@@ -3236,7 +3295,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Searing Gorge",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 75,
@@ -3245,7 +3305,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Searing Gorge",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 76,
@@ -3254,7 +3315,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "The Hinterlands",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 77,
@@ -3263,7 +3325,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "The Barrens",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 79,
@@ -3272,7 +3335,8 @@
       "side": "both",
       "classRestriction": null,
       "zone": "Un'Goro Crater",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 80,
@@ -3281,7 +3345,8 @@
       "side": "both",
       "classRestriction": null,
       "zone": "The Barrens",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 559,
@@ -3290,7 +3355,8 @@
       "side": "both",
       "classRestriction": null,
       "zone": "Mount Hyjal",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 3203,
@@ -3299,7 +3365,8 @@
       "side": "horde",
       "classRestriction": null,
       "zone": "Riverglades",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     },
     {
       "id": 3242,
@@ -3308,7 +3375,8 @@
       "side": "both",
       "classRestriction": null,
       "zone": "Mount Hyjal",
-      "scope": "world"
+      "scope": "world",
+      "continent": 1
     },
     {
       "id": 3276,
@@ -3317,7 +3385,8 @@
       "side": "alliance",
       "classRestriction": null,
       "zone": "Riverglades",
-      "scope": "world"
+      "scope": "world",
+      "continent": 0
     }
   ]
 }

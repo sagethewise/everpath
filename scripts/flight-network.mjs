@@ -37,3 +37,20 @@ export function findFlightJourney(edges,from,to,{side='all'}={}){
  }
  return candidates.sort(compare)[0]??null;
 }
+
+/** Reachability for the ordinary flight network, with all learned points assumed open. */
+export function buildRegionalFlightDirectory(nodes,edges){
+ const catalog=new Map(nodes.map(n=>[n.id,n])),factions={alliance:[],horde:[]};
+ for(const side of sides){
+  const allowed=new Set(nodes.filter(n=>n.scope!=='battleground'&&!n.classRestriction&&[0,1].includes(n.continent)&&(n.side===side||n.side==='both')).map(n=>n.id));
+  const adjacency=new Map();
+  for(const e of edges){const continent=catalog.get(e.from)?.continent;
+   if(!e.allowedSides.includes(side)||!e.hops.every(id=>allowed.has(id)&&catalog.get(id)?.continent===continent))continue;
+   if(!adjacency.has(e.from))adjacency.set(e.from,new Set());adjacency.get(e.from).add(e.to);
+  }
+  for(const from of allowed){const reached=new Set([from]),queue=[from];while(queue.length){for(const to of adjacency.get(queue.shift())??[]){if(reached.has(to))continue;reached.add(to);queue.push(to)}}
+   factions[side].push({from,destinations:[...reached].filter(id=>id!==from).sort((a,b)=>a-b)});
+  }
+ }
+ return {assumption:'all-flight-points-unlocked',factions};
+}

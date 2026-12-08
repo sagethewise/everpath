@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 const data=JSON.parse(gunzipSync(readFileSync(new URL('../src/data/eg-world.json.gz',import.meta.url))).toString('utf8'));
-import {flightNodeAllowed,flightEdges,flightConnections,findFlightJourney} from './flight-network.mjs';
+import {flightNodeAllowed,flightEdges,flightConnections,findFlightJourney,buildRegionalFlightDirectory} from './flight-network.mjs';
 import {flightRouteLegs} from '../src/lib/flight-routes.mjs';
 import {npcCategories} from '../src/lib/atlas-categories.mjs';
 export const egWorld=data;
@@ -41,7 +41,12 @@ export function flightNodes(){
  const nodes=new Map(data.flights.masters.map(m=>[m.node,{id:m.node,npcId:m.id,name:m.name,positions:m.locations,zone:m.locations[0]?.zone??'',coordinates:m.locations[0]?{x:m.locations[0].x,y:m.locations[0].y}:null,source:`EG Link · observed flight master · ${m.build}`} ]));
  for(const r of data.flights.routes)for(const id of r.hops)if(!nodes.has(id)){const positions=data.flights.routes.filter(v=>v.to===id).flatMap(v=>v.arrivals);nodes.set(id,{id,npcId:null,name:`Flight point #${id}`,positions,zone:positions[0]?.zone??'',coordinates:positions[0]?{x:positions[0].x,y:positions[0].y}:null,source:'EG Link · reported route point; master name unknown'})}
  for(const n of flightIdentities.values())if(!nodes.has(n.id))nodes.set(n.id,{id:n.id,npcId:null,name:`Flight point #${n.id}`,positions:[],zone:n.zone,coordinates:null,source:'OpenMap · client flight-point reference'});
- return [...nodes.values()].map(n=>({...n,zone:n.zone||flightIdentities.get(n.id)?.zone||'',hub:flightIdentities.get(n.id)?.hub??null,side:flightIdentities.get(n.id)?.side??'unknown',classRestriction:flightIdentities.get(n.id)?.classRestriction??null,scope:flightIdentities.get(n.id)?.scope??'world',evidence:n.source.startsWith('OpenMap')?'client':'observed',hasObservedMaster:n.npcId!==null}));
+ return [...nodes.values()].map(n=>({...n,continent:flightIdentities.get(n.id)?.continent??null,zone:n.zone||flightIdentities.get(n.id)?.zone||'',hub:flightIdentities.get(n.id)?.hub??null,side:flightIdentities.get(n.id)?.side??'unknown',classRestriction:flightIdentities.get(n.id)?.classRestriction??null,scope:flightIdentities.get(n.id)?.scope??'world',evidence:n.source.startsWith('OpenMap')?'client':'observed',hasObservedMaster:n.npcId!==null}));
+}
+let cachedFlightDirectory;
+export function regionalFlightDirectory(){
+ if(!cachedFlightDirectory){const nodes=flightNodes(),network=flightEdges({nodes,observedRoutes:data.flights.routes,clientPaths:departureReference.flightPaths});cachedFlightDirectory=buildRegionalFlightDirectory(nodes,network.edges)}
+ return cachedFlightDirectory;
 }
 export function findObservedFlightPath(routes,from,to,{standing='4',rank=0}={}){
  if(from===to)return {segments:[],hops:[from],totalCopper:0,minSeconds:0,maxSeconds:0};
@@ -53,6 +58,6 @@ export function travelData({from,to,standing='4',rank=0,evidence='combined',side
  const nodes=flightNodes();if((from!==undefined&&!nodes.some(n=>n.id===from))||(to!==undefined&&!nodes.some(n=>n.id===to))||!['1','2','3','4','5','6','7','8'].includes(String(standing))||!Number.isInteger(rank)||rank<0||rank>20||!['combined','observed','client'].includes(evidence)||!['all','alliance','horde'].includes(side)||!['general','druid'].includes(playerClass))throw Error('Invalid travel query');
  const network=flightEdges({nodes,observedRoutes:data.flights.routes,clientPaths:departureReference.flightPaths},{side,playerClass,evidence,rank,standing:String(standing)});
  const permitted=nodes.filter(n=>flightNodeAllowed(n,{side,playerClass}));
- return {connections:from===undefined?[]:flightConnections(network.edges,from),withheldRoutes:network.withheld.filter(r=>from===undefined||r.from===from),journey:from!==undefined&&to!==undefined&&permitted.some(n=>n.id===from)&&permitted.some(n=>n.id===to)?findFlightJourney(network.edges,from,to,{side}):null,clientRouteCount:departureReference.flightPaths.length,flightFilters:{side,playerClass,evidence,rank,standing:String(standing)},snapshotAt:data.generatedAt,services:departureReference.services,transportSource:departureReference.source,transportRoutes,portals:portalDestinations(),nodes,routes:from===undefined?[]:data.flights.routes.filter(r=>r.from===from&&r.frequentFlierRank===rank),routeCount:data.flights.routes.length,path:from!==undefined&&to!==undefined?findObservedFlightPath(data.flights.routes,from,to,{standing:String(standing),rank}):null,teleports:data.flights.teleports,partial:true,unavailable:['transport-dock-coordinates','transport-schedules','fixed-portal-origin-connections'],sourceUrl:data.source};
+ return {flightDirectory:regionalFlightDirectory(),connections:from===undefined?[]:flightConnections(network.edges,from),withheldRoutes:network.withheld.filter(r=>from===undefined||r.from===from),journey:from!==undefined&&to!==undefined&&permitted.some(n=>n.id===from)&&permitted.some(n=>n.id===to)?findFlightJourney(network.edges,from,to,{side}):null,clientRouteCount:departureReference.flightPaths.length,flightFilters:{side,playerClass,evidence,rank,standing:String(standing)},snapshotAt:data.generatedAt,services:departureReference.services,transportSource:departureReference.source,transportRoutes,portals:portalDestinations(),nodes,routes:from===undefined?[]:data.flights.routes.filter(r=>r.from===from&&r.frequentFlierRank===rank),routeCount:data.flights.routes.length,path:from!==undefined&&to!==undefined?findObservedFlightPath(data.flights.routes,from,to,{standing:String(standing),rank}):null,teleports:data.flights.teleports,partial:true,unavailable:['transport-dock-coordinates','transport-schedules','fixed-portal-origin-connections'],sourceUrl:data.source};
 }
 export function hunterPetData({id}={}){if(id!==undefined&&(!Number.isSafeInteger(id)||id<1))throw Error('Invalid hunter pet');return {snapshotAt:data.generatedAt,beasts:data.hunterPets.beasts.filter(b=>id===undefined||b.id===id),training:data.hunterPets.training,partial:true,sourceUrl:data.source,coordinateNote:'Creature sighting / death observations, not guaranteed tame or spawn locations.'}}

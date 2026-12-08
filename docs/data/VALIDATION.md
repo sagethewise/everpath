@@ -74,3 +74,11 @@
 - 241 regresyon testi başarılı. Yeni testler sekiz boş nokta, yön, kaynak/rütbe filtreleri, fiyat-süre ayrımı, taraf uyumluluğu, Druid ve savaş alanı sınırları, sıfır dış API isteği ve istek doğrulamasını kapsıyor. TypeScript strict ve Vite build başarılı; mevcut tarif paketi boyut uyarısı korunuyor.
 - Kapsam panosu 32 veri alanı gösteriyor. Uçuş kimlikleri: 69 içe aktarılan / sınıf seçenekleri dahil 67 normal dünya arayüz kaydı / 57 konumlu kayıt. Yeni noktalar için koordinat uydurulmadı.
 - Gemi kalkış rehberi, ortak referans bandı, diğer Atlas haritaları ve önceki modüller korunuyor. Canlı ForeverDB erişimi, tüm iskele ve bekleme süreleri bu adımın dışında hâlâ açık.
+
+## 8 Aralık — sade bölgesel uçuş görünümü
+
+- Uçuş ekranı: taraf ve bölge seçimi, bölgedeki uçuş görevlileri, bölgeye göre gruplanmış ulaşılabilir varışlar. Tüm genel noktaların açık olduğu varsayımı ve taraf/kıta sınırı TR/EN/DE tek bilgi alanında açıklanıyor. Ana ekranda kaynak, rütbe, fiyat, süre ve sınıf kontrolleri bulunmuyor.
+- Kaynak kıta kimlikleri korunuyor; yönlü erişilebilirlik hesabı kıta veya taraf değiştiren ara noktaları kabul etmiyor. Ortak Ratchet noktası Alliance için Orgrimmar'a bağlanmıyor; Horde için bağlanıyor. Auberdine 17 erişilebilir Kalimdor varışı gösteriyor, Stormwind uçuş varışı değil.
+- 65 genel uçuş noktası; 286 uygun istemci yönü. 69 kimlik, 290 istemci yönü, 713 gözlem varyantı ve tüm ayrıntılı API alanları korunuyor. Sınıf/savaş alanı kayıtları genel uçuş listesine alınmıyor.
+- `npm run check`: 247 test başarılı, 0 başarısız; strict TypeScript ve Vite build başarılı. Altı yeni test dolaylı erişim, ters yön uydurmama, kıta/ara durak sınırı, ortak nokta taraf ayrımı, sınıf/savaş alanı sınırı ve mevcut API verilerinin korunmasını kapsıyor. Mevcut tarif paketi boyut uyarısı sürüyor.
+- Bu aşamanın preview arayüz kontrolü aşağıdaki GitHub PR doğrulama kaydında tamamlanır; production branch değiştirilmez.
