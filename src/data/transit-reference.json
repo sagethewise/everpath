@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "policy": "Factual route endpoints checked against the public provider directory; no guide prose, coordinates, schedules, fares, reverse legs or current operating status inferred. Legacy direct Menethil–Auberdine entry is retained separately and is not treated as an active alternative to the Southshore service.",
+  "routes": [
+    {
+      "id": "ratchet-booty-bay",
+      "kind": "ship",
+      "side": "both",
+      "stops": [
+        {
+          "name": "Ratchet",
+          "zone": "The Barrens"
+        },
+        {
+          "name": "Booty Bay",
+          "zone": "Stranglethorn Vale"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "gromgol-orgrimmar",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "name": "Grom’gol Base Camp",
+          "zone": "Stranglethorn Vale"
+        },
+        {
+          "name": "Orgrimmar",
+          "zone": "Orgrimmar"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "menethil-theramore",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Menethil Harbor",
+          "zone": "Wetlands"
+        },
+        {
+          "name": "Theramore Isle",
+          "zone": "Dustwallow Marsh"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "teldrassil-auberdine",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Teldrassil",
+          "zone": "Teldrassil"
+        },
+        {
+          "name": "Auberdine",
+          "zone": "Darkshore"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "menethil-auberdine-legacy",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Menethil Harbor",
+          "zone": "Wetlands"
+        },
+        {
+          "name": "Auberdine",
+          "zone": "Darkshore"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "legacy-unconfirmed",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "gromgol-brill",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "name": "Grom’gol Base Camp",
+          "zone": "Stranglethorn Vale"
+        },
+        {
+          "name": "Brill",
+          "zone": "Tirisfal Glades"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "orgrimmar-brill",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "name": "Orgrimmar",
+          "zone": "Orgrimmar"
+        },
+        {
+          "name": "Brill",
+          "zone": "Tirisfal Glades"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "feathermoon-ferry",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Feathermoon Stronghold",
+          "zone": "Feralas"
+        },
+        {
+          "name": "Feralas coast",
+          "zone": "Feralas"
+        },
+        {
+          "name": "Feathermoon Stronghold",
+          "zone": "Feralas"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "menethil-southshore-auberdine",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Menethil Harbor",
+          "zone": "Wetlands"
+        },
+        {
+          "name": "Southshore",
+          "zone": "Hillsbrad Foothills"
+        },
+        {
+          "name": "Auberdine",
+          "zone": "Darkshore"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "tanaris-riverglades",
+      "kind": "ship",
+      "side": "both",
+      "stops": [
+        {
+          "name": "Tanaris",
+          "zone": "Tanaris"
+        },
+        {
+          "name": "Riverglades",
+          "zone": "Riverglades"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "alterac-zephras",
+      "kind": "airship",
+      "side": "unknown",
+      "stops": [
+        {
+          "name": "Alterac Mountains",
+          "zone": "Alterac Mountains"
+        },
+        {
+          "name": "Zephras Isle",
+          "zone": "Zephras Isle"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "thunder-bluff-zephras",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "name": "Thunder Bluff",
+          "zone": "Thunder Bluff"
+        },
+        {
+          "name": "Zephras Isle",
+          "zone": "Zephras Isle"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "auberdine-stormwind",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Auberdine",
+          "zone": "Darkshore"
+        },
+        {
+          "name": "Stormwind City",
+          "zone": "Stormwind City"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    },
+    {
+      "id": "deeprun-tram",
+      "kind": "tram",
+      "side": "alliance",
+      "stops": [
+        {
+          "name": "Stormwind",
+          "zone": "Stormwind City"
+        },
+        {
+          "name": "Ironforge",
+          "zone": "Ironforge"
+        }
+      ],
+      "direction": "reported-stop-order",
+      "availability": "client-reference",
+      "sourceUrl": "https://foreverdb.net/travel",
+      "source": "ForeverDB · game-client route reference",
+      "checkedAt": "2026-12-08",
+      "fareCopper": null,
+      "seconds": null
+    }
+  ]
+}

@@ -8,11 +8,11 @@ import {npcCategories} from '../src/lib/atlas-categories.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const unique=rows=>[...new Set(rows)];
-const id=v=>Number.isSafeInteger(Number(v))&&Number(v)>0?Number(v):null;
+const id=v=>(typeof v==='number'||typeof v==='string'&&/^\d+$/.test(v))&&Number.isSafeInteger(Number(v))&&Number(v)>0?Number(v):null;
 const text=v=>typeof v==='string'?v.slice(0,800):'';
 const norm=v=>text(v).toLowerCase().replace(/[^a-z0-9]/g,'');
-export function normalizeObservedPosition(p,maps){
- if(!p||![0,1].includes(p.instance)||!maps[p.uiMap])return null;
+export function normalizeObservedPosition(p,maps,worldMaps={}){
+ if(!p||!maps[p.uiMap]||!(Object.hasOwn(worldMaps,p.uiMap)?p.instance===worldMaps[p.uiMap]:[0,1].includes(p.instance)))return null;
  if(![p.mapX,p.mapY].every(v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1))return null;
  return {zone:maps[p.uiMap],mapId:p.uiMap,x:Math.round(p.mapX*10000)/100,y:Math.round(p.mapY*10000)/100,source:'EG Link player observation',positionKind:'source-position'};
 }
@@ -28,16 +28,19 @@ export function importEgWorld(sourceRoot){
  const oldNpcs=read(path.join(root,'src/data/eg-link-npcs.json')).records;
  const maps=Object.fromEntries(oldNpcs.map(n=>[n.uiMap,n.zone]));
  for(const f of ['gathering-reference','gathering-mining-reference','gathering-skinning-reference','gathering-fishing-reference'])for(const z of read(path.join(root,`src/data/${f}.json`)).data.zones??[])if(id(z.mapId)&&z.name)maps[z.mapId]=z.name;
+ const zoneIdentities=read(path.join(root,'src/data/zone-identities.json')).records;
+ const worldMaps=Object.fromEntries(zoneIdentities.map(z=>[z.mapId,z.worldMapId]));
+ for(const z of zoneIdentities)maps[z.mapId]=z.name;
  const names=new Map(),titles=new Map(),questTexts=new Map(),creatures=new Map();
  const datasets=[],npcs=new Map(),quests=new Map(),vendors=new Map(),trainers=new Map(),masters=new Map(),routes=new Map(),teleports=new Map(),beasts=new Map(),petTraining=new Map(),gathering=new Map();
  const inventory={npcEntities:new Set(),questEntities:new Set(),trainerEntities:new Set(),vendorEntities:new Set(),vendorLines:new Set(),flightRoutes:new Set(),hunterBeasts:new Set(),prerequisiteQuests:new Set(),questCache:new Set()};
  const rejected={unknownMaps:0,instanceOrInvalidPositions:0},allMapIds=new Set();
  const load=(b,n)=>{const f=path.join(sourceRoot,`data/${product}/${b}/${n}.json`);return fs.existsSync(f)?read(f):{}};
- const positions=rows=>dedupPositions((rows??[]).flatMap(p=>{if(id(p.uiMap))allMapIds.add(p.uiMap);const v=normalizeObservedPosition(p,maps);if(!v){if(!maps[p.uiMap])rejected.unknownMaps++;else rejected.instanceOrInvalidPositions++}return v?[v]:[]}));
+ const positions=rows=>dedupPositions((rows??[]).flatMap(p=>{if(id(p.uiMap))allMapIds.add(p.uiMap);const v=normalizeObservedPosition(p,maps,worldMaps);if(!v){if(!maps[p.uiMap])rejected.unknownMaps++;else rejected.instanceOrInvalidPositions++}return v?[v]:[]}));
  const stamp=(d,b)=>({build:b,collectedOn:d.meta?.collectedOn?.last??null,source:'Efficient Games / EG Link',sourceUrl:'https://github.com/JIVESCORP/eg-link-output-wowf'});
  // English identity tables are matched by exact entity ID, independently of observed interaction language.
  for(const b of builds){for(const [k,v]of Object.entries(load(b,'creature_details.enUS').creatures??{})){if(v.name)names.set(Number(k),v.name);if(v.title)titles.set(Number(k),v.title)}for(const [k,v]of Object.entries(load(b,'quests.enUS').quests??{}))questTexts.set(Number(k),v);for(const [k,v]of Object.entries(load(b,'creatures').creatures??{}))creatures.set(Number(k),{...creatures.get(Number(k)),...v,positions:dedupPositions([...(creatures.get(Number(k))?.positions??[]),...positions(v.positions)])});}
- const qget=(key,build)=>{const qid=id(key);if(!qid)return null;if(!quests.has(qid)){const q=questTexts.get(qid)??{};quests.set(qid,{id:qid,name:text(q.title)||`Quest #${qid}`,level:q.level??null,requiredLevel:q.minLevel??null,side:'',starts:[],ends:[],objectives:(q.objectives??[]).map(o=>({id:o.id??null,type:o.type??'unknown',targetId:o.objectId??null,required:o.amount??null,text:text(o.text)})),objectiveObservations:[],prerequisiteEvidence:null,chain:{previous:[],next:[],questLine:null},...stamp({},build)})}return quests.get(qid)};
+ const qget=(key,build)=>{const qid=id(key);if(!qid)return null;if(!quests.has(qid)){const q=questTexts.get(qid)??{};quests.set(qid,{id:qid,observed:true,name:text(q.title)||`Quest #${qid}`,level:q.level??null,requiredLevel:q.minLevel??null,side:'',starts:[],ends:[],objectives:(q.objectives??[]).map(o=>({id:o.id??null,type:o.type??'unknown',targetId:o.objectId??null,required:o.amount??null,text:text(o.text)})),objectiveObservations:[],prerequisiteEvidence:null,chain:{previous:[],next:[],questLine:null},...stamp({},build)})}return quests.get(qid)};
  for(const b of builds){
   for(const [dataset,info]of Object.entries(index.products[product][b]))datasets.push({build:b,dataset,records:info.records,collectedOn:info.lastCollectedOn});
   const nd=load(b,'npcs');
@@ -69,6 +72,10 @@ export function importEgWorld(sourceRoot){
   // Only explicit gathering casts establish profession identity. Counts never become coordinates.
   const ld=load(b,'loot');for(const [key,v]of Object.entries(ld.sources??{})){let profession=key.startsWith('fishing:')?'fishing':/\|spell:8613(?:\||$)/.test(key)?'skinning':/\|spell:2366(?:\||$)/.test(key)?'herbalism':/\|spell:2575(?:\||$)/.test(key)?'mining':null;if(!profession)continue;const entityId=Number(/^(?:npc|object|fishing):(\d+)/.exec(key)?.[1])||null;const pp=positions(v.positions);for(const zone of unique(pp.map(p=>p.zone))){const k=`${profession}:${entityId}:${zone}`,old=gathering.get(k),items=unique([...(old?.products??[]).map(i=>i.id),...Object.keys(v.items??{}).map(Number)]).map(i=>({id:i,name:materialNames.get(i)??`Item #${i}`,quantity:null}));gathering.set(k,{id:entityId,name:profession==='fishing'?'Observed fishing water':profession==='skinning'?names.get(entityId)??creatures.get(entityId)?.name??`Creature #${entityId}`:text(nd.approached?.[entityId]?.name??nd.objects?.[entityId]?.name)||`Object #${entityId}`,profession,zone,positions:dedupPositions([...(old?.positions??[]),...pp.filter(p=>p.zone===zone)]),products:items,...stamp(ld,b)})}}
  }
+ // Client definitions are listed only when their area ID has a verified zone identity.
+ // These records do not establish current quest availability, contacts or coordinates.
+ inventory.observedQuestEntities=new Set(inventory.questEntities);
+ for(const [qid,definition]of questTexts){const zone=zoneIdentities.find(z=>z.areaId!=null&&z.areaId===definition.zoneAreaId);if(!zone)continue;const existing=quests.has(qid),q=qget(qid,builds.at(-1));q.catalogZone=zone.name;q.catalogMapId=zone.mapId;if(!existing)q.observed=false;inventory.questEntities.add(qid);}
  // Join trainer/vendor observations missing from the NPC window dataset; keep unknown locations listed.
  for(const [collection,role]of [[trainers,'Trainer'],[vendors,'Vendor']])for(const n of collection.values())for(const zone of unique(n.positions.map(p=>p.zone)).length?unique(n.positions.map(p=>p.zone)):['']){const key=`${n.id}:${zone}`,old=npcs.get(key),pp=n.positions.filter(p=>p.zone===zone);if(old){old.roles=unique([...old.roles,role]);old.isVendor||=role==='Vendor';old.trainingKind=n.trainingKind??old.trainingKind;old.trainingSlugs=n.trainingSlugs??old.trainingSlugs;old.categories=npcCategories(old)}else npcs.set(key,{id:n.id,name:n.name,title:n.title,zone,mapId:pp[0]?.mapId??null,coordinates:pp[0]?{x:pp[0].x,y:pp[0].y}:null,positions:pp,roles:[role],categories:role==='Trainer'?['trainer']:['vendor'],trainingKind:n.trainingKind,trainingSlugs:n.trainingSlugs,isVendor:role==='Vendor',quests:[],seenInForever:true,...stamp({},n.build)})}
  for(const m of masters.values()){m.locations=[...npcs.values()].filter(n=>n.id===m.id).flatMap(n=>n.positions);for(const r of routes.values())if(r.to===m.node)m.locations=dedupPositions([...m.locations,...r.arrivals]);}

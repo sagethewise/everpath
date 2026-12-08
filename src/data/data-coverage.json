@@ -1,19 +1,20 @@
 {
   "sourceInventory": {
     "npcEntities": 2047,
-    "questEntities": 2557,
+    "questEntities": 2688,
     "trainerEntities": 260,
     "vendorEntities": 576,
     "vendorLines": 8168,
     "flightRoutes": 713,
     "hunterBeasts": 22,
     "prerequisiteQuests": 1341,
-    "questCache": 5690
+    "questCache": 5690,
+    "observedQuestEntities": 2557
   },
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T22:34:17.992Z",
+  "generatedAt": "2026-12-08T05:43:36.014Z",
   "upstreamCommit": "2a8e1ca08a230b202298e07fc6be4247e8e27ec8",
-  "scope": "Saved, selected source observations. Counts are not whole-game totals. Eligible means reachable by current UI adapters before user filters; actual visible counts are measured in the browser.",
+  "scope": "Saved source observations and separately labelled client/reference records. Counts are not whole-game totals. Eligible means reachable by current UI adapters before user filters; actual visible counts are measured in the browser.",
   "sources": [
     {
       "id": "eg-link",
@@ -71,13 +72,13 @@
       "sources": [
         "eg-link"
       ],
-      "sourceRecords": 2557,
-      "imported": 2557,
-      "eligible": 2557,
-      "mapped": 1955,
-      "unmapped": 602,
+      "sourceRecords": 2688,
+      "imported": 2688,
+      "eligible": 2688,
+      "mapped": 2339,
+      "unmapped": 349,
       "status": "partial",
-      "note": "Only observed contacts/objective activity enter the saved quest list. Unobserved client/test quests are excluded."
+      "note": "Observed quest interactions plus separately labelled client definitions with verified area IDs. Client-only availability is unconfirmed; no contacts or coordinates inferred."
     },
     {
       "id": "quest-starts",
@@ -89,8 +90,8 @@
       "sourceRecords": 2342,
       "imported": 2342,
       "eligible": 2342,
-      "mapped": 1955,
-      "unmapped": 387,
+      "mapped": 2339,
+      "unmapped": 3,
       "status": "partial",
       "note": ""
     },
@@ -104,8 +105,8 @@
       "sourceRecords": 2273,
       "imported": 2273,
       "eligible": 2273,
-      "mapped": 1885,
-      "unmapped": 388,
+      "mapped": 2271,
+      "unmapped": 2,
       "status": "partial",
       "note": ""
     },
@@ -116,11 +117,11 @@
       "sources": [
         "eg-link"
       ],
-      "sourceRecords": 2003,
-      "imported": 2003,
-      "eligible": 2003,
-      "mapped": 894,
-      "unmapped": 1109,
+      "sourceRecords": 2111,
+      "imported": 2111,
+      "eligible": 2111,
+      "mapped": 1135,
+      "unmapped": 976,
       "status": "partial",
       "note": "Count-increase positions are observations, not exact target spawns."
     },
@@ -149,10 +150,10 @@
       "sourceRecords": 2047,
       "imported": 2047,
       "eligible": 2047,
-      "mapped": 1797,
-      "unmapped": 250,
+      "mapped": 2042,
+      "unmapped": 5,
       "status": "partial",
-      "note": "2073 NPC / zone records. Missing locations remain searchable through all saved zones."
+      "note": "2075 NPC / zone records. Missing locations remain searchable through all saved zones."
     },
     {
       "id": "profession-trainers",
@@ -164,8 +165,8 @@
       "sourceRecords": 156,
       "imported": 156,
       "eligible": 156,
-      "mapped": 134,
-      "unmapped": 22,
+      "mapped": 155,
+      "unmapped": 1,
       "status": "partial",
       "note": "Only explicit source type, title or skill IDs determine the training filter."
     },
@@ -179,8 +180,8 @@
       "sourceRecords": 96,
       "imported": 96,
       "eligible": 96,
-      "mapped": 88,
-      "unmapped": 8,
+      "mapped": 96,
+      "unmapped": 0,
       "status": "partial",
       "note": "Only explicit source type, title or skill IDs determine the training filter."
     },
@@ -209,8 +210,8 @@
       "sourceRecords": 576,
       "imported": 576,
       "eligible": 576,
-      "mapped": 516,
-      "unmapped": 60,
+      "mapped": 575,
+      "unmapped": 1,
       "status": "partial",
       "note": ""
     },
@@ -238,10 +239,10 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 214,
-      "imported": 214,
-      "eligible": 214,
-      "mapped": 177,
+      "sourceRecords": 216,
+      "imported": 216,
+      "eligible": 216,
+      "mapped": 179,
       "unmapped": 37,
       "status": "partial",
       "note": "Includes separately labelled reference search areas and explicit gathering observations."
@@ -255,10 +256,10 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 117,
-      "imported": 117,
-      "eligible": 117,
-      "mapped": 50,
+      "sourceRecords": 120,
+      "imported": 120,
+      "eligible": 120,
+      "mapped": 53,
       "unmapped": 67,
       "status": "partial",
       "note": "Includes separately labelled reference search areas and explicit gathering observations."
@@ -272,10 +273,10 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 133,
-      "imported": 133,
-      "eligible": 133,
-      "mapped": 91,
+      "sourceRecords": 149,
+      "imported": 149,
+      "eligible": 149,
+      "mapped": 107,
       "unmapped": 42,
       "status": "partial",
       "note": "Includes separately labelled reference search areas and explicit gathering observations."
@@ -289,10 +290,10 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 143,
-      "imported": 143,
-      "eligible": 143,
-      "mapped": 60,
+      "sourceRecords": 145,
+      "imported": 145,
+      "eligible": 145,
+      "mapped": 62,
       "unmapped": 83,
       "status": "partial",
       "note": "Includes separately labelled reference search areas and explicit gathering observations."
@@ -307,8 +308,8 @@
       "sourceRecords": 65,
       "imported": 65,
       "eligible": 65,
-      "mapped": 53,
-      "unmapped": 12,
+      "mapped": 57,
+      "unmapped": 8,
       "status": "partial",
       "note": ""
     },
@@ -331,31 +332,84 @@
       "id": "ships",
       "label": "ships",
       "unit": "records",
-      "sources": [],
-      "sourceRecords": null,
-      "imported": 0,
-      "eligible": 0,
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 8,
+      "imported": 8,
+      "eligible": 8,
       "mapped": 0,
-      "unmapped": 0,
-      "status": "gap",
-      "note": "No permitted verified route dataset connected yet."
+      "unmapped": 8,
+      "status": "partial",
+      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
     },
     {
       "id": "zeppelins",
       "label": "zeppelins",
       "unit": "records",
-      "sources": [],
-      "sourceRecords": null,
-      "imported": 0,
-      "eligible": 0,
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 4,
+      "imported": 4,
+      "eligible": 4,
       "mapped": 0,
-      "unmapped": 0,
-      "status": "gap",
-      "note": "No permitted verified route dataset connected yet."
+      "unmapped": 4,
+      "status": "partial",
+      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+    },
+    {
+      "id": "airships",
+      "label": "airships",
+      "unit": "records",
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 1,
+      "imported": 1,
+      "eligible": 1,
+      "mapped": 0,
+      "unmapped": 1,
+      "status": "partial",
+      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+    },
+    {
+      "id": "trams",
+      "label": "trams",
+      "unit": "records",
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 1,
+      "imported": 1,
+      "eligible": 1,
+      "mapped": 0,
+      "unmapped": 1,
+      "status": "partial",
+      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
     },
     {
       "id": "portals",
-      "label": "Teleport destinations",
+      "label": "Mage portal destinations",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 4,
+      "imported": 4,
+      "eligible": 4,
+      "mapped": 0,
+      "unmapped": 4,
+      "status": "partial",
+      "note": "Portal spells observed in trainer lessons. Player-created origins are dynamic; training level does not establish ownership."
+    },
+    {
+      "id": "teleports",
+      "label": "Observed teleport landings",
       "unit": "records",
       "sources": [
         "eg-link"
@@ -366,7 +420,7 @@
       "mapped": 3,
       "unmapped": 1,
       "status": "partial",
-      "note": "Observed landing positions only. Origin links and portal schedules are unknown."
+      "note": "Observed landing positions; no fixed origin inferred."
     },
     {
       "id": "instances",
@@ -455,8 +509,8 @@
       "sourceRecords": 22,
       "imported": 22,
       "eligible": 22,
-      "mapped": 21,
-      "unmapped": 1,
+      "mapped": 22,
+      "unmapped": 0,
       "status": "partial",
       "note": "Includes observed tames and Beast Lore reports, including untameable reports. Creature positions are sightings/deaths."
     },
@@ -470,8 +524,8 @@
       "sourceRecords": 51,
       "imported": 51,
       "eligible": 51,
-      "mapped": 45,
-      "unmapped": 6,
+      "mapped": 51,
+      "unmapped": 0,
       "status": "partial",
       "note": "Existing map assets retained. Mapped means known UI map ID, not independent artwork calibration."
     }
@@ -927,7 +981,7 @@
     },
     {
       "zone": "Darkspear Islands",
-      "mapId": null,
+      "mapId": 2524,
       "mapAvailable": true,
       "modules": {
         "npcs": {
@@ -936,8 +990,8 @@
           "mapped": 0
         },
         "quests": {
-          "imported": 0,
-          "eligible": 0,
+          "imported": 26,
+          "eligible": 26,
           "mapped": 0
         },
         "trainers": {
@@ -1039,7 +1093,7 @@
     },
     {
       "zone": "Deadwind Pass",
-      "mapId": null,
+      "mapId": 1430,
       "mapAvailable": true,
       "modules": {
         "npcs": {
@@ -1823,28 +1877,28 @@
     },
     {
       "zone": "Mount Hyjal",
-      "mapId": null,
+      "mapId": 2482,
       "mapAvailable": true,
       "modules": {
         "npcs": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 47,
+          "eligible": 47,
+          "mapped": 47
         },
         "quests": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 163,
+          "eligible": 163,
+          "mapped": 106
         },
         "trainers": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         },
         "flight-paths": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
         },
         "hunter-pets": {
           "imported": 0,
@@ -2047,33 +2101,33 @@
     },
     {
       "zone": "Riverglades",
-      "mapId": null,
+      "mapId": 2548,
       "mapAvailable": true,
       "modules": {
         "npcs": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 82,
+          "eligible": 82,
+          "mapped": 82
         },
         "quests": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 188,
+          "eligible": 188,
+          "mapped": 149
         },
         "trainers": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4
         },
         "flight-paths": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
         },
         "hunter-pets": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         },
         "herbalism": {
           "imported": 6,
@@ -2094,10 +2148,10 @@
           "observed": 0
         },
         "fishing": {
-          "imported": 2,
-          "eligible": 2,
-          "mapped": 1,
-          "observed": 0
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 1
         }
       }
     },
@@ -2159,18 +2213,18 @@
     },
     {
       "zone": "Shen’Dralas",
-      "mapId": null,
+      "mapId": 2652,
       "mapAvailable": true,
       "modules": {
         "npcs": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8
         },
         "quests": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 43,
+          "eligible": 43,
+          "mapped": 16
         },
         "trainers": {
           "imported": 0,
@@ -3279,23 +3333,23 @@
     },
     {
       "zone": "Zephras Isle",
-      "mapId": null,
+      "mapId": 2521,
       "mapAvailable": true,
       "modules": {
         "npcs": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 110,
+          "eligible": 110,
+          "mapped": 110
         },
         "quests": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 138,
+          "eligible": 138,
+          "mapped": 113
         },
         "trainers": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 24,
+          "eligible": 24,
+          "mapped": 24
         },
         "flight-paths": {
           "imported": 0,
@@ -3308,43 +3362,39 @@
           "mapped": 0
         },
         "herbalism": {
-          "imported": 4,
-          "eligible": 4,
-          "mapped": 2,
-          "observed": 0
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 4,
+          "observed": 2
         },
         "mining": {
-          "imported": 1,
-          "eligible": 1,
-          "mapped": 0,
-          "observed": 0
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 3,
+          "observed": 3
         },
         "skinning": {
-          "imported": 3,
-          "eligible": 3,
-          "mapped": 0,
-          "observed": 0
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 16,
+          "observed": 16
         },
         "fishing": {
-          "imported": 2,
-          "eligible": 2,
-          "mapped": 2,
-          "observed": 0
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 1
         }
       }
     }
   ],
   "quality": {
     "invalidFlightHops": 2,
-    "unknownMaps": 8767,
+    "unknownMaps": 394,
     "instanceOrInvalidPositions": 0,
     "unmappedMapIds": [
       1414,
-      1415,
-      2482,
-      2521,
-      2548,
-      2652
+      1415
     ],
     "duplicateNpcKeys": 0,
     "duplicateQuestIds": 0

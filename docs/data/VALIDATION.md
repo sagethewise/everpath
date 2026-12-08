@@ -4,16 +4,16 @@
 
 - Çalışma `feature/live-data-completeness` üzerinde; `main` ve sinematik tasarım branch’i değiştirilmedi.
 - EG Link kaynağının `2a8e1ca08a230b202298e07fc6be4247e8e27ec8` revizyonundaki 10 canlı ürün build’i birleştirildi. Kaynak, build, lisans, tarih ve dönüşüm bilgileri korunuyor. Sıkıştırılmış kaynak anlık görüntüsü kayıpsızdır ve yalnızca sunucuda açılır.
-- 2.557 gözlemlenmiş görev, 2.047 NPC kimliği / 2.073 NPC-bölge kaydı, 260 eğitmen, 576 vendor ve 8.168 envanter satırı erişilebilir hale getirildi.
+- 2.557 gözlemlenmiş görev, 2.047 NPC kimliği / 2.075 NPC-bölge kaydı, 260 eğitmen, 576 vendor ve 8.168 envanter satırı erişilebilir hale getirildi.
 - 57 adı bilinen uçuş master kaydı ile yalnızca rota kimliği bilinen 8 nokta toplam 65 uçuş noktası olarak listeleniyor. 713 yönlü rota varyantı korunuyor; durakları uç noktalarıyla çelişen 2 varyant planlamaya alınmıyor.
 - 22 Hunter beast kaydı, 54 Beast Training kaydı ve açık kaynaklı gathering gözlemleri mevcut akışlara bağlandı.
-- 51 bölge / 27 veri alanı için kaynak, içe aktarma, arayüze uygunluk, koordinat ve eksik veri denetimi eklendi. Sayılar tüm oyun evreninin tamamlandığı iddiası değildir.
+- 51 bölge / 30 veri alanı için kaynak, içe aktarma, arayüze uygunluk, koordinat ve eksik veri denetimi eklendi. Sayılar tüm oyun evreninin tamamlandığı iddiası değildir.
 - Vendor listelemesindeki eski 510 satırlık erişim sınırı kaldırıldı; kaynağın döndürdüğü tam liste sayfalanabiliyor. Kaynak seçiminde EG istenmişse başka sağlayıcıya sessizce geçilmiyor.
 
 ## Doğrulanan
 
 - Başlangıç commit’i `e409b68`: Vercel READY; `tsc -b && vite build` başarılı. Önceki TS2345 hatası kapanmış.
-- `npm run check`: **219 test başarılı, 0 başarısız**; TypeScript strict ve Vite build açık.
+- `npm run check`: **223 test başarılı, 0 başarısız**; TypeScript strict ve Vite build açık.
 - Aynı origin gereksinimleri, bozuk istekleri reddetme, anahtar içermeyen hata yanıtları ve sağlayıcı kota korumaları test edildi.
 - Vite yerel endpoint smoke: coverage (27 alan), Elwynn görevleri (102), tüm sınıf eğitmenleri (96), ulaşım (65 nokta), Hunter Pets (22) HTTP 200.
 - Vercel preview’da kapsam panosu gerçek server function üzerinden yüklendi. TR / EN / DE pano başlıkları ve Horde teması doğrulandı.
@@ -29,10 +29,22 @@
 ## Eksik / engelli
 
 - ForeverDB anahtarı preview’da yapılandırılmış görünüyor, ancak canlı metadata isteği **HTTP 403** ile reddediliyor. Yapılandırılmış olmak bağlantının çalıştığı anlamına gelmez. Görev/NPC görünümü bu sırada EG gözlemleriyle kullanılabilir; canlı ForeverDB kapsamı doğrulanmış sayılmıyor. Reddin izin, anahtar veya ağ/edge nedeni olduğu ayrıca doğrulanmalı; abonelik yükseltmesi yapılmadı.
-- Gemi/zeplin hatları ve kalkış çevrimleri için izinli doğrulanmış kaynak bağlı değil. Teleport gözlemleri yalnızca varış konumları sağlıyor; portal başlangıç bağlantıları çıkarılmadı.
+- Gemi, zeplin, hava gemisi ve tramvay için 14 kaynak referansı bağlandı. Güncel sefer durumu, iskele koordinatları, ücret ve zaman çizelgeleri doğrulanmadı. Menethil–Auberdine eski doğrudan hattı ayrıca belirsiz olarak işaretli. Dört gözlemlenmiş mage portal büyüsü listeleniyor; sabit portal başlangıcı çıkarılmadı.
 - Dungeon/raid girişleri, tüm gathering spawn’ları ve tüm edinme koşulları tamamlanmış değil. Mevcut canlı API ve referans akışları korunuyor.
-- Altı bölge varlığı için güvenilir UI map eşlemesi eksik. Kıta/instance konumları bölge üzerine taşınmıyor.
+- Altı eksik UI map kimliği eşlendi; Zephras Isle (world map 2991) ve Darkspear Islands (2997) açık dünya bağlamları ayrı doğrulandı. Eşlenmeyen 1414/1415 kıta koordinatları bölgelere taşınmıyor. Harita görseli kalibrasyonu bağımsız olarak doğrulanmış sayılmıyor.
 - Ön koşul adayları istatistiksel ortak geçmiş kayıtlarıdır; kesin AND/OR bağımlılık grafiği değildir.
 - EG yenilemesi sürümlü içe aktarmadır; otomatik zamanlanmış eşitleme kurulmadı.
 - Gerçek dar mobil viewport testi bu ortamda tamamlanmadı. Masaüstü akışları ve iki tema korundu; yeni panonun responsive CSS’i mevcut.
 - Bu çalışma production’a geçirilmedi. Canlı kaynak reddi ve eksik kapsam kayıtları açıkken tamamlanmış sürüm olarak sunulmuyor.
+
+## 8 Aralık — bölge eşlemesi ve ulaşım denetimi
+
+- Kök neden: Shen’Dralas, Hyjal, Riverglades ve Zephras UI map kimlikleri kaynak eşlemesinde yoktu. Ayrıca yalnızca fiziksel world map 0/1 kabul eden kontrol Zephras (2991) gözlemlerini eliyordu. `zone-identities.json` doğrulanmış UI map / world map / area kimliklerini kaynak URL ve build ile tutuyor. Farklı instance konumları kabul edilmiyor.
+- Shen’Dralas: 8 NPC; 22 gözlemli görev ve yalnızca istemci tanımı bulunan 21 görev. Tanım-only kayıtlar erişilebilirlik doğrulanmadı etiketiyle, uydurma başlangıç/teslim/koordinat olmadan listeleniyor. Bölge toplamı 43; bu sayı mevcut görevlerin eksiksiz sayımı değildir.
+- Zephras Isle: 110 NPC / 138 görev; Riverglades: 82 NPC / 188 görev; Mount Hyjal: 47 NPC / 163 görev. Bu sayılar bölge ilişkileridir; aynı görev birden fazla bölgede bulunabilir. Küresel 2.557 gözlemli görev korunuyor; 131 ayrı istemci tanımıyla toplam 2.688 kayıt var.
+- Kaynak fiziksel harita bağlamı düzeltildiğinde 117 gathering gözlemi korunuyor. Bilinmeyen koordinat üretilmedi.
+- Darkshore: Caylais Moonfeather, NPC 3841 / taxi node 26, 11 gözlemlenmiş kalkış. Listeler ve rota adımları bölgeyi NPC adıyla birlikte gösteriyor.
+- Travel altında 8 gemi/feribot, 4 zeplin, 1 hava gemisi, 1 tramvay referansı; duraklar sıralı ve kaynak bağlantılı. Menethil → Southshore → Auberdine ara durağı korunuyor. Kaynak rapor sırası dönüş ayağı olarak çoğaltılmıyor. Belirsiz faction kayıtları filtrede görünür kalıyor.
+- Dört mage portalı eğitmen büyülerinden türetiliyor: Undercity, Thunder Bluff, Orgrimmar, Stormwind. Oyuncunun büyüyü öğrendiği varsayılmıyor; başlangıç dinamik ve mage gerekli olarak sunuluyor.
+- Yerel Vite HTTP kontrolleri dört yeni bölgenin görev/NPC akışlarını ve Travel 14 hat / 4 portal / Darkshore 11 kalkış sonucunu doğruladı. `npm test`: 223/223; `tsc -b && vite build`: başarılı. Mevcut tarif paketinin boyut uyarısı sürüyor.
+- Shen’Dralas’ta kullanıcının belirttiği “kuş” henüz isim veya tür bakımından eşlenmedi. EG gözlemlerinde bu bölgeye bağlı TaxiNode yok; bundan oyunda uçuş görevlisi olmadığı sonucu çıkarılmadı.

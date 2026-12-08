@@ -35,13 +35,13 @@ test('quest contacts and objective observations survive merges without turning h
 });
 test('flight routing is directed, rank-specific and cannot invent an unknown standing price',()=>{
  const route=(from,to,rank=0,costs={'5':20})=>({from,to,frequentFlierRank:rank,hops:[from,to],costs,seconds:{'60':1}});const routes=[route(1,2),route(2,3),route(1,4,1)];const path=findObservedFlightPath(routes,1,3,{standing:'5'});assert.deepEqual(path.hops,[1,2,3]);assert.equal(path.totalCopper,40);assert.equal(path.minSeconds,120);assert.equal(findObservedFlightPath(routes,3,1),null);assert.equal(findObservedFlightPath(routes,1,4),null);assert.equal(findObservedFlightPath(routes,1,3).totalCopper,null);assert.equal(findObservedFlightPath(routes,1,4,{rank:1}).hops[1],4);
- assert.ok(travelData().nodes.length>0);assert.ok(travelData().unavailable.includes('ships'));assert.throws(()=>travelData({from:-1}),/Invalid/);
+ assert.ok(travelData().nodes.length>0);assert.equal(travelData().transportRoutes.length,14);assert.throws(()=>travelData({from:-1}),/Invalid/);
 });
 test('gathering object and creature IDs never masquerade as recipe material item IDs',()=>{
  for(const profession of ['herbalism','mining','skinning','fishing'])for(const r of observedGathering(profession,'')){assert.equal(r.id,null);assert.ok(r.products.every(p=>Number.isSafeInteger(p.id)));assert.ok(r.positions.every(p=>p.positionKind==='source-position'));}
 });
 test('coverage is computed without upstream calls and preserves unknown totals and every map',async()=>{
- const report=await buildCoverage();assert.equal(report.zones.length,51);assert.equal(report.zones.filter(z=>z.mapAvailable).length,51);assert.equal(report.modules.find(m=>m.id==='ships').sourceRecords,null);assert.equal(report.modules.find(m=>m.id==='recipes').imported,2494);assert.equal(report.modules.find(m=>m.id==='quest-prerequisites').sourceRecords,egWorld.sourceInventory.prerequisiteQuests);assert.ok(report.modules.every(m=>m.mapped<=m.imported));assert.equal(report.quality.duplicateNpcKeys,0);
+ const report=await buildCoverage();assert.equal(report.zones.length,51);assert.equal(report.zones.filter(z=>z.mapAvailable).length,51);assert.equal(report.modules.find(m=>m.id==='ships').imported,8);assert.equal(report.modules.find(m=>m.id==='recipes').imported,2494);assert.equal(report.modules.find(m=>m.id==='quest-prerequisites').sourceRecords,egWorld.sourceInventory.prerequisiteQuests);assert.ok(report.modules.every(m=>m.mapped<=m.imported));assert.equal(report.quality.duplicateNpcKeys,0);
  for(const z of report.zones)assert.equal(z.modules.npcs.imported,observedNpcs(z.zone).length);
 });
 test('new production routes are same-origin and work with saved observations without keys',async()=>{
@@ -60,4 +60,33 @@ test('provider diagnostics whitelist codes and do not expose headers, URLs or cr
 });
 test('large complete vendor responses remain accessible beyond the old 510-line cutoff',async()=>{
  const {createVendorService}=await import('../scripts/zone-npcs.mjs');const get=createVendorService({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>response({id:9,name:'Large vendor',zone:'Elwynn Forest',sells:Array.from({length:650},(_,i)=>({itemId:i+1,name:`Item ${i+1}`}))})});const page=await get({id:9,zone:'Elwynn Forest',offset:510});assert.equal(page.items[0].id,511);assert.equal(page.nextOffset,540);assert.equal(page.partial,false);
+});
+
+test('verified additional world maps retain outdoor positions without admitting unrelated instances',()=>{
+ const maps={2521:'Zephras Isle',2524:'Darkspear Islands'},contexts={2521:2991,2524:2997};
+ assert.equal(normalizeObservedPosition({instance:2991,uiMap:2521,mapX:.3,mapY:.4},maps,contexts).zone,'Zephras Isle');
+ for(const instance of [0,1,389,2997])assert.equal(normalizeObservedPosition({instance,uiMap:2521,mapX:.3,mapY:.4},maps,contexts),null);
+ assert.ok(observedNpcs('Zephras Isle').length>=110);
+ for(const zone of ['Shen’Dralas','Riverglades','Mount Hyjal','Zephras Isle'])assert.ok(observedQuests(zone).length>0,zone);
+});
+test('client-only zone definitions have unconfirmed availability and never fabricate quest contacts or pins',async()=>{
+ const qs=observedQuests('Shen’Dralas'),client=qs.filter(q=>q.observed===false);
+ assert.equal(qs.filter(q=>q.observed!==false).length,22);assert.equal(client.length,21);
+ for(const q of client){assert.equal(q.seenInForever,false);assert.equal(q.coordinates,null);assert.equal(q.starts.length,0);assert.equal(q.ends.length,0);assert.match(q.source,/availability unconfirmed/)}
+ const routes=createServerRoutes({env:{}}),r=await routes.get('quest-detail')({id:client[0].id});
+ assert.equal(r.quest.knownInForever,null);assert.equal(r.quest.zone,'Shen’Dralas');
+});
+test('transport references retain intermediate stops, unknown factions and separate legacy availability',()=>{
+ const data=travelData(),via=data.transportRoutes.find(r=>r.id==='menethil-southshore-auberdine');
+ assert.deepEqual(via.stops.map(s=>s.name),['Menethil Harbor','Southshore','Auberdine']);
+ assert.equal(data.transportRoutes.find(r=>r.id==='alterac-zephras').side,'unknown');
+ assert.equal(data.transportRoutes.find(r=>r.id==='menethil-auberdine-legacy').availability,'legacy-unconfirmed');
+ assert.equal(new Set(data.transportRoutes.map(r=>r.id)).size,14);
+ for(const r of data.transportRoutes){assert.equal(r.direction,'reported-stop-order');assert.ok(r.stops.length>=2);assert.equal(r.seconds,null);assert.equal(r.fareCopper,null);assert.ok(r.stops.every(s=>!('coordinates'in s)))}
+ assert.equal(data.portals.length,4);assert.ok(data.portals.every(p=>p.originKind==='mage-created'&&!('origin'in p)));
+ assert.ok(data.portals.find(p=>p.id===10059));
+});
+test('Darkshore flight master remains reachable with recorded outgoing connections',()=>{
+ const data=travelData({from:26}),master=data.nodes.find(n=>n.id===26);
+ assert.equal(master.npcId,3841);assert.equal(master.zone,'Darkshore');assert.equal(master.name,'Caylais Moonfeather');assert.equal(data.routes.length,11);
 });
