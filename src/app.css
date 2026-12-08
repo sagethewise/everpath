@@ -26,7 +26,7 @@ body{background:#031725;color:#f3f0e8}
 .nav-link.active:after{display:none}
 .head-actions{gap:12px}.header-action{width:43px;height:43px;display:grid;place-items:center;background:transparent;border:0;color:#dce5ed}.header-action:hover{color:#efba63}
 .ep-home{position:relative;max-width:1800px;margin:0 auto;isolation:isolate;padding-bottom:8px;background:radial-gradient(ellipse at 55% 100%,#0b2c41 0%,transparent 70%)}
-.cinematic-hero{min-height:440px;position:relative;overflow:hidden;background-image:linear-gradient(90deg,#031725 0%,#031725f7 18%,#052031b0 41%,#06182512 77%),linear-gradient(0deg,#031725 0%,transparent 22%),url('/assets/azeroth-village.webp');background-size:cover;background-position:center,center,center}
+.cinematic-hero{min-height:440px;position:relative;overflow:hidden;background-image:linear-gradient(90deg,#031725 0%,#031725f7 18%,#052031b0 41%,#06182512 77%),linear-gradient(0deg,#031725 0%,transparent 22%),url('/assets/azeroth-village-clean.webp');background-size:cover;background-position:center,center,center}
 .cinematic-hero__inner{width:min(1590px,calc(100% - 110px));margin:auto;padding:50px 0 40px}
 .cinematic-copy{max-width:850px;position:relative;z-index:1}
 .cinematic-eyebrow{display:block;color:#efdfbc;letter-spacing:6px;font-weight:800;font-size:12px;margin-bottom:13px}
