@@ -63,3 +63,14 @@
 - Kapsam panosu 31 alanı denetliyor. Güncel kalkış hizmetleri: 7 gemi/feribot, 3 zeplin, 2 hava gemisi, 1 tramvay. Mulgore–Zephras hizmeti OpenMap'in araç türü ve gerçek Mulgore biniş noktasıyla gösteriliyor.
 - Yerel TypeScript strict / Vite build başarılı. 231 regresyon testi geçti: tek yönlü çevrim, aynı araçla devam, ters yön uydurmama, faction filtreleri, iskele ayrımı, Stormwind kapsamı, lisans ve kesin taxi-ID eşleşmeleri dahil.
 - Bekleyen: canlı sefer saatleri/bekleme süreleri, tüm biniş noktaları ve kaynak dışı bağlantılar. ForeverDB canlı erişim engeli bu değişiklikte giderilmedi; yeni Travel akışı dış API kotası harcamıyor.
+
+## 8 Aralık — kümülatif uçuş kapsamı
+
+- Sekiz noktada mevcut EG kalkış gözlemi yoktu: Nethergarde Keep, Chillwind Camp, Light's Hope Chapel, Theramore, Talrendis Point, Talonbranch Glade, Cenarion Hold ve Everlook. Açık yönlü OpenMap istemci referanslarıyla bu boş listeler dolduruldu; gözlem-only modunda hâlâ dürüstçe boş kalıyorlar.
+- 69 taxi kimliği / 290 istemci uçuş referansı içe aktarıldı. Tüm 713 EG rota varyantı ve iki eksik durak kaydı korundu. Genel dünya için 288 istemci yönü uygun; bunun ikisi Druid uçuşu. Savaş alanına ait iki yön normal rota planına alınmıyor.
+- Auberdine: 9 doğrudan varış ve 2 kayıtlı ara noktalı bağlantı. Rut’theran bağlantısı eksik gözleme dayandırılmadan ayrı istemci referansı olarak kullanılabiliyor. Theramore 6, Nethergarde Keep 3, Everlook 4, Talrendis Point 6 ve Talonbranch Glade 4 istemci kalkışı sağlıyor.
+- Druid seçimi Nighthaven uçuşlarını açıyor; taraf seçimi karşı tarafın uçuşlarını engelliyor. Tüm taraflar modunda bile taraflar nötr bir merkez üzerinden birbirine eklenmiyor. Karakterin keşfettiği noktalar okunmuyor.
+- Kaynakta doğrudan tanımlı referans, başka duraklardan geçen bir gözlemin fiyatını/süresini/kanıt etiketini devralmıyor. Gözlemlenmiş toplam ücret ve süre için tüm plan ayaklarının kendi kanıtı gerekiyor; referans taban fiyatına itibar indirimi uygulanmıyor.
+- 241 regresyon testi başarılı. Yeni testler sekiz boş nokta, yön, kaynak/rütbe filtreleri, fiyat-süre ayrımı, taraf uyumluluğu, Druid ve savaş alanı sınırları, sıfır dış API isteği ve istek doğrulamasını kapsıyor. TypeScript strict ve Vite build başarılı; mevcut tarif paketi boyut uyarısı korunuyor.
+- Kapsam panosu 32 veri alanı gösteriyor. Uçuş kimlikleri: 69 içe aktarılan / sınıf seçenekleri dahil 67 normal dünya arayüz kaydı / 57 konumlu kayıt. Yeni noktalar için koordinat uydurulmadı.
+- Gemi kalkış rehberi, ortak referans bandı, diğer Atlas haritaları ve önceki modüller korunuyor. Canlı ForeverDB erişimi, tüm iskele ve bekleme süreleri bu adımın dışında hâlâ açık.

@@ -38,6 +38,6 @@ test('licensed transport source receipts and every explicit departure remain ava
 test('flight labels join exact taxi-node IDs without manufacturing an NPC identity',()=>{
  const nodes=flightNodes(),darkshore=nodes.find(n=>n.id===26),theramore=nodes.find(n=>n.id===32);
  assert.equal(darkshore.hub,'Auberdine');assert.equal(darkshore.npcId,3841);assert.equal(darkshore.side,'alliance');
- assert.equal(theramore.hub,'Theramore');assert.equal(theramore.npcId,null);assert.equal(nodes.length,65);
+ assert.equal(theramore.hub,'Theramore');assert.equal(theramore.npcId,null);assert.equal(nodes.length,69);
  const nighthaven=nodes.find(n=>n.hub==='Nighthaven');if(nighthaven)assert.equal(nighthaven.classRestriction,'DRUID');
 });

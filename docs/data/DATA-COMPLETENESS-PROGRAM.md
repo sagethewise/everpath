@@ -87,3 +87,13 @@ The dataset has 13 services / 27 directed departures. The Menethil → Southshor
 Menethil and Auberdine north/middle/south pier hints are explicitly **inferences from the relative recorded dock positions**, not verified in-game pier numbers. Raw world-yard receipts remain in source data, never converted into unverified map percentages. Stormwind's precise boarding pier and live waiting times remain unconfirmed. Current sources connect one Stormwind ship service to Auberdine; later-expansion routes are not assumed.
 
 OpenMap supplies 69 client flight-point identities. They enrich the existing 65 observed/route points by exact taxi ID; unknown NPC IDs stay null. Class-restricted client nodes remain labelled. No new flight edges or prices are inferred from these identities.
+
+### Cumulative flight completeness (8 December 2026)
+
+The same pinned MIT OpenMap source now contributes 290 explicit directed flight paths, in addition to its identities. These are retained separately from all 713 EG observed trip variants. No reverse direction, travel time, reputation discount or player unlock is inferred from the client paths. Client fares remain a distinct, unmodified base-fare reference.
+
+The catalog holds 69 exact taxi identities. Four client-only additions have no invented NPC ID or coordinates: two Nighthaven Druid points and two Alterac Valley references. General-world routing excludes the battleground points; Nighthaven paths require the explicit Druid class choice. Unpositioned route points can now use their client's textual region while keeping coordinates unknown.
+
+The departure UI separates direct destinations from observed multi-leg connections, with observation/reference evidence badges, destination search, source filters, class access and shareable route state. Incomplete observations stay in diagnostics; a separately sourced direct client edge cannot inherit a fare, duration or observation badge from a trip with different stops.
+
+The cumulative planner minimizes recorded flight legs and then prefers observed evidence for equal routes. It does not claim fastest/cheapest travel or currently learned flight points. All edges in one plan must support a common faction, so a search across all factions cannot splice Alliance and Horde legs through a neutral hub. Totals are unknown whenever any segment lacks its own matching observed fare or duration. The previous observed-only `path` and raw `routes` response fields remain for compatibility; new UI uses labelled `connections` and `journey` fields.

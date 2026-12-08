@@ -315,15 +315,31 @@
       "label": "Flight points / route IDs",
       "unit": "records",
       "sources": [
-        "eg-link"
+        "eg-link",
+        "openmap"
       ],
-      "sourceRecords": 65,
-      "imported": 65,
-      "eligible": 65,
+      "sourceRecords": 69,
+      "imported": 69,
+      "eligible": 67,
       "mapped": 57,
-      "unmapped": 8,
+      "unmapped": 12,
       "status": "partial",
-      "note": "57 observed flight masters plus 8 unnamed route-point IDs; unnamed points are not claimed as identified NPCs."
+      "note": "69 exact taxi identities: 57 observed NPC masters, 8 prior route points, 2 class-restricted Nighthaven points and 2 battleground references. UI eligibility includes Druid choices but excludes battleground routing. No NPC identities or coordinates invented."
+    },
+    {
+      "id": "client-flight-routes",
+      "label": "Client flight references",
+      "unit": "directed client paths",
+      "sources": [
+        "openmap"
+      ],
+      "sourceRecords": 290,
+      "imported": 290,
+      "eligible": 288,
+      "mapped": 0,
+      "unmapped": 290,
+      "status": "partial",
+      "note": "290 explicit client paths; 288 eligible outside battlegrounds, including 2 Druid paths. Base fares are unmodified client references, never observed standing prices. No flight times inferred from path lengths."
     },
     {
       "id": "flight-routes",
@@ -748,8 +764,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
@@ -860,8 +876,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 0,
-          "eligible": 0,
+          "imported": 1,
+          "eligible": 1,
           "mapped": 0
         },
         "hunter-pets": {
@@ -1420,8 +1436,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
@@ -1476,8 +1492,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
@@ -1588,8 +1604,8 @@
           "mapped": 1
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
@@ -1868,8 +1884,8 @@
           "mapped": 2
         },
         "flight-paths": {
-          "imported": 2,
-          "eligible": 2,
+          "imported": 4,
+          "eligible": 4,
           "mapped": 2
         },
         "hunter-pets": {
@@ -2316,8 +2332,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
@@ -3156,8 +3172,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 0,
-          "eligible": 0,
+          "imported": 1,
+          "eligible": 1,
           "mapped": 0
         },
         "hunter-pets": {
@@ -3324,8 +3340,8 @@
           "mapped": 0
         },
         "flight-paths": {
-          "imported": 1,
-          "eligible": 1,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 1
         },
         "hunter-pets": {
