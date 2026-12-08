@@ -1,0 +1,24 @@
+/* UX 2.0: task-first home. Scoped to home; no changes to atlas or data. */
+.everpath-shell .ep-home.ep-ux2-home .cinematic-hero{min-height:0;background-position:center,center,center 46%}
+.everpath-shell .ep-home.ep-ux2-home .cinematic-hero__inner{padding:clamp(28px,4vw,56px) 0}
+.everpath-shell .ep-home.ep-ux2-home .cinematic-copy h1{font-size:clamp(30px,3.3vw,52px);line-height:1.12;letter-spacing:-.8px}
+.everpath-shell .ep-home.ep-ux2-home .cinematic-copy p{font-size:clamp(15px,1.15vw,18px);line-height:1.5;margin:0;max-width:580px}
+.ep-ux2-home .ep-ux2-tools{width:var(--home-width);max-width:1600px;margin:0 auto 28px;box-sizing:border-box}
+.ep-ux2-home .ep-ux2-group{margin:24px 0}
+.ep-ux2-home .ep-ux2-group h2{margin:0 0 12px;font-size:clamp(17px,1.5vw,22px);line-height:1.3;color:var(--f-text,#f4eada);font-weight:700}
+.ep-ux2-home .ep-ux2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ep-ux2-home .ep-ux2-task{display:grid;grid-template-columns:38px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:88px;padding:14px;box-sizing:border-box;color:var(--f-text,#f4eada);text-decoration:none;border:1px solid var(--f-stroke,#4b6874);border-radius:11px;background:var(--f-panel,#15303f);transition:background .16s,border-color .16s;min-width:0;text-align:left}
+.ep-ux2-home .ep-ux2-task:hover{background:var(--f-panel-hover,#244452);border-color:var(--f-highlight,#e8b766);color:var(--f-text,#f4eada)}
+.ep-ux2-home .ep-ux2-task:focus-visible{outline:2px solid var(--f-highlight,#e8b766);outline-offset:3px}
+.ep-ux2-home .ep-ux2-task-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;color:var(--f-highlight,#e8b766);background:color-mix(in srgb,var(--f-highlight,#e8b766) 12%,transparent)}
+.ep-ux2-home .ep-ux2-task-copy{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+.ep-ux2-home .ep-ux2-task-copy strong{font-size:15px;line-height:1.25}
+.ep-ux2-home .ep-ux2-task-copy small{font-size:12px;line-height:1.4;color:var(--f-muted,#b8c8d1)}
+.ep-ux2-home .ep-ux2-task-arrow{color:var(--f-highlight,#e8b766)}
+.ep-ux2-home .ep-ux2-secondary{width:var(--home-width);max-width:1600px;margin:22px auto 28px;color:var(--f-muted,#b8c8d1)}
+.ep-ux2-home .ep-ux2-secondary summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-size:14px;font-weight:600}
+.ep-ux2-home .ep-ux2-secondary summary:focus-visible{outline:2px solid var(--f-highlight,#e8b766);outline-offset:3px}
+.everpath-shell .ep-ux2-home .ep-ux2-secondary .ep-story-teaser{width:100%;margin:12px 0}
+@media(max-width:900px){.ep-ux2-home .ep-ux2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.ep-ux2-home .ep-ux2-grid{grid-template-columns:1fr;gap:8px}.ep-ux2-home .ep-ux2-task{min-height:72px;padding:10px 12px}.ep-ux2-home .ep-ux2-group{margin:18px 0}.everpath-shell .ep-home.ep-ux2-home .cinematic-hero{background-position:center,center,61% center}}
+@media(prefers-reduced-motion:reduce){.ep-ux2-home .ep-ux2-task{transition:none}}
