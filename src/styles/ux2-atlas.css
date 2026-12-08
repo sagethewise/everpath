@@ -1,0 +1,30 @@
+/* UX 2.0: progressive disclosure and map-first zone workspace. */
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-heading{padding-block:14px 12px;gap:12px}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-heading h1{margin:3px 0 5px;font-size:clamp(23px,2vw,30px)}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-modes{flex-wrap:wrap;gap:2px;padding-block:2px}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-modes button{padding:10px 12px;min-height:40px;font-size:13px}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-modes a{margin-left:0;display:inline-flex;padding:8px 12px}
+.ep-ux2-atlas .ep-ux2-disclosure{margin:9px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-width:0}
+.ep-ux2-atlas .ep-ux2-disclosure>summary{cursor:pointer;padding:10px 12px;font-size:12px;font-weight:600;line-height:1.5;min-height:40px}
+.ep-ux2-atlas .ep-ux2-disclosure-body{padding:0 10px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ep-ux2-atlas .ep-ux2-disclosure-body .ep-explore-data-note{overflow-wrap:anywhere}
+.ep-ux2-atlas .ep-ux2-disclosure>summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ep-ux2-atlas .ep-ux2-disclosure-count{color:var(--teal);margin-left:6px;font-size:11px}
+.ep-ux2-atlas .ep-atlas-sidebar .ep-atlas-field select{padding-right:26px}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-sidebar{overflow-y:auto;min-height:0}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-map-shell{flex:none;height:clamp(430px,55vh,720px);min-height:0}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-unselected .ep-atlas-details{min-height:0}
+@media(min-width:1121px){
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-unselected{grid-template-columns:260px minmax(0,1fr);align-items:start}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-unselected .ep-atlas-sidebar{grid-row:1 / span 2;align-self:stretch}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-unselected .ep-atlas-details{grid-column:2}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-unselected .ep-atlas-empty{padding:10px}
+}
+@media(max-width:700px){
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-heading{flex-direction:row;flex-wrap:wrap;padding:12px}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-heading>button{margin:0;align-self:start}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-explore-modes button{padding:8px;font-size:12px}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-sidebar{overflow:visible}
+ .ep-ux2-atlas .ep-explore-results{max-height:180px}
+ .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-map-shell{height:clamp(350px,55vh,550px);min-height:0}
+}
