@@ -1,0 +1,37 @@
+name: Security dependency refresh
+on:
+  push:
+    branches: [security/dependency-hardening]
+    paths: ['.github/workflows/security-dependency-refresh.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/security/dependency-hardening'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Resolve compatible security updates without executing package scripts
+        run: |
+          npm update --package-lock-only --ignore-scripts
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm audit --json > security-audit.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-dependency-lockfiles
+          path: |
+            package.json
+            package-lock.json
+            security-audit.json
+      - name: Install and check
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          npm run check
