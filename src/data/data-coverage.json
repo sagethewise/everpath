@@ -17,6 +17,18 @@
   "scope": "Saved source observations and separately labelled client/reference records. Counts are not whole-game totals. Eligible means reachable by current UI adapters before user filters; actual visible counts are measured in the browser.",
   "sources": [
     {
+      "id": "openmap",
+      "name": "OpenMap client data tables",
+      "url": "https://github.com/openmap-world/openmap",
+      "license": "MIT · Copyright (c) 2026 OpenMap contributors",
+      "mode": "client-direction-reference",
+      "builds": [
+        "1.60.1.70888"
+      ],
+      "commit": "17eda84a171a0a95f8f45e20aaaa919d231396e3",
+      "datasetFiles": 2
+    },
+    {
       "id": "eg-link",
       "name": "Efficient Games / EG Link",
       "url": "https://github.com/JIVESCORP/eg-link-output-wowf",
@@ -333,56 +345,56 @@
       "label": "ships",
       "unit": "records",
       "sources": [
-        "foreverdb",
-        "local-reference"
+        "openmap",
+        "foreverdb"
       ],
-      "sourceRecords": 8,
-      "imported": 8,
-      "eligible": 8,
+      "sourceRecords": 7,
+      "imported": 7,
+      "eligible": 7,
       "mapped": 0,
-      "unmapped": 8,
+      "unmapped": 7,
       "status": "partial",
-      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
     },
     {
       "id": "zeppelins",
       "label": "zeppelins",
       "unit": "records",
       "sources": [
-        "foreverdb",
-        "local-reference"
+        "openmap",
+        "foreverdb"
       ],
-      "sourceRecords": 4,
-      "imported": 4,
-      "eligible": 4,
+      "sourceRecords": 3,
+      "imported": 3,
+      "eligible": 3,
       "mapped": 0,
-      "unmapped": 4,
+      "unmapped": 3,
       "status": "partial",
-      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
     },
     {
       "id": "airships",
       "label": "airships",
       "unit": "records",
       "sources": [
-        "foreverdb",
-        "local-reference"
+        "openmap",
+        "foreverdb"
       ],
-      "sourceRecords": 1,
-      "imported": 1,
-      "eligible": 1,
+      "sourceRecords": 2,
+      "imported": 2,
+      "eligible": 2,
       "mapped": 0,
-      "unmapped": 1,
+      "unmapped": 2,
       "status": "partial",
-      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
     },
     {
       "id": "trams",
       "label": "trams",
       "unit": "records",
       "sources": [
-        "foreverdb",
-        "local-reference"
+        "openmap",
+        "foreverdb"
       ],
       "sourceRecords": 1,
       "imported": 1,
@@ -390,7 +402,23 @@
       "mapped": 0,
       "unmapped": 1,
       "status": "partial",
-      "note": "Public client-reference endpoints; ordered stops. No current operating status, dock coordinates, reverse legs or schedule inferred."
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
+    },
+    {
+      "id": "transport-departures",
+      "label": "Directed transport departures",
+      "unit": "directed legs",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 27,
+      "imported": 27,
+      "eligible": 27,
+      "mapped": 0,
+      "unmapped": 27,
+      "status": "partial",
+      "note": "Only explicit directed legs. Same-vehicle continuation follows those legs; no inferred reverse edge. Travel uses a departure board without map pins."
     },
     {
       "id": "portals",

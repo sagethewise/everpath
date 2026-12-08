@@ -75,3 +75,15 @@ See [performed checks, exact counts and remaining blockers](VALIDATION.md). The 
 Client quest-cache entries may now join the five new zones through a verified `zoneAreaId`. These carry `observed:false` when there is no interaction evidence, remain unconfirmed availability, and cannot generate contacts or map pins. The dashboard counts them explicitly within its partial scope. Existing observed identities are preserved.
 
 `src/data/transit-reference.json` stores only factual endpoint names, ordered stops, transport kind and reported faction from the public ForeverDB client directory (checked 2026-12-08). Provider guide prose is not copied. No schedules, coordinates or inferred reverse legs are redistributed. The legacy direct Menethil–Auberdine service remains labelled unconfirmed and separate from the newer Southshore service.
+
+### Departure-first Travel (8 December 2026)
+
+Travel now renders an origin-based departure board without an atlas canvas. Players select their faction, travel method and boarding place, then see next stops, same-vehicle continuation and boarding hints. Origin clicks never navigate to a map. Flights use place names joined by exact taxi-node IDs, with their NPC identities and observed routing retained.
+
+OpenMap client tables are now an additional cumulative source, imported offline with `npm run data:import-openmap -- --source=/checkout/openmap`. The pinned source commit, client build, MIT notice and directed rows are retained in `src/data/transport-departures.json`; the full notice is also in `docs/licenses/OpenMap.txt`. Only code/data tables are used; no OpenMap artwork is imported. The importer refuses unexpected point order so a source update cannot silently reverse a journey.
+
+The dataset has 13 services / 27 directed departures. The Menethil → Southshore → Auberdine → Menethil loop uses actual directed rows; a stay-aboard destination is never presented as the next stop. The previous direct Menethil–Auberdine reference remains in the archive rather than appearing as a separate departure. Existing `transit-reference.json` records remain intact.
+
+Menethil and Auberdine north/middle/south pier hints are explicitly **inferences from the relative recorded dock positions**, not verified in-game pier numbers. Raw world-yard receipts remain in source data, never converted into unverified map percentages. Stormwind's precise boarding pier and live waiting times remain unconfirmed. Current sources connect one Stormwind ship service to Auberdine; later-expansion routes are not assumed.
+
+OpenMap supplies 69 client flight-point identities. They enrich the existing 65 observed/route points by exact taxi ID; unknown NPC IDs stay null. Class-restricted client nodes remain labelled. No new flight edges or prices are inferred from these identities.

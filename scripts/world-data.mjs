@@ -7,6 +7,8 @@ import {npcCategories} from '../src/lib/atlas-categories.mjs';
 export const egWorld=data;
 const transit=JSON.parse(readFileSync(new URL('../src/data/transit-reference.json',import.meta.url),'utf8'));
 export const transportRoutes=transit.routes;
+export const departureReference=JSON.parse(readFileSync(new URL('../src/data/transport-departures.json',import.meta.url),'utf8'));
+const flightIdentities=new Map(departureReference.flightIdentities.map(n=>[n.id,n]));
 export function portalDestinations(){return [...new Map(data.trainers.flatMap(t=>t.lessons.filter(l=>/^Portal: /.test(l.name)).map(l=>[l.id,{id:l.id,name:l.name,destination:l.name.slice(8),requiredLevel:l.level,build:l.build,originKind:'mage-created',sourceUrl:data.source}]))).values()];}
 const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const zoneMatch=(a,b)=>!b||norm(a)===norm(b);
@@ -37,7 +39,7 @@ export function observedGathering(profession,zone){return data.gathering.filter(
 export function flightNodes(){
  const nodes=new Map(data.flights.masters.map(m=>[m.node,{id:m.node,npcId:m.id,name:m.name,positions:m.locations,zone:m.locations[0]?.zone??'',coordinates:m.locations[0]?{x:m.locations[0].x,y:m.locations[0].y}:null,source:`EG Link · observed flight master · ${m.build}`} ]));
  for(const r of data.flights.routes)for(const id of r.hops)if(!nodes.has(id)){const positions=data.flights.routes.filter(v=>v.to===id).flatMap(v=>v.arrivals);nodes.set(id,{id,npcId:null,name:`Flight point #${id}`,positions,zone:positions[0]?.zone??'',coordinates:positions[0]?{x:positions[0].x,y:positions[0].y}:null,source:'EG Link · reported route point; master name unknown'})}
- return [...nodes.values()];
+ return [...nodes.values()].map(n=>({...n,hub:flightIdentities.get(n.id)?.hub??null,side:flightIdentities.get(n.id)?.side??'unknown',classRestriction:flightIdentities.get(n.id)?.classRestriction??null}));
 }
 export function findObservedFlightPath(routes,from,to,{standing='4',rank=0}={}){
  if(from===to)return {segments:[],hops:[from],totalCopper:0,minSeconds:0,maxSeconds:0};
@@ -47,6 +49,6 @@ export function findObservedFlightPath(routes,from,to,{standing='4',rank=0}={}){
 }
 export function travelData({from,to,standing='4',rank=0}={}){
  const nodes=flightNodes();if((from!==undefined&&!nodes.some(n=>n.id===from))||(to!==undefined&&!nodes.some(n=>n.id===to))||!['1','2','3','4','5','6','7','8'].includes(String(standing))||!Number.isInteger(rank)||rank<0||rank>20)throw Error('Invalid travel query');
- return {snapshotAt:data.generatedAt,transportRoutes,portals:portalDestinations(),nodes,routes:from===undefined?[]:data.flights.routes.filter(r=>r.from===from&&r.frequentFlierRank===rank),routeCount:data.flights.routes.length,path:from!==undefined&&to!==undefined?findObservedFlightPath(data.flights.routes,from,to,{standing:String(standing),rank}):null,teleports:data.flights.teleports,partial:true,unavailable:['transport-dock-coordinates','transport-schedules','fixed-portal-origin-connections'],sourceUrl:data.source};
+ return {snapshotAt:data.generatedAt,services:departureReference.services,transportSource:departureReference.source,transportRoutes,portals:portalDestinations(),nodes,routes:from===undefined?[]:data.flights.routes.filter(r=>r.from===from&&r.frequentFlierRank===rank),routeCount:data.flights.routes.length,path:from!==undefined&&to!==undefined?findObservedFlightPath(data.flights.routes,from,to,{standing:String(standing),rank}):null,teleports:data.flights.teleports,partial:true,unavailable:['transport-dock-coordinates','transport-schedules','fixed-portal-origin-connections'],sourceUrl:data.source};
 }
 export function hunterPetData({id}={}){if(id!==undefined&&(!Number.isSafeInteger(id)||id<1))throw Error('Invalid hunter pet');return {snapshotAt:data.generatedAt,beasts:data.hunterPets.beasts.filter(b=>id===undefined||b.id===id),training:data.hunterPets.training,partial:true,sourceUrl:data.source,coordinateNote:'Creature sighting / death observations, not guaranteed tame or spawn locations.'}}

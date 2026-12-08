@@ -53,3 +53,13 @@
 - İlk preview’da TR/EN/DE ulaşım başlıkları, 14 hat / 4 portal, Southshore araması ve Shen’Dralas 22 gözlem / 21 istemci filtresi doğrulandı. Shen’Dralas 8 NPC / 22 konum ve Zephras 110 NPC / 317 konum arayüzde doğrulandı.
 
 - Son preview (`92551c7`) Vercel READY ve sağlık HTTP 200; Darkshore → Ashenvale gözlem bağlantısı 176 saniye olarak açıldı, bilinmeyen fiyat bilinmiyor kaldı. Tek kontrollü metadata isteğinde ForeverDB yine HTTP 403 / HTML döndürdü. Kapsam panosundaki yeni ulaşım etiketleri TR/EN/DE tamamlandı; uçuş nokta sayısının 57 master + 8 adsız rota kimliği olduğu açıklandı.
+
+## 8 Aralık — kalkış odaklı Travel
+
+- Travel haritası, haritaya yönlendiren liman butonları ve üç kolonlu harita düzeni yerine kalkış rehberi geldi. Diğer Atlas modüllerinin haritaları korunuyor.
+- Alliance + Menethil: kuzey iskele → Southshore, aynı gemide Auberdine; güney iskele → Theramore. Alliance + Auberdine: üç ayrı kalkış (Menethil, Stormwind Harbor, Rut’theran/Teldrassil). Auberdine → Southshore için önce Menethil durağı açıkça gösteriliyor.
+- Mevcut kaynak kapsamındaki Stormwind gemi seçeneği Auberdine; kesin iskele/biniş numarası doğrulanmadı. İskele yönleri kaynak konumlarından türetilen göreli yönler olarak etiketleniyor.
+- Yeni OpenMap MIT kaynağı: `17eda84a171a0a95f8f45e20aaaa919d231396e3`, 13 hizmet / 27 açık yönlü kalkış; 69 uçuş noktası kimliği. Kaynak lisansı veri dosyasında ve `docs/licenses/OpenMap.txt` içinde korunuyor. Önceki 14 kaynak referansı silinmedi.
+- Kapsam panosu 31 alanı denetliyor. Güncel kalkış hizmetleri: 7 gemi/feribot, 3 zeplin, 2 hava gemisi, 1 tramvay. Mulgore–Zephras hizmeti OpenMap'in araç türü ve gerçek Mulgore biniş noktasıyla gösteriliyor.
+- Yerel TypeScript strict / Vite build başarılı. 231 regresyon testi geçti: tek yönlü çevrim, aynı araçla devam, ters yön uydurmama, faction filtreleri, iskele ayrımı, Stormwind kapsamı, lisans ve kesin taxi-ID eşleşmeleri dahil.
+- Bekleyen: canlı sefer saatleri/bekleme süreleri, tüm biniş noktaları ve kaynak dışı bağlantılar. ForeverDB canlı erişim engeli bu değişiklikte giderilmedi; yeni Travel akışı dış API kotası harcamıyor.

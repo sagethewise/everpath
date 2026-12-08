@@ -41,7 +41,7 @@ test('gathering object and creature IDs never masquerade as recipe material item
  for(const profession of ['herbalism','mining','skinning','fishing'])for(const r of observedGathering(profession,'')){assert.equal(r.id,null);assert.ok(r.products.every(p=>Number.isSafeInteger(p.id)));assert.ok(r.positions.every(p=>p.positionKind==='source-position'));}
 });
 test('coverage is computed without upstream calls and preserves unknown totals and every map',async()=>{
- const report=await buildCoverage();assert.equal(report.zones.length,51);assert.equal(report.zones.filter(z=>z.mapAvailable).length,51);assert.equal(report.modules.find(m=>m.id==='ships').imported,8);assert.equal(report.modules.find(m=>m.id==='recipes').imported,2494);assert.equal(report.modules.find(m=>m.id==='quest-prerequisites').sourceRecords,egWorld.sourceInventory.prerequisiteQuests);assert.ok(report.modules.every(m=>m.mapped<=m.imported));assert.equal(report.quality.duplicateNpcKeys,0);
+ const report=await buildCoverage();assert.equal(report.zones.length,51);assert.equal(report.zones.filter(z=>z.mapAvailable).length,51);assert.equal(report.modules.find(m=>m.id==='ships').imported,7);assert.equal(report.modules.find(m=>m.id==='recipes').imported,2494);assert.equal(report.modules.find(m=>m.id==='quest-prerequisites').sourceRecords,egWorld.sourceInventory.prerequisiteQuests);assert.ok(report.modules.every(m=>m.mapped<=m.imported));assert.equal(report.quality.duplicateNpcKeys,0);
  for(const z of report.zones)assert.equal(z.modules.npcs.imported,observedNpcs(z.zone).length);
 });
 test('new production routes are same-origin and work with saved observations without keys',async()=>{
