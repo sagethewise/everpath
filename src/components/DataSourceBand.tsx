@@ -9,7 +9,6 @@ export function DataSourceBand(){
  ];
  return <section className="ep-source-band ep-ux2-source-band" aria-labelledby="data-source-band-title">
   <h2 id="data-source-band-title">{t('Data sources','Veri kaynakları','Datenquellen')}</h2>
-  <nav className="ep-ux2-source-grid" aria-label={t('Data source references','Veri kaynağı referansları','Datenquellenreferenzen')}>{sources.map(source=><a key={source.name} href={source.href} target="_blank" rel="noopener noreferrer" title={source.description}><span>{source.name==='ForeverDB.net'?t('Data by ','Veri kaynağı: ','Daten von '):''}{source.name}</span></a>)}</nav>
-  <p className="ep-ux2-source-license">{t('EG Link: selected, normalized and merged by Everpath.','EG Link: Everpath tarafından seçildi, normalize edildi ve birleştirildi.','EG Link: von Everpath ausgewählt, normalisiert und zusammengeführt.')} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · OpenMap: <a href="https://github.com/openmap-world/openmap/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · <a href="#/coverage" onClick={()=>window.scrollTo(0,0)}>{t("Data coverage","Veri kapsamı","Datenabdeckung")}</a></p>
+  <nav className="ep-ux2-source-grid" aria-label={t('Data source references','Veri kaynağı referansları','Datenquellenreferenzen')}>{sources.map(source=><span className="ep-ux2-source-item" key={source.name}><span className="ep-ux2-source-pipe" aria-hidden="true">|</span><a href={source.href} target="_blank" rel="noopener noreferrer" title={source.description}>{source.name}</a></span>)}</nav>
  </section>;
 }
