@@ -28,3 +28,33 @@
  .ep-ux2-atlas .ep-explore-results{max-height:180px}
  .ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-map-shell{height:clamp(350px,55vh,550px);min-height:0}
 }
+
+/* UX 2.0: result cards and discovery action hierarchy. */
+.ep-ux2-atlas .ep-ux2-results-heading{padding:9px 0 10px;border-top:1px solid var(--line)}
+.ep-ux2-atlas .ep-ux2-results-heading .ep-explore-count{margin:0 0 4px;padding:0;border:0;gap:6px;font-size:11px;flex-wrap:wrap}
+.ep-ux2-results-heading .ep-explore-count strong{font-size:13px;color:var(--ink)}
+.ep-ux2-atlas .ep-explore-results{padding:2px 3px 2px 1px;scrollbar-width:thin}
+.ep-ux2-atlas .ep-explore-results>button.ep-ux2-result{align-items:flex-start;gap:8px;padding:10px 9px;margin:0 0 6px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--panel2) 80%,transparent),var(--panel));box-shadow:inset 0 1px 0 #ffffff0d}
+.ep-ux2-atlas .ep-explore-results>button.ep-ux2-result:is(:hover,.is-selected){border-color:var(--teal);background:var(--panel2)}
+.ep-ux2-atlas .ep-explore-results>button.ep-ux2-result.is-selected{box-shadow:inset 3px 0 0 var(--teal)}
+.ep-ux2-atlas .ep-ux2-result .ep-explore-result-icon{margin-top:2px;flex:none}
+.ep-ux2-atlas .ep-ux2-result-copy{display:flex;flex-direction:column;min-width:0;gap:4px}
+.ep-ux2-atlas .ep-ux2-result-copy strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.ep-ux2-atlas .ep-ux2-result-copy small{font-size:11px;margin:0}
+.ep-ux2-atlas .ep-ux2-result-location{display:flex;gap:4px;align-items:flex-start}
+.ep-ux2-result-location svg{flex-shrink:0;margin-top:2px}
+.ep-ux2-result-status{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;font-size:10px;color:var(--mute);line-height:1.4}
+.ep-ux2-result-status .ep-ux2-observed{color:var(--teal)}
+.ep-ux2-atlas .ep-ux2-result-arrow{opacity:.45;margin-top:4px}
+.ep-ux2-atlas .ep-ux2-result .ep-skill-badge{align-self:flex-start;white-space:normal;line-height:1.4}
+.ep-ux2-atlas .ep-atlas-details{scroll-margin-top:115px;min-width:0}
+.ep-ux2-atlas .ep-atlas-person h2{font-size:clamp(19px,1.5vw,23px);overflow-wrap:anywhere;line-height:1.2}
+.ep-ux2-discovery-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ep-ux2-discovery-actions>button{display:flex;flex:1 1 auto;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:8px;font-size:11px}
+.ep-ux2-discovery-actions>button.ep-explore-save{border-color:var(--gold);color:var(--gold)}
+.ep-ux2-discovery-actions>button:disabled{opacity:.8}
+.ep-ux2-item-connections{display:grid;gap:5px;margin:8px 0;padding:9px;border:1px solid var(--line);border-radius:8px}
+.ep-ux2-item-connections h4{margin:0 0 3px;font-size:12px}
+.ep-ux2-item-connections button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:1121px){.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout:not(.ep-ux2-unselected){grid-template-columns:minmax(255px,18%) minmax(0,1fr) minmax(300px,23%)}}
+@media(max-width:700px){.ep-ux2-atlas .ep-explore-results{max-height:280px}.ep-ux2-atlas .ep-atlas-details{scroll-margin-top:128px}}
