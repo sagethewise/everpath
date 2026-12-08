@@ -300,7 +300,7 @@
     },
     {
       "id": "flight-paths",
-      "label": "Flight masters",
+      "label": "Flight points / route IDs",
       "unit": "records",
       "sources": [
         "eg-link"
@@ -311,7 +311,7 @@
       "mapped": 57,
       "unmapped": 8,
       "status": "partial",
-      "note": ""
+      "note": "57 observed flight masters plus 8 unnamed route-point IDs; unnamed points are not claimed as identified NPCs."
     },
     {
       "id": "flight-routes",

@@ -51,3 +51,5 @@
 
 - Preview kontrolünde eksik durak zincirinin “−1 uçuş ayağı” göstermesi düzeltildi. Bu kayıtlar belirsiz olarak listeleniyor ve planlama düğmeleri kapalı; kaynak kanıtı silinmiyor.
 - İlk preview’da TR/EN/DE ulaşım başlıkları, 14 hat / 4 portal, Southshore araması ve Shen’Dralas 22 gözlem / 21 istemci filtresi doğrulandı. Shen’Dralas 8 NPC / 22 konum ve Zephras 110 NPC / 317 konum arayüzde doğrulandı.
+
+- Son preview (`92551c7`) Vercel READY ve sağlık HTTP 200; Darkshore → Ashenvale gözlem bağlantısı 176 saniye olarak açıldı, bilinmeyen fiyat bilinmiyor kaldı. Tek kontrollü metadata isteğinde ForeverDB yine HTTP 403 / HTML döndürdü. Kapsam panosundaki yeni ulaşım etiketleri TR/EN/DE tamamlandı; uçuş nokta sayısının 57 master + 8 adsız rota kimliği olduğu açıklandı.
