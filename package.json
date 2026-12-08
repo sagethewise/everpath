@@ -22,7 +22,10 @@
     "data:review-sources": "node scripts/review-source-candidates.mjs",
     "api:player-data": "node scripts/check-player-data.mjs --live",
     "api:atlas": "node scripts/atlas-coverage.mjs",
-    "api:mounts": "node --env-file=.env scripts/import-mounts.mjs"
+    "api:mounts": "node --env-file=.env scripts/import-mounts.mjs",
+    "data:import-openmap": "node scripts/import-openmap-transport.mjs",
+    "data:import-eg": "node scripts/import-eg-world.mjs",
+    "data:coverage": "node scripts/audit-data-coverage.mjs"
   },
   "dependencies": {
     "@vercel/functions": "3.12.0",

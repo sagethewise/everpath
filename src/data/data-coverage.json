@@ -1,0 +1,5194 @@
+{
+  "sourceInventory": {
+    "npcEntities": 2047,
+    "questEntities": 2688,
+    "trainerEntities": 260,
+    "vendorEntities": 576,
+    "vendorLines": 8168,
+    "flightRoutes": 713,
+    "hunterBeasts": 22,
+    "prerequisiteQuests": 1341,
+    "questCache": 5690,
+    "observedQuestEntities": 2557
+  },
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T05:43:36.014Z",
+  "upstreamCommit": "2a8e1ca08a230b202298e07fc6be4247e8e27ec8",
+  "scope": "Saved source observations and separately labelled client/reference records. Counts are not whole-game totals. Eligible means reachable by current UI adapters before user filters; actual visible counts are measured in the browser.",
+  "sources": [
+    {
+      "id": "openmap",
+      "name": "OpenMap client data tables",
+      "url": "https://github.com/openmap-world/openmap",
+      "license": "MIT · Copyright (c) 2026 OpenMap contributors",
+      "mode": "client-direction-reference",
+      "builds": [
+        "1.60.1.70888"
+      ],
+      "commit": "17eda84a171a0a95f8f45e20aaaa919d231396e3",
+      "datasetFiles": 2
+    },
+    {
+      "id": "eg-link",
+      "name": "Efficient Games / EG Link",
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "mode": "versioned-observations",
+      "builds": [
+        "1.60.1.70790",
+        "1.60.1.70840",
+        "1.60.1.70862",
+        "1.60.1.70888",
+        "1.60.1.70938",
+        "1.60.1.70959",
+        "1.60.1.71037",
+        "1.60.1.71091",
+        "1.60.1.71139",
+        "1.60.1.71309"
+      ],
+      "commit": "2a8e1ca08a230b202298e07fc6be4247e8e27ec8",
+      "datasetFiles": 291
+    },
+    {
+      "id": "foreverdb",
+      "name": "ForeverDB",
+      "url": "https://foreverdb.net/developers",
+      "license": "Provider API terms; visible attribution retained",
+      "mode": "server-on-demand",
+      "limits": {
+        "minute": 25,
+        "day": 4500
+      },
+      "upstreamTotal": null
+    },
+    {
+      "id": "blizzard",
+      "name": "Blizzard Game Data API",
+      "url": "https://develop.battle.net/documentation/world-of-warcraft",
+      "license": "Blizzard API terms",
+      "mode": "saved-catalog-and-server-lookups"
+    },
+    {
+      "id": "local-reference",
+      "name": "Existing curated references and map assets",
+      "url": "https://github.com/sagethewise/everpath",
+      "license": "Per-record source attribution; no new bulk redistribution",
+      "mode": "labelled-reference"
+    }
+  ],
+  "modules": [
+    {
+      "id": "quests",
+      "label": "Quests",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 2688,
+      "imported": 2688,
+      "eligible": 2688,
+      "mapped": 2339,
+      "unmapped": 349,
+      "status": "partial",
+      "note": "Observed quest interactions plus separately labelled client definitions with verified area IDs. Client-only availability is unconfirmed; no contacts or coordinates inferred."
+    },
+    {
+      "id": "quest-starts",
+      "label": "Quest starts",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 2342,
+      "imported": 2342,
+      "eligible": 2342,
+      "mapped": 2339,
+      "unmapped": 3,
+      "status": "partial",
+      "note": ""
+    },
+    {
+      "id": "quest-turn-ins",
+      "label": "Quest turn-ins",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 2273,
+      "imported": 2273,
+      "eligible": 2273,
+      "mapped": 2271,
+      "unmapped": 2,
+      "status": "partial",
+      "note": ""
+    },
+    {
+      "id": "quest-objectives",
+      "label": "Quest objectives",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 2111,
+      "imported": 2111,
+      "eligible": 2111,
+      "mapped": 1135,
+      "unmapped": 976,
+      "status": "partial",
+      "note": "Count-increase positions are observations, not exact target spawns."
+    },
+    {
+      "id": "quest-prerequisites",
+      "label": "Prerequisite evidence",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 1341,
+      "imported": 1341,
+      "eligible": 1341,
+      "mapped": 0,
+      "unmapped": 1341,
+      "status": "partial",
+      "note": "Common completion histories are candidates, not confirmed prerequisite rules."
+    },
+    {
+      "id": "npcs",
+      "label": "NPCs and services",
+      "unit": "NPC identities",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 2047,
+      "imported": 2047,
+      "eligible": 2047,
+      "mapped": 2042,
+      "unmapped": 5,
+      "status": "partial",
+      "note": "2075 NPC / zone records. Missing locations remain searchable through all saved zones."
+    },
+    {
+      "id": "profession-trainers",
+      "label": "Profession trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 156,
+      "imported": 156,
+      "eligible": 156,
+      "mapped": 155,
+      "unmapped": 1,
+      "status": "partial",
+      "note": "Only explicit source type, title or skill IDs determine the training filter."
+    },
+    {
+      "id": "class-trainers",
+      "label": "Class trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 96,
+      "imported": 96,
+      "eligible": 96,
+      "mapped": 96,
+      "unmapped": 0,
+      "status": "partial",
+      "note": "Only explicit source type, title or skill IDs determine the training filter."
+    },
+    {
+      "id": "weapon-trainers",
+      "label": "Weapon trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 8,
+      "imported": 8,
+      "eligible": 8,
+      "mapped": 8,
+      "unmapped": 0,
+      "status": "partial",
+      "note": "Only explicit source type, title or skill IDs determine the training filter."
+    },
+    {
+      "id": "vendors",
+      "label": "Vendors",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 576,
+      "imported": 576,
+      "eligible": 576,
+      "mapped": 575,
+      "unmapped": 1,
+      "status": "partial",
+      "note": ""
+    },
+    {
+      "id": "vendor-items",
+      "label": "Vendor inventory lines",
+      "unit": "inventory lines",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 8168,
+      "imported": 8168,
+      "eligible": 8168,
+      "mapped": 0,
+      "unmapped": 8168,
+      "status": "partial",
+      "note": "Historical union; standing prices remain separate. Missing prices remain unknown."
+    },
+    {
+      "id": "herbalism",
+      "label": "Herbalism",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 216,
+      "imported": 216,
+      "eligible": 216,
+      "mapped": 179,
+      "unmapped": 37,
+      "status": "partial",
+      "note": "Includes separately labelled reference search areas and explicit gathering observations."
+    },
+    {
+      "id": "mining",
+      "label": "Mining",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 120,
+      "imported": 120,
+      "eligible": 120,
+      "mapped": 53,
+      "unmapped": 67,
+      "status": "partial",
+      "note": "Includes separately labelled reference search areas and explicit gathering observations."
+    },
+    {
+      "id": "skinning",
+      "label": "Skinning",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 149,
+      "imported": 149,
+      "eligible": 149,
+      "mapped": 107,
+      "unmapped": 42,
+      "status": "partial",
+      "note": "Includes separately labelled reference search areas and explicit gathering observations."
+    },
+    {
+      "id": "fishing",
+      "label": "Fishing",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 145,
+      "imported": 145,
+      "eligible": 145,
+      "mapped": 62,
+      "unmapped": 83,
+      "status": "partial",
+      "note": "Includes separately labelled reference search areas and explicit gathering observations."
+    },
+    {
+      "id": "flight-paths",
+      "label": "Flight points / route IDs",
+      "unit": "records",
+      "sources": [
+        "eg-link",
+        "openmap"
+      ],
+      "sourceRecords": 69,
+      "imported": 69,
+      "eligible": 65,
+      "mapped": 57,
+      "unmapped": 12,
+      "status": "partial",
+      "note": "69 exact taxi identities: 57 observed NPC masters, 8 prior route points, 2 class-restricted Nighthaven points and 2 battleground references. The regional all-unlocked interface uses 65 ordinary points; class-specific and battleground identities remain in the source catalog. No NPC identities or coordinates invented."
+    },
+    {
+      "id": "client-flight-routes",
+      "label": "Client flight references",
+      "unit": "directed client paths",
+      "sources": [
+        "openmap"
+      ],
+      "sourceRecords": 290,
+      "imported": 290,
+      "eligible": 286,
+      "mapped": 0,
+      "unmapped": 290,
+      "status": "partial",
+      "note": "290 explicit client paths; 286 eligible in the ordinary regional network. Class-specific and battleground paths remain archived. Base fares are unmodified client references, never observed standing prices. No flight times inferred from path lengths."
+    },
+    {
+      "id": "flight-routes",
+      "label": "Flight routes",
+      "unit": "directed route variants",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 713,
+      "imported": 713,
+      "eligible": 713,
+      "mapped": 0,
+      "unmapped": 713,
+      "status": "partial",
+      "note": "Exact observed hops, durations, standing costs and Frequent Flier ranks. No reverse routes inferred."
+    },
+    {
+      "id": "ships",
+      "label": "ships",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 7,
+      "imported": 7,
+      "eligible": 7,
+      "mapped": 0,
+      "unmapped": 7,
+      "status": "partial",
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
+    },
+    {
+      "id": "zeppelins",
+      "label": "zeppelins",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 3,
+      "imported": 3,
+      "eligible": 3,
+      "mapped": 0,
+      "unmapped": 3,
+      "status": "partial",
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
+    },
+    {
+      "id": "airships",
+      "label": "airships",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 2,
+      "imported": 2,
+      "eligible": 2,
+      "mapped": 0,
+      "unmapped": 2,
+      "status": "partial",
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
+    },
+    {
+      "id": "trams",
+      "label": "trams",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 1,
+      "imported": 1,
+      "eligible": 1,
+      "mapped": 0,
+      "unmapped": 1,
+      "status": "partial",
+      "note": "Current departure-board services from explicit client legs. Earlier direct Menethil–Auberdine entry retained separately in the reference archive. Dock cardinal hints are relative client-position comparisons, not in-game pier numbers. Live operation and schedules unconfirmed."
+    },
+    {
+      "id": "transport-departures",
+      "label": "Directed transport departures",
+      "unit": "directed legs",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "sourceRecords": 27,
+      "imported": 27,
+      "eligible": 27,
+      "mapped": 0,
+      "unmapped": 27,
+      "status": "partial",
+      "note": "Only explicit directed legs. Same-vehicle continuation follows those legs; no inferred reverse edge. Travel uses a departure board without map pins."
+    },
+    {
+      "id": "portals",
+      "label": "Mage portal destinations",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 4,
+      "imported": 4,
+      "eligible": 4,
+      "mapped": 0,
+      "unmapped": 4,
+      "status": "partial",
+      "note": "Portal spells observed in trainer lessons. Player-created origins are dynamic; training level does not establish ownership."
+    },
+    {
+      "id": "teleports",
+      "label": "Observed teleport landings",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 4,
+      "imported": 4,
+      "eligible": 4,
+      "mapped": 3,
+      "unmapped": 1,
+      "status": "partial",
+      "note": "Observed landing positions; no fixed origin inferred."
+    },
+    {
+      "id": "instances",
+      "label": "Dungeon / raid entrances",
+      "unit": "records",
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "sourceRecords": 10,
+      "imported": 10,
+      "eligible": 10,
+      "mapped": 0,
+      "unmapped": 10,
+      "status": "partial",
+      "note": "Saved partial reference; live index and details use existing authenticated endpoints."
+    },
+    {
+      "id": "mounts",
+      "label": "Mounts",
+      "unit": "records",
+      "sources": [
+        "blizzard",
+        "local-reference"
+      ],
+      "sourceRecords": 75,
+      "imported": 75,
+      "eligible": 75,
+      "mapped": 0,
+      "unmapped": 75,
+      "status": "partial",
+      "note": "Identity catalog; acquisition completeness is separate from media coverage."
+    },
+    {
+      "id": "mount-acquisition",
+      "label": "Mount teaching-item links",
+      "unit": "records",
+      "sources": [
+        "local-reference"
+      ],
+      "sourceRecords": 62,
+      "imported": 62,
+      "eligible": 62,
+      "mapped": 0,
+      "unmapped": 62,
+      "status": "partial",
+      "note": "Teaching-item links and source leads do not prove current availability."
+    },
+    {
+      "id": "recipes",
+      "label": "Profession recipes",
+      "unit": "records",
+      "sources": [
+        "blizzard"
+      ],
+      "sourceRecords": 2494,
+      "imported": 2494,
+      "eligible": 2494,
+      "mapped": 0,
+      "unmapped": 2494,
+      "status": "partial",
+      "note": "Saved catalog across 13 professions; ForeverDB profession list uses 12 distinct slugs."
+    },
+    {
+      "id": "materials",
+      "label": "Recipe materials",
+      "unit": "records",
+      "sources": [
+        "blizzard"
+      ],
+      "sourceRecords": 589,
+      "imported": 589,
+      "eligible": 589,
+      "mapped": 0,
+      "unmapped": 589,
+      "status": "partial",
+      "note": ""
+    },
+    {
+      "id": "hunter-pets",
+      "label": "Hunter beasts",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "sourceRecords": 22,
+      "imported": 22,
+      "eligible": 22,
+      "mapped": 22,
+      "unmapped": 0,
+      "status": "partial",
+      "note": "Includes observed tames and Beast Lore reports, including untameable reports. Creature positions are sightings/deaths."
+    },
+    {
+      "id": "maps",
+      "label": "Zone maps",
+      "unit": "records",
+      "sources": [
+        "local-reference"
+      ],
+      "sourceRecords": 51,
+      "imported": 51,
+      "eligible": 51,
+      "mapped": 51,
+      "unmapped": 0,
+      "status": "partial",
+      "note": "Existing map assets retained. Mapped means known UI map ID, not independent artwork calibration."
+    }
+  ],
+  "zones": [
+    {
+      "zone": "Alterac Mountains",
+      "mapId": 1416,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 16,
+          "eligible": 16,
+          "mapped": 16
+        },
+        "quests": {
+          "imported": 47,
+          "eligible": 47,
+          "mapped": 19
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Arathi Highlands",
+      "mapId": 1417,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 30,
+          "eligible": 30,
+          "mapped": 30
+        },
+        "quests": {
+          "imported": 52,
+          "eligible": 52,
+          "mapped": 41
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "herbalism": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 9,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Ashenvale",
+      "mapId": 1440,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 41,
+          "eligible": 41,
+          "mapped": 41
+        },
+        "quests": {
+          "imported": 50,
+          "eligible": 50,
+          "mapped": 33
+        },
+        "trainers": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "flight-paths": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "hunter-pets": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "herbalism": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 9,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 2,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 3,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Azshara",
+      "mapId": 1447,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 10,
+          "eligible": 10,
+          "mapped": 10
+        },
+        "quests": {
+          "imported": 20,
+          "eligible": 20,
+          "mapped": 12
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 2,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Badlands",
+      "mapId": 1418,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 24,
+          "eligible": 24,
+          "mapped": 24
+        },
+        "quests": {
+          "imported": 60,
+          "eligible": 60,
+          "mapped": 46
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Blasted Lands",
+      "mapId": 1419,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "quests": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 0
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Burning Steppes",
+      "mapId": 1428,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 18,
+          "eligible": 18,
+          "mapped": 18
+        },
+        "quests": {
+          "imported": 30,
+          "eligible": 30,
+          "mapped": 18
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 5,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Darkshore",
+      "mapId": 1439,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 33,
+          "eligible": 33,
+          "mapped": 33
+        },
+        "quests": {
+          "imported": 55,
+          "eligible": 55,
+          "mapped": 49
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "herbalism": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 4,
+          "observed": 2
+        },
+        "fishing": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 3,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Darkspear Islands",
+      "mapId": 2524,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "quests": {
+          "imported": 26,
+          "eligible": 26,
+          "mapped": 0
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Darnassus",
+      "mapId": 1457,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 60,
+          "eligible": 60,
+          "mapped": 60
+        },
+        "quests": {
+          "imported": 30,
+          "eligible": 30,
+          "mapped": 22
+        },
+        "trainers": {
+          "imported": 16,
+          "eligible": 16,
+          "mapped": 16
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Deadwind Pass",
+      "mapId": 1430,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "quests": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Desolace",
+      "mapId": 1443,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 41,
+          "eligible": 41,
+          "mapped": 41
+        },
+        "quests": {
+          "imported": 57,
+          "eligible": 57,
+          "mapped": 46
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Dun Morogh",
+      "mapId": 1426,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 16,
+          "eligible": 16,
+          "mapped": 16
+        },
+        "quests": {
+          "imported": 21,
+          "eligible": 21,
+          "mapped": 7
+        },
+        "trainers": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Durotar",
+      "mapId": 1411,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 80,
+          "eligible": 80,
+          "mapped": 80
+        },
+        "quests": {
+          "imported": 93,
+          "eligible": 93,
+          "mapped": 81
+        },
+        "trainers": {
+          "imported": 24,
+          "eligible": 24,
+          "mapped": 24
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8,
+          "observed": 4
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4,
+          "observed": 3
+        },
+        "skinning": {
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 18,
+          "observed": 16
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Duskwood",
+      "mapId": 1431,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 32,
+          "eligible": 32,
+          "mapped": 32
+        },
+        "quests": {
+          "imported": 70,
+          "eligible": 70,
+          "mapped": 59
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Dustwallow Marsh",
+      "mapId": 1445,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 19
+        },
+        "quests": {
+          "imported": 39,
+          "eligible": 39,
+          "mapped": 31
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 3,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Eastern Plaguelands",
+      "mapId": 1423,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 11,
+          "eligible": 11,
+          "mapped": 11
+        },
+        "quests": {
+          "imported": 22,
+          "eligible": 22,
+          "mapped": 18
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 3,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Elwynn Forest",
+      "mapId": 1429,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 74,
+          "eligible": 74,
+          "mapped": 74
+        },
+        "quests": {
+          "imported": 102,
+          "eligible": 102,
+          "mapped": 94
+        },
+        "trainers": {
+          "imported": 18,
+          "eligible": 18,
+          "mapped": 18
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "herbalism": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 7,
+          "observed": 4
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 2
+        },
+        "skinning": {
+          "imported": 14,
+          "eligible": 14,
+          "mapped": 13,
+          "observed": 12
+        },
+        "fishing": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 3,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Felwood",
+      "mapId": 1448,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 15,
+          "eligible": 15,
+          "mapped": 15
+        },
+        "quests": {
+          "imported": 38,
+          "eligible": 38,
+          "mapped": 30
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Feralas",
+      "mapId": 1444,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 30,
+          "eligible": 30,
+          "mapped": 30
+        },
+        "quests": {
+          "imported": 58,
+          "eligible": 58,
+          "mapped": 47
+        },
+        "trainers": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "flight-paths": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 3,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Hillsbrad Foothills",
+      "mapId": 1424,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 54,
+          "eligible": 54,
+          "mapped": 54
+        },
+        "quests": {
+          "imported": 76,
+          "eligible": 76,
+          "mapped": 60
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 4,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Ironforge",
+      "mapId": 1455,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 44,
+          "eligible": 44,
+          "mapped": 44
+        },
+        "quests": {
+          "imported": 25,
+          "eligible": 25,
+          "mapped": 16
+        },
+        "trainers": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 7
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Loch Modan",
+      "mapId": 1432,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 23,
+          "eligible": 23,
+          "mapped": 23
+        },
+        "quests": {
+          "imported": 29,
+          "eligible": 29,
+          "mapped": 19
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 2,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Moonglade",
+      "mapId": 1450,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 19
+        },
+        "quests": {
+          "imported": 37,
+          "eligible": 37,
+          "mapped": 25
+        },
+        "trainers": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "flight-paths": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Mount Hyjal",
+      "mapId": 2482,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 47,
+          "eligible": 47,
+          "mapped": 47
+        },
+        "quests": {
+          "imported": 163,
+          "eligible": 163,
+          "mapped": 106
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Mulgore",
+      "mapId": 1412,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 54,
+          "eligible": 54,
+          "mapped": 54
+        },
+        "quests": {
+          "imported": 78,
+          "eligible": 78,
+          "mapped": 69
+        },
+        "trainers": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 9
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 3
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 2
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Orgrimmar",
+      "mapId": 1454,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 126,
+          "eligible": 126,
+          "mapped": 126
+        },
+        "quests": {
+          "imported": 120,
+          "eligible": 120,
+          "mapped": 74
+        },
+        "trainers": {
+          "imported": 33,
+          "eligible": 33,
+          "mapped": 33
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Redridge Mountains",
+      "mapId": 1433,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 38,
+          "eligible": 38,
+          "mapped": 38
+        },
+        "quests": {
+          "imported": 46,
+          "eligible": 46,
+          "mapped": 39
+        },
+        "trainers": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Riverglades",
+      "mapId": 2548,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 82,
+          "eligible": 82,
+          "mapped": 82
+        },
+        "quests": {
+          "imported": 188,
+          "eligible": 188,
+          "mapped": 149
+        },
+        "trainers": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Searing Gorge",
+      "mapId": 1427,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8
+        },
+        "quests": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 4
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Shen’Dralas",
+      "mapId": 2652,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8
+        },
+        "quests": {
+          "imported": 43,
+          "eligible": 43,
+          "mapped": 16
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Silithus",
+      "mapId": 1451,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "quests": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 2
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 3,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Silverpine Forest",
+      "mapId": 1421,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 27,
+          "eligible": 27,
+          "mapped": 27
+        },
+        "quests": {
+          "imported": 67,
+          "eligible": 67,
+          "mapped": 52
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 4
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 3,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Stonetalon Mountains",
+      "mapId": 1442,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 21,
+          "eligible": 21,
+          "mapped": 21
+        },
+        "quests": {
+          "imported": 36,
+          "eligible": 36,
+          "mapped": 25
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 5,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Stormwind City",
+      "mapId": 1453,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 113,
+          "eligible": 113,
+          "mapped": 113
+        },
+        "quests": {
+          "imported": 97,
+          "eligible": 97,
+          "mapped": 58
+        },
+        "trainers": {
+          "imported": 26,
+          "eligible": 26,
+          "mapped": 26
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Stranglethorn Vale",
+      "mapId": 1434,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 92,
+          "eligible": 92,
+          "mapped": 92
+        },
+        "quests": {
+          "imported": 155,
+          "eligible": 155,
+          "mapped": 125
+        },
+        "trainers": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4
+        },
+        "flight-paths": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "hunter-pets": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 4
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 10,
+          "eligible": 10,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Swamp of Sorrows",
+      "mapId": 1435,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 23,
+          "eligible": 23,
+          "mapped": 23
+        },
+        "quests": {
+          "imported": 36,
+          "eligible": 36,
+          "mapped": 27
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Tanaris",
+      "mapId": 1446,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 46,
+          "eligible": 46,
+          "mapped": 46
+        },
+        "quests": {
+          "imported": 92,
+          "eligible": 92,
+          "mapped": 74
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 2,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Teldrassil",
+      "mapId": 1438,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 45,
+          "eligible": 45,
+          "mapped": 45
+        },
+        "quests": {
+          "imported": 57,
+          "eligible": 57,
+          "mapped": 52
+        },
+        "trainers": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 6,
+          "observed": 2
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 7,
+          "observed": 6
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "The Barrens",
+      "mapId": 1413,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 94,
+          "eligible": 94,
+          "mapped": 94
+        },
+        "quests": {
+          "imported": 185,
+          "eligible": 185,
+          "mapped": 146
+        },
+        "trainers": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "flight-paths": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 11,
+          "eligible": 11,
+          "mapped": 11,
+          "observed": 1
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 1
+        },
+        "skinning": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 5,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "The Hinterlands",
+      "mapId": 1425,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 17,
+          "eligible": 17,
+          "mapped": 17
+        },
+        "quests": {
+          "imported": 41,
+          "eligible": 41,
+          "mapped": 27
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 9,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Thousand Needles",
+      "mapId": 1441,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 36,
+          "eligible": 36,
+          "mapped": 36
+        },
+        "quests": {
+          "imported": 65,
+          "eligible": 65,
+          "mapped": 45
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 2,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Thunder Bluff",
+      "mapId": 1456,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 84,
+          "eligible": 84,
+          "mapped": 84
+        },
+        "quests": {
+          "imported": 77,
+          "eligible": 77,
+          "mapped": 46
+        },
+        "trainers": {
+          "imported": 20,
+          "eligible": 20,
+          "mapped": 20
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 1
+        }
+      }
+    },
+    {
+      "zone": "Tirisfal Glades",
+      "mapId": 1420,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 90,
+          "eligible": 90,
+          "mapped": 90
+        },
+        "quests": {
+          "imported": 117,
+          "eligible": 117,
+          "mapped": 104
+        },
+        "trainers": {
+          "imported": 17,
+          "eligible": 17,
+          "mapped": 17
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 7,
+          "observed": 4
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 2
+        },
+        "skinning": {
+          "imported": 9,
+          "eligible": 9,
+          "mapped": 8,
+          "observed": 7
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Un'Goro Crater",
+      "mapId": 1449,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 19
+        },
+        "quests": {
+          "imported": 49,
+          "eligible": 49,
+          "mapped": 35
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 5,
+          "eligible": 5,
+          "mapped": 5,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Undercity",
+      "mapId": 1458,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 105,
+          "eligible": 105,
+          "mapped": 105
+        },
+        "quests": {
+          "imported": 147,
+          "eligible": 147,
+          "mapped": 103
+        },
+        "trainers": {
+          "imported": 25,
+          "eligible": 25,
+          "mapped": 25
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Western Plaguelands",
+      "mapId": 1422,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
+        },
+        "quests": {
+          "imported": 18,
+          "eligible": 18,
+          "mapped": 8
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Westfall",
+      "mapId": 1436,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 24,
+          "eligible": 24,
+          "mapped": 24
+        },
+        "quests": {
+          "imported": 48,
+          "eligible": 48,
+          "mapped": 35
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 7,
+          "eligible": 7,
+          "mapped": 5,
+          "observed": 4
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Wetlands",
+      "mapId": 1437,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 43,
+          "eligible": 43,
+          "mapped": 43
+        },
+        "quests": {
+          "imported": 40,
+          "eligible": 40,
+          "mapped": 34
+        },
+        "trainers": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "flight-paths": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 8,
+          "eligible": 8,
+          "mapped": 8,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 2,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Winterspring",
+      "mapId": 1452,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 23,
+          "eligible": 23,
+          "mapped": 23
+        },
+        "quests": {
+          "imported": 43,
+          "eligible": 43,
+          "mapped": 30
+        },
+        "trainers": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "flight-paths": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 1,
+          "observed": 0
+        },
+        "mining": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "skinning": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 1,
+          "observed": 0
+        },
+        "fishing": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0,
+          "observed": 0
+        }
+      }
+    },
+    {
+      "zone": "Zephras Isle",
+      "mapId": 2521,
+      "mapAvailable": true,
+      "modules": {
+        "npcs": {
+          "imported": 110,
+          "eligible": 110,
+          "mapped": 110
+        },
+        "quests": {
+          "imported": 138,
+          "eligible": 138,
+          "mapped": 113
+        },
+        "trainers": {
+          "imported": 24,
+          "eligible": 24,
+          "mapped": 24
+        },
+        "flight-paths": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "hunter-pets": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
+        },
+        "herbalism": {
+          "imported": 6,
+          "eligible": 6,
+          "mapped": 4,
+          "observed": 2
+        },
+        "mining": {
+          "imported": 4,
+          "eligible": 4,
+          "mapped": 3,
+          "observed": 3
+        },
+        "skinning": {
+          "imported": 19,
+          "eligible": 19,
+          "mapped": 16,
+          "observed": 16
+        },
+        "fishing": {
+          "imported": 3,
+          "eligible": 3,
+          "mapped": 3,
+          "observed": 1
+        }
+      }
+    }
+  ],
+  "quality": {
+    "invalidFlightHops": 2,
+    "unknownMaps": 394,
+    "instanceOrInvalidPositions": 0,
+    "unmappedMapIds": [
+      1414,
+      1415
+    ],
+    "duplicateNpcKeys": 0,
+    "duplicateQuestIds": 0
+  },
+  "datasets": [
+    {
+      "build": "1.60.1.70790",
+      "dataset": "barber",
+      "records": 1,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "broadcast_text.enUS",
+      "records": 404,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "character_stats",
+      "records": 73,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "creature_details.enUS",
+      "records": 2604,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "creatures",
+      "records": 1999,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "durability",
+      "records": 374,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "encounters",
+      "records": 26,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "flights",
+      "records": 77,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "game_rules",
+      "records": 111,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "hotfixes.enUS",
+      "records": 16873,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "hunter_pets",
+      "records": 17,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "item_hotfixes.enUS",
+      "records": 5594,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "item_uses",
+      "records": 31,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "loot",
+      "records": 1714,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "npcs",
+      "records": 1119,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "object_details.enUS",
+      "records": 1478,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "objectives",
+      "records": 334,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "quest_prerequisites",
+      "records": 152,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "quest_scan",
+      "records": 6614,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "quests.enUS",
+      "records": 1194,
+      "collectedOn": "2026-11-06"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "rank_scan.enUS",
+      "records": 17,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "stat_scan.enUS",
+      "records": 108,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "talent_scan.enUS",
+      "records": 3931,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "texts.enUS",
+      "records": 906,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "tooltip_scan.enUS",
+      "records": 1924,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "trainers",
+      "records": 94,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "turn_ins",
+      "records": 523,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70790",
+      "dataset": "vendors",
+      "records": 178,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "broadcast_text.enUS",
+      "records": 97,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "character_stats",
+      "records": 17,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "creature_details.enUS",
+      "records": 1570,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "creatures",
+      "records": 599,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "durability",
+      "records": 87,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "flights",
+      "records": 59,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "game_rules",
+      "records": 52,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "hotfixes.enUS",
+      "records": 14853,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "hunter_pets",
+      "records": 9,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "item_hotfixes.enUS",
+      "records": 4549,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "item_uses",
+      "records": 2,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "loot",
+      "records": 225,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "npcs",
+      "records": 203,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "object_details.enUS",
+      "records": 1195,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "objectives",
+      "records": 53,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "quest_prerequisites",
+      "records": 171,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "quest_scan",
+      "records": 4594,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "quests.enUS",
+      "records": 2527,
+      "collectedOn": "2026-11-07"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "texts.enUS",
+      "records": 140,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "trainers",
+      "records": 14,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "turn_ins",
+      "records": 62,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70840",
+      "dataset": "vendors",
+      "records": 29,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "broadcast_text.enUS",
+      "records": 328,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "character_stats",
+      "records": 35,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "creature_details.enUS",
+      "records": 4306,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "creatures",
+      "records": 2314,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "durability",
+      "records": 476,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "encounters",
+      "records": 56,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "flights",
+      "records": 173,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "game_rules",
+      "records": 102,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "hotfixes.enUS",
+      "records": 17199,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "hunter_pets",
+      "records": 4,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "item_hotfixes.enUS",
+      "records": 6561,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "item_uses",
+      "records": 32,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "loot",
+      "records": 1895,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "npcs",
+      "records": 1061,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "object_details.enUS",
+      "records": 3497,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "objectives",
+      "records": 277,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "quest_prerequisites",
+      "records": 330,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "quest_scan",
+      "records": 6614,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "quests.enUS",
+      "records": 3944,
+      "collectedOn": "2026-11-10"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "texts.enUS",
+      "records": 767,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "trainers",
+      "records": 54,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "turn_ins",
+      "records": 434,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70862",
+      "dataset": "vendors",
+      "records": 129,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "broadcast_text.enUS",
+      "records": 293,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "character_stats",
+      "records": 19,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "creature_details.enUS",
+      "records": 3987,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "creatures",
+      "records": 1687,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "durability",
+      "records": 231,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "encounters",
+      "records": 35,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "flights",
+      "records": 190,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "game_rules",
+      "records": 74,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "hotfixes.enUS",
+      "records": 21931,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "hunter_pets",
+      "records": 14,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "item_hotfixes.enUS",
+      "records": 9756,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "item_uses",
+      "records": 11,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "loot",
+      "records": 1225,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "npcs",
+      "records": 613,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "object_details.enUS",
+      "records": 3541,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "objectives",
+      "records": 179,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "quest_prerequisites",
+      "records": 314,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "quest_scan",
+      "records": 6577,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "quests.enUS",
+      "records": 4943,
+      "collectedOn": "2026-11-13"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "rank_scan.enUS",
+      "records": 2,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "stat_scan.enUS",
+      "records": 108,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "talent_scan.enUS",
+      "records": 3931,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "texts.enUS",
+      "records": 497,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "trainers",
+      "records": 34,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "turn_ins",
+      "records": 249,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70888",
+      "dataset": "vendors",
+      "records": 111,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "barber",
+      "records": 1,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "broadcast_text.enUS",
+      "records": 434,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "character_stats",
+      "records": 48,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "creature_details.enUS",
+      "records": 5345,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "creatures",
+      "records": 2651,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "durability",
+      "records": 397,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "encounters",
+      "records": 62,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "flights",
+      "records": 260,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "game_rules",
+      "records": 110,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "hotfixes.enUS",
+      "records": 20242,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "hunter_pets",
+      "records": 26,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "item_hotfixes.enUS",
+      "records": 8473,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "item_uses",
+      "records": 23,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "loot",
+      "records": 1858,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "npcs",
+      "records": 959,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "object_details.enUS",
+      "records": 4570,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "objectives",
+      "records": 331,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "quest_prerequisites",
+      "records": 233,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "quest_scan",
+      "records": 6614,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "quests.enUS",
+      "records": 5378,
+      "collectedOn": "2026-11-17"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "texts.enUS",
+      "records": 959,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "trainers",
+      "records": 62,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "turn_ins",
+      "records": 520,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70938",
+      "dataset": "vendors",
+      "records": 137,
+      "collectedOn": "2026-11-21"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "broadcast_text.enUS",
+      "records": 456,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "character_stats",
+      "records": 54,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "creature_details.enUS",
+      "records": 5167,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "creatures",
+      "records": 2912,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "durability",
+      "records": 630,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "encounters",
+      "records": 28,
+      "collectedOn": "2026-11-20"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "flights",
+      "records": 316,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "game_rules",
+      "records": 112,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "hotfixes.enUS",
+      "records": 22657,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "hunter_pets",
+      "records": 22,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "item_hotfixes.enUS",
+      "records": 8568,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "item_uses",
+      "records": 22,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "loot",
+      "records": 1827,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "npcs",
+      "records": 1009,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "object_details.enUS",
+      "records": 4816,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "objectives",
+      "records": 347,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "quest_prerequisites",
+      "records": 818,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "quest_scan",
+      "records": 6613,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "quests.enUS",
+      "records": 5051,
+      "collectedOn": "2026-11-23"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "rank_scan.enUS",
+      "records": 35,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "stat_scan.enUS",
+      "records": 109,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "talent_scan.enUS",
+      "records": 3931,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "texts.enUS",
+      "records": 957,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "tooltip_scan.enUS",
+      "records": 1990,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "trainers",
+      "records": 67,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "turn_ins",
+      "records": 591,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.70959",
+      "dataset": "vendors",
+      "records": 154,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "broadcast_text.enUS",
+      "records": 449,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "broadcast_text.koKR",
+      "records": 86,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "character_stats",
+      "records": 33,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "creature_details.enUS",
+      "records": 5402,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "creature_details.koKR",
+      "records": 382,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "creatures",
+      "records": 2534,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "durability",
+      "records": 537,
+      "collectedOn": "2026-12-03"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "encounters",
+      "records": 37,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "flights",
+      "records": 408,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "game_rules",
+      "records": 91,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "hotfixes.enUS",
+      "records": 23146,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "hotfixes.koKR",
+      "records": 25685,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "hunter_pets",
+      "records": 29,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "item_hotfixes.enUS",
+      "records": 8965,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "item_hotfixes.koKR",
+      "records": 12345,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "item_uses",
+      "records": 36,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "loot",
+      "records": 1612,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "npcs",
+      "records": 847,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "object_details.enUS",
+      "records": 5179,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "object_details.koKR",
+      "records": 229,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "objectives",
+      "records": 298,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "quest_prerequisites",
+      "records": 919,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "quest_scan",
+      "records": 6609,
+      "collectedOn": "2026-12-03"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "quests.enUS",
+      "records": 5362,
+      "collectedOn": "2026-11-24"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "quests.koKR",
+      "records": 2836,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "rank_scan.enUS",
+      "records": 2,
+      "collectedOn": "2026-11-25"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "stat_scan.enUS",
+      "records": 102,
+      "collectedOn": "2026-11-30"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "talent_scan.enUS",
+      "records": 3931,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "texts.enUS",
+      "records": 804,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "texts.koKR",
+      "records": 78,
+      "collectedOn": "2026-11-27"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "tooltip_scan.enUS",
+      "records": 1833,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "trainers",
+      "records": 46,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "turn_ins",
+      "records": 475,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71037",
+      "dataset": "vendors",
+      "records": 138,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "broadcast_text.enUS",
+      "records": 247,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "character_stats",
+      "records": 25,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "creature_details.enUS",
+      "records": 3804,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "creatures",
+      "records": 1949,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "durability",
+      "records": 358,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "encounters",
+      "records": 31,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "flights",
+      "records": 300,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "game_rules",
+      "records": 74,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "hotfixes.enUS",
+      "records": 26512,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "hunter_pets",
+      "records": 32,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "item_hotfixes.enUS",
+      "records": 12988,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "item_uses",
+      "records": 18,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "loot",
+      "records": 720,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "npcs",
+      "records": 598,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "object_details.enUS",
+      "records": 3753,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "objectives",
+      "records": 166,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "quest_prerequisites",
+      "records": 966,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "quest_scan",
+      "records": 5136,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "quests.enUS",
+      "records": 2424,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "rank_scan.enUS",
+      "records": 4,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "texts.enUS",
+      "records": 517,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "tooltip_scan.enUS",
+      "records": 1808,
+      "collectedOn": "2026-11-30"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "trainers",
+      "records": 28,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "turn_ins",
+      "records": 270,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71091",
+      "dataset": "vendors",
+      "records": 91,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "barber",
+      "records": 3,
+      "collectedOn": "2026-12-05"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "broadcast_text.deDE",
+      "records": 71,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "broadcast_text.enUS",
+      "records": 1025,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "broadcast_text.koKR",
+      "records": 281,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "character_stats",
+      "records": 84,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "creature_details.deDE",
+      "records": 201,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "creature_details.enUS",
+      "records": 8451,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "creature_details.koKR",
+      "records": 4591,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "creatures",
+      "records": 4425,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "durability",
+      "records": 952,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "encounters",
+      "records": 123,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "flights",
+      "records": 619,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "game_rules",
+      "records": 157,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "hotfixes.deDE",
+      "records": 21641,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "hotfixes.enUS",
+      "records": 23861,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "hotfixes.koKR",
+      "records": 23439,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "hunter_pets",
+      "records": 42,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "item_hotfixes.deDE",
+      "records": 8099,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "item_hotfixes.enUS",
+      "records": 9551,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "item_hotfixes.koKR",
+      "records": 9408,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "item_uses",
+      "records": 69,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "loot",
+      "records": 3119,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "npcs",
+      "records": 1804,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "object_details.deDE",
+      "records": 319,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "object_details.enUS",
+      "records": 7302,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "object_details.koKR",
+      "records": 3080,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "objectives",
+      "records": 571,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "quest_prerequisites",
+      "records": 1314,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "quest_scan",
+      "records": 6614,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "quests.deDE",
+      "records": 126,
+      "collectedOn": "2026-11-26"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "quests.enUS",
+      "records": 5279,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "quests.koKR",
+      "records": 3757,
+      "collectedOn": "2026-12-04"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "rank_scan.enUS",
+      "records": 30,
+      "collectedOn": "2026-12-05"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "stat_scan.enUS",
+      "records": 108,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "talent_scan.enUS",
+      "records": 3932,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "texts.enUS",
+      "records": 1668,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "texts.koKR",
+      "records": 45,
+      "collectedOn": "2026-12-05"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "tooltip_scan.enUS",
+      "records": 1859,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "trainers",
+      "records": 97,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "turn_ins",
+      "records": 1001,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71139",
+      "dataset": "vendors",
+      "records": 239,
+      "collectedOn": "2026-12-06"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "barber",
+      "records": 1,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "broadcast_text.enUS",
+      "records": 267,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "broadcast_text.koKR",
+      "records": 231,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "character_stats",
+      "records": 25,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "creature_details.enUS",
+      "records": 5422,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "creature_details.koKR",
+      "records": 2942,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "creatures",
+      "records": 2200,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "durability",
+      "records": 415,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "encounters",
+      "records": 53,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "flights",
+      "records": 433,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "game_rules",
+      "records": 73,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "hotfixes.enUS",
+      "records": 23519,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "hotfixes.koKR",
+      "records": 22484,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "hunter_pets",
+      "records": 51,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "item_hotfixes.enUS",
+      "records": 9215,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "item_hotfixes.koKR",
+      "records": 8199,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "item_uses",
+      "records": 12,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "loot",
+      "records": 955,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "npcs",
+      "records": 682,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "object_details.enUS",
+      "records": 5193,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "object_details.koKR",
+      "records": 3657,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "objectives",
+      "records": 128,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "probes",
+      "records": 1,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "quest_prerequisites",
+      "records": 1338,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "quest_scan",
+      "records": 6246,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "quests.enUS",
+      "records": 4503,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "quests.koKR",
+      "records": 1377,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "texts.enUS",
+      "records": 337,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "texts.koKR",
+      "records": 136,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "trainers",
+      "records": 20,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "turn_ins",
+      "records": 174,
+      "collectedOn": "2026-12-07"
+    },
+    {
+      "build": "1.60.1.71309",
+      "dataset": "vendors",
+      "records": 79,
+      "collectedOn": "2026-12-07"
+    }
+  ]
+}

@@ -1,21 +1,22 @@
 import {foreverFetch} from './forever-budget.mjs';
 /** Local-only zone discovery. Secrets and raw upstream responses stay on the server. */
-import {contacts,chain,vendorItem} from './atlas-fields.mjs';
+import {contacts,chain,vendorItem,questSide} from './atlas-fields.mjs';
 import {npcCategories} from '../src/lib/atlas-categories.mjs';
 const text=(v,n=180)=>typeof v==='string'?v.trim().slice(0,n):'';
 const norm=v=>text(v).toLowerCase().replace(/[^a-z0-9]/g,'');
 const numeric=v=>Number.isSafeInteger(Number(v))&&Number(v)>0?Number(v):null;
 const entries=(v,key)=>Array.isArray(v)?v:Array.isArray(v?.[key])?v[key]:Array.isArray(v?.results)?v.results:[];
-const zoneOf=v=>text(v?.zone?.name??v?.zone??v?.zoneName??v?.location?.zone?.name??v?.location?.zone??v?.position?.zone);
-function coordOf(v){const l=v?.location??v?.position??v?.mapLocation??v;return typeof l?.x==='number'&&typeof l?.y==='number'&&Number.isFinite(l.x)&&Number.isFinite(l.y)&&l.x>=0&&l.x<=100&&l.y>=0&&l.y<=100?{x:l.x,y:l.y}:null}
+const zoneLabel=v=>text(typeof v==='string'?v:v?.name??v?.zoneName);
+const zoneOf=v=>zoneLabel(v?.location?.zone??v?.position?.zone??v?.mapLocation?.zone)||zoneLabel(v?.zone??v?.zoneName);
+function coordOf(v){const l=v?.location??v?.position??v?.mapLocation??v;if(v?.instance||l?.instance)return null;return typeof l?.x==='number'&&typeof l?.y==='number'&&Number.isFinite(l.x)&&Number.isFinite(l.y)&&l.x>=0&&l.x<=100&&l.y>=0&&l.y<=100?{x:l.x,y:l.y}:null}
 const sources=v=>(Array.isArray(v)?v:v?[v]:[]).flatMap(s=>[s,...(Array.isArray(s?.others)?s.others:[])]);
 const sourceLabel=v=>text(v?.source?.type??v?.source,80)||'ForeverDB.net';
 const validZone=zone=>{if(typeof zone!=='string'||!zone.trim()||zone.length>90||/[^\w\s'’\-]/.test(zone))throw Error('Invalid zone');return zone.trim()};
 export function summarizeZoneQuests(raw,zone){
  return entries(raw?.data??raw,'quests').filter(q=>numeric(q?.id)&&text(q.name)).map(q=>{
   const starts=contacts(q.starts),ends=contacts(q.ends);
-  const local=starts.find(s=>norm(s.zone)===norm(zone)&&s.coordinates);
-  return {id:numeric(q.id),name:text(q.name),zone,level:typeof q.level==='number'?q.level:null,requiredLevel:typeof q.requiredLevel==='number'?q.requiredLevel:null,side:text(q.side,40),starts,ends,chain:chain(q.chain),coordinates:local?.coordinates??null,starterType:local?.type??starts[0]?.type??'',source:sourceLabel(local??q),seenInForever:q.seenInForever===true||local?.seenInForever===true};
+  const local=starts.find(s=>norm(s.zone)===norm(zone)&&s.coordinates&&!s.instance);
+  return {id:numeric(q.id),name:text(q.name),zone,level:typeof q.level==='number'?q.level:null,requiredLevel:typeof q.requiredLevel==='number'?q.requiredLevel:null,side:questSide(q.side),starts,ends,chain:chain(q.chain),coordinates:local?.coordinates??null,starterType:local?.type??starts[0]?.type??'',source:sourceLabel(local??q),seenInForever:q.seenInForever===true||local?.seenInForever===true};
  });
 }
 export function summarizeZoneNpcs(vendors,quests,zone){
@@ -31,9 +32,9 @@ export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now
   zone=validZone(zone);if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
   const key=`${type}:${norm(zone)}`,old=cache.get(key);if(old&&now()-old.at<300000)return old.value;if(pending.has(key))return pending.get(key);
   const work=(async()=>{const combined=[];let complete=false;
-   for(let page=0;page<2;page++){
+   for(let page=0;page<5;page++){
     const u=new URL(`https://foreverdb.net/api/v1/${type}`);u.searchParams.set('zone',zone);u.searchParams.set('limit','100');u.searchParams.set('offset',String(page*100));
-    try{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached':`ForeverDB ${type}: HTTP ${r.status}`);const j=await r.json(),rows=entries(j.data??j,type);combined.push(...rows);const total=Number(j?.meta?.total??j?.meta?.pagination?.total);if(rows.length<100||(Number.isFinite(total)&&combined.length>=total)){complete=true;break}}catch(e){if(!combined.length)throw e;break}
+    try{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached':`ForeverDB ${type}: HTTP ${r.status}`);const j=await r.json(),payload=j.data??j;if(!Array.isArray(payload)&&!Array.isArray(payload?.[type])&&!Array.isArray(payload?.results))throw Error('Unrecognized '+type+' response');const rows=entries(payload,type);combined.push(...rows);const total=Number(j?.meta?.total??j?.meta?.pagination?.total);if(rows.length<100||(Number.isFinite(total)&&combined.length>=total)){complete=true;break}}catch(e){if(!combined.length)throw e;break}
    }
    const value={data:{[type]:combined},complete};if(cache.size>100)cache.clear();cache.set(key,{at:now(),value});return value;
   })();pending.set(key,work);try{return await work}finally{pending.delete(key)}
@@ -42,16 +43,16 @@ export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now
 export function createZoneNpcService(options={}){const repo=options.repository??createZoneRepository(options),now=options.now??Date.now;return async zone=>{
  validZone(zone);const result=await Promise.allSettled([repo.get('vendors',zone),repo.get('quests',zone)]),vendors=result[0].status==='fulfilled'?result[0].value:null,quests=result[1].status==='fulfilled'?result[1].value:null;
  if(!vendors&&!quests)throw Error(options.env&&!options.env.FOREVERDB_API_KEY?'FOREVERDB_API_KEY is missing':'Vendor and quest NPC lookups failed');
- const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records:records.slice(0,140),partial:!vendors||!quests||!vendors.complete||!quests.complete||records.length>140,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
+ const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records,coverage:{vendors:vendors?.data?.vendors?.length??0,quests:quests?.data?.quests?.length??0,vendorsComplete:vendors?.complete===true,questsComplete:quests?.complete===true},partial:!vendors||!quests||!vendors.complete||!quests.complete,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
 }}
 export function createZoneQuestService(options={}){const repo=options.repository??createZoneRepository(options);return async zone=>{validZone(zone);const raw=await repo.get('quests',zone);return {zone,quests:summarizeZoneQuests(raw,zone),partial:!raw.complete,checkedAt:new Date().toISOString(),attributionUrl:'https://foreverdb.net'}}}
 export function createVendorService({env=process.env,fetchImpl=foreverFetch}={}){const cache=new Map();return async({id,zone,offset=0})=>{
- if(!Number.isSafeInteger(offset)||offset<0||offset>500||offset%30)throw Error('Invalid inventory offset');
+ if(!Number.isSafeInteger(offset)||offset<0||offset>100000||offset%30)throw Error('Invalid inventory offset');
  validZone(zone);if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid vendor ID');if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
  const old=cache.get(id);let raw;if(old&&Date.now()-old.at<300000)raw=old.raw;else{const r=await fetchImpl(new URL(`https://foreverdb.net/api/v1/vendors/${id}`),{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`Vendor lookup HTTP ${r.status}`);const j=await r.json();raw=j.data??j;if(Number(raw.id)!==id)throw Error('Vendor identity mismatch');if(cache.size>=100)cache.clear();cache.set(id,{raw,at:Date.now()})}
  if(norm(zoneOf(raw))!==norm(zone))throw Error('Vendor zone mismatch');
  const all=entries(raw.sells,'items');
- return {id,name:text(raw.name),title:text(raw.title),hasInventory:Array.isArray(raw.sells)||Array.isArray(raw.sells?.items),items:all.slice(offset,offset+30).map(vendorItem).filter(Boolean),inventoryCount:all.length,offset,nextOffset:offset+30<all.length&&offset<480?offset+30:null,partial:all.length>510,reputationFaction:typeof raw.reputationFaction==='object'&&raw.reputationFaction?{id:numeric(raw.reputationFaction.id),name:text(raw.reputationFaction.name)}:null,source:sourceLabel(raw),seenInForever:typeof raw.seenInForever==='boolean'?raw.seenInForever:null,sourceUrl:`https://foreverdb.net/npc/${id}`};
+ return {id,name:text(raw.name),title:text(raw.title),hasInventory:Array.isArray(raw.sells)||Array.isArray(raw.sells?.items),items:all.slice(offset,offset+30).map(vendorItem).filter(Boolean),inventoryCount:all.length,offset,nextOffset:offset+30<all.length?offset+30:null,partial:false,reputationFaction:typeof raw.reputationFaction==='object'&&raw.reputationFaction?{id:numeric(raw.reputationFaction.id),name:text(raw.reputationFaction.name)}:null,source:sourceLabel(raw),seenInForever:typeof raw.seenInForever==='boolean'?raw.seenInForever:null,sourceUrl:`https://foreverdb.net/npc/${id}`};
 }}
 export function localEndpoint(server,path,handle){server.middlewares.use(path,async(req,res)=>{
  res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');if(req.method!=='POST'){res.statusCode=405;res.end(JSON.stringify({error:'POST required'}));return}

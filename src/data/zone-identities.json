@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-08",
+  "policy": "Map identity facts checked against extracted wowf UiMap records. Coordinates are never supplied by this registry; artwork calibration remains separate.",
+  "records": [
+    {
+      "mapId": 2652,
+      "name": "Shen’Dralas",
+      "aliases": [
+        "Shen'dralas",
+        "Shendralas",
+        "Shen Dralas"
+      ],
+      "file": "shendralas.webp",
+      "continent": "Kalimdor",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/2652",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 1,
+      "areaId": 16651
+    },
+    {
+      "mapId": 2482,
+      "name": "Mount Hyjal",
+      "aliases": [
+        "Hyjal"
+      ],
+      "file": "mount-hyjal.webp",
+      "continent": "Kalimdor",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/2482",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 1,
+      "areaId": 616
+    },
+    {
+      "mapId": 2548,
+      "name": "Riverglades",
+      "aliases": [
+        "The Riverglades"
+      ],
+      "file": "riverglades.webp",
+      "continent": "Eastern Kingdoms",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/2548",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 0,
+      "areaId": 16591
+    },
+    {
+      "mapId": 2521,
+      "name": "Zephras Isle",
+      "aliases": [],
+      "file": "zephras-isle.webp",
+      "continent": "Other regions",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/2521",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 2991,
+      "areaId": 16593
+    },
+    {
+      "mapId": 2524,
+      "name": "Darkspear Islands",
+      "aliases": [],
+      "file": "darkspear-islands.webp",
+      "continent": "Other regions",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/2524",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 2997,
+      "areaId": 16606
+    },
+    {
+      "mapId": 1430,
+      "name": "Deadwind Pass",
+      "aliases": [],
+      "file": "deadwing-pass.webp",
+      "continent": "Eastern Kingdoms",
+      "sourceUrl": "https://wow.thepootler.uk/Maps/Detail/1430",
+      "sourceBuild": "1.60.1.71139",
+      "worldMapId": 0,
+      "areaId": null
+    }
+  ]
+}

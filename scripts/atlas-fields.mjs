@@ -6,6 +6,7 @@ export const list=v=>Array.isArray(v)?v:[];
 export const norm=v=>text(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 export const name=v=>text(typeof v==='string'?v:v?.name??v?.n??v?.item?.name??v?.npc?.name);
 export const zoneName=v=>text(typeof v==='string'?v:v?.name??v?.n??v?.zoneName);
+export const questSide=v=>({a:'Alliance',alliance:'Alliance',h:'Horde',horde:'Horde'}[text(v,30).toLowerCase()]??text(v,30));
 export const source=v=>text(typeof v==='string'?v:v?.name??v?.type)||'ForeverDB.net';
 export const coordinates=v=>num(v?.x)!==null&&num(v?.y)!==null&&v.x<=100&&v.y<=100?{x:v.x,y:v.y}:null;
 export const range=v=>{const min=num(Array.isArray(v)?v[0]:v?.min??v?.from),max=num(Array.isArray(v)?v[1]:v?.max??v?.to);return min!==null||max!==null?{min,max}:null};
@@ -27,7 +28,7 @@ export function chain(v){
 }
 export function normalizeQuest(raw,expectedId){
  const d=raw?.data??raw;if(!d||!name(d)||id(d.id)!==expectedId)throw Error('Quest identity mismatch');
- return {id:d.id,name:name(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:text(d.side,30),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
+ return {id:d.id,name:name(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:questSide(d.side),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
 }
 export function vendorItem(v){
  if(!v||typeof v!=='object')return null;const itemName=name(v),itemId=id(v.itemId??v.item?.id);

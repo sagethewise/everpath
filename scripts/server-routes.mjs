@@ -9,6 +9,7 @@ import {createMountMediaService} from './mount-media.mjs';
 import {createForeverDbService} from './foreverdb-live.mjs';
 import {createAuctionExplorerService} from './auction-explorer.mjs';
 import {createQuoteService} from './ah-live-quote.mjs';
+import {cumulativeRoutes} from './data-completeness.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,projectRoot=process.cwd()}={}){
  const options={env,fetchImpl},repository=createZoneRepository(options);
@@ -17,10 +18,11 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
  const acquisition=createAcquisitionService(options),collections=createCollectionService({...options,acquisition});
  const media=createMountMediaService({...options,loadCatalog:()=>collections.catalog({kind:'mount'})});
  const auction=createAuctionExplorerService({...options,projectRoot}),quotes=createQuoteService({env,fetcher:fetchImpl});
+ const cumulative=cumulativeRoutes({env,fetchImpl,npcs,quests,vendor,trainers:world.trainers,quest:details.quest,gathering});
  return new Map([
-  ['zone-npcs',b=>npcs(b.zone)],['zone-quests',b=>quests(b.zone)],['vendor',vendor],
-  ['quest-detail',details.quest],['trainer-details',details.trainer],['world-updates',details.changes],['item-details',details.item],['merchants-favor',details.favor],
-  ['trainers',world.trainers],['instances',world.instances],['gathering',b=>gathering(b.profession,b.zone??'',b.mapId??null)],
+  ['zone-npcs',cumulative.npcs],['zone-quests',cumulative.quests],['vendor',cumulative.vendor],
+  ['quest-detail',cumulative.quest],['trainer-details',details.trainer],['world-updates',details.changes],['item-details',details.item],['merchants-favor',details.favor],
+  ['trainers',cumulative.trainers],['instances',world.instances],['gathering',cumulative.gathering],['travel',cumulative.travel],['hunter-pets',cumulative.hunterPets],['coverage',cumulative.coverage],['observed-trainer',cumulative.observedTrainer],
   ['acquisition',acquisition],['collection-catalog',collections.catalog],['collection-source',collections.source],['mount-media',media],
   ['foreverdb-recipe',createForeverDbService(options)],['ah-explorer',auction.handle],['ah-quote',quotes.quote]
  ]);

@@ -1,0 +1,3392 @@
+{
+  "schemaVersion": 2,
+  "source": {
+    "name": "OpenMap client data tables",
+    "url": "https://github.com/openmap-world/openmap",
+    "commit": "17eda84a171a0a95f8f45e20aaaa919d231396e3",
+    "file": "OpenMap/Data/Forever/Places.lua",
+    "build": "1.60.1.70888",
+    "license": "MIT",
+    "licenseText": "MIT License\n\nCopyright (c) 2026 OpenMap contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n--------------------------------------------------------------------------------\n\nThis licence covers OpenMap's code, data tables and tools. It does not cover the\ntextures made from World of Warcraft's own art (listed in\nOpenMap/Media/Textures/NOTICE.md), nor the hand-edited copies of its map art and\nborder in art/edits/: that art belongs to Blizzard Entertainment,\nand is included only so the addon looks like the game's own map. Bundled\nlibraries keep their own licences (OpenMap/LICENSES).\n",
+    "checkedAt": "2026-12-08",
+    "flightFile": "OpenMap/Data/Forever/FlightData.lua",
+    "flightBuild": "1.60.1.70245"
+  },
+  "flightPaths": [
+    {
+      "from": 2,
+      "to": 4,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 4,
+      "to": 2,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 5,
+      "to": 2,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 2,
+      "baseCopper": 50,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 6,
+      "baseCopper": 50,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 8,
+      "to": 6,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 8,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 7,
+      "to": 6,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 7,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 10,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 10,
+      "to": 11,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 12,
+      "to": 2,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 12,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 13,
+      "to": 11,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 13,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 14,
+      "to": 6,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 14,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 16,
+      "to": 6,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 16,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 17,
+      "to": 11,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 17,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 20,
+      "to": 18,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 18,
+      "to": 20,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 18,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 18,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 11,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 19,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 19,
+      "to": 2,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 22,
+      "baseCopper": 50,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 22,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 23,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 25,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 25,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 28,
+      "to": 26,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 28,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 29,
+      "to": 22,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 29,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 30,
+      "to": 22,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 30,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 31,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 31,
+      "to": 32,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 33,
+      "to": 26,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 33,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 18,
+      "to": 56,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 27,
+      "baseCopper": 0,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 27,
+      "to": 26,
+      "baseCopper": 0,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 56,
+      "to": 18,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 37,
+      "to": 32,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 38,
+      "to": 22,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 38,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 37,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 32,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 26,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 39,
+      "to": 32,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 39,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 23,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 41,
+      "to": 26,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 41,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 22,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 42,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 43,
+      "to": 14,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 14,
+      "to": 43,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 23,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 45,
+      "to": 2,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 45,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 4,
+      "to": 12,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 12,
+      "to": 4,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 5,
+      "to": 4,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 4,
+      "to": 19,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 19,
+      "to": 4,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 5,
+      "to": 12,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 12,
+      "to": 5,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 12,
+      "to": 19,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 19,
+      "to": 12,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 12,
+      "to": 45,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 45,
+      "to": 12,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 43,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 43,
+      "to": 6,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 8,
+      "to": 7,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 7,
+      "to": 8,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 8,
+      "to": 16,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 16,
+      "to": 8,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 7,
+      "to": 16,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 16,
+      "to": 7,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 7,
+      "to": 14,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 14,
+      "to": 7,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 16,
+      "to": 14,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 16,
+      "to": 43,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 43,
+      "to": 16,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 29,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 29,
+      "to": 25,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 30,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 30,
+      "to": 25,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 25,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 48,
+      "to": 25,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 48,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 49,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 22,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 52,
+      "to": 49,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 55,
+      "to": 25,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 58,
+      "to": 25,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 53,
+      "to": 48,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 48,
+      "to": 53,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 30,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 30,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 22,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 60,
+      "to": 11,
+      "baseCopper": 0,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 62,
+      "to": 27,
+      "baseCopper": 0,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 63,
+      "to": 22,
+      "baseCopper": 0,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 56,
+      "baseCopper": 710,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 56,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 17,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 17,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 17,
+      "to": 13,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 13,
+      "to": 17,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 39,
+      "to": 31,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 31,
+      "to": 39,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 31,
+      "to": 41,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 41,
+      "to": 31,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 61,
+      "to": 23,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 61,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 26,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 65,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 61,
+      "to": 25,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 61,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 55,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 55,
+      "to": 23,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 48,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 52,
+      "to": 65,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 48,
+      "to": 23,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 56,
+      "to": 20,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 20,
+      "to": 56,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 55,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 66,
+      "to": 14,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 14,
+      "to": 66,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 55,
+      "to": 22,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 43,
+      "to": 67,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 58,
+      "to": 61,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 61,
+      "to": 58,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 67,
+      "to": 43,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 25,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 58,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 42,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 38,
+      "to": 29,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 68,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 29,
+      "to": 38,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 68,
+      "to": 11,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 55,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 20,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 20,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 53,
+      "to": 69,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 69,
+      "to": 48,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 48,
+      "to": 69,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 69,
+      "to": 53,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 49,
+      "to": 52,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 49,
+      "to": 26,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 65,
+      "to": 26,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 65,
+      "to": 52,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 65,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 37,
+      "to": 41,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 41,
+      "to": 37,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 38,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 38,
+      "to": 42,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 70,
+      "to": 21,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 70,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 70,
+      "to": 56,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 56,
+      "to": 70,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 71,
+      "to": 45,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 45,
+      "to": 71,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 60,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 37,
+      "to": 26,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 37,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 26,
+      "to": 65,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 23,
+      "baseCopper": 50,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 55,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 42,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 55,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 40,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 25,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 39,
+      "to": 73,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 72,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 53,
+      "to": 23,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 23,
+      "to": 53,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 48,
+      "baseCopper": 930,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 48,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 74,
+      "to": 6,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 74,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 75,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 75,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 70,
+      "to": 75,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 75,
+      "to": 70,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 71,
+      "to": 74,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 74,
+      "to": 71,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 76,
+      "to": 13,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 13,
+      "to": 76,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 11,
+      "to": 76,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 76,
+      "to": 11,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 77,
+      "to": 25,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 77,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 22,
+      "to": 77,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 77,
+      "to": 22,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 77,
+      "to": 30,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 30,
+      "to": 77,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 72,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 73,
+      "to": 39,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 71,
+      "to": 2,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 2,
+      "to": 71,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 66,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 66,
+      "to": 6,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 66,
+      "to": 67,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 67,
+      "to": 66,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 67,
+      "to": 6,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 6,
+      "to": 67,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 10,
+      "to": 13,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 13,
+      "to": 10,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 28,
+      "to": 33,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 33,
+      "to": 28,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 32,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 52,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 52,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 72,
+      "to": 42,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 72,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 73,
+      "to": 41,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 79,
+      "to": 39,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 79,
+      "to": 40,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 79,
+      "to": 72,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 79,
+      "to": 73,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 72,
+      "to": 79,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 73,
+      "to": 79,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 39,
+      "to": 79,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 40,
+      "to": 79,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 80,
+      "to": 32,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 80,
+      "to": 25,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 25,
+      "to": 80,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 32,
+      "to": 80,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 80,
+      "baseCopper": 110,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 80,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 28,
+      "to": 64,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 64,
+      "to": 28,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 5,
+      "to": 71,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 71,
+      "to": 5,
+      "baseCopper": 210,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 41,
+      "to": 73,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 76,
+      "to": 68,
+      "baseCopper": 1030,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 68,
+      "to": 76,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 43,
+      "to": 66,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 66,
+      "to": 43,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 37,
+      "to": 33,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 33,
+      "to": 37,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 49,
+      "to": 65,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 65,
+      "to": 49,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 61,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 61,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 17,
+      "to": 76,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 76,
+      "to": 17,
+      "baseCopper": 530,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 42,
+      "to": 30,
+      "baseCopper": 430,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 30,
+      "to": 42,
+      "baseCopper": 730,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 53,
+      "to": 44,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 44,
+      "to": 53,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 559,
+      "to": 3242,
+      "baseCopper": 510,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 53,
+      "to": 3242,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3242,
+      "to": 53,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3242,
+      "to": 559,
+      "baseCopper": 510,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3242,
+      "to": 52,
+      "baseCopper": 1020,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 52,
+      "to": 3242,
+      "baseCopper": 330,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3203,
+      "to": 56,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 56,
+      "to": 3203,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3203,
+      "to": 21,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 21,
+      "to": 3203,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3203,
+      "to": 70,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 70,
+      "to": 3203,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3203,
+      "to": 17,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 17,
+      "to": 3203,
+      "baseCopper": 830,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3276,
+      "to": 5,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 5,
+      "to": 3276,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3276,
+      "to": 71,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 71,
+      "to": 3276,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 3276,
+      "to": 8,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    },
+    {
+      "from": 8,
+      "to": 3276,
+      "baseCopper": 630,
+      "sourceKind": "client-reference",
+      "build": "1.60.1.70245"
+    }
+  ],
+  "policy": "Directed source legs only. No reverse sea leg inferred. Relative north/middle/south pier hints compare the source dock world-X (north) within Menethil/Auberdine only; these are not verified in-game pier numbers. No map-percent coordinates or schedules generated. Tram uses existing public client reference. Historical reference archive stays in transit-reference.json.",
+  "services": [
+    {
+      "id": "ratchet-booty-bay",
+      "kind": "ship",
+      "side": "both",
+      "stops": [
+        {
+          "id": "ratchet",
+          "name": "Ratchet",
+          "zone": "The Barrens",
+          "world": {
+            "mapId": 1,
+            "x": -1005.6,
+            "y": -3841.6
+          }
+        },
+        {
+          "id": "booty-bay",
+          "name": "Booty Bay",
+          "zone": "Stranglethorn Vale",
+          "world": {
+            "mapId": 0,
+            "x": -14277.7,
+            "y": 582.9
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "ratchet",
+          "to": "booty-bay"
+        },
+        {
+          "from": "booty-bay",
+          "to": "ratchet"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "ratchet": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "booty-bay": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "gromgol-orgrimmar",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "id": "gromgol",
+          "name": "Grom’gol Base Camp",
+          "zone": "Stranglethorn Vale",
+          "world": {
+            "mapId": 0,
+            "x": -12464,
+            "y": 231.6
+          }
+        },
+        {
+          "id": "orgrimmar",
+          "name": "Orgrimmar",
+          "zone": "Orgrimmar",
+          "world": {
+            "mapId": 1,
+            "x": 1360.9,
+            "y": -4631.3
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "gromgol",
+          "to": "orgrimmar"
+        },
+        {
+          "from": "orgrimmar",
+          "to": "gromgol"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "gromgol": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "orgrimmar": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "menethil-theramore",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "menethil",
+          "name": "Menethil Harbor",
+          "zone": "Wetlands",
+          "world": {
+            "mapId": 0,
+            "x": -3905.2,
+            "y": -585.8
+          }
+        },
+        {
+          "id": "theramore",
+          "name": "Theramore Isle",
+          "zone": "Dustwallow Marsh",
+          "world": {
+            "mapId": 1,
+            "x": -4016.4,
+            "y": -4740.6
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "menethil",
+          "to": "theramore"
+        },
+        {
+          "from": "theramore",
+          "to": "menethil"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": "Proudmore’s Treasure",
+      "boarding": {
+        "menethil": {
+          "landmark": "south-pier",
+          "evidence": "relative-client-dock-position"
+        },
+        "theramore": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "teldrassil-auberdine",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "ruttheran",
+          "name": "Rut’theran Village",
+          "zone": "Teldrassil",
+          "world": {
+            "mapId": 1,
+            "x": 8532,
+            "y": 1023.7
+          }
+        },
+        {
+          "id": "auberdine",
+          "name": "Auberdine",
+          "zone": "Darkshore",
+          "world": {
+            "mapId": 1,
+            "x": 6594.4,
+            "y": 759.8
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "ruttheran",
+          "to": "auberdine"
+        },
+        {
+          "from": "auberdine",
+          "to": "ruttheran"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": "Moonspray",
+      "boarding": {
+        "ruttheran": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "auberdine": {
+          "landmark": "north-pier",
+          "evidence": "relative-client-dock-position"
+        }
+      }
+    },
+    {
+      "id": "gromgol-brill",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "id": "gromgol",
+          "name": "Grom’gol Base Camp",
+          "zone": "Stranglethorn Vale",
+          "world": {
+            "mapId": 0,
+            "x": -12406.9,
+            "y": 211.8
+          }
+        },
+        {
+          "id": "brill",
+          "name": "Brill",
+          "zone": "Tirisfal Glades",
+          "world": {
+            "mapId": 0,
+            "x": 2062.6,
+            "y": 235.3
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "gromgol",
+          "to": "brill"
+        },
+        {
+          "from": "brill",
+          "to": "gromgol"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "gromgol": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "brill": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "orgrimmar-brill",
+      "kind": "zeppelin",
+      "side": "horde",
+      "stops": [
+        {
+          "id": "orgrimmar",
+          "name": "Orgrimmar",
+          "zone": "Orgrimmar",
+          "world": {
+            "mapId": 1,
+            "x": 1318.1,
+            "y": -4658
+          }
+        },
+        {
+          "id": "brill",
+          "name": "Brill",
+          "zone": "Tirisfal Glades",
+          "world": {
+            "mapId": 0,
+            "x": 2062.4,
+            "y": 293
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "orgrimmar",
+          "to": "brill"
+        },
+        {
+          "from": "brill",
+          "to": "orgrimmar"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "orgrimmar": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "brill": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "feathermoon-ferry",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "feathermoon",
+          "name": "Feathermoon Stronghold",
+          "zone": "Feralas",
+          "world": {
+            "mapId": 1,
+            "x": -4197.3,
+            "y": 3286.6
+          }
+        },
+        {
+          "id": "feralas-coast",
+          "name": "Feralas coast",
+          "zone": "Feralas",
+          "world": {
+            "mapId": 1,
+            "x": -4347.8,
+            "y": 2444.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "feathermoon",
+          "to": "feralas-coast"
+        },
+        {
+          "from": "feralas-coast",
+          "to": "feathermoon"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": "Feathermoon Ferry",
+      "boarding": {
+        "feathermoon": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "feralas-coast": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "menethil-southshore-auberdine",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "menethil",
+          "name": "Menethil Harbor",
+          "zone": "Wetlands",
+          "world": {
+            "mapId": 0,
+            "x": -3709.5,
+            "y": -575.1
+          }
+        },
+        {
+          "id": "southshore",
+          "name": "Southshore",
+          "zone": "Hillsbrad Foothills",
+          "world": {
+            "mapId": 0,
+            "x": -1102.6,
+            "y": -554.7
+          }
+        },
+        {
+          "id": "auberdine",
+          "name": "Auberdine",
+          "zone": "Darkshore",
+          "world": {
+            "mapId": 1,
+            "x": 6406.2,
+            "y": 823.1
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "menethil",
+          "to": "southshore"
+        },
+        {
+          "from": "southshore",
+          "to": "auberdine"
+        },
+        {
+          "from": "auberdine",
+          "to": "menethil"
+        }
+      ],
+      "cyclic": true,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "menethil": {
+          "landmark": "north-pier",
+          "evidence": "relative-client-dock-position"
+        },
+        "southshore": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "auberdine": {
+          "landmark": "south-pier",
+          "evidence": "relative-client-dock-position"
+        }
+      }
+    },
+    {
+      "id": "tanaris-riverglades",
+      "kind": "ship",
+      "side": "both",
+      "stops": [
+        {
+          "id": "steamwheedle",
+          "name": "Steamwheedle Port",
+          "zone": "Tanaris",
+          "world": {
+            "mapId": 1,
+            "x": -6932.6,
+            "y": -4950.8
+          }
+        },
+        {
+          "id": "powderfuse",
+          "name": "Powderfuse Port",
+          "zone": "Riverglades",
+          "world": {
+            "mapId": 0,
+            "x": -8232.3,
+            "y": -5800.8
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "steamwheedle",
+          "to": "powderfuse"
+        },
+        {
+          "from": "powderfuse",
+          "to": "steamwheedle"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "steamwheedle": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "powderfuse": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "alterac-zephras",
+      "kind": "airship",
+      "side": "unknown",
+      "stops": [
+        {
+          "id": "dalaran",
+          "name": "Dalaran airship dock",
+          "zone": "Alterac Mountains",
+          "world": {
+            "mapId": 0,
+            "x": 544.8,
+            "y": 424.2
+          }
+        },
+        {
+          "id": "zephras",
+          "name": "Valanaar Skydocks",
+          "zone": "Zephras Isle",
+          "world": {
+            "mapId": 2991,
+            "x": 1848.3,
+            "y": 569.1
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "dalaran",
+          "to": "zephras"
+        },
+        {
+          "from": "zephras",
+          "to": "dalaran"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "dalaran": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "zephras": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "thunder-bluff-zephras",
+      "kind": "airship",
+      "side": "horde",
+      "stops": [
+        {
+          "id": "mulgore",
+          "name": "Skywatcher Plateau",
+          "zone": "Mulgore",
+          "world": {
+            "mapId": 1,
+            "x": -802,
+            "y": 366.5
+          }
+        },
+        {
+          "id": "zephras",
+          "name": "Valanaar Skydocks",
+          "zone": "Zephras Isle",
+          "world": {
+            "mapId": 2991,
+            "x": 1952.5,
+            "y": 1019.1
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "mulgore",
+          "to": "zephras"
+        },
+        {
+          "from": "zephras",
+          "to": "mulgore"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "mulgore": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        },
+        "zephras": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "auberdine-stormwind",
+      "kind": "ship",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "auberdine",
+          "name": "Auberdine",
+          "zone": "Darkshore",
+          "world": {
+            "mapId": 1,
+            "x": 6548.3,
+            "y": 942.2
+          }
+        },
+        {
+          "id": "stormwind",
+          "name": "Stormwind Harbor",
+          "zone": "Stormwind City",
+          "world": {
+            "mapId": 0,
+            "x": -8654.5,
+            "y": 1344.4
+          }
+        }
+      ],
+      "legs": [
+        {
+          "from": "auberdine",
+          "to": "stormwind"
+        },
+        {
+          "from": "stormwind",
+          "to": "auberdine"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": null,
+      "boarding": {
+        "auberdine": {
+          "landmark": "middle-pier",
+          "evidence": "relative-client-dock-position"
+        },
+        "stormwind": {
+          "landmark": "unconfirmed",
+          "evidence": "exact-pier-unconfirmed"
+        }
+      }
+    },
+    {
+      "id": "deeprun-tram",
+      "kind": "tram",
+      "side": "alliance",
+      "stops": [
+        {
+          "id": "stormwind-tram",
+          "name": "Stormwind · Dwarven District",
+          "zone": "Stormwind City"
+        },
+        {
+          "id": "ironforge-tram",
+          "name": "Ironforge · Tinker Town",
+          "zone": "Ironforge"
+        }
+      ],
+      "legs": [
+        {
+          "from": "stormwind-tram",
+          "to": "ironforge-tram"
+        },
+        {
+          "from": "ironforge-tram",
+          "to": "stormwind-tram"
+        }
+      ],
+      "cyclic": false,
+      "availability": "client-reference",
+      "vehicleName": "Deeprun Tram",
+      "boarding": {},
+      "sourceUrl": "https://foreverdb.net/travel"
+    }
+  ],
+  "flightIdentities": [
+    {
+      "id": 2,
+      "hub": "Stormwind",
+      "label": "Stormwind, Elwynn",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Elwynn",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 4,
+      "hub": "Sentinel Hill",
+      "label": "Sentinel Hill, Westfall",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Westfall",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 5,
+      "hub": "Lakeshire",
+      "label": "Lakeshire, Redridge",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Redridge",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 6,
+      "hub": "Ironforge",
+      "label": "Ironforge, Dun Morogh",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Dun Morogh",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 7,
+      "hub": "Menethil Harbor",
+      "label": "Menethil Harbor, Wetlands",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Wetlands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 8,
+      "hub": "Thelsamar",
+      "label": "Thelsamar, Loch Modan",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Loch Modan",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 10,
+      "hub": "The Sepulcher",
+      "label": "The Sepulcher, Silverpine Forest",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Silverpine Forest",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 11,
+      "hub": "Undercity",
+      "label": "Undercity, Tirisfal",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Tirisfal",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 12,
+      "hub": "Darkshire",
+      "label": "Darkshire, Duskwood",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Duskwood",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 13,
+      "hub": "Tarren Mill",
+      "label": "Tarren Mill, Hillsbrad",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Hillsbrad",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 14,
+      "hub": "Southshore",
+      "label": "Southshore, Hillsbrad",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Hillsbrad",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 16,
+      "hub": "Refuge Pointe",
+      "label": "Refuge Pointe, Arathi",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Arathi",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 17,
+      "hub": "Hammerfall",
+      "label": "Hammerfall, Arathi",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Arathi",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 18,
+      "hub": "Booty Bay",
+      "label": "Booty Bay, Stranglethorn",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Stranglethorn",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 19,
+      "hub": "Booty Bay",
+      "label": "Booty Bay, Stranglethorn",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Stranglethorn",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 20,
+      "hub": "Grom'gol",
+      "label": "Grom'gol, Stranglethorn",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Stranglethorn",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 21,
+      "hub": "Kargath",
+      "label": "Kargath, Badlands",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Badlands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 22,
+      "hub": "Thunder Bluff",
+      "label": "Thunder Bluff, Mulgore",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Mulgore",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 23,
+      "hub": "Orgrimmar",
+      "label": "Orgrimmar, Durotar",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Durotar",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 25,
+      "hub": "Crossroads",
+      "label": "Crossroads, The Barrens",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "The Barrens",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 26,
+      "hub": "Auberdine",
+      "label": "Auberdine, Darkshore",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Darkshore",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 27,
+      "hub": "Rut'theran Village",
+      "label": "Rut'theran Village, Teldrassil",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Teldrassil",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 28,
+      "hub": "Astranaar",
+      "label": "Astranaar, Ashenvale",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Ashenvale",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 29,
+      "hub": "Sun Rock Retreat",
+      "label": "Sun Rock Retreat, Stonetalon Mountains",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Stonetalon Mountains",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 30,
+      "hub": "Freewind Post",
+      "label": "Freewind Post, Thousand Needles",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Thousand Needles",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 31,
+      "hub": "Thalanaar",
+      "label": "Thalanaar, Feralas",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Feralas",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 32,
+      "hub": "Theramore",
+      "label": "Theramore, Dustwallow Marsh",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Dustwallow Marsh",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 33,
+      "hub": "Stonetalon Peak",
+      "label": "Stonetalon Peak, Stonetalon Mountains",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Stonetalon Mountains",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 37,
+      "hub": "Nijel's Point",
+      "label": "Nijel's Point, Desolace",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Desolace",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 38,
+      "hub": "Shadowprey Village",
+      "label": "Shadowprey Village, Desolace",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Desolace",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 39,
+      "hub": "Gadgetzan",
+      "label": "Gadgetzan, Tanaris",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Tanaris",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 40,
+      "hub": "Gadgetzan",
+      "label": "Gadgetzan, Tanaris",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Tanaris",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 41,
+      "hub": "Feathermoon",
+      "label": "Feathermoon, Feralas",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Feralas",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 42,
+      "hub": "Camp Mojache",
+      "label": "Camp Mojache, Feralas",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Feralas",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 43,
+      "hub": "Aerie Peak",
+      "label": "Aerie Peak, The Hinterlands",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "The Hinterlands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 44,
+      "hub": "Valormok",
+      "label": "Valormok, Azshara",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Azshara",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 45,
+      "hub": "Nethergarde Keep",
+      "label": "Nethergarde Keep, Blasted Lands",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Blasted Lands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 48,
+      "hub": "Bloodvenom Post",
+      "label": "Bloodvenom Post, Felwood",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Felwood",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 49,
+      "hub": "Moonglade",
+      "label": "Moonglade",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 52,
+      "hub": "Everlook",
+      "label": "Everlook, Winterspring",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Winterspring",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 53,
+      "hub": "Everlook",
+      "label": "Everlook, Winterspring",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Winterspring",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 55,
+      "hub": "Brackenwall Village",
+      "label": "Brackenwall Village, Dustwallow Marsh",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Dustwallow Marsh",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 56,
+      "hub": "Stonard",
+      "label": "Stonard, Swamp of Sorrows",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Swamp of Sorrows",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 58,
+      "hub": "Zoram'gar Outpost",
+      "label": "Zoram'gar Outpost, Ashenvale",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Ashenvale",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 59,
+      "hub": "Dun Baldar",
+      "label": "Dun Baldar, Alterac Valley",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Alterac Valley",
+      "scope": "battleground",
+      "continent": 30
+    },
+    {
+      "id": 60,
+      "hub": "Frostwolf Keep",
+      "label": "Frostwolf Keep, Alterac Valley",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Alterac Valley",
+      "scope": "battleground",
+      "continent": 30
+    },
+    {
+      "id": 61,
+      "hub": "Splintertree Post",
+      "label": "Splintertree Post, Ashenvale",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Ashenvale",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 62,
+      "hub": "Nighthaven",
+      "label": "Nighthaven, Moonglade",
+      "side": "alliance",
+      "classRestriction": "DRUID",
+      "zone": "Moonglade",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 63,
+      "hub": "Nighthaven",
+      "label": "Nighthaven, Moonglade",
+      "side": "horde",
+      "classRestriction": "DRUID",
+      "zone": "Moonglade",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 64,
+      "hub": "Talrendis Point",
+      "label": "Talrendis Point, Azshara",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Azshara",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 65,
+      "hub": "Talonbranch Glade",
+      "label": "Talonbranch Glade, Felwood",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Felwood",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 66,
+      "hub": "Chillwind Camp",
+      "label": "Chillwind Camp, Western Plaguelands",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Western Plaguelands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 67,
+      "hub": "Light's Hope Chapel",
+      "label": "Light's Hope Chapel, Eastern Plaguelands",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Eastern Plaguelands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 68,
+      "hub": "Light's Hope Chapel",
+      "label": "Light's Hope Chapel, Eastern Plaguelands",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Eastern Plaguelands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 69,
+      "hub": "Moonglade",
+      "label": "Moonglade",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 70,
+      "hub": "Flame Crest",
+      "label": "Flame Crest, Burning Steppes",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Burning Steppes",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 71,
+      "hub": "Morgan's Vigil",
+      "label": "Morgan's Vigil, Burning Steppes",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Burning Steppes",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 72,
+      "hub": "Cenarion Hold",
+      "label": "Cenarion Hold, Silithus",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Silithus",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 73,
+      "hub": "Cenarion Hold",
+      "label": "Cenarion Hold, Silithus",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Silithus",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 74,
+      "hub": "Thorium Point",
+      "label": "Thorium Point, Searing Gorge",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Searing Gorge",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 75,
+      "hub": "Thorium Point",
+      "label": "Thorium Point, Searing Gorge",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Searing Gorge",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 76,
+      "hub": "Revantusk Village",
+      "label": "Revantusk Village, The Hinterlands",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "The Hinterlands",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 77,
+      "hub": "Camp Taurajo",
+      "label": "Camp Taurajo, The Barrens",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "The Barrens",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 79,
+      "hub": "Marshal's Refuge",
+      "label": "Marshal's Refuge, Un'Goro Crater",
+      "side": "both",
+      "classRestriction": null,
+      "zone": "Un'Goro Crater",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 80,
+      "hub": "Ratchet",
+      "label": "Ratchet, The Barrens",
+      "side": "both",
+      "classRestriction": null,
+      "zone": "The Barrens",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 559,
+      "hub": "Summit of Eternity",
+      "label": "Summit of Eternity, Mount Hyjal",
+      "side": "both",
+      "classRestriction": null,
+      "zone": "Mount Hyjal",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 3203,
+      "hub": "Rog'mar",
+      "label": "Rog'mar, Riverglades",
+      "side": "horde",
+      "classRestriction": null,
+      "zone": "Riverglades",
+      "scope": "world",
+      "continent": 0
+    },
+    {
+      "id": 3242,
+      "hub": "Tainted Foothills",
+      "label": "Tainted Foothills, Mount Hyjal",
+      "side": "both",
+      "classRestriction": null,
+      "zone": "Mount Hyjal",
+      "scope": "world",
+      "continent": 1
+    },
+    {
+      "id": 3276,
+      "hub": "Farholde Keep",
+      "label": "Farholde Keep, Riverglades",
+      "side": "alliance",
+      "classRestriction": null,
+      "zone": "Riverglades",
+      "scope": "world",
+      "continent": 0
+    }
+  ]
+}
