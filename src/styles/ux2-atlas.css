@@ -58,3 +58,15 @@
 .ep-ux2-item-connections button{text-align:left;white-space:normal;overflow-wrap:anywhere}
 @media(min-width:1121px){.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout:not(.ep-ux2-unselected){grid-template-columns:minmax(255px,18%) minmax(0,1fr) minmax(300px,23%)}}
 @media(max-width:700px){.ep-ux2-atlas .ep-explore-results{max-height:280px}.ep-ux2-atlas .ep-atlas-details{scroll-margin-top:128px}}
+
+/* Map-first discovery drawer: no page-length scrolling; keep map interactive. */
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-drawer-open{grid-template-columns:260px minmax(0,1fr);align-items:start}
+.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-details.ep-ux2-drawer{position:fixed;top:84px;right:0;bottom:0;width:min(440px,calc(100vw - 20px));max-width:100%;min-height:0;z-index:850;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;box-shadow:-12px 0 40px #0008;border-radius:16px 0 0 0;border:1px solid var(--line);padding:16px;scrollbar-width:thin;scroll-margin:0}
+.ep-ux2-drawer .ep-atlas-person{position:sticky;top:-16px;z-index:2;padding:14px 0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ep-ux2-drawer .ep-atlas-person button{flex:none;min-width:36px;min-height:36px}
+.ep-ux2-atlas .ep-ux2-empty-details{display:none}
+.leaflet-tooltip.ep-ux2-leaflet-tooltip{white-space:normal;max-width:min(290px,75vw);background:#14202d;color:#edf4ff;border:1px solid #8498ad;border-radius:9px;padding:10px 12px;box-shadow:0 6px 20px #0008}
+.ep-ux2-pin-tooltip{display:grid;gap:4px;font:12px/1.45 system-ui,sans-serif}
+.ep-ux2-pin-tooltip strong{font-size:13px;color:#f9dfa0}.ep-ux2-pin-tooltip span,.ep-ux2-pin-tooltip small{overflow-wrap:anywhere}.ep-ux2-pin-tooltip small{font-size:10px;color:#b9c9d8}.ep-ux2-tip-location{margin-top:4px;color:#d0e7ef}
+@media(max-width:1120px){.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-drawer-open{grid-template-columns:250px minmax(0,1fr)}}
+@media(max-width:700px){.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-layout.ep-ux2-drawer-open{grid-template-columns:1fr}.ep-atlas-app.ep-explore.ep-ux2-atlas .ep-atlas-details.ep-ux2-drawer{top:118px;width:calc(100vw - 12px)}}

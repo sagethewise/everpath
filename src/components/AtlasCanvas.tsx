@@ -43,8 +43,19 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
     if(approximate){glyph.style.borderStyle='dashed';glyph.style.opacity='0.82';glyph.style.outline='2px dashed '+category.color;glyph.style.outlineOffset='3px';}
     const evidence=approximate?t('Suggested gathering area','Önerilen toplama alanı','Empfohlenes Sammelgebiet'):entry.kind==='resource'?t('Explicit source position (not necessarily Forever-verified)','Kaynakta belirtilen konum (Forever doğrulaması kesin değil)','Explizite Quellenposition (nicht unbedingt in Forever bestätigt)'):category.label;
     const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
-    const label=document.createElement('span');label.textContent=`${entry.name} · ${evidence}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
-    marker.on('click',()=>onSelectRef.current(entry.id));marker.addTo(layer.current);markers.current.set(entry.id,marker);
+    const label=document.createElement('div');label.className='ep-ux2-pin-tooltip';
+    const add=(tag:string,value:string,className='')=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;label.appendChild(el)};
+    const contact=entry.kind==='quest'?entry.starts?.find(c=>c.name&&c.coordinates&&hasAtlasCoordinates({zone:c.zone,...c.coordinates},zone.name)&&Math.abs(c.coordinates.x-entry.x!)<.001&&Math.abs(c.coordinates.y-entry.y!)<.001):undefined;
+    add('strong',entry.kind==='quest'&&entry.questId?entry.name:entry.name);
+    if(entry.kind==='quest'){
+     if(entry.questId)add('span',t('Starter: ','Başlangıç: ','Start: ')+(contact?.name??t('Not documented at this position','Bu konumda belgelenmemiş','An dieser Position nicht dokumentiert')));
+     if(entry.quests?.length){add('small',t('Quests','Görevler','Quests'));for(const q of entry.quests.slice(0,4))add('span',q.name);if(entry.quests.length>4)add('small',`+${entry.quests.length-4} `+t('more','diğer','weitere'));}
+    }else add('small',evidence);
+    add('span',`${entry.zone} · ${entry.x!.toFixed(1)}, ${entry.y!.toFixed(1)}`,'ep-ux2-tip-location');
+    add('small',t('Reference position · click for details','Referans konum · detay için tıkla','Referenzposition · Details per Klick'));
+    marker.bindTooltip(label,{direction:'top',offset:[0,-30],className:'ep-ux2-leaflet-tooltip',opacity:1});
+    marker.on('add',()=>{const el=marker.getElement();el?.addEventListener('focus',()=>marker.openTooltip());el?.addEventListener('blur',()=>marker.closeTooltip())});
+    marker.on('click',()=>{marker.closeTooltip();onSelectRef.current(entry.id)});marker.addTo(layer.current);markers.current.set(entry.id,marker);
    }
   });
   return()=>{disposed=true};
