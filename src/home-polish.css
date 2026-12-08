@@ -143,3 +143,12 @@
 @media(prefers-reduced-motion:reduce){
  .everpath-shell .desktop-nav .nav-link,.everpath-shell .cinematic-btn,.everpath-shell .cinematic-feature{transition:none!important}
 }
+
+/* Keep homepage sections on one responsive content rail. */
+.everpath-shell .ep-home{--home-gutter:clamp(17px,4vw,64px);--home-width:min(1600px,calc(100% - 2 * var(--home-gutter)))}
+.everpath-shell .ep-home :is(.cinematic-hero__inner,.cinematic-features,.ep-home-atlas,.ep-story-teaser,.cinematic-benefits){width:var(--home-width);max-width:1600px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+.everpath-shell .ep-home .cinematic-features{margin-top:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.everpath-shell .ep-home .cinematic-feature{min-width:0}
+.everpath-shell .ep-home .cinematic-feature__image{flex-basis:26%;width:26%}
+@media(max-width:980px){.everpath-shell .ep-home .cinematic-features{grid-template-columns:1fr}}
+@media(max-width:600px){.everpath-shell .ep-home .cinematic-feature__image{flex-basis:23%;width:23%}.everpath-shell .ep-home .cinematic-feature__copy{overflow-wrap:anywhere}}
