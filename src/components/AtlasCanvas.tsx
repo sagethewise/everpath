@@ -45,27 +45,29 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
     const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:isQuest?'ep-atlas-pin-wrap ep-atlas-quest-marker':'ep-atlas-pin-wrap',iconSize:isQuest?[26,30]:[31,36],iconAnchor:isQuest?[13,26]:[15,34]})});
     const label=document.createElement('div');label.className='ep-ux2-pin-tooltip';
     const add=(tag:string,value:string,className='')=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;label.appendChild(el)};
-    const contact=entry.kind==='quest'?entry.starts?.find(c=>c.name&&c.coordinates&&hasAtlasCoordinates({zone:c.zone,...c.coordinates},zone.name)&&Math.abs(c.coordinates.x-entry.x!)<.001&&Math.abs(c.coordinates.y-entry.y!)<.001):undefined;
+    const contact=entry.kind==='quest'?(entry.questContactPhase==='ends'?entry.ends:entry.starts)?.find(c=>c.name&&c.coordinates&&hasAtlasCoordinates({zone:c.zone,...c.coordinates},zone.name)&&Math.abs(c.coordinates.x-entry.x!)<.001&&Math.abs(c.coordinates.y-entry.y!)<.001):undefined;
     add('strong',entry.name);
     if(entry.kind==='quest'){
-     if(entry.questId)add('span',t('Starter: ','Başlangıç: ','Start: ')+(contact?.name??t('Not documented at this position','Bu konumda belgelenmemiş','An dieser Position nicht dokumentiert')));
+     if(entry.questId)add('span',(entry.questContactPhase==='ends'?t('Turn in: ','Teslim: ','Abgabe: '):entry.questContactPhase==='objective'?t('Objective: ','Hedef: ','Ziel: '):t('Starter: ','Başlangıç: ','Start: '))+(entry.questContactName||contact?.name||t('Not documented at this position','Bu konumda belgelenmemiş','An dieser Position nicht dokumentiert')));
      if(entry.quests?.length){add('small',t('Quests','Görevler','Quests'));for(const q of entry.quests.slice(0,4))add('span',q.name);if(entry.quests.length>4)add('small',`+${entry.quests.length-4} `+t('more','diğer','weitere'));}
     }else add('small',evidence);
     add('span',`${entry.zone} · ${entry.x!.toFixed(1)}, ${entry.y!.toFixed(1)}`,'ep-ux2-tip-location');
     add('small',t('Reference position · click for details','Referans konum · detay için tıkla','Referenzposition · Details per Klick'),'ep-ux2-tip-hint');
     marker.bindTooltip(label,{direction:'top',offset:[0,isQuest?-22:-30],className:'ep-ux2-leaflet-tooltip',opacity:1});
     marker.on('add',()=>{const el=marker.getElement();el?.addEventListener('focus',()=>marker.openTooltip());el?.addEventListener('blur',()=>marker.closeTooltip())});
-    marker.on('click',()=>{marker.closeTooltip();onSelectRef.current(entry.id)});marker.addTo(layer.current);markers.current.set(entry.id,marker);
+    marker.on('click',()=>{marker.closeTooltip();onSelectRef.current(entry.id)});marker.addTo(layer.current);markers.current.set(entry.id,marker);if(entry.id===selectedId||entry.ownerId===selectedId)marker.getElement()?.classList.add('ep-atlas-selected-pin');
    }
   });
   return()=>{disposed=true};
- },[entries,zone.name,ready,t]);
+ },[entries,zone.name,ready,t,selectedId]);
  useEffect(()=>{
   if(!ready||!selectedId)return;
   const entry=entries.find(e=>e.id===selectedId||e.ownerId===selectedId);if(!entry||!hasAtlasCoordinates(entry,zone.name))return;
   // Selection changes the camera; filtering alone preserves it.
   const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
   map.current?.setView(point,Math.max(map.current.getZoom(),0),{animate:false});
+  // Keep focused position visible to the left of the open drawer on wide screens.
+  const drawer=document.querySelector('.ep-ux2-drawer'),mapRect=container.current?.getBoundingClientRect();if(drawer&&mapRect){const overlap=Math.max(0,mapRect.right-drawer.getBoundingClientRect().left);if(overlap>0&&overlap<mapRect.width-100)map.current?.panBy([overlap/2,0],{animate:false});}
   for(const [id,marker] of markers.current)marker.getElement()?.classList.toggle('ep-atlas-selected-pin',id===selectedId||entries.find(e=>e.id===id)?.ownerId===selectedId);
  },[selectedId,ready,entries,zone.name]);
  useEffect(()=>{map.current?.fitBounds([[0,0],[dimensions.current.height,dimensions.current.width]],{padding:[10,10]})},[reset]);

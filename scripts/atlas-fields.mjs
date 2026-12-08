@@ -26,9 +26,18 @@ export function chain(v){
  const links=value=>list(value).slice(0,60).filter(v=>v&&typeof v==='object').map(v=>({id:id(v.questId),name:name(v),relation:text(v.relation,80),source:source(v.source)})).filter(v=>v.id&&v.name);
  return {previous:links(v?.previous),next:links(v?.next),questLine:v?.questLine?{name:name(v.questLine),part:num(v.questLine.part),of:num(v.questLine.of)}:null};
 }
+/** Optional detail fields: do not infer rewards from absent or unrecognized upstream fields. */
+export function normalizeQuestRewards(d){
+ const r=d?.rewards&&typeof d.rewards==='object'&&!Array.isArray(d.rewards)?d.rewards:{};
+ const xp=num(r.experience??r.xp??d.experienceReward??d.rewardXP),money=num(r.moneyCopper??d.rewardMoneyCopper);
+ const guaranteed=items(r.guaranteed??r.items??d.rewardItems),choices=items(r.choices??r.choiceItems??d.rewardChoiceItems);
+ const reputation=list(r.reputation??d.reputationRewards).slice(0,30).map(v=>({name:name(v?.faction??v?.factionName??v),amount:typeof v?.amount==='number'&&Number.isFinite(v.amount)?v.amount:null,source:source(v?.source??r.source??d.source)})).filter(v=>v.name&&v.amount!==null);
+ if(!guaranteed.length&&!choices.length&&xp===null&&money===null&&!reputation.length)return null;
+ return {guaranteed,choices,experience:xp,moneyCopper:money,reputation,source:source(r.source??d.source)};
+}
 export function normalizeQuest(raw,expectedId){
  const d=raw?.data??raw;if(!d||!name(d)||id(d.id)!==expectedId)throw Error('Quest identity mismatch');
- return {id:d.id,name:name(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:questSide(d.side),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
+ return {id:d.id,name:name(d),completionGuide:text(d.objectiveText??d.objectivesText??d.completionGuide,1800),guideSource:source(d.source),objectives:list(d.objectives).filter(o=>o&&typeof o==='object').slice(0,80).map(o=>({id:id(o.id),type:text(o.type,40),targetId:id(o.targetId??o.objectId),required:num(o.required??o.amount??o.count),text:text(o.text??o.description,500)})).filter(o=>o.text||o.type||o.targetId),rewards:normalizeQuestRewards(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:questSide(d.side),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
 }
 export function vendorItem(v){
  if(!v||typeof v!=='object')return null;const itemName=name(v),itemId=id(v.itemId??v.item?.id);
