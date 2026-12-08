@@ -5,9 +5,10 @@
  */
 import {mkdir,writeFile,rename} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {foreverFetch} from './forever-budget.mjs';
 const key=process.env.FOREVERDB_API_KEY;
 if (!key) { console.error('FOREVERDB_API_KEY missing. Request access at https://foreverdb.net/developers; no data was fetched.');process.exit(1); }
-const root='https://foreverdb.net';
+const root='https://api.foreverdb.net';
 const paths=['/api/v1/meta','/api/v1/gathering/herbalism','/api/v1/gathering/mining','/api/v1/gathering/skinning','/api/v1/gathering/fishing','/api/v1/zones?limit=100&offset=0'];
 const output=resolve('imports/staging/foreverdb');await mkdir(output,{recursive:true});
 const status=[];
@@ -17,7 +18,7 @@ for(let i=0;i<paths.length;i++){
  const path=paths[i]; const name=['meta','herbalism','mining','skinning','fishing','zones'][i];let result;
  for(let attempt=0;attempt<4;attempt++){
   try{
-   const response=await fetch(root+path,{headers:{'X-API-Key':key,'Accept':'application/json','User-Agent':'Everpath/2.4 (local companion)'},signal:AbortSignal.timeout(20000)});
+   const response=await foreverFetch(root+path,{headers:{'X-API-Key':key,'Accept':'application/json','User-Agent':'Everpath/2.4 (local companion)'},signal:AbortSignal.timeout(20000)});
    quota={minuteRemaining:response.headers.get('x-ratelimit-remaining'),dailyRemaining:response.headers.get('x-daily-remaining'),minuteReset:response.headers.get('x-ratelimit-reset')};
    if(quota.dailyRemaining!==null && Number(quota.dailyRemaining)<=0){throw Error('ForeverDB daily quota exhausted: stop import until the next provider reset');}
    if(response.status===429 || response.status>=500){if(attempt===3)throw Error(`HTTP ${response.status}`);const retrySeconds=Math.min(30,Number(response.headers.get('retry-after'))||0);await delay(Math.max(retrySeconds*1000,1500*2**attempt));continue;}

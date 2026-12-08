@@ -26,3 +26,8 @@ test('Blizzard calls bypass the ForeverDB budget; separate credentials never sha
  let n=0;const get=createForeverFetch({minuteLimit:2,fetchImpl:async()=>Response.json({call:++n})});
  await get('https://eu.api.blizzard.com/data/wow/pet/1');await get(path(1),{headers});const r=await get(path(1),{headers:{'X-API-Key':'another-key'}});assert.equal((await r.json()).call,3);assert.equal((await get(path(2),{headers})).status,429);
 });
+
+test('legacy and official API hosts share quota, cache, and app identification',async()=>{
+ const seen=[];const get=createForeverFetch({minuteLimit:1,fetchImpl:async(input,init)=>{seen.push({url:String(input),agent:new Headers(init.headers).get('User-Agent'),redirect:init.redirect});return Response.json({data:{id:1}})}});
+ await get('https://foreverdb.net/api/v1/items/1',{headers});await get('https://api.foreverdb.net/api/v1/items/1',{headers});assert.equal(seen.length,1);assert.equal(seen[0].url,'https://api.foreverdb.net/api/v1/items/1');assert.match(seen[0].agent,/Everpath.*https:\/\/everpath\.zindangunlukleri\.com/);assert.equal(seen[0].redirect,'error');assert.equal((await get('https://api.foreverdb.net/api/v1/items/2',{headers})).status,429);
+});
