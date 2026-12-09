@@ -1,0 +1,5 @@
+DM Sans and Outfit are distributed unmodified from Google Fonts repository commit 1179807583d55291a13604e30b6affd988d08bb4.
+https://github.com/google/fonts/tree/1179807583d55291a13604e30b6affd988d08bb4/ofl/dmsans
+https://github.com/google/fonts/tree/1179807583d55291a13604e30b6affd988d08bb4/ofl/outfit
+See dm-sans-OFL.txt and outfit-OFL.txt for copyright notices and SIL Open Font License 1.1.
+Fonts are served by Everpath itself; no Google Fonts browser request is needed.
