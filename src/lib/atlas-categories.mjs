@@ -48,5 +48,5 @@ export function npcCategories(npc){
  if(!ids.length)ids.push(npc.isVendor||npc.kind==='vendor'||roles.includes('vendor')?'vendor':'npc');
  return ids;
 }
-export function entryCategory(entry){if(entry.category)return atlasCategory(entry.category);if(entry.kind==='quest')return atlasCategory('quest');if(entry.kind==='resource')return atlasCategory(entry.profession||'herbalism');if(entry.kind==='npc')return atlasCategory(npcCategories(entry)[0]);return atlasCategory('npc')}
+export function entryCategory(entry){if(entry.category)return atlasCategory(entry.category);if(entry.kind==='quest')return atlasCategory('quest');if(entry.kind==='resource')return atlasCategory(entry.profession||'herbalism');if(entry.kind==='npc')return atlasCategory((entry.categories??npcCategories(entry)).find(c=>c!=='quest')??(entry.isVendor?'vendor':'npc'));return atlasCategory('npc')}
 export function npcInGroup(entry,group){const ids=entry.categories??npcCategories(entry);return group==='all'||(group==='vendors'?entry.isVendor===true:group==='quest'?ids.includes('quest'):group==='services'?ids.some(i=>['innkeeper','auction-house','bank','flight-master','stable-master','repair'].includes(i)):ids.includes(group))}

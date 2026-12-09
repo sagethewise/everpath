@@ -17,7 +17,7 @@ export function normalizeGathering(raw,slug,selectedZone='',selectedMapId=null){
   const prior=definitions.get(key(title));
   const value=prior??{name:title,id:id&&Number.isSafeInteger(id)?id:null,itemName:name(node.item)||null,skill:skill(node),zones:[],source:text(node.source)||source,type,creatureId:type==='beasts'?number(node.creatureId??node.id):null,levels:range(node.levels??(typeof node.level==='number'?[node.level,node.level]:null)),products:items(node.loot??node.gives??node.materials??node.alsoGives),zoneDetails:[],zoneCounts:[],positions:[]};
   if(value.skill===null)value.skill=skill(node);
-  definitions.set(key(title),value);if(value.id)byItem.set(value.id,value);for(const objectId of list(node.objectIds))if(number(objectId)!==null)byObject.set(objectId,value);return value;
+  definitions.set(key(title),value);if(value.id)byItem.set(value.id,value);for(const objectId of [...list(node.objectIds),node.objectId,node.gameObjectId])if(number(objectId)!==null)byObject.set(objectId,value);return value;
  }
  for(const type of ['nodes','herbs','veins','resources','fish','items'])for(const node of list(data[type]))definition(node,type);
  const zones=[];
@@ -41,7 +41,7 @@ export function normalizeGathering(raw,slug,selectedZone='',selectedMapId=null){
    // Individual positions are retained only with an explicit zone association and numeric coordinates.
    const positions=[...list(node?.positions),...list(node?.locations),...list(node?.spots)];
    if(typeof node?.x==='number'&&typeof node?.y==='number')positions.push(node);
-   for(const p of positions){const x=p?.x,y=p?.y,pZone=name(p?.zone)||title;if(p?.instance)continue;if(typeof x==='number'&&typeof y==='number'&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100&&key(pZone)===key(title))resource.positions.push({zone:title,x,y,source:text(p.source)||zoneSource,positionKind:p.kind==='search-area'?'search-area':'source-position'})}
+   for(const p of positions){const x=p?.x,y=p?.y,pZone=name(p?.zone)||title;if(p?.instance||(mapId!=null&&number(p?.uiMapId??p?.mapId)!=null&&number(p?.uiMapId??p?.mapId)!==mapId))continue;if(typeof x==='number'&&typeof y==='number'&&Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=100&&y>=0&&y<=100&&key(pZone)===key(title))resource.positions.push({zone:title,x,y,source:text(p.source)||zoneSource,positionKind:p.kind==='search-area'?'search-area':'source-position'})}
    if(!resource.zoneCounts.some(z=>key(z.zone)===key(title)))resource.zoneCounts.push({zone:title,mapId,count:number(node.spawnPoints??node.spawns??node.count),source:text(node.source)||zoneSource,seenInForever:node.seenInForever===true,observedSpots:number(node.spotsSeenInForever)});
   }
  }

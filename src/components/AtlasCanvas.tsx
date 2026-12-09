@@ -37,12 +37,12 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
    layer.current.clearLayers();markers.current.clear();
    for(const entry of entries){
     if(!hasAtlasCoordinates(entry,zone.name))continue;
-    const category=entryCategory(entry),isQuest=entry.kind==='quest'||category.id==='quest',glyph=document.createElement('span');glyph.className=isQuest?'ep-atlas-quest-glyph':'ep-atlas-pin';if(!isQuest)glyph.style.backgroundColor=category.color;glyph.dataset.category=isQuest?'quest':category.id;glyph.setAttribute('aria-label',`${entry.name} · ${category.label}`);const glyphText=document.createElement('span');glyphText.textContent=isQuest?'!':category.glyph;glyph.appendChild(glyphText);
+    const category=entryCategory(entry),isQuest=entry.kind==='quest',glyph=document.createElement('span');glyph.className=isQuest?'ep-atlas-quest-glyph':'ep-atlas-pin';if(!isQuest)glyph.style.setProperty('--ep-pin-color',category.color);glyph.dataset.category=isQuest?'quest':category.id;glyph.setAttribute('aria-label',`${entry.name} · ${category.label}`);const glyphText=document.createElement('span');glyphText.textContent=isQuest?'!':category.glyph;glyph.appendChild(glyphText);
     const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
     const approximate=entry.positionKind==='search-area';
     if(approximate&&!isQuest){glyph.style.borderStyle='dashed';glyph.style.opacity='0.82';glyph.style.outline='2px dashed '+category.color;glyph.style.outlineOffset='3px';}
     const evidence=approximate?t('Suggested gathering area','Önerilen toplama alanı','Empfohlenes Sammelgebiet'):entry.kind==='resource'?t('Explicit source position (not necessarily Forever-verified)','Kaynakta belirtilen konum (Forever doğrulaması kesin değil)','Explizite Quellenposition (nicht unbedingt in Forever bestätigt)'):category.label;
-    const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:isQuest?'ep-atlas-pin-wrap ep-atlas-quest-marker':'ep-atlas-pin-wrap',iconSize:isQuest?[26,30]:[31,36],iconAnchor:isQuest?[13,26]:[15,34]})});
+    const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph.outerHTML,className:isQuest?'ep-atlas-pin-wrap ep-atlas-quest-marker':'ep-atlas-pin-wrap',iconSize:[24,26],iconAnchor:[12,23]})});
     const label=document.createElement('div');label.className='ep-ux2-pin-tooltip';
     const add=(tag:string,value:string,className='')=>{const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;label.appendChild(el)};
     const contact=entry.kind==='quest'?(entry.questContactPhase==='ends'?entry.ends:entry.starts)?.find(c=>c.name&&c.coordinates&&hasAtlasCoordinates({zone:c.zone,...c.coordinates},zone.name)&&Math.abs(c.coordinates.x-entry.x!)<.001&&Math.abs(c.coordinates.y-entry.y!)<.001):undefined;
@@ -53,7 +53,7 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
     }else add('small',evidence);
     add('span',`${entry.zone} · ${entry.x!.toFixed(1)}, ${entry.y!.toFixed(1)}`,'ep-ux2-tip-location');
     add('small',t('Reference position · click for details','Referans konum · detay için tıkla','Referenzposition · Details per Klick'),'ep-ux2-tip-hint');
-    marker.bindTooltip(label,{direction:'top',offset:[0,isQuest?-22:-30],className:'ep-ux2-leaflet-tooltip',opacity:1});
+    marker.bindTooltip(label,{direction:'top',offset:[0,-22],className:'ep-ux2-leaflet-tooltip',opacity:1});
     marker.on('add',()=>{const el=marker.getElement();el?.addEventListener('focus',()=>marker.openTooltip());el?.addEventListener('blur',()=>marker.closeTooltip())});
     marker.on('click',()=>{marker.closeTooltip();onSelectRef.current(entry.id)});marker.addTo(layer.current);markers.current.set(entry.id,marker);if(entry.id===selectedId||entry.ownerId===selectedId)marker.getElement()?.classList.add('ep-atlas-selected-pin');
    }

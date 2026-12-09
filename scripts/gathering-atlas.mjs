@@ -52,12 +52,13 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    if(!r.ok)throw Error(r.status===429?'ForeverDB request limit reached':`ForeverDB HTTP ${r.status}`);
    const json=await r.json();
    if(env.FOREVERDB_DEVELOPER_ID&&json?.meta?.client&&json.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');
-   const live=normalizeGathering(json,slug,zone,mapId);
-   const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
+   let live=normalizeGathering(json,slug,zone,mapId);
+   if(zone&&mapId!=null&&!live.diagnostic.zoneFound&&!live.resources.length){url.searchParams.set('zone',zone);const alternate=await fetchImpl(url.href,{headers:{'X-API-Key':token,Accept:'application/json'},signal:AbortSignal.timeout(15000)});if(alternate.ok){const response=await alternate.json();if(env.FOREVERDB_DEVELOPER_ID&&response?.meta?.client&&response.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');const parsed=normalizeGathering(response,slug,zone,mapId);if(parsed.resources.length||parsed.diagnostic.zoneFound)live=parsed}}
+   const data={...mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources')),liveAvailable:true,liveDiagnostic:{...live.diagnostic,withPositions:live.resources.filter(r=>r.positions?.length).length}};
    cache.set(key,{at:now(),data});return data;
   }catch(error){
    if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;
-   const data=savedGathering(slug,zone,mapId,'live-unavailable');cache.set(key,{at:now(),data});return data;
+   const data={...savedGathering(slug,zone,mapId,'live-unavailable'),sourceDiagnostic:{providerStatus:Number(/HTTP (\\d{3})/.exec(String(error.message))?.[1])||null}};cache.set(key,{at:now(),data});return data;
   }
  };
 }

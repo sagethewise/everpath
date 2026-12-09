@@ -12,7 +12,7 @@
       "capacity": 5,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
     },
     {
@@ -25,7 +25,7 @@
       "capacity": 5,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
     },
     {
@@ -38,7 +38,7 @@
       "capacity": 5,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
     },
     {
@@ -51,7 +51,7 @@
       "capacity": 5,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
     },
     {
@@ -64,60 +64,72 @@
       "capacity": 5,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
     },
     {
-      "id": null,
+      "id": 43,
       "name": "Wailing Caverns",
       "kind": "dungeon",
       "zone": "The Barrens",
       "minLevel": 15,
       "maxLevel": 24,
       "capacity": 5,
-      "coordinates": null,
+      "coordinates": {
+        "x": 47.7,
+        "y": 35
+      },
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
-      "sourceUrl": "https://foreverdb.net/dungeons"
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/43-wailing-caverns"
     },
     {
-      "id": null,
+      "id": 36,
       "name": "Deadmines",
       "kind": "dungeon",
       "zone": "Westfall",
       "minLevel": 17,
       "maxLevel": 26,
       "capacity": 5,
-      "coordinates": null,
+      "coordinates": {
+        "x": 38.2,
+        "y": 77.5
+      },
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
-      "sourceUrl": "https://foreverdb.net/dungeons"
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/36-deadmines"
     },
     {
-      "id": null,
+      "id": 48,
       "name": "Blackfathom Deeps",
       "kind": "dungeon",
       "zone": "Ashenvale",
       "minLevel": 24,
       "maxLevel": 32,
       "capacity": 5,
-      "coordinates": null,
+      "coordinates": {
+        "x": 16.5,
+        "y": 11
+      },
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
-      "sourceUrl": "https://foreverdb.net/dungeons"
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/48-blackfathom-deeps"
     },
     {
-      "id": null,
+      "id": 531,
       "name": "Ahn'Qiraj Temple",
       "kind": "raid",
       "zone": "Silithus",
       "minLevel": 60,
       "maxLevel": 60,
       "capacity": 40,
-      "coordinates": null,
+      "coordinates": {
+        "x": 29,
+        "y": 92.7
+      },
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
-      "sourceUrl": "https://foreverdb.net/dungeons"
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/531-ahnqiraj-temple"
     },
     {
       "id": null,
@@ -129,8 +141,42 @@
       "capacity": 40,
       "coordinates": null,
       "bosses": [],
-      "source": "ForeverDB public-page reference \u00b7 partial catalog",
+      "source": "ForeverDB public-page reference · partial catalog",
       "sourceUrl": "https://foreverdb.net/dungeons"
+    },
+    {
+      "id": 509,
+      "name": "Ruins of Ahn'Qiraj",
+      "zone": "Silithus",
+      "kind": "raid",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "coordinates": {
+        "x": 29,
+        "y": 92.8
+      },
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/509-ruins-of-ahnqiraj",
+      "capacity": null,
+      "bosses": [],
+      "loot": []
+    },
+    {
+      "id": 269,
+      "name": "Caverns of Time",
+      "zone": "Tanaris",
+      "kind": "dungeon",
+      "minLevel": null,
+      "maxLevel": null,
+      "coordinates": {
+        "x": 64.4,
+        "y": 50.6
+      },
+      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
+      "sourceUrl": "https://foreverdb.net/dungeon/269-caverns-of-time",
+      "capacity": null,
+      "bosses": [],
+      "loot": []
     }
   ]
 }
