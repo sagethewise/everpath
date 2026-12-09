@@ -474,13 +474,13 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 10,
-      "imported": 10,
-      "eligible": 10,
-      "mapped": 0,
-      "unmapped": 10,
+      "sourceRecords": 12,
+      "imported": 12,
+      "eligible": 12,
+      "mapped": 6,
+      "unmapped": 6,
       "status": "partial",
-      "note": "Saved partial reference; live index and details use existing authenticated endpoints."
+      "note": "Saved partial reference including six published Forever client entrance-map positions. Live index and details use authenticated endpoints. A reference pin may be a short walk from the door."
     },
     {
       "id": "mounts",
@@ -628,6 +628,11 @@
           "eligible": 3,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -684,6 +689,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -740,6 +750,11 @@
           "eligible": 6,
           "mapped": 3,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         }
       }
     },
@@ -796,6 +811,11 @@
           "eligible": 5,
           "mapped": 2,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -852,6 +872,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -908,6 +933,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -964,6 +994,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -1020,6 +1055,11 @@
           "eligible": 5,
           "mapped": 3,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1076,6 +1116,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1132,6 +1177,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1188,6 +1238,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1244,6 +1299,11 @@
           "eligible": 4,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1300,6 +1360,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1356,6 +1421,11 @@
           "eligible": 3,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1412,6 +1482,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1468,6 +1543,11 @@
           "eligible": 4,
           "mapped": 3,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1524,6 +1604,11 @@
           "eligible": 2,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1580,6 +1665,11 @@
           "eligible": 4,
           "mapped": 3,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1636,6 +1726,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1692,6 +1787,11 @@
           "eligible": 7,
           "mapped": 3,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1748,6 +1848,11 @@
           "eligible": 8,
           "mapped": 4,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1804,6 +1909,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -1860,6 +1970,11 @@
           "eligible": 4,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1916,6 +2031,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -1972,6 +2092,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2028,6 +2153,11 @@
           "eligible": 3,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2084,6 +2214,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 1
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -2140,6 +2275,11 @@
           "eligible": 3,
           "mapped": 2,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2196,6 +2336,11 @@
           "eligible": 3,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2252,6 +2397,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2308,6 +2458,11 @@
           "eligible": 0,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2364,6 +2519,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 2,
+          "eligible": 2,
+          "mapped": 2
         }
       }
     },
@@ -2420,6 +2580,11 @@
           "eligible": 7,
           "mapped": 3,
           "observed": 1
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -2476,6 +2641,11 @@
           "eligible": 5,
           "mapped": 1,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2532,6 +2702,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2588,6 +2763,11 @@
           "eligible": 10,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2644,6 +2824,11 @@
           "eligible": 4,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2700,6 +2885,11 @@
           "eligible": 6,
           "mapped": 2,
           "observed": 1
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         }
       }
     },
@@ -2756,6 +2946,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2812,6 +3007,11 @@
           "eligible": 8,
           "mapped": 5,
           "observed": 1
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         }
       }
     },
@@ -2868,6 +3068,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2924,6 +3129,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -2980,6 +3190,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -3036,6 +3251,11 @@
           "eligible": 2,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -3092,6 +3312,11 @@
           "eligible": 2,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -3148,6 +3373,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -3204,6 +3434,11 @@
           "eligible": 2,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -3260,6 +3495,11 @@
           "eligible": 3,
           "mapped": 2,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         }
       }
     },
@@ -3316,6 +3556,11 @@
           "eligible": 3,
           "mapped": 1,
           "observed": 0
+        },
+        "instances": {
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 0
         }
       }
     },
@@ -3372,6 +3617,11 @@
           "eligible": 1,
           "mapped": 0,
           "observed": 0
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
@@ -3428,6 +3678,11 @@
           "eligible": 3,
           "mapped": 3,
           "observed": 1
+        },
+        "instances": {
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     }

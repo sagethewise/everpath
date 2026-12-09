@@ -58,7 +58,7 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    cache.set(key,{at:now(),data});return data;
   }catch(error){
    if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;
-   const data={...savedGathering(slug,zone,mapId,'live-unavailable'),sourceDiagnostic:{providerStatus:Number(/HTTP (\\d{3})/.exec(String(error.message))?.[1])||null}};cache.set(key,{at:now(),data});return data;
+   const data={...savedGathering(slug,zone,mapId,'live-unavailable'),sourceDiagnostic:{providerStatus:Number(/HTTP (\d{3})/.exec(String(error.message))?.[1])||null}};cache.set(key,{at:now(),data});return data;
   }
  };
 }
