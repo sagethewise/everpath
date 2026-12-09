@@ -40,3 +40,14 @@
 }
 @media(min-width:1551px){.everpath-shell .topbar .ep-mobile-menu{display:none!important}}
 @media(max-width:640px){.everpath-shell .topbar .ep-header-inner{padding-inline:var(--ds-space-3)}.everpath-shell .topbar .ep-header-inner .ep-parent-link{font-size:10px}.everpath-shell .topbar .ep-mobile-menu{margin-inline:auto;width:calc(100% - 2 * var(--ds-gutter))}}
+
+/* Shared controls: reserve space for the chevron, including localized labels. */
+.everpath-shell select:not([multiple]):not([size]),.everpath-shell select[size="1"]{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-height:var(--ds-control-height);padding-inline-end:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b7bfc8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 12px center!important;background-repeat:no-repeat!important;background-size:16px 16px!important;border-radius:var(--ds-radius-sm)}
+.everpath-shell .ep-header-inner .ep-language-select{width:80px;min-width:80px;padding-inline-start:12px}
+.everpath-shell select:focus-visible{outline:2px solid var(--f-highlight);outline-offset:2px}
+@media(forced-colors:active){.everpath-shell select:not([multiple]):not([size]),.everpath-shell select[size="1"]{appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-inline-end:8px!important}}
+.everpath-shell .ep-ux2-home .ep-ux2-tools,.everpath-shell .ep-ux2-home .ep-ux2-secondary{width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)))}
+.everpath-shell .ep-ux2-home .ep-ux2-grid{gap:var(--ds-space-4)}
+.everpath-shell .ep-ux2-home .ep-ux2-group{margin:var(--ds-space-6) 0}
+.everpath-shell .ep-ux2-home .ep-ux2-task-copy strong{font-family:var(--ds-font-heading)}
+@media(max-width:540px){.everpath-shell .ep-ux2-home .ep-ux2-grid{gap:var(--ds-space-2)}.everpath-shell .ep-ux2-home .ep-ux2-task{padding:var(--ds-space-3)}}
