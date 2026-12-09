@@ -2,7 +2,7 @@ name: Atlas UX verification
 on:
   push:
     branches: [feature/everpath-ux-2]
-    paths: ['.github/workflows/atlas-ux-verification.yml']
+    paths: ['.github/workflows/atlas-ux-verification.yml', 'tests/world-atlas-v27.test.mjs', 'scripts/world-atlas.mjs']
   workflow_dispatch:
 permissions:
   contents: read
