@@ -13,7 +13,7 @@ export const legalDocuments = {
         ],
         [
           "Sağlayıcılar ve aktarım",
-          "Vercel barındırma; Supabase oyun verisi altyapısı; GoDaddy domain ve DNS; Titan Mail e-posta hizmetleri için kullanılır. Dungeon Diaries iletişim formu FormSubmit aracılığıyla mesaj iletebilir. YouTube bağlantıları footer üzerinden harici olarak açılır; site içi video galerileri kaldırılmıştır. FormSubmit gönderimleri sağlayıcının açıklamasına göre 30 gün saklanır. Sağlayıcıların işleme yerleri ve aktarım güvenceleri ayrıca değerlendirilmelidir."
+          "Vercel barındırma; Supabase oyun verisi altyapısı; GoDaddy domain ve DNS; Titan Mail e-posta hizmetleri için kullanılır. Dungeon Diaries iletişim formu bu önizlemede Vercel sunucu uç noktası üzerinden Titan Mail SMTP ile iletilmek üzere hazırlanmıştır; kimlik bilgileri ve teslimat testi beklenmektedir. YouTube bağlantıları footer üzerinden harici olarak açılır; site içi video galerileri kaldırılmıştır. Önceki FormSubmit gönderimleri sağlayıcının açıklamasına göre 30 gün saklanır. Yeni formda mesajlar ayrıca uygulama veritabanına yazılmaz. Sağlayıcıların işleme yerleri ve aktarım güvenceleri ayrıca değerlendirilmelidir."
         ],
         [
           "Hukuki sebepler ve saklama",
@@ -67,7 +67,7 @@ export const legalDocuments = {
         ],
         [
           "Harici hizmetler",
-          "FormSubmit gönderimleri 30 gün saklanır; YouTube harici bağlantısı tıklandığında ilgili platformun koşulları geçerlidir. DM Sans ve Outfit fontları yerel sunulur. Zorunlu olmayan depolama ve takip için gereken rıza mekanizması ayrıca değerlendirilir."
+          "Önceki FormSubmit gönderimleri 30 gün saklanabilir; yeni SMTP formu ek tarayıcı depolaması oluşturmaz; YouTube harici bağlantısı tıklandığında ilgili platformun koşulları geçerlidir. DM Sans ve Outfit fontları yerel sunulur. Zorunlu olmayan depolama ve takip için gereken rıza mekanizması ayrıca değerlendirilir."
         ]
       ]
     ],
@@ -141,7 +141,7 @@ export const legalDocuments = {
         ],
         [
           "Providers and transfers",
-          "Vercel provides hosting, Supabase game data infrastructure, GoDaddy domain and DNS services, and Titan Mail email. Dungeon Diaries may transmit contact messages through FormSubmit. YouTube is linked externally from the footer; integrated video galleries have been removed. FormSubmit states that submissions are retained for 30 days. Processing locations and transfer safeguards require further verification."
+          "Vercel provides hosting, Supabase game data infrastructure, GoDaddy domain and DNS services, and Titan Mail email. In this preview the Dungeon Diaries contact form is prepared to deliver through a Vercel server endpoint and Titan Mail SMTP; credentials and delivery testing are pending. YouTube is linked externally from the footer; integrated video galleries have been removed. FormSubmit states that previous submissions are retained for 30 days. The new form does not additionally store messages in the application database. Processing locations and transfer safeguards require further verification."
         ],
         [
           "Legal bases and retention",
@@ -195,7 +195,7 @@ export const legalDocuments = {
         ],
         [
           "External services",
-          "FormSubmit retains submissions for 30 days; external YouTube links are subject to the platform's terms when opened. DM Sans and Outfit are served locally. Consent requirements for optional storage and tracking require separate assessment."
+          "Previous FormSubmit submissions may be retained for 30 days; the new SMTP form does not add browser storage; external YouTube links are subject to the platform's terms when opened. DM Sans and Outfit are served locally. Consent requirements for optional storage and tracking require separate assessment."
         ]
       ]
     ],
@@ -269,7 +269,7 @@ export const legalDocuments = {
         ],
         [
           "Dienstleister und Übermittlungen",
-          "Vercel dient dem Hosting, Supabase der Spieldateninfrastruktur, GoDaddy Domain und DNS, Titan Mail dem E-Mail-Verkehr. Dungeon Diaries kann Kontaktanfragen über FormSubmit übermitteln. YouTube ist extern im Footer verlinkt; integrierte Videogalerien wurden entfernt. FormSubmit gibt eine Speicherfrist von 30 Tagen an. Verarbeitungsorte und Übermittlungsgarantien sind noch zu prüfen."
+          "Vercel dient dem Hosting, Supabase der Spieldateninfrastruktur, GoDaddy Domain und DNS, Titan Mail dem E-Mail-Verkehr. Das Kontaktformular ist in dieser Vorschau für den Versand über einen Vercel-Serverendpunkt und Titan Mail SMTP vorbereitet; Zugangsdaten und Zustelltest stehen aus. YouTube ist extern im Footer verlinkt; integrierte Videogalerien wurden entfernt. FormSubmit gibt für frühere Einsendungen eine Speicherfrist von 30 Tagen an. Das neue Formular speichert Nachrichten nicht zusätzlich in der Anwendungsdatenbank. Verarbeitungsorte und Übermittlungsgarantien sind noch zu prüfen."
         ],
         [
           "Rechtsgrundlagen und Speicherdauer",
@@ -323,7 +323,7 @@ export const legalDocuments = {
         ],
         [
           "Externe Dienste",
-          "FormSubmit speichert Einsendungen 30 Tage; beim Öffnen externer YouTube-Links gelten die Bedingungen der Plattform. DM Sans und Outfit werden lokal bereitgestellt. Einwilligungserfordernisse für optionale Speicherung und Tracking sind gesondert zu prüfen."
+          "Frühere FormSubmit-Einsendungen können 30 Tage gespeichert werden; das neue SMTP-Formular erzeugt keinen zusätzlichen Browserspeicher; beim Öffnen externer YouTube-Links gelten die Bedingungen der Plattform. DM Sans und Outfit werden lokal bereitgestellt. Einwilligungserfordernisse für optionale Speicherung und Tracking sind gesondert zu prüfen."
         ]
       ]
     ],
