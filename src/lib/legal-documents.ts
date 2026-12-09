@@ -13,7 +13,7 @@ export const legalDocuments = {
         ],
         [
           "Sağlayıcılar ve aktarım",
-          "Vercel barındırma; Supabase oyun verisi altyapısı; GoDaddy domain ve DNS; Titan Mail e-posta hizmetleri için kullanılır. Dungeon Diaries iletişim formu FormSubmit aracılığıyla mesaj iletebilir. Video bileşenleri YouTube ile bağlantı kurabilir. Sağlayıcıların işleme yerleri ve aktarım güvenceleri ayrıca değerlendirilmelidir."
+          "Vercel barındırma; Supabase oyun verisi altyapısı; GoDaddy domain ve DNS; Titan Mail e-posta hizmetleri için kullanılır. Dungeon Diaries iletişim formu FormSubmit aracılığıyla mesaj iletebilir. YouTube bağlantıları footer üzerinden harici olarak açılır; site içi video galerileri kaldırılmıştır. FormSubmit gönderimleri sağlayıcının açıklamasına göre 30 gün saklanır. Sağlayıcıların işleme yerleri ve aktarım güvenceleri ayrıca değerlendirilmelidir."
         ],
         [
           "Hukuki sebepler ve saklama",
@@ -67,7 +67,7 @@ export const legalDocuments = {
         ],
         [
           "Harici hizmetler",
-          "YouTube ve FormSubmit mevcut sistemde kullanılabilir. DM Sans ve Outfit fontları yerel sunulur. Zorunlu olmayan depolama ve takip için gereken rıza mekanizması ayrıca değerlendirilir."
+          "FormSubmit gönderimleri 30 gün saklanır; YouTube harici bağlantısı tıklandığında ilgili platformun koşulları geçerlidir. DM Sans ve Outfit fontları yerel sunulur. Zorunlu olmayan depolama ve takip için gereken rıza mekanizması ayrıca değerlendirilir."
         ]
       ]
     ],
@@ -141,7 +141,7 @@ export const legalDocuments = {
         ],
         [
           "Providers and transfers",
-          "Vercel provides hosting, Supabase game data infrastructure, GoDaddy domain and DNS services, and Titan Mail email. Dungeon Diaries may transmit contact messages through FormSubmit. Video components may contact YouTube. Processing locations and transfer safeguards require further verification."
+          "Vercel provides hosting, Supabase game data infrastructure, GoDaddy domain and DNS services, and Titan Mail email. Dungeon Diaries may transmit contact messages through FormSubmit. YouTube is linked externally from the footer; integrated video galleries have been removed. FormSubmit states that submissions are retained for 30 days. Processing locations and transfer safeguards require further verification."
         ],
         [
           "Legal bases and retention",
@@ -195,7 +195,7 @@ export const legalDocuments = {
         ],
         [
           "External services",
-          "YouTube and FormSubmit may be used in the existing system. DM Sans and Outfit are served locally. Consent requirements for optional storage and tracking require separate assessment."
+          "FormSubmit retains submissions for 30 days; external YouTube links are subject to the platform's terms when opened. DM Sans and Outfit are served locally. Consent requirements for optional storage and tracking require separate assessment."
         ]
       ]
     ],
@@ -269,7 +269,7 @@ export const legalDocuments = {
         ],
         [
           "Dienstleister und Übermittlungen",
-          "Vercel dient dem Hosting, Supabase der Spieldateninfrastruktur, GoDaddy Domain und DNS, Titan Mail dem E-Mail-Verkehr. Dungeon Diaries kann Kontaktanfragen über FormSubmit übermitteln. Videokomponenten können YouTube kontaktieren. Verarbeitungsorte und Übermittlungsgarantien sind noch zu prüfen."
+          "Vercel dient dem Hosting, Supabase der Spieldateninfrastruktur, GoDaddy Domain und DNS, Titan Mail dem E-Mail-Verkehr. Dungeon Diaries kann Kontaktanfragen über FormSubmit übermitteln. YouTube ist extern im Footer verlinkt; integrierte Videogalerien wurden entfernt. FormSubmit gibt eine Speicherfrist von 30 Tagen an. Verarbeitungsorte und Übermittlungsgarantien sind noch zu prüfen."
         ],
         [
           "Rechtsgrundlagen und Speicherdauer",
@@ -323,7 +323,7 @@ export const legalDocuments = {
         ],
         [
           "Externe Dienste",
-          "YouTube und FormSubmit können im bestehenden System verwendet werden. DM Sans und Outfit werden lokal bereitgestellt. Einwilligungserfordernisse für optionale Speicherung und Tracking sind gesondert zu prüfen."
+          "FormSubmit speichert Einsendungen 30 Tage; beim Öffnen externer YouTube-Links gelten die Bedingungen der Plattform. DM Sans und Outfit werden lokal bereitgestellt. Einwilligungserfordernisse für optionale Speicherung und Tracking sind gesondert zu prüfen."
         ]
       ]
     ],
