@@ -100,3 +100,5 @@ test('incomplete hop sequences are unplannable and cannot render a negative flig
  assert.equal(flightRouteLegs({from:26,to:27,hops:[26,28,27]}),2);
  for(const r of travelData({from:26}).routes)assert.ok(flightRouteLegs(r)===null||flightRouteLegs(r)>0);
 });
+
+test('provider-only quest comparison excludes saved observations; combined mode keeps them',async()=>{const routes=createServerRoutes({env:{FOREVERDB_API_KEY:'test'},fetchImpl:async()=>response([])});const body={zone:'Elwynn Forest'};const provider=await routes.get('zone-quests')({...body,sourceMode:'foreverdb'});const combined=await routes.get('zone-quests')(body);assert.equal(provider.quests.length,0);assert.equal(provider.coverage.egLinkReturned,0);assert.equal(provider.partial,false);assert.ok(combined.quests.length>0)});
