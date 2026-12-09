@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-13",
+  "checkedAt": "2026-12-09",
   "sourceUrl": "https://foreverdb.net/dungeons",
   "instances": [
     {
@@ -162,21 +162,49 @@
       "loot": []
     },
     {
-      "id": 269,
-      "name": "Caverns of Time",
-      "zone": "Tanaris",
-      "kind": "dungeon",
-      "minLevel": null,
-      "maxLevel": null,
-      "coordinates": {
-        "x": 64.4,
-        "y": 50.6
-      },
-      "source": "ForeverDB.net · published Forever client map reference (door may be a short walk away)",
-      "sourceUrl": "https://foreverdb.net/dungeon/269-caverns-of-time",
-      "capacity": null,
+      "id": null,
+      "name": "The Barrow Deeps",
+      "kind": "raid",
+      "zone": "Mount Hyjal",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 10,
+      "coordinates": null,
       "bosses": [],
-      "loot": []
+      "loot": [],
+      "source": "ForeverDB.net · published Blizzard raid announcement and Forever client reference",
+      "sourceUrl": "https://foreverdb.net/raids"
+    },
+    {
+      "id": null,
+      "name": "Hyjal Summit",
+      "kind": "raid",
+      "zone": "Mount Hyjal",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 20,
+      "coordinates": null,
+      "bosses": [],
+      "loot": [],
+      "source": "ForeverDB.net · published Blizzard raid announcement and Forever client reference",
+      "sourceUrl": "https://foreverdb.net/raids"
+    },
+    {
+      "id": null,
+      "name": "Onyxia's Lair",
+      "kind": "raid",
+      "zone": "Dustwallow Marsh",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 40,
+      "coordinates": {
+        "x": 53,
+        "y": 78
+      },
+      "bosses": [],
+      "loot": [],
+      "source": "ForeverDB.net · published Blizzard raid announcement and Forever client reference",
+      "sourceUrl": "https://foreverdb.net/raids"
     }
   ]
 }

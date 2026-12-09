@@ -146,3 +146,5 @@
 .ep-ux2-favor-vendors>details{padding:10px 0;margin:6px 0}
 .ep-ux2-favor a{display:inline-block;margin-top:10px}
 @media(max-width:540px){.ep-ux2-drawer-body .ep-ux2-vendor-grid{grid-template-columns:1fr}}
+
+.ep-ux2-travel .ep-travel-network{width:100%;min-width:0}.ep-ux2-travel .ep-regional-controls select,.ep-ux2-travel .ep-travel-controls select{padding-right:32px}.ep-source-card-contact{font-size:12px;color:var(--f-muted);line-height:1.45;overflow-wrap:anywhere}

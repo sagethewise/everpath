@@ -2,6 +2,7 @@ import pets from '../src/data/blizzard-pets.json' with {type:'json'};
 import mounts from '../src/data/blizzard-mounts.json' with {type:'json'};
 import links from '../src/data/collection-item-links.json' with {type:'json'};
 import swift from '../src/data/mount-acquisition-reference.json' with {type:'json'};
+import {egWorld} from './world-data.mjs';
 import {collectionFields} from './collection-fields.mjs';
 import {createAcquisitionService} from './collection-acquisition.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
@@ -16,11 +17,12 @@ export function createCollectionService({env=process.env,fetchImpl=fetch,now=Dat
  async function catalog({kind:rawKind}){const k=kind(rawKind);if(!configured)return {configured:false,namespace,entries:snapshots[k].map(({id,name})=>({id,name})),saved:true};const raw=await get(`/data/wow/${k}/index`),rows=raw[k==='pet'?'pets':'mounts'];if(!Array.isArray(rows)||!rows.length)throw Error('Collection index unavailable; saved catalog retained');const seen=new Set();const entries=rows.filter(r=>positive(r?.id)&&typeof r.name==='string'&&r.name.trim()&&!seen.has(r.id)&&seen.add(r.id)).map(r=>({id:r.id,name:r.name.trim().slice(0,180)}));if(!entries.length)throw Error('Collection index contained no valid entries');catalogs.set(k,new Map(entries.map(e=>[e.id,e])));return {configured:true,namespace,entries,saved:false};}
  async function entity(k,id){const saved=snapshots[k].find(e=>e.id===id);if(catalogs.has(k)){const current=catalogs.get(k).get(id);if(!current)throw Error('Invalid collection ID');return saved?.name===current.name?saved:current}if(saved)return saved;if(!configured)throw Error('Invalid collection ID');if(!catalogs.has(k))await catalog({kind:k});const entry=catalogs.get(k).get(id);if(!entry)throw Error('Invalid collection ID');return entry}
  async function source({kind:rawKind,id,checkItem=false,candidateItemId=null}){const k=kind(rawKind);if(!positive(id))throw Error('Invalid collection ID');const entry=await entity(k,id);let fields=collectionFields(entry,{...entry,item:{id:entry.itemId??entry.mountItemId},source:entry.sourceType?{name:entry.source,type:entry.sourceType,description:entry.sourceDescription}:entry.source}),blizzardError=null;
-  if(configured)try{const detail=await get(`/data/wow/${k}/${id}`);const fresh=collectionFields(entry,detail);if(fresh)fields=fresh;else blizzardError='The source returned a different collection identity.'}catch{blizzardError='The latest Blizzard details could not be loaded.'}
+  if(configured)try{const detail=await get(`/data/wow/${k}/${id}`);const fresh=collectionFields(entry,detail);if(fresh)fields={...fields,...Object.fromEntries(Object.entries(fresh).filter(([,v])=>v!==null&&v!==''))};else blizzardError='The source returned a different collection identity.'}catch{blizzardError='The latest Blizzard details could not be loaded.'}
   const link=(references[k==='pet'?'pets':'mounts']??[]).find(r=>r.id===entry.id&&r.name===entry.name);
   const reference=(link?{...link,contacts:[...(link.contacts??[]),...(link.contactKeys??[]).flatMap(key=>references.contacts?.[key]?[references.contacts[key]]:[])]}:null)??(k==='mount'&&entry.name===swift.name?{...swift,itemId:swift.id,contacts:swift.sources,method:'Vendor',evidence:'published-reference'}:null);
   const itemId=fields?.itemId??reference?.itemId??null;
   const result={id:entry.id,name:entry.name,kind:k,namespace,configured,fields,blizzardError,itemId,itemLinkEvidence:fields?.itemId?'forever-api':reference?'reference':null,reference,item:null,partial:false,lookupError:null,candidates:[],attributionUrl:'https://foreverdb.net'};
+  if(k==='mount'&&itemId){const observed=egWorld.vendors.flatMap(v=>{const row=v.items.find(i=>i.id===itemId);if(!row)return [];return v.positions.filter(p=>p.zone).map(p=>({id:v.id,vendorId:v.id,name:v.name,zone:p.zone,priceCopper:row.prices?.['4']??null,seenInForever:true,type:'vendor'}))});if(observed.length){const prior=result.reference;result.reference={...(prior??{itemId,method:'Vendor',evidence:'observed-forever',sourceUrl:egWorld.source,contacts:[]}),contacts:[...new Map([...observed,...(prior?.contacts??[])].map(c=>[c.name+':'+c.zone,c])).values()]}}}
   if(!checkItem)return result;
   if(!env.FOREVERDB_API_KEY){result.lookupError='Live item sources are not connected yet. Saved references remain available.';return result}
   try{

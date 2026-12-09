@@ -2,7 +2,7 @@ name: Atlas UX verification
 on:
   push:
     branches: [feature/everpath-ux-2]
-    paths: ['.github/workflows/atlas-ux-verification.yml', 'tests/world-atlas-v27.test.mjs', 'scripts/world-atlas.mjs']
+    paths: ['.github/workflows/atlas-ux-verification.yml', 'tests/world-atlas-v27.test.mjs', 'scripts/world-atlas.mjs', 'scripts/collection-source.mjs', 'src/components/RegionalFlights.tsx']
   workflow_dispatch:
 permissions:
   contents: read
