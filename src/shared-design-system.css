@@ -1,0 +1,14 @@
+@import './design-system/tokens.css';
+:root,body,.everpath-shell{font-family:var(--ds-font-body)}
+.everpath-shell :is(h1,h2,h3,h4,.ep-wordmark,.brand-word,.cinematic-copy h1,.cinematic-feature__copy strong,.nav-link){font-family:var(--ds-font-heading)}
+.everpath-shell :is(button,input,select,textarea){font-family:var(--ds-font-body)}
+.everpath-shell .topbar .ep-header-inner{height:var(--ds-header-height);min-height:var(--ds-header-height);width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));border-radius:var(--ds-radius-xl);backdrop-filter:blur(var(--ds-glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--ds-glass-blur)) saturate(140%);box-shadow:var(--ds-glass-shadow)}
+.everpath-shell .topbar .desktop-nav,.everpath-shell .topbar .desktop-nav .nav-link{border-radius:var(--ds-radius-full)}
+.everpath-shell .ep-ux2-home .ep-ux2-task{padding:var(--ds-space-4);gap:var(--ds-space-3);border-radius:var(--ds-radius-md);box-shadow:var(--ds-glass-shadow)}
+.everpath-shell .ep-ux2-home .ep-ux2-task-icon{border-radius:var(--ds-radius-sm)}
+.everpath-shell .ep-ux2-home .ep-story-teaser,.everpath-shell .ep-ux2-market-info .ep-sources-footer__notice{border-radius:var(--ds-radius-lg);padding:var(--ds-space-4)}
+.everpath-shell .ep-ux2-footer{width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));padding:var(--ds-space-6) 0}
+.everpath-shell .ep-ux2-atlas .ep-ux2-disclosure,.everpath-shell .ep-ux2-atlas .ep-ux2-result{border-radius:var(--ds-radius-md)}
+.everpath-shell .ep-atlas-app.ep-explore.ep-ux2-drawer-host .ep-atlas-details.ep-ux2-drawer{border-radius:var(--ds-radius-lg);padding:var(--ds-space-4)}
+.everpath-shell .ep-ux2-atlas .leaflet-tooltip.ep-ux2-leaflet-tooltip{border-radius:var(--ds-radius-md)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){.everpath-shell .topbar .ep-header-inner{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--f-panel);box-shadow:none}}
