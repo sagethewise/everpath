@@ -30,13 +30,14 @@ const foreverDungeons=new Set(['hallofthanes','ruinsoflordaeron','excavationsite
 const returningDungeons=new Set(['ragefirechasm','wailingcaverns','deadmines','shadowfangkeep','blackfathomdeeps','stockade','stormwindstockade','razorfenkraul','razorfendowns','gnomeregan','scarletmonastery','scarletmonasterygraveyard','scarletmonasterylibrary','scarletmonasteryarmory','scarletmonasterycathedral','uldaman','zulfarrak','maraudon','sunken temple','sunkentemple','templeofatalhakkar','blackrockdepths','blackrockspire','lowerblackrockspire','upperblackrockspire','diremaul','diremauleast','diremaulwest','diremaulnorth','stratholme','scholomance']);
 export function instanceAvailability(row){
  const name=norm(row.name).replace(/^the/,'');
- if(row.kind==='raid')return announcedRaids.has(name)?'announced':'client-reference';
+ if(announcedRaids.has(name))return 'announced';
+ if(row.kind==='raid')return 'client-reference';
  if(foreverDungeons.has(name))return 'forever';
  if(returningDungeons.has(name)||name.startsWith('scarletmonastery')||name.startsWith('diremaul'))return 'returning';
  return 'client-reference';
 }
 export function normalizeInstance(raw){
- const d=raw?.data??raw;if(!d||!text(d.name))return null;const rawType=text(d.type??d.instanceType??d.category).toLowerCase();const kind=rawType.includes('raid')||d.isRaid===true?'raid':rawType.includes('dungeon')||rawType==='party'?'dungeon':'unknown';
+ const d=raw?.data??raw;if(!d||!text(d.name))return null;const rawType=text(d.type??d.instanceType??d.category).toLowerCase();const normalizedName=norm(d.name).replace(/^the/,'');const kind=rawType.includes('raid')||d.isRaid===true||announcedRaids.has(normalizedName)?'raid':rawType.includes('dungeon')||rawType==='party'||foreverDungeons.has(normalizedName)||returningDungeons.has(normalizedName)?'dungeon':'unknown';
  const entrance=d.entrance??d.location?.entrance,position=entrance?.location??entrance?.position??entrance,entranceZone=zoneName(position?.zone??entrance?.zone),zone=entranceZone||zoneName(d.zone??d.location?.zone??d.entranceZone);
  const range=Array.isArray(d.levelRange)?d.levelRange:Array.isArray(d.levels)?d.levels:[],levels=d.levels&&typeof d.levels==='object'?d.levels:{};
  return {id:id(d.id),name:text(d.name),kind,zone,minLevel:num(d.minLevel??d.levelMin??levels.min??d.levelRange?.min??range[0]),maxLevel:num(d.maxLevel??d.levelMax??levels.max??d.levelRange?.max??range[1]),capacity:num(d.groupSize??d.maxPlayers??d.players??d.capacity),coordinates:entranceZone&&entranceZone===zone&&!entrance?.instance&&!position?.instance?coordinates(position):null,loot:normalizeLoot(d),bosses:arr(d.bosses).slice(0,40).map(b=>({id:id(b?.id),name:text(typeof b==='string'?b:b?.name)})).filter(b=>b.name),source:text(d.source)||'ForeverDB dungeon API',newInForever:d.newInForever===true,sourceUrl:typeof d.url==='string'&&d.url.startsWith('https://foreverdb.net/')?d.url:'https://foreverdb.net/dungeons'};

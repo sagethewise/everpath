@@ -4,3 +4,5 @@ html[data-faction=horde] .ep-coverage section,html[data-faction=horde] .ep-cover
 @media(max-width:700px){.ep-coverage{padding:24px 14px 48px}.ep-coverage-stats{grid-template-columns:repeat(2,1fr);gap:10px}.ep-coverage-stats article{padding:16px}.ep-coverage section{padding:16px}.ep-coverage-controls{flex-direction:column}.ep-coverage td,.ep-coverage th{padding:12px 9px}.ep-coverage h1{line-height:1.25}}
 
 .ep-coverage .ep-coverage-controls button{align-self:end;min-height:38px}.ep-coverage .ep-coverage-controls select{padding-right:32px}
+
+.ep-coverage-saved{color:var(--f-muted,#a8bfcd)}

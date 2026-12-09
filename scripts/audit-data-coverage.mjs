@@ -1,6 +1,7 @@
 /** Measure saved source scope and the same adapters used by the UI. No network or credentials. */
 import fs from 'node:fs';
 import {egWorld,observedNpcs,observedQuests,observedGathering,flightNodes,transportRoutes,portalDestinations,departureReference} from './world-data.mjs';
+import {instanceAvailability} from './world-atlas.mjs';
 import {createGatheringService} from './gathering-atlas.mjs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -20,12 +21,15 @@ export async function buildCoverage(){
  add('npcs','NPCs and services',byEntity(egWorld.npcs),{sourceRecords:egWorld.sourceInventory.npcEntities,mapped:new Set(egWorld.npcs.filter(position).map(v=>v.id)).size,unit:'NPC identities',note:`${egWorld.npcs.length} NPC / zone records. Missing locations remain searchable through all saved zones.`});
  for(const kind of ['profession','class','weapon'])add(kind+'-trainers',kind[0].toUpperCase()+kind.slice(1)+' trainers',egWorld.trainers.filter(t=>t.trainingKind===kind),{note:'Only explicit source type, title or skill IDs determine the training filter.'});
  add('vendors','Vendors',egWorld.vendors,{sourceRecords:egWorld.sourceInventory.vendorEntities});add('vendor-items','Vendor inventory lines',egWorld.vendors.flatMap(v=>v.items),{sourceRecords:egWorld.sourceInventory.vendorLines,mapped:0,unit:'inventory lines',note:'Historical union; standing prices remain separate. Missing prices remain unknown.'});
+ const instances=read('src/data/instance-reference.json').instances;
+ const eligibleInstance=r=>instanceAvailability(r)!=='client-reference';
  const zones=[...new Set([...read('src/data/world-navigation.json').pins.map(p=>p.name),...Object.values(egWorld.maps),'Darkspear Islands','Zephras Isle'])].sort();
  const get=createGatheringService({env:{},fetchImpl:()=>{throw Error('Offline audit must never call a provider')}});
  const zoneReports=zones.map(zone=>({zone,mapId:Number(Object.keys(egWorld.maps).find(k=>egWorld.maps[k]===zone))||null,mapAvailable:false,modules:{}}));
  const files=new Set(fs.readdirSync(path.join(root,'public/maps')));
  const specials={'Deadwind Pass':'deadwing-pass.webp',"Un'Goro Crater":'ungoro-crater.webp','Shen’Dralas':'shendralas.webp'};
  for(const z of zoneReports){const file=specials[z.zone]??z.zone.toLowerCase().replace(/['’]/g,'').replace(/ /g,'-')+'.webp';z.mapAvailable=files.has(file);const rows=observedNpcs(z.zone),qs=observedQuests(z.zone);for(const [key,values]of [['npcs',rows],['quests',qs],['trainers',rows.filter(v=>v.roles.includes('Trainer'))],['flight-paths',flightNodes().filter(f=>f.scope!=='battleground'&&(f.zone===z.zone||f.positions.some(p=>p.zone===z.zone)))],['hunter-pets',egWorld.hunterPets.beasts.filter(b=>b.positions.some(p=>p.zone===z.zone))]])z.modules[key]={imported:values.length,eligible:values.length,mapped:values.filter(v=>position(v)).length};
+  const localInstances=instances.filter(r=>n(r.zone)===n(z.zone));z.modules.instances={imported:localInstances.length,eligible:localInstances.filter(eligibleInstance).length,mapped:localInstances.filter(position).length};
   for(const slug of ['herbalism','mining','skinning','fishing']){const reference=await get(slug,z.zone,z.mapId),obs=observedGathering(slug,z.zone);const values=[...reference.resources.filter(r=>r.zones.some(v=>n(v)===n(z.zone))),...obs];z.modules[slug]={imported:values.length,eligible:values.length,mapped:values.filter(r=>r.positions?.some(p=>p.zone===z.zone)).length,observed:obs.length};}
  }
  for(const slug of ['herbalism','mining','skinning','fishing']){const counts=zoneReports.map(z=>z.modules[slug]);const total=counts.reduce((a,c)=>a+c.imported,0);add(slug,slug[0].toUpperCase()+slug.slice(1),Array.from({length:total},()=>({})),{mapped:counts.reduce((a,c)=>a+c.mapped,0),sources:['eg-link','foreverdb','local-reference'],unit:'resource / zone links',note:'Includes separately labelled reference search areas and explicit gathering observations.'})}
@@ -35,7 +39,7 @@ export async function buildCoverage(){
  add('transport-departures','Directed transport departures',departureReference.services.flatMap(s=>s.legs),{mapped:0,sources:['openmap','foreverdb'],unit:'directed legs',note:'Only explicit directed legs. Same-vehicle continuation follows those legs; no inferred reverse edge. Travel uses a departure board without map pins.'});
  add('portals','Mage portal destinations',portalDestinations(),{mapped:0,note:'Portal spells observed in trainer lessons. Player-created origins are dynamic; training level does not establish ownership.'});
  add('teleports','Observed teleport landings',egWorld.flights.teleports,{note:'Observed landing positions; no fixed origin inferred.'});
- add('instances','Dungeon / raid entrances',read('src/data/instance-reference.json').instances,{sources:['foreverdb','local-reference'],note:'Saved partial reference; live index and details use existing authenticated endpoints.'});
+ add('instances','Dungeon / raid entrances',instances,{eligible:instances.filter(eligibleInstance).length,sources:['foreverdb','local-reference'],note:"Saved reference catalog; default player view includes announced Forever raids and published Forever/returning dungeons. Other client instances are opt-in. Live catalog completion is measured separately."});
  const mounts=read('src/data/blizzard-mounts.json').mounts,recipes=read('src/data/blizzard-recipes.json').recipes;
  add('mounts','Mounts',mounts,{mapped:0,sources:['blizzard','local-reference'],note:'Identity catalog; acquisition completeness is separate from media coverage.'});
  add('mount-acquisition','Mount teaching-item links',read('src/data/collection-item-links.json').mounts,{mapped:0,sources:['local-reference'],note:'Teaching-item links and source leads do not prove current availability.'});

@@ -474,13 +474,13 @@
         "foreverdb",
         "local-reference"
       ],
-      "sourceRecords": 12,
-      "imported": 12,
-      "eligible": 12,
+      "sourceRecords": 14,
+      "imported": 14,
+      "eligible": 11,
       "mapped": 6,
-      "unmapped": 6,
+      "unmapped": 8,
       "status": "partial",
-      "note": "Saved partial reference including six published Forever client entrance-map positions. Live index and details use authenticated endpoints. A reference pin may be a short walk from the door."
+      "note": "Saved reference catalog; default player view includes announced Forever raids and published Forever/returning dungeons. Other client instances are opt-in. Live catalog completion is measured separately."
     },
     {
       "id": "mounts",
@@ -997,7 +997,7 @@
         },
         "instances": {
           "imported": 1,
-          "eligible": 1,
+          "eligible": 0,
           "mapped": 0
         }
       }
@@ -1545,9 +1545,9 @@
           "observed": 1
         },
         "instances": {
-          "imported": 0,
-          "eligible": 0,
-          "mapped": 0
+          "imported": 1,
+          "eligible": 1,
+          "mapped": 1
         }
       }
     },
@@ -2094,8 +2094,8 @@
           "observed": 0
         },
         "instances": {
-          "imported": 0,
-          "eligible": 0,
+          "imported": 2,
+          "eligible": 2,
           "mapped": 0
         }
       }
@@ -2522,7 +2522,7 @@
         },
         "instances": {
           "imported": 2,
-          "eligible": 2,
+          "eligible": 0,
           "mapped": 2
         }
       }
@@ -2887,9 +2887,9 @@
           "observed": 1
         },
         "instances": {
-          "imported": 1,
-          "eligible": 1,
-          "mapped": 1
+          "imported": 0,
+          "eligible": 0,
+          "mapped": 0
         }
       }
     },
