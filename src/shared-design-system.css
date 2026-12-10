@@ -51,3 +51,12 @@
 .everpath-shell .ep-ux2-home .ep-ux2-group{margin:var(--ds-space-6) 0}
 .everpath-shell .ep-ux2-home .ep-ux2-task-copy strong{font-family:var(--ds-font-heading)}
 @media(max-width:540px){.everpath-shell .ep-ux2-home .ep-ux2-grid{gap:var(--ds-space-2)}.everpath-shell .ep-ux2-home .ep-ux2-task{padding:var(--ds-space-3)}}
+
+/* Borderless header controls: shared Dungeon Diaries visual direction. */
+.everpath-shell .topbar .ep-header-inner .desktop-nav,.everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link,.everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link:is(.active,:hover),.everpath-shell .topbar .head-actions .faction-switch,.everpath-shell .topbar .head-actions .faction-option,.everpath-shell .topbar .head-actions .faction-option.is-selected,.everpath-shell .topbar .ep-header-inner .ep-language-select{border-color:transparent;box-shadow:none}
+.everpath-shell .topbar .ep-header-inner .desktop-nav,.everpath-shell .topbar .head-actions .faction-switch,.everpath-shell .topbar .ep-header-inner .ep-language-select{background-color:transparent;background-image:none}
+.everpath-shell .topbar .ep-header-inner .ep-language-select{appearance:auto;padding-inline-end:12px;cursor:pointer}
+.everpath-shell .topbar .ep-header-inner .ep-language-select option{background:var(--f-panel);color:var(--f-text)}
+.everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link:is(.active,:hover){background:color-mix(in srgb,var(--f-highlight) 14%,transparent);color:var(--f-primary)}
+.everpath-shell .ep-mobile-menu :is(.ep-mobile-faction-tabs,.ep-mobile-language-tabs) button{border-color:transparent;box-shadow:none}
+.everpath-shell .topbar :is(button,select,a):focus-visible{outline:2px solid var(--f-primary);outline-offset:3px}
