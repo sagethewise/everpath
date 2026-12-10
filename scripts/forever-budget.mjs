@@ -12,7 +12,11 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
  const limited=(message,until)=>new Response(JSON.stringify({error:'local_free_tier_budget',message}),{status:429,headers:{'Content-Type':'application/json','Retry-After':String(Math.max(1,Math.ceil((until-now())/1000)))}});
  return async function guarded(input,init={}){
   const u=new URL(typeof input==='string'||input instanceof URL?input:input.url);
-  if(u.origin!=='https://foreverdb.net'||!u.pathname.startsWith('/api/v1/')||(init.method??'GET').toUpperCase()!=='GET')return fetchImpl(input,init);
+  if(!['https://foreverdb.net','https://api.foreverdb.net'].includes(u.origin)||!u.pathname.startsWith('/api/v1/')||(init.method??'GET').toUpperCase()!=='GET')return fetchImpl(input,init);
+  // Normalize legacy API URLs before cache keys, quota accounting and network calls.
+  u.hostname='api.foreverdb.net';
+  input=u.toString();
+  init={...init,redirect:'error'};
   if(init.signal?.aborted)throw init.signal.reason;
   if(process.env.VERCEL){const headers=new Headers(init.headers);headers.set('User-Agent','Everpath/2.12 (+https://everpath.zindangunlukleri.com)');init={...init,headers};}
   const credential=new Headers(init.headers).get('X-API-Key')??'';
