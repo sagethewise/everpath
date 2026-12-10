@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Blizzard Game Data API capability probe.
  * Intentionally does NOT publish to the UI. It tests which resources exist
