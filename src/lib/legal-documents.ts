@@ -74,6 +74,9 @@ export const legalDocuments = {
     "data-sources": [
       "Veri kaynakları ve lisanslar",
       [
+        ["Açık kaynak yazılım","Projenin lisanslama hakkına sahip olduğu özgün yazılım MIT lisansı ile sunulur. Oyun varlıkları, rehber içerikleri ve üçüncü taraf verileri bu lisansa dahil değildir."],
+        ["Özgün veriler","Yalnızca açıkça işaretlenmiş ve yeniden lisanslama hakkına sahip olduğumuz özgün veri setleri CC BY 4.0 kapsamındadır."],
+        ["Warcraft Wiki — planlanan entegrasyon","Wiki'nin lisanslanabilir içerikleri CC BY-SA 4.0 kapsamındadır. Entegrasyon henüz yapılmadı. Kullanımda ilgili sayfa, revizyon, atıf, lisans ve değişiklik bilgisi korunacaktır. Görseller ayrı değerlendirilir."],
         [
           "Blizzard",
           "Blizzard Game Data API geliştirici erişimi kendi kullanım koşullarına tabidir. API erişimi bütün oyun varlıkları için sınırsız lisans değildir."
@@ -105,7 +108,7 @@ export const legalDocuments = {
         ],
         [
           "Gönüllü katkı",
-          "Topluluk yükleme özelliği henüz sunulmamaktadır. Gelecekte katkı kapsamı, lisansı, saklama ve anonimleştirme koşulları yayımdan önce açıklanacaktır."
+          "Gönüllü özgün gözlemler e-posta ile gönderilebilir. Yayınlanması için ayrı, açık CC BY 4.0 onayı ve göndericinin gerekli haklara sahip olması gerekir. Üçüncü taraf verileri ve oyun varlıkları bu onaya dahil değildir. Kişisel verileri, hesap bilgilerini ve diğer oyuncuların kimliklerini göndermeyin. Yükleme veya otomatik aktarım henüz yoktur. Katkılar incelenir; yayın garantisi yoktur."
         ],
         [
           "Oyun kuralları",
@@ -202,6 +205,9 @@ export const legalDocuments = {
     "data-sources": [
       "Data sources and licenses",
       [
+        ["Open-source software","Original software that the project has authority to license is offered under MIT. Game assets, guide content and third-party data are excluded."],
+        ["Original datasets","CC BY 4.0 applies only to explicitly marked original datasets that we have authority to license."],
+        ["Warcraft Wiki — planned integration","Eligible Wiki content is CC BY-SA 4.0. Integration has not yet occurred. Reuse will retain page, revision, attribution, license and modification information. Media is reviewed separately."],
         [
           "Blizzard",
           "Blizzard Game Data API developer access is subject to its terms. API access is not an unlimited license to game assets."
@@ -233,7 +239,7 @@ export const legalDocuments = {
         ],
         [
           "Voluntary contributions",
-          "Community uploads are not currently offered. Contribution scope, license, retention and anonymization conditions will be established before release."
+          "Original voluntary observations may be emailed. Publication requires separate explicit CC BY 4.0 permission and sufficient rights. Third-party data and game assets are excluded. Do not submit personal data, account information or other players' identities. No file upload or automatic transfer is offered yet. Reports are reviewed; publication is not guaranteed."
         ],
         [
           "Game rules",
@@ -330,6 +336,9 @@ export const legalDocuments = {
     "data-sources": [
       "Datenquellen und Lizenzen",
       [
+        ["Open-Source-Software","Eigene Software, für die das Projekt die erforderlichen Rechte besitzt, steht unter MIT. Spielinhalte, Guides und Drittdaten sind ausgenommen."],
+        ["Eigene Datensätze","CC BY 4.0 gilt nur für ausdrücklich gekennzeichnete eigene Datensätze mit entsprechenden Rechten."],
+        ["Warcraft Wiki — geplante Integration","Lizenzierbare Wiki-Inhalte stehen unter CC BY-SA 4.0. Noch keine Integration. Seite, Revision, Namensnennung, Lizenz und Änderungen bleiben bei Nutzung erhalten. Medien werden separat geprüft."],
         [
           "Blizzard",
           "Der Entwicklerzugang zur Blizzard Game Data API unterliegt deren Bedingungen. Er gewährt keine unbegrenzte Lizenz für Spielinhalte."
@@ -361,7 +370,7 @@ export const legalDocuments = {
         ],
         [
           "Freiwillige Beiträge",
-          "Community-Uploads werden noch nicht angeboten. Umfang, Lizenz, Speicherung und Anonymisierung werden vor Einführung festgelegt."
+          "Freiwillige eigene Beobachtungen können per E-Mail eingereicht werden. Veröffentlichung setzt eine separate ausdrückliche CC-BY-4.0-Erlaubnis und ausreichende Rechte voraus. Drittdaten und Spielinhalte sind ausgenommen. Keine personenbezogenen Daten, Kontodaten oder Identitäten anderer Spieler senden. Datei-Upload und automatische Übertragung sind noch nicht verfügbar. Beiträge werden geprüft; keine Veröffentlichungsgarantie."
         ],
         [
           "Spielregeln",

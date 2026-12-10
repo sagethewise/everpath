@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 1,
+  "baseline": "2026-12-08T05:43:36.014Z",
+  "scope": "Saved repository coverage; not live provider parity",
+  "providers": [
+    {
+      "id": "blizzard",
+      "decision": "retain",
+      "mode": "saved-catalog-and-server-lookups"
+    },
+    {
+      "id": "foreverdb",
+      "decision": "retain",
+      "mode": "server-on-demand"
+    },
+    {
+      "id": "warcraft-wiki",
+      "decision": "pilot",
+      "mode": "not-integrated"
+    },
+    {
+      "id": "eg-link",
+      "decision": "retain-until-parity",
+      "mode": "versioned-local-snapshot"
+    },
+    {
+      "id": "openmap",
+      "decision": "retain-until-parity",
+      "mode": "local-client-reference"
+    },
+    {
+      "id": "local-reference",
+      "decision": "audit-per-record",
+      "mode": "curated-local"
+    }
+  ],
+  "modules": [
+    {
+      "id": "quests",
+      "label": "Quests",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 2688,
+      "baselineMapped": 2339,
+      "baselineEligible": 2688,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "quest-starts",
+      "label": "Quest starts",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 2342,
+      "baselineMapped": 2339,
+      "baselineEligible": 2342,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "quest-turn-ins",
+      "label": "Quest turn-ins",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 2273,
+      "baselineMapped": 2271,
+      "baselineEligible": 2273,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "quest-objectives",
+      "label": "Quest objectives",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 2111,
+      "baselineMapped": 1135,
+      "baselineEligible": 2111,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "quest-prerequisites",
+      "label": "Prerequisite evidence",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 1341,
+      "baselineMapped": 0,
+      "baselineEligible": 1341,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "npcs",
+      "label": "NPCs and services",
+      "unit": "NPC identities",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 2047,
+      "baselineMapped": 2042,
+      "baselineEligible": 2047,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "profession-trainers",
+      "label": "Profession trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 156,
+      "baselineMapped": 155,
+      "baselineEligible": 156,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "class-trainers",
+      "label": "Class trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 96,
+      "baselineMapped": 96,
+      "baselineEligible": 96,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "weapon-trainers",
+      "label": "Weapon trainers",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 8,
+      "baselineMapped": 8,
+      "baselineEligible": 8,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "vendors",
+      "label": "Vendors",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 576,
+      "baselineMapped": 575,
+      "baselineEligible": 576,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "vendor-items",
+      "label": "Vendor inventory lines",
+      "unit": "inventory lines",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 8168,
+      "baselineMapped": 0,
+      "baselineEligible": 8168,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "herbalism",
+      "label": "Herbalism",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "baselineRecords": 216,
+      "baselineMapped": 179,
+      "baselineEligible": 216,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "mining",
+      "label": "Mining",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "baselineRecords": 120,
+      "baselineMapped": 53,
+      "baselineEligible": 120,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "skinning",
+      "label": "Skinning",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "baselineRecords": 149,
+      "baselineMapped": 107,
+      "baselineEligible": 149,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "fishing",
+      "label": "Fishing",
+      "unit": "resource / zone links",
+      "sources": [
+        "eg-link",
+        "foreverdb",
+        "local-reference"
+      ],
+      "baselineRecords": 145,
+      "baselineMapped": 62,
+      "baselineEligible": 145,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "flight-paths",
+      "label": "Flight points / route IDs",
+      "unit": "records",
+      "sources": [
+        "eg-link",
+        "openmap"
+      ],
+      "baselineRecords": 69,
+      "baselineMapped": 57,
+      "baselineEligible": 65,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "client-flight-routes",
+      "label": "Client flight references",
+      "unit": "directed client paths",
+      "sources": [
+        "openmap"
+      ],
+      "baselineRecords": 290,
+      "baselineMapped": 0,
+      "baselineEligible": 286,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "flight-routes",
+      "label": "Flight routes",
+      "unit": "directed route variants",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 713,
+      "baselineMapped": 0,
+      "baselineEligible": 713,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "ships",
+      "label": "ships",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "baselineRecords": 7,
+      "baselineMapped": 0,
+      "baselineEligible": 7,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "zeppelins",
+      "label": "zeppelins",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "baselineRecords": 3,
+      "baselineMapped": 0,
+      "baselineEligible": 3,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "airships",
+      "label": "airships",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "baselineRecords": 2,
+      "baselineMapped": 0,
+      "baselineEligible": 2,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "trams",
+      "label": "trams",
+      "unit": "records",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "baselineRecords": 1,
+      "baselineMapped": 0,
+      "baselineEligible": 1,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "transport-departures",
+      "label": "Directed transport departures",
+      "unit": "directed legs",
+      "sources": [
+        "openmap",
+        "foreverdb"
+      ],
+      "baselineRecords": 27,
+      "baselineMapped": 0,
+      "baselineEligible": 27,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "portals",
+      "label": "Mage portal destinations",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 4,
+      "baselineMapped": 0,
+      "baselineEligible": 4,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "teleports",
+      "label": "Observed teleport landings",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 4,
+      "baselineMapped": 3,
+      "baselineEligible": 4,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "instances",
+      "label": "Dungeon / raid entrances",
+      "unit": "records",
+      "sources": [
+        "foreverdb",
+        "local-reference"
+      ],
+      "baselineRecords": 10,
+      "baselineMapped": 0,
+      "baselineEligible": 10,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "mounts",
+      "label": "Mounts",
+      "unit": "records",
+      "sources": [
+        "blizzard",
+        "local-reference"
+      ],
+      "baselineRecords": 75,
+      "baselineMapped": 0,
+      "baselineEligible": 75,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "mount-acquisition",
+      "label": "Mount teaching-item links",
+      "unit": "records",
+      "sources": [
+        "local-reference"
+      ],
+      "baselineRecords": 62,
+      "baselineMapped": 0,
+      "baselineEligible": 62,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "recipes",
+      "label": "Profession recipes",
+      "unit": "records",
+      "sources": [
+        "blizzard"
+      ],
+      "baselineRecords": 2494,
+      "baselineMapped": 0,
+      "baselineEligible": 2494,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "materials",
+      "label": "Recipe materials",
+      "unit": "records",
+      "sources": [
+        "blizzard"
+      ],
+      "baselineRecords": 589,
+      "baselineMapped": 0,
+      "baselineEligible": 589,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "hunter-pets",
+      "label": "Hunter beasts",
+      "unit": "records",
+      "sources": [
+        "eg-link"
+      ],
+      "baselineRecords": 22,
+      "baselineMapped": 22,
+      "baselineEligible": 22,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    },
+    {
+      "id": "maps",
+      "label": "Zone maps",
+      "unit": "records",
+      "sources": [
+        "local-reference"
+      ],
+      "baselineRecords": 51,
+      "baselineMapped": 51,
+      "baselineEligible": 51,
+      "comparisonStatus": "not-measured",
+      "replacementRecords": null,
+      "matchedRecords": null,
+      "missingRecords": null
+    }
+  ],
+  "quality": {
+    "invalidFlightHops": 2,
+    "unknownMaps": 394,
+    "instanceOrInvalidPositions": 0,
+    "unmappedMapIds": [
+      1414,
+      1415
+    ],
+    "duplicateNpcKeys": 0,
+    "duplicateQuestIds": 0
+  }
+}
