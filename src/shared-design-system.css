@@ -55,8 +55,14 @@
 /* Borderless header controls: shared Dungeon Diaries visual direction. */
 .everpath-shell .topbar .ep-header-inner .desktop-nav,.everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link,.everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link:is(.active,:hover),.everpath-shell .topbar .head-actions .faction-switch,.everpath-shell .topbar .head-actions .faction-option,.everpath-shell .topbar .head-actions .faction-option.is-selected,.everpath-shell .topbar .ep-header-inner .ep-language-select{border-color:transparent;box-shadow:none}
 .everpath-shell .topbar .ep-header-inner .desktop-nav,.everpath-shell .topbar .head-actions .faction-switch,.everpath-shell .topbar .ep-header-inner .ep-language-select{background-color:transparent;background-image:none}
-.everpath-shell .topbar .ep-header-inner .ep-language-select{appearance:auto;padding-inline-end:12px;cursor:pointer}
+.everpath-shell .topbar .ep-header-inner .ep-language-select{appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:0 0 80px;width:80px;min-width:80px;max-width:none;padding-inline-start:10px;padding-inline-end:28px!important;background-position:right 8px center!important;cursor:pointer}
+@media(forced-colors:active){.everpath-shell .topbar .ep-header-inner .ep-language-select{appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-inline-end:8px!important}}
 .everpath-shell .topbar .ep-header-inner .ep-language-select option{background:var(--f-panel);color:var(--f-text)}
 .everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link:is(.active,:hover){background:color-mix(in srgb,var(--f-highlight) 14%,transparent);color:var(--f-primary)}
 .everpath-shell .ep-mobile-menu :is(.ep-mobile-faction-tabs,.ep-mobile-language-tabs) button{border-color:transparent;box-shadow:none}
 .everpath-shell .topbar :is(button,select,a):focus-visible{outline:2px solid var(--f-primary);outline-offset:3px}
+
+/* Desktop search is an icon-only control; preserve its hit area and focus. */
+.everpath-shell .topbar .ep-header-inner .head-actions .ep-header-search{border:0;background:transparent;box-shadow:none;min-width:40px;min-height:40px}
+.everpath-shell .topbar .ep-header-inner .head-actions .ep-header-search:hover{color:var(--f-primary);background:color-mix(in srgb,var(--f-highlight) 10%,transparent)}
+@media(max-width:640px){.everpath-shell .page-body{padding-inline:0;min-width:0}.everpath-shell .ep-ux2-home :is(.ep-ux2-tools,.ep-ux2-secondary){box-sizing:border-box;padding-inline:0;min-width:0}}
