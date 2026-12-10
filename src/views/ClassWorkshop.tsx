@@ -24,14 +24,13 @@ function readClassRows(value:unknown):Record<string,LiveRow>{
  for(const [name,rows] of candidates){const ids=[...new Set(rows.map(r=>r.id).filter(Boolean))];const known=spellMatches[name]?.id;const selected=known?rows.find(r=>r.id===known):ids.length===1?rows.find(r=>r.id===ids[0]):rows.filter(r=>r.rank===1&&r.id).length===1?rows.find(r=>r.rank===1&&r.id):undefined;if(selected)result[name]=selected;else if(rows.length===1&&!rows[0].id)result[name]=rows[0]}
  return result
 }
-// Keep the provider's icon target a simple text-only element, separate from React card content.
+// Use documented plain-link embed markup; do not nest another embed target inside the card.
 function LiveSpellArt({name,fallback}:{name:string;fallback:ReactNode}){
- const row=useContext(LiveContext)[name],embed=useContext(EmbedContext),[failed,setFailed]=useState<string|null>(null);
- const id=row?.id??spellMatches[name]?.id,url=row?.icon;
+ const row=useContext(LiveContext)[name], [failed,setFailed]=useState<string|null>(null);
+ const url=row?.icon;
  const safe=typeof url==='string'&&/^https:\/\/(?:[a-z0-9-]+\.)*(?:foreverdb\.net|blizzard\.com|battle\.net|zamimg\.com)\//i.test(url);
  if(safe&&failed!==url)return <img className="cw-spell-art" src={url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(url??null)}/>;
- if(embed&&id)return <span className="cw-provider-art" key={id}><span className="cw-provider-icon-target" data-foreverdb={'spell:'+id} data-foreverdb-icons="true" data-foreverdb-rename-links="false">{name}</span><span className="cw-art-placeholder" aria-hidden="true">{fallback}</span></span>;
- return <>{fallback}</>
+ return <span className="cw-embed-fallback">{fallback}</span>
 }
 const spellMatches=characterData.spells as Record<string,{id:number;rank?:number;passive?:boolean;referenceType?:string}>;
 function SpellReference({name}:{name:string}){const t=useTranslation(),live=useContext(LiveContext)[name],spell=live?.id?{id:live.id,rank:live.rank}:spellMatches[name];return <>{live?.description&&<p className="cw-live-description">{live.description}</p>}{spell&&<small className="cw-spell-reference">ForeverDB · #{spell.id}{spell.rank?' · Rank '+spell.rank:''} · {t('Source matched','Kaynak eşleşti','Quelle zugeordnet')}</small>}</>}
@@ -61,7 +60,7 @@ function NodeTooltip({children,detail,label,className,spellName}:{children:React
  const show=()=>{if(embed&&spellId)return;const r=ref.current?.getBoundingClientRect();if(!r)return;const width=Math.min(280,window.innerWidth-20);const above=r.bottom+180>window.innerHeight&&r.top>180;setPosition({left:Math.max(10,Math.min(r.left+r.width/2-width/2,window.innerWidth-width-10)),top:above?r.top-8:r.bottom+8,above})};
  const close=()=>{setPosition(null);setPinned(false)};
  useEffect(()=>{if(!position)return;const dismiss=(e:KeyboardEvent)=>{if(e.key==='Escape')close()};const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))close()};window.addEventListener('keydown',dismiss);window.addEventListener('pointerdown',outside);window.addEventListener('scroll',close,true);window.addEventListener('resize',close);return()=>{window.removeEventListener('keydown',dismiss);window.removeEventListener('pointerdown',outside);window.removeEventListener('scroll',close,true);window.removeEventListener('resize',close)}},[position]);
- if(embed&&spellId)return <a className={'cw-embed-node '+(className??'')} href={'https://foreverdb.net/spell/'+spellId} data-foreverdb={'spell:'+spellId} data-foreverdb-icons='false' title={spellName&&spellMatches[spellName]?.referenceType==='catalog-representative'?'Catalog reference; may show a higher rank':undefined} target='_blank' rel='noopener noreferrer' aria-label={label}>{children}</a>;
+ if(embed&&spellId)return <a className={'cw-embed-node '+(className??'')} href={'https://foreverdb.net/spell/'+spellId} data-foreverdb={'spell:'+spellId} data-foreverdb-icons='true' title={spellName&&spellMatches[spellName]?.referenceType==='catalog-representative'?'Catalog reference; may show a higher rank':undefined} target='_blank' rel='noopener noreferrer' aria-label={label}>{children}</a>;
  return <><button ref={ref} type="button" className={className} aria-label={label} aria-describedby={position?id:undefined} onPointerEnter={e=>{if(e.pointerType==='mouse'){hovered.current=true;show()}}} onPointerLeave={()=>{hovered.current=false;if(!pinned&&!focused.current)setPosition(null)}} onFocus={()=>{focused.current=true;show()}} onBlur={()=>{focused.current=false;if(!hovered.current&&!pinned)setPosition(null)}} onClick={()=>{if(pinned)close();else{show();setPinned(true)}}}>{children}</button>{position&&createPortal(<div id={id} role="tooltip" className="cw-node-tooltip" style={{left:position.left,top:position.top,transform:position.above?'translateY(-100%)':undefined}}>{detail}</div>,document.body)}</>
 }
 export function ClassWorkshop({detail=false}:{detail?:boolean}){return detail?<DruidWorkshop/>:<WorkshopIndex/>}
@@ -82,6 +81,8 @@ function DruidWorkshop(){
  const changeFaction=(v:'alliance'|'horde')=>{setCharacterFaction(v);setRaceId(v==='alliance'?'night-elf':'tauren')};
  const racePanel=<div className="cw-racial-panel"><h3>{race.name} · {t('Racial abilities','Irksal yetenekler','Volksfähigkeiten')}</h3><div className="cw-racial-grid">{race.racials.map(([name,kind])=><NodeTooltip key={name} spellName={name} label={name} detail={<><strong>{name}</strong><small>{kind==='passive'?t('Passive','Pasif','Passiv'):t('Active','Aktif','Aktiv')}</small><SpellReference name={name}/>{name==="Elune's Light"&&<p>{t('10% additional critical strike chance for 15 seconds.','15 saniye boyunca %10 ek kritik vuruş şansı.','15 Sekunden lang 10% zusätzliche kritische Trefferchance.')}</p>}</>}><span className="cw-slot"><LiveSpellArt name={name} fallback={kind==='passive'?<Leaf size={19}/>:<Zap size={19}/>}/></span><div><strong>{name}</strong><small>{kind==='passive'?t('Passive','Pasif','Passiv'):t('Active','Aktif','Aktiv')}</small></div></NodeTooltip>)}</div>{race.uncertain&&<p className="cw-pending">{race.uncertain.join(', ')} · {t('Verification pending','Doğrulama bekliyor','Prüfung ausstehend')}</p>}</div>;
  const [abilityType,setAbilityType]=useState('all');
+ useEffect(()=>{if(!embedReady)return;const frame=requestAnimationFrame(()=>{(window as Window & {ForeverDBTooltips?:{refresh?:()=>void}}).ForeverDBTooltips?.refresh?.()});return()=>cancelAnimationFrame(frame)},[embedReady,tab,tree,raceId,query,ready,level,liveRows,scenario,abilityType]);
+ 
  const rows=data.abilities.filter(a=>(tree==='All'||a.tree===tree)&&(!ready||a.level<=level)&&(abilityType==='all'||(abilityType==='passive'?passiveNames.has(a.name):!passiveNames.has(a.name)))&&a.name.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>a.level-b.level||a.name.localeCompare(b.name));
  const changeRole=(v:typeof role)=>{setRole(v);setTree(v==='balance'?'Balance':v==='resto'?'Restoration':'Feral Combat');setQuery('');setScenario(v==='bear'?'bear':'cat');setTab('overview')};
  const chooseScenario=(v:keyof typeof combatGroups)=>{setScenario(v)};
