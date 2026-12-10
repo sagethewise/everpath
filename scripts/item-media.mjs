@@ -1,0 +1,9 @@
+import recipes from '../src/data/blizzard-recipes.json' with {type:'json'};
+import {getToken,fetchData} from './import-blizzard.mjs';
+import {iconAsset,materialIds} from './import-material-media.mjs';
+export function createItemMediaService({env=process.env,fetchImpl=fetch,now=Date.now}={}){
+ const ids=new Set(materialIds(recipes.recipes)),cache=new Map(),pending=new Map();let auth=null,until=0,authPending=null;const recent=[];
+ async function token(){if(auth&&now()<until)return auth;if(authPending)return authPending;authPending=getToken({id:env.BLIZZARD_CLIENT_ID,secret:env.BLIZZARD_CLIENT_SECRET,fetcher:fetchImpl}).then(v=>{auth=v;until=now()+3000000;return v});try{return await authPending}finally{authPending=null}}
+ async function resolve(id){const old=cache.get(id);if(old&&now()-old.at<(old.icon?86400000:300000))return old.icon;if(pending.has(id))return pending.get(id);const work=(async()=>{while(recent.length&&recent[0]<now()-60000)recent.shift();if(recent.length>=60)return null;recent.push(now());const region=env.BLIZZARD_REGION||'eu';if(!['eu','us','kr','tw'].includes(region))throw Error('Invalid region');const icon=iconAsset(await fetchData({config:{region,namespace:'static-forever-'+region,locale:'en_GB'},token:await token(),pathname:'/data/wow/media/item/'+id,fetcher:fetchImpl}));if(cache.size>3000)cache.clear();cache.set(id,{icon,at:now()});return icon})();pending.set(id,work);try{return await work}finally{pending.delete(id)}}
+ return async body=>{if(!Array.isArray(body?.ids)||body.ids.length<1||body.ids.length>12||body.ids.some(id=>!ids.has(id)))throw Error('Invalid item IDs');if(!env.BLIZZARD_CLIENT_ID||!env.BLIZZARD_CLIENT_SECRET)return {icons:{}};const icons={};for(const id of new Set(body.ids)){try{icons[id]=await resolve(id)}catch{icons[id]=null}}return {icons}};
+}
