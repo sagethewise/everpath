@@ -4,7 +4,7 @@ import path from 'node:path';
 import {getToken,fetchData} from './import-blizzard.mjs';
 import {probeConfiguration} from './probe-blizzard.mjs';
 import {SyncCache,ThrottledRequester,options,atomicJson,readJson,sanitizedError} from './sync-engine.mjs';
-export function materialIds(recipes){return [...new Set((recipes||[]).flatMap(r=>(r.reagents||[]).map(x=>x.itemId)).filter(x=>Number.isSafeInteger(x)&&x>0))].sort((a,b)=>a-b)}
+export function materialIds(recipes){return [...new Set((recipes||[]).flatMap(r=>[r.craftedItemId,...(r.reagents||[]).map(x=>x.itemId)]).filter(x=>Number.isSafeInteger(x)&&x>0))].sort((a,b)=>a-b)}
 export function iconAsset(body){const item=(Array.isArray(body?.assets)?body.assets:[]).find(x=>x.key==='icon')||(Array.isArray(body?.assets)?body.assets:[])[0];return typeof item?.value==='string'&&/^https:\/\/[^\s]+$/i.test(item.value)?item.value:null}
 export async function syncMaterialMedia({config,token,base=process.cwd(),fetcher=fetch,limit=Infinity,delayMs=250,retries=4,refresh=false,sleep,random}={}){
  const recipeFile=await readJson(path.join(base,'src/data/blizzard-recipes.json'));
