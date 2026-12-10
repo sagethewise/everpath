@@ -448,7 +448,17 @@
       "id": 20585,
       "referenceType": "catalog-representative",
       "passive": true
+    },
+    "Travel Form": {
+      "id": 783
+    },
+    "War Stomp": {
+      "id": 20549
+    },
+    "Endurance": {
+      "id": 20550,
+      "passive": true
     }
   },
-  "note": "Catalog representative IDs may represent higher ranks, not the selected character's learned rank. Exact name match only. Racial IDs checked on individual spell pages."
+  "note": "Catalog representative IDs may represent higher ranks, not the selected character's learned rank. Travel Form, War Stomp and Endurance verified on individual ForeverDB spell pages. Remaining racial IDs require evidence."
 }
