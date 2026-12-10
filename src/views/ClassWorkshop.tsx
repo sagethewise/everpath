@@ -1,6 +1,6 @@
 import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {BookOpen,GitFork,Swords,Route,Wind,Shield,Footprints,Cat,PawPrint,Fish,Leaf,ArrowRight,ArrowLeft,LockKeyhole,Bow,Cross,Sparkles,Skull,Zap,Dagger} from 'lucide-react';
+import {BookOpen,GitFork,Swords,Route,Wind,Shield,Footprints,Cat,PawPrint,Fish,Leaf,ArrowRight,ArrowLeft,LockKeyhole,Crosshair,Cross,Sparkles,Skull,Zap} from 'lucide-react';
 import {useTranslation} from '../lib/language';
 import data from '../data/class-workshop-druid.json';
 import './ClassWorkshop.css';
@@ -10,9 +10,9 @@ const combatGroups={cat:['Claw','Rake','Rip','Shred','Ferocious Bite','Ravage','
 const tabs=[['overview',Leaf],['talents',GitFork],['combat',Swords],['stats',Shield],['book',BookOpen],['journey',Route]] as const;
 const classes=[
  {name:'Druid',color:'#ff9b48',Icon:Leaf,ready:true},
- {name:'Rogue',color:'#fff06a',Icon:Dagger,ready:false},
+ {name:'Rogue',color:'#fff06a',Icon:Swords,ready:false},
  {name:'Warrior',color:'#c79c6e',Icon:Swords,ready:false},
- {name:'Hunter',color:'#abd473',Icon:Bow,ready:false},
+ {name:'Hunter',color:'#abd473',Icon:Crosshair,ready:false},
  {name:'Mage',color:'#69ccf0',Icon:Sparkles,ready:false},
  {name:'Paladin',color:'#f58cba',Icon:Shield,ready:false},
  {name:'Priest',color:'#efefef',Icon:Cross,ready:false},
