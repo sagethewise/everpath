@@ -36,4 +36,4 @@ function localAuctionPrices(mode:string):Plugin{
   });
  }};
 }
-export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],build:{target:'es2022'}}));
+export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],define:{'import.meta.env.VITE_ENABLE_DRUID_LAB':JSON.stringify(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='feature/warcraft-wiki-pilot'||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_DRUID_LAB==='true'?'true':'false')},build:{target:'es2022'}}));
