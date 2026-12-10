@@ -1,0 +1,740 @@
+{
+  "status": "staged-unverified",
+  "publishable": false,
+  "source": {
+    "title": "Druid abilities (Forever)",
+    "revision": 7002858,
+    "date": "2026-12-08",
+    "url": "https://warcraft.wiki.gg/wiki/Special:PermanentLink/7002858",
+    "attribution": "Warcraft Wiki contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Selected fields normalized from supplied staged revision; no spell IDs, effects or exact positions inferred."
+  },
+  "abilities": [
+    {
+      "name": "Wrath",
+      "level": 1,
+      "learning": "default",
+      "tree": "Balance"
+    },
+    {
+      "name": "Moonfire",
+      "level": 4,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Thorns",
+      "level": 6,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Entangling Roots",
+      "level": 8,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Teleport: Moonglade",
+      "level": 10,
+      "learning": "Moonglade",
+      "tree": "Balance"
+    },
+    {
+      "name": "Nature's Grasp",
+      "level": 10,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Faerie Fire",
+      "level": 18,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Hibernate",
+      "level": 18,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Omen of Clarity",
+      "level": 20,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Starfire",
+      "level": 20,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Soothe Animal",
+      "level": 22,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Hurricane",
+      "level": 40,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Barkskin",
+      "level": 44,
+      "learning": "trainer",
+      "tree": "Balance"
+    },
+    {
+      "name": "Bear Form",
+      "level": 10,
+      "learning": "Body and Heart",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Demoralizing Roar",
+      "level": 10,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Growl",
+      "level": 10,
+      "learning": "Body and Heart",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Maul",
+      "level": 10,
+      "learning": "Body and Heart",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Enrage",
+      "level": 12,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Bash",
+      "level": 14,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Aquatic Form",
+      "level": 16,
+      "learning": "Aquatic Form (quest)",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Swipe (Bear Form)",
+      "level": 16,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Cat Form",
+      "level": 20,
+      "learning": "To Darnassus (Forever) / To Thunder Bluff",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Claw",
+      "level": 20,
+      "learning": "To Darnassus (Forever) / To Thunder Bluff",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Prowl",
+      "level": 20,
+      "learning": "To Darnassus (Forever) / To Thunder Bluff",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Rip",
+      "level": 20,
+      "learning": "To Darnassus (Forever) / To Thunder Bluff",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Shred",
+      "level": 20,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Rake",
+      "level": 24,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Dash",
+      "level": 26,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Challenging Roar",
+      "level": 28,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Cower",
+      "level": 28,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Travel Form",
+      "level": 30,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Ferocious Bite",
+      "level": 32,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Poised",
+      "level": 32,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Ravage",
+      "level": 32,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Track Humanoids",
+      "level": 32,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Frenzied Regeneration",
+      "level": 36,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Pounce",
+      "level": 36,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Dire Bear Form",
+      "level": 40,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Feline Grace",
+      "level": 40,
+      "learning": "trainer",
+      "tree": "Feral Combat"
+    },
+    {
+      "name": "Healing Touch",
+      "level": 1,
+      "learning": "default",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Mark of the Wild",
+      "level": 1,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Rejuvenation",
+      "level": 4,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Regrowth",
+      "level": 12,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Revive",
+      "level": 12,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Cure Poison",
+      "level": 14,
+      "learning": "Power over Poison",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Rebirth",
+      "level": 20,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Remove Curse",
+      "level": 24,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Abolish Poison",
+      "level": 26,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Tranquility",
+      "level": 30,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Innervate",
+      "level": 40,
+      "learning": "trainer",
+      "tree": "Restoration"
+    },
+    {
+      "name": "Gift of the Wild",
+      "level": 50,
+      "learning": "Book: Gift of the Wild",
+      "tree": "Restoration"
+    }
+  ],
+  "talents": [
+    {
+      "tree": "Balance",
+      "tier": 1,
+      "name": "Starlight Wrath",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 1,
+      "name": "Genesis",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 2,
+      "name": "Moonglow",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 2,
+      "name": "Moon and Stars",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 2,
+      "name": "Nature's Majesty",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 2,
+      "name": "Nature's Reach",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 3,
+      "name": "Improved Entangling Roots",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 3,
+      "name": "Nature's Splendor",
+      "maxRank": 1,
+      "prerequisite": "Nature's Majesty",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 4,
+      "name": "Insect Swarm",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 4,
+      "name": "Vengeance",
+      "maxRank": 5,
+      "prerequisite": "Moon and Stars",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 4,
+      "name": "Improved Starfire",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 5,
+      "name": "Overgrowth",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 5,
+      "name": "Nature's Grace",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 5,
+      "name": "Eclipse",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 6,
+      "name": "Dreamstate",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Balance",
+      "tier": 7,
+      "name": "Moonkin Form",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 1,
+      "name": "Ferocity",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 1,
+      "name": "Furor",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 2,
+      "name": "Feral Swiftness",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 2,
+      "name": "Feral Instinct",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 2,
+      "name": "Brutal Impact",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 2,
+      "name": "Thick Hide",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 3,
+      "name": "Shredding Attacks",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 3,
+      "name": "Savage Fury",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 3,
+      "name": "Feral Charge",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 3,
+      "name": "Sharpened Claws",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 4,
+      "name": "Predatory Strikes",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 4,
+      "name": "Lacerate",
+      "maxRank": 1,
+      "prerequisite": "Savage Fury",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 4,
+      "name": "Predatory Discipline",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 4,
+      "name": "Blood Frenzy",
+      "maxRank": 2,
+      "prerequisite": "Sharpened Claws",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 5,
+      "name": "Leader of the Pack",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 5,
+      "name": "Natural Instinct",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 6,
+      "name": "Rend and Tear",
+      "maxRank": 5,
+      "prerequisite": "Predatory Strikes",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 6,
+      "name": "Natural Reaction",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 7,
+      "name": "Primal Bite",
+      "maxRank": 1,
+      "prerequisite": "Leader of the Pack",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Feral Combat",
+      "tier": 7,
+      "name": "Shifting Power",
+      "maxRank": 1,
+      "prerequisite": "Predatory Discipline",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 1,
+      "name": "Nature's Focus",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 1,
+      "name": "Heart of the Wild",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 2,
+      "name": "Naturalist",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 2,
+      "name": "Reflection",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 2,
+      "name": "Natural Shapeshifter",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 3,
+      "name": "Subtlety",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 3,
+      "name": "Gift of Nature",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 3,
+      "name": "Bloom",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 4,
+      "name": "Tranquil Spirit",
+      "maxRank": 5,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 4,
+      "name": "Improved Rejuvenation",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 4,
+      "name": "Swiftmend",
+      "maxRank": 1,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 5,
+      "name": "Nature's Swiftness",
+      "maxRank": 1,
+      "prerequisite": "Naturalist",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 5,
+      "name": "Living Spirit",
+      "maxRank": 3,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 5,
+      "name": "Improved Tranquility",
+      "maxRank": 2,
+      "prerequisite": null,
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 6,
+      "name": "Improved Regrowth",
+      "maxRank": 5,
+      "prerequisite": "Improved Rejuvenation",
+      "prerequisiteRank": null
+    },
+    {
+      "tree": "Restoration",
+      "tier": 7,
+      "name": "Wild Growth",
+      "maxRank": 1,
+      "prerequisite": "Living Spirit",
+      "prerequisiteRank": null
+    }
+  ]
+}
