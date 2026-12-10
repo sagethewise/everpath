@@ -4,7 +4,7 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
  return async ({className})=>{
   if(className!=='druid')throw Error('Invalid workshop class');
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
-  const res=await fetchImpl('https://foreverdb.net/api/v1/classes/druid',{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.12 (+https://everpath.zindangunlukleri.com)'},signal:AbortSignal.timeout(15000),redirect:'error'});
+  const res=await fetchImpl('https://api.foreverdb.net/api/v1/classes/druid',{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.12 (+https://everpath.zindangunlukleri.com)'},signal:AbortSignal.timeout(15000),redirect:'error'});
   if(!res.ok)throw Error('ForeverDB HTTP '+res.status);
   const raw=await res.json();
   if(env.FOREVERDB_DEVELOPER_ID&&raw.meta?.client&&raw.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('Source identity mismatch');
