@@ -26,7 +26,8 @@
     "data:import-openmap": "node scripts/import-openmap-transport.mjs",
     "data:import-eg": "node scripts/import-eg-world.mjs",
     "data:coverage": "node scripts/audit-data-coverage.mjs",
-    "api:wiki:probe": "node scripts/probe-warcraft-wiki.mjs"
+    "api:wiki:probe": "node scripts/probe-warcraft-wiki.mjs",
+    "api:wiki:parse-druid": "node scripts/parse-warcraft-wiki-druid.mjs"
   },
   "dependencies": {
     "@vercel/functions": "3.12.0",
