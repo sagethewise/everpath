@@ -1,0 +1,154 @@
+{
+  "status": "source-matched-preview",
+  "raceSource": "https://foreverdb.net/guide/leveling-druid",
+  "spellSource": "https://foreverdb.net/spells?cls=11",
+  "races": [
+    {
+      "id": "night-elf",
+      "name": "Night Elf",
+      "faction": "alliance",
+      "zone": "Teldrassil",
+      "racials": [
+        [
+          "Elune's Light",
+          "active"
+        ],
+        [
+          "Shadowmeld",
+          "active"
+        ],
+        [
+          "Quickness",
+          "passive"
+        ],
+        [
+          "Wisp Spirit",
+          "passive"
+        ]
+      ],
+      "source": "https://foreverdb.net/guide/race-night-elf"
+    },
+    {
+      "id": "high-order",
+      "name": "High Order Skyborne",
+      "faction": "alliance",
+      "zone": "Zephras Isle",
+      "racials": [
+        [
+          "Walk on Air",
+          "active"
+        ],
+        [
+          "Wind Blessed",
+          "passive"
+        ],
+        [
+          "Elemental Insight",
+          "passive"
+        ]
+      ],
+      "uncertain": [
+        "Read Leyline / Skysight"
+      ],
+      "source": "https://foreverdb.net/guide/race-high-order-skyborne"
+    },
+    {
+      "id": "tauren",
+      "name": "Tauren",
+      "faction": "horde",
+      "zone": "Mulgore",
+      "racials": [
+        [
+          "War Stomp",
+          "active"
+        ],
+        [
+          "Cultivation",
+          "active"
+        ],
+        [
+          "Plainsrunning",
+          "passive"
+        ],
+        [
+          "Endurance",
+          "passive"
+        ]
+      ],
+      "source": "https://foreverdb.net/guide/race-tauren"
+    },
+    {
+      "id": "windshaper",
+      "name": "Windshaper Skyborne",
+      "faction": "horde",
+      "zone": "Zephras Isle",
+      "racials": [
+        [
+          "Walk on Air",
+          "active"
+        ],
+        [
+          "Wind Blessed",
+          "passive"
+        ],
+        [
+          "Elemental Insight",
+          "passive"
+        ],
+        [
+          "Skysight",
+          "active"
+        ]
+      ],
+      "source": "https://foreverdb.net/guide/windshaper-skyborne-druid"
+    }
+  ],
+  "spells": {
+    "Bear Form": {
+      "id": 5487
+    },
+    "Cat Form": {
+      "id": 768
+    },
+    "Claw": {
+      "id": 1082,
+      "rank": 1
+    },
+    "Feline Grace": {
+      "id": 20719,
+      "passive": true
+    },
+    "Omen of Clarity": {
+      "id": 16864,
+      "passive": true
+    },
+    "Furor": {
+      "id": 17056,
+      "rank": 1
+    },
+    "Aquatic Form": {
+      "id": 1066
+    },
+    "Dire Bear Form": {
+      "id": 9634
+    },
+    "Barkskin": {
+      "id": 22812
+    },
+    "Challenging Roar": {
+      "id": 5209
+    },
+    "Cure Poison": {
+      "id": 8946
+    },
+    "Enrage": {
+      "id": 5229
+    },
+    "Abolish Poison": {
+      "id": 2893
+    },
+    "Bloom": {
+      "id": 1328621
+    }
+  }
+}
