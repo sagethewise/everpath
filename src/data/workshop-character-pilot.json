@@ -149,6 +149,306 @@
     },
     "Bloom": {
       "id": 1328621
+    },
+    "Bash": {
+      "id": 8983,
+      "referenceType": "catalog-representative"
+    },
+    "Blood Frenzy": {
+      "id": 16958,
+      "referenceType": "catalog-representative"
+    },
+    "Brutal Impact": {
+      "id": 16940,
+      "referenceType": "catalog-representative"
+    },
+    "Cower": {
+      "id": 9892,
+      "referenceType": "catalog-representative"
+    },
+    "Dash": {
+      "id": 9821,
+      "referenceType": "catalog-representative"
+    },
+    "Demoralizing Roar": {
+      "id": 9898,
+      "referenceType": "catalog-representative"
+    },
+    "Eclipse": {
+      "id": 408248,
+      "referenceType": "catalog-representative"
+    },
+    "Entangling Roots": {
+      "id": 9853,
+      "referenceType": "catalog-representative"
+    },
+    "Faerie Fire": {
+      "id": 9907,
+      "referenceType": "catalog-representative"
+    },
+    "Feral Charge": {
+      "id": 1238122,
+      "referenceType": "catalog-representative"
+    },
+    "Feral Instinct": {
+      "id": 16947,
+      "referenceType": "catalog-representative"
+    },
+    "Feral Swiftness": {
+      "id": 17002,
+      "referenceType": "catalog-representative"
+    },
+    "Ferocious Bite": {
+      "id": 31018,
+      "referenceType": "catalog-representative"
+    },
+    "Ferocity": {
+      "id": 16934,
+      "referenceType": "catalog-representative"
+    },
+    "Frenzied Regeneration": {
+      "id": 22842,
+      "referenceType": "catalog-representative"
+    },
+    "Genesis": {
+      "id": 1223081,
+      "referenceType": "catalog-representative"
+    },
+    "Gift of Nature": {
+      "id": 17104,
+      "referenceType": "catalog-representative"
+    },
+    "Gift of the Wild": {
+      "id": 21850,
+      "referenceType": "catalog-representative"
+    },
+    "Growl": {
+      "id": 6795,
+      "referenceType": "catalog-representative"
+    },
+    "Healing Touch": {
+      "id": 25297,
+      "referenceType": "catalog-representative"
+    },
+    "Heart of the Wild": {
+      "id": 17003,
+      "referenceType": "catalog-representative"
+    },
+    "Hibernate": {
+      "id": 18658,
+      "referenceType": "catalog-representative"
+    },
+    "Hurricane": {
+      "id": 17402,
+      "referenceType": "catalog-representative"
+    },
+    "Improved Entangling Roots": {
+      "id": 16918,
+      "referenceType": "catalog-representative"
+    },
+    "Improved Regrowth": {
+      "id": 17074,
+      "referenceType": "catalog-representative"
+    },
+    "Improved Rejuvenation": {
+      "id": 17111,
+      "referenceType": "catalog-representative"
+    },
+    "Improved Tranquility": {
+      "id": 17123,
+      "referenceType": "catalog-representative"
+    },
+    "Innervate": {
+      "id": 29166,
+      "referenceType": "catalog-representative"
+    },
+    "Insect Swarm": {
+      "id": 5570,
+      "referenceType": "catalog-representative"
+    },
+    "Lacerate": {
+      "id": 1328617,
+      "referenceType": "catalog-representative"
+    },
+    "Leader of the Pack": {
+      "id": 17007,
+      "referenceType": "catalog-representative"
+    },
+    "Living Spirit": {
+      "id": 1309631,
+      "referenceType": "catalog-representative"
+    },
+    "Mark of the Wild": {
+      "id": 9885,
+      "referenceType": "catalog-representative"
+    },
+    "Maul": {
+      "id": 9881,
+      "referenceType": "catalog-representative"
+    },
+    "Moonfire": {
+      "id": 9835,
+      "referenceType": "catalog-representative"
+    },
+    "Moonglow": {
+      "id": 16845,
+      "referenceType": "catalog-representative"
+    },
+    "Moonkin Form": {
+      "id": 24858,
+      "referenceType": "catalog-representative"
+    },
+    "Natural Instinct": {
+      "id": 1223242,
+      "referenceType": "catalog-representative"
+    },
+    "Natural Reaction": {
+      "id": 417051,
+      "referenceType": "catalog-representative"
+    },
+    "Natural Shapeshifter": {
+      "id": 16833,
+      "referenceType": "catalog-representative"
+    },
+    "Naturalist": {
+      "id": 17069,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Focus": {
+      "id": 17063,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Grace": {
+      "id": 16880,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Grasp": {
+      "id": 17329,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Majesty": {
+      "id": 1223082,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Reach": {
+      "id": 16819,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Splendor": {
+      "id": 1223083,
+      "referenceType": "catalog-representative"
+    },
+    "Nature's Swiftness": {
+      "id": 17116,
+      "referenceType": "catalog-representative"
+    },
+    "Overgrowth": {
+      "id": 17245,
+      "referenceType": "catalog-representative"
+    },
+    "Poised": {
+      "id": 1328829,
+      "referenceType": "catalog-representative",
+      "passive": true
+    },
+    "Pounce": {
+      "id": 9827,
+      "referenceType": "catalog-representative"
+    },
+    "Predatory Discipline": {
+      "id": 1328613,
+      "referenceType": "catalog-representative"
+    },
+    "Predatory Strikes": {
+      "id": 16972,
+      "referenceType": "catalog-representative"
+    },
+    "Primal Bite": {
+      "id": 407995,
+      "referenceType": "catalog-representative"
+    },
+    "Prowl": {
+      "id": 9913,
+      "referenceType": "catalog-representative"
+    },
+    "Rake": {
+      "id": 9904,
+      "referenceType": "catalog-representative"
+    },
+    "Ravage": {
+      "id": 9867,
+      "referenceType": "catalog-representative"
+    },
+    "Rebirth": {
+      "id": 20748,
+      "referenceType": "catalog-representative"
+    },
+    "Reflection": {
+      "id": 17106,
+      "referenceType": "catalog-representative"
+    },
+    "Regrowth": {
+      "id": 9858,
+      "referenceType": "catalog-representative"
+    },
+    "Rejuvenation": {
+      "id": 25299,
+      "referenceType": "catalog-representative"
+    },
+    "Remove Curse": {
+      "id": 2782,
+      "referenceType": "catalog-representative"
+    },
+    "Rend and Tear": {
+      "id": 1223246,
+      "referenceType": "catalog-representative"
+    },
+    "Revive": {
+      "id": 1237951,
+      "referenceType": "catalog-representative"
+    },
+    "Rip": {
+      "id": 9896,
+      "referenceType": "catalog-representative"
+    },
+    "Savage Fury": {
+      "id": 16998,
+      "referenceType": "catalog-representative"
+    },
+    "Sharpened Claws": {
+      "id": 16942,
+      "referenceType": "catalog-representative"
+    },
+    "Shifting Power": {
+      "id": 1322605,
+      "referenceType": "catalog-representative"
+    },
+    "Shred": {
+      "id": 9830,
+      "referenceType": "catalog-representative"
+    },
+    "Shredding Attacks": {
+      "id": 16966,
+      "referenceType": "catalog-representative"
+    },
+    "Soothe Animal": {
+      "id": 9901,
+      "referenceType": "catalog-representative"
+    },
+    "Shadowmeld": {
+      "id": 20580,
+      "referenceType": "catalog-representative"
+    },
+    "Quickness": {
+      "id": 20582,
+      "referenceType": "catalog-representative",
+      "passive": true
+    },
+    "Wisp Spirit": {
+      "id": 20585,
+      "referenceType": "catalog-representative",
+      "passive": true
     }
-  }
+  },
+  "note": "Catalog representative IDs may represent higher ranks, not the selected character's learned rank. Exact name match only. Racial IDs checked on individual spell pages."
 }
