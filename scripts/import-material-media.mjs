@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /** Import one icon per distinct reagent item; no guessed resource coordinates. */
 import path from 'node:path';
 import {getToken,fetchData} from './import-blizzard.mjs';
