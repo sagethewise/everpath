@@ -1,4 +1,4 @@
-import {skillColor,type SkillRecord} from '../lib/profession-skills';
+import {type SkillRecord} from '../lib/profession-skills';
 import {MaterialLeads} from './MaterialLeads';
 import {useTranslation} from '../lib/language';
 // Everpath v1.7 unified
@@ -24,7 +24,7 @@ export function RecipeCard({recipe,onAdd,onFind,skillInfo,currentSkill=1,product
  const canCraft=canPlanReal(recipe);
  const preview=canCraft?recipe.reagents.slice(0,4):[];
  const outputIcon=recipe.craftedItemId?(itemIcon(recipe.craftedItemId)||productIcon):null;
- const required=skillInfo?skillInfo.required:recipe.skillRequirement;const color=skillInfo?skillColor(skillInfo,currentSkill):'unknown';const [iconFailed,setIconFailed]=useState(false);
+ const required=skillInfo?skillInfo.required:recipe.skillRequirement;const [iconFailed,setIconFailed]=useState(false);
  const modalTitle=`recipe-modal-title-${recipe.id}`;
 
  useEffect(()=>{
@@ -49,7 +49,7 @@ export function RecipeCard({recipe,onAdd,onFind,skillInfo,currentSkill=1,product
  return <article className="ep-recipe-tile">
   <button ref={triggerRef} type="button" className="ep-recipe-tile__header" aria-haspopup="dialog" onClick={()=>setOpen(true)} aria-label={`View details for ${recipe.name}`}>
    <span className="ep-recipe-tile__product">{outputIcon&&!iconFailed?<img src={outputIcon} alt="" loading="lazy" onError={()=>setIconFailed(true)}/>:<Package size={23} aria-hidden="true"/>}</span>
-   <span className="ep-recipe-tile__title"><strong>{recipe.name}</strong><small>{required!==null?`${t('Required skill','Gerekli beceri','Benötigte Fertigkeit')} ${required}`:t("Skill requirement unavailable","Beceri gereksinimi bilinmiyor","Fertigkeitsanforderung unbekannt")} · {recipe.tierName}</small><small className={"ep-journey-color ep-"+color}>{color==="locked"?t("Higher skill required","Daha yüksek beceri gerekli","Höhere Fertigkeit nötig"):color==="unknown"?t("Skill-up unknown","Beceri artışı bilinmiyor","Steigerung unbekannt"):color}</small></span>
+   <span className="ep-recipe-tile__title"><strong>{recipe.name}</strong><small>{required!==null?`${t('Required skill','Gerekli beceri','Benötigte Fertigkeit')} ${required}`:t("Skill requirement unavailable","Beceri gereksinimi bilinmiyor","Fertigkeitsanforderung unbekannt")} · {recipe.tierName}</small><small>{required!==null?(required<=currentSkill?t('Skill requirement met','Beceri gereksinimi karşılanıyor','Fertigkeitsanforderung erfüllt'):t('Higher skill required','Daha yüksek beceri gerekli','Höhere Fertigkeit nötig')):t('Requirement not documented','Gereksinim belgelenmemiş','Anforderung nicht dokumentiert')}</small></span>
    <ArrowUpRight className="ep-recipe-tile__chevron" size={19} aria-hidden="true"/>
   </button>
   <div className="ep-recipe-tile__preview" aria-label={t("Material preview","Malzeme önizlemesi","Materialvorschau")}>
@@ -63,7 +63,7 @@ export function RecipeCard({recipe,onAdd,onFind,skillInfo,currentSkill=1,product
     <div className="ep-recipe-modal__top"><span className="ep-recipe-modal__kicker">BLIZZARD RECIPE · {recipe.tierName}</span><button type="button" className="ep-recipe-modal__close" onClick={()=>setOpen(false)} aria-label={t("Close recipe details","Tarif detaylarını kapat","Rezeptdetails schließen")}><X size={21}/></button></div>
     <div className="ep-recipe-modal__body">
      <div className="ep-recipe-modal__heading"><span className="ep-recipe-modal__product">{outputIcon&&!iconFailed?<img src={outputIcon} alt="" onError={()=>setIconFailed(true)}/>:<Package size={27}/>}</span><div><h2 id={modalTitle}>{recipe.name}</h2><p>{recipe.category||t("Crafting recipe","Üretim tarifi","Herstellungsrezept")} · {required!==null?`${t('Required skill','Gerekli beceri','Benötigte Fertigkeit')} ${required}`:t("Skill requirement unavailable","Beceri gereksinimi bilinmiyor","Fertigkeitsanforderung unbekannt")}</p></div></div>
-     <div className="ep-recipe-tile__metadata"><span>Blizzard recipe #{recipe.id}</span><span>{t("Skill-up thresholds shown only when documented","Beceri artışı eşikleri yalnızca belgelenmişse gösterilir","Farbschwellen nur bei dokumentierten Daten")}</span></div>
+     <div className="ep-recipe-tile__metadata"><span>Blizzard recipe #{recipe.id}</span>{skillInfo&&skillInfo.source!=="unknown"&&<span>{t("Requirement source","Gereksinim kaynağı","Anforderungsquelle")}: {skillInfo.source} {skillInfo.source.includes("Efficient Games")&&<a href="https://github.com/JIVESCORP/eg-link-output-wowf" target="_blank" rel="noreferrer">Data from Efficient Games · CC BY 4.0</a>}</span>}<span>{t("Skill-up thresholds shown only when documented","Beceri artışı eşikleri yalnızca belgelenmişse gösterilir","Farbschwellen nur bei dokumentierten Daten")}</span></div>
      <label className="ep-craft-quantity">{t("Crafts to calculate","Hesaplanacak üretim sayısı","Herstellungsmenge berechnen")}<input aria-label={`Craft quantity for ${recipe.name}`} type="number" min={1} max={999} value={crafts} onChange={e=>setCrafts(Math.max(1,Math.min(999,Number(e.target.value)||1)))}/></label><h3>{t("Required materials","Gerekli malzemeler","Benötigte Materialien")}</h3>
      {canCraft?<ul className="ep-recipe-tile__materials">{recipe.reagents.map(m=><li key={m.itemId}>
        <span className="ep-recipe-tile__material-name">{itemIcon(m.itemId)?<img src={itemIcon(m.itemId)!} alt="" width="34" height="34" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>:<span className="ep-recipe-material-icon ep-recipe-material-icon--fallback"><Package size={17}/></span>}<span>{m.name}</span></span>

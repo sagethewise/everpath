@@ -74,7 +74,7 @@ export function createProfessionSkillsService({env=process.env,fetchImpl=forever
   if(!res.ok)throw Error('ForeverDB HTTP '+res.status);
   const raw=await res.json(),rows=raw.data?.recipes;if(!Array.isArray(rows))throw Error('Invalid source response');
   if(env.FOREVERDB_DEVELOPER_ID&&raw.meta?.client&&raw.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer identity mismatch');
-  const records=rows.map(r=>{const s=sanitizeRecipe(r,raw.meta);if(!s||!Number.isSafeInteger(s.spellId)||s.spellId<1||!s.name)return null;const required=[r.requiredSkill,r.requiredSkillLevel,r.skillRequirement,r.skill?.required].find(v=>Number.isSafeInteger(v)&&v>=0&&v<=999)??null;return {id:s.spellId,name:s.name,required,skill:s.skill,speculation:s.speculation}}).filter(Boolean);
+  const records=rows.map(r=>{const s=sanitizeRecipe(r,raw.meta);if(!s||!Number.isSafeInteger(s.spellId)||s.spellId<1||!s.name)return null;const required=[r.requiredSkill,r.requiredSkillLevel,r.skillRequirement,r.requiresSkill,r.required_skill_level,r.skill?.required,r.skill?.requiredSkill,r.learnedFrom?.requiredSkill,r.learnedFrom?.skillRequirement].find(v=>Number.isSafeInteger(v)&&v>=0&&v<=999)??null;return {id:s.spellId,name:s.name,required,skill:s.skill,speculation:s.speculation}}).filter(Boolean);
   return {records,nextOffset:rows.length===100&&offset<3000?offset+100:null,build:raw.meta?.build??null,attributionUrl:'https://foreverdb.net'};
  };
 }
