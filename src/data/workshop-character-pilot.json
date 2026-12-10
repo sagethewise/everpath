@@ -458,6 +458,14 @@
     "Endurance": {
       "id": 20550,
       "passive": true
+    },
+    "Wind Blessed": {
+      "id": 1259710,
+      "passive": true
+    },
+    "Plainsrunning": {
+      "id": 1259918,
+      "passive": true
     }
   },
   "note": "Catalog representative IDs may represent higher ranks, not the selected character's learned rank. Travel Form, War Stomp and Endurance verified on individual ForeverDB spell pages. Remaining racial IDs require evidence."
