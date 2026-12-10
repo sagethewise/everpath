@@ -3,7 +3,7 @@ import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {productionCache} from './production-cache.mjs';
-export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=300000,sharedCache=null}={}){
+export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=60000,sharedCache=null}={}){
  const recent=[],cache=new Map(),pending=new Map();let ledger={day:'',count:0,blockedUntil:0},lock=Promise.resolve();
  const loaded=ledgerFile?readFile(ledgerFile,'utf8').then(s=>{const j=JSON.parse(s);if(typeof j.day==='string'&&Number.isSafeInteger(j.count)&&j.count>=0)ledger={day:j.day,count:j.count,blockedUntil:Number(j.blockedUntil)||0}}).catch(()=>{}):Promise.resolve();
  const day=()=>new Date(now()).toISOString().slice(0,10),reset=()=>Date.parse(day()+'T00:00:00Z')+86400000;
