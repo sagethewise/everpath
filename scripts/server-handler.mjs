@@ -25,6 +25,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
  let routes=null;
  return async request=>{
   const route=requestRoute(request);
+  if(route==='sync-class-snapshots')return syncClassSnapshots(request,env);
   if(route==='recipe-catalog')return sharedRecipeCatalog(request);
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
@@ -37,4 +38,43 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
    return json(await handle(body));
   }catch(error){const outcome=failure(error);if(outcome.status>=500)logger.error('Everpath source lookup unavailable',{route,status:outcome.status,providerStatus:Number(/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1])||null});return json({error:outcome.message},outcome.status,outcome.status===429?{'Retry-After':'60'}:{});}
  };
+}
+
+// Explicit staging sync. No public reads or automatic schedule.
+async function syncClassSnapshots(request,env){
+ if(env.VERCEL_ENV!=='preview'||env.VERCEL_GIT_COMMIT_REF!=='feature/everpath-class-workshop')return json({error:'Not found'},404);
+ if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});
+ const {timingSafeEqual}=await import('node:crypto');
+ const expected=Buffer.from('Bearer '+(env.CRON_SECRET||''));
+ const supplied=Buffer.from(request.headers.get('authorization')||'');
+ if(!env.CRON_SECRET||expected.length!==supplied.length||!timingSafeEqual(expected,supplied))return json({error:'Unauthorized'},401);
+ const key=env.SUPABASE_SECRET_KEY;
+ if(!key||!env.FOREVERDB_API_KEY)return json({error:'Missing server configuration'},503);
+ const base='https://sabqnocmojsvqchufplj.supabase.co';
+ if((env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base)return json({error:'Unexpected database configuration'},503);
+ const db=async(path,body,method='POST',prefer='return=representation')=>{
+  const res=await fetch(base+'/rest/v1/'+path,{method,headers:{apikey:key,'Content-Type':'application/json',Prefer:prefer},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(10000)});
+  if(!res.ok)throw Error('Database HTTP '+res.status);
+  return res.status===204?null:await res.json();
+ };
+ const names=['druid','hunter','mage','paladin','priest','rogue','shaman','warlock','warrior'];
+ let run;
+ try{
+  const rows=await db('rpc/everpath_begin_sync',{});run=rows;
+  if(!Number.isSafeInteger(run))throw Error('Invalid run ID');
+ }catch{return json({error:'Unable to start database sync'},502)}
+ const results=[];
+ for(const className of names){
+  try{
+   const {createWorkshopClassService}=await import('./workshop-class.mjs');
+   const raw=await createWorkshopClassService({env})({kind:'class',className});
+   if(!raw.data||!Object.keys(raw.data).length||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete source data');
+   const payload={data:raw.data,build:raw.build,pagination:raw.pagination,attribution:raw.attribution,attributionUrl:raw.attributionUrl,attributionRequired:raw.attributionRequired};
+   await db('rpc/everpath_stage_class',{p_run:run,p_class:className,p_build:raw.build==null?null:JSON.stringify(raw.build).slice(0,200),p_payload:payload});
+   results.push({className,status:'staged'});
+  }catch(e){results.push({className,status:'failed',httpStatus:Number(/HTTP (\d{3})/.exec(e.message)?.[1])||null});if(/HTTP (402|429)|budget/i.test(e.message))break}
+ }
+ const count=results.filter(x=>x.status==='staged').length;
+ try{await db('rpc/everpath_finish_sync',{p_run:run,p_status:count===9?'success':count?'partial':'failed',p_details:{results}})}catch{return json({error:'Unable to finalize run',run,results},502)}
+ return json({run,staged:count,expected:9,results},count===9?200:502);
 }
