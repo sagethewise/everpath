@@ -24,6 +24,24 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
    return raw;
   }catch{return null;}
  }
+ async function attachAbilityIcons(raw,className){
+  const key=env.SUPABASE_SECRET_KEY,base='https://sabqnocmojsvqchufplj.supabase.co';
+  if(!key||env.EVERPATH_SAVED_SPELLS!=='1'||(env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base||typeof raw.build!=='string')return raw;
+  try{
+   const headers={apikey:key,'Content-Type':'application/json'};
+   if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
+   const res=await fetch(base+'/rest/v1/rpc/everpath_class_ability_icons',{method:'POST',headers,body:JSON.stringify({p_class:className,p_build:raw.build}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   if(!res.ok)return raw;
+   const icons=await res.json();
+   if(!icons||typeof icons!=='object'||Array.isArray(icons))return raw;
+   const abilities=raw.data?.abilities;
+   if(!Array.isArray(abilities))return raw;
+   return {...raw,data:{...raw.data,abilities:abilities.map(a=>({...a,ranks:Array.isArray(a.ranks)?a.ranks.map(rank=>{
+    const icon=icons[String(rank.spellId)];
+    return typeof icon==='string'&&/^https:\/\/foreverdb\.net\/icons\/\d+\.webp$/.test(icon)?{...rank,icon}:rank;
+   }):a.ranks}))}};
+  }catch{return raw;}
+ }
  async function get(path,params={}){
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
   const u=new URL('https://api.foreverdb.net/api/v1/'+path);
@@ -43,7 +61,7 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
   switch(kind){
    case 'meta':return get('meta');
    case 'classes':return get('classes');
-   case 'class':return get('classes/'+validClass(className));
+   case 'class':{const name=validClass(className);return attachAbilityIcons(await get('classes/'+name),name);}
    case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
    case 'spell':{const spellId=id(body.id);return (await savedSpell(spellId))??get('spells/'+spellId);}
    case 'builds':return get('builds',page(body));
