@@ -6,6 +6,24 @@ const query=v=>{if(typeof v!=='string'||v.length>120)throw Error('Invalid spell 
 const id=v=>{if(!Number.isSafeInteger(v)||v<1||v>100000000)throw Error('Invalid spell ID');return v};
 const build=v=>{if(typeof v!=='string'||!/^\d+\.\d+\.\d+\.\d+$/.test(v))throw Error('Invalid build');return v};
 export function createWorkshopClassService({env=process.env,fetchImpl=foreverFetch}={}){
+ async function savedSpell(spellId){
+  // The importer must always read the upstream source; opt in only in deployed server routes.
+  const key=env.SUPABASE_SECRET_KEY;
+  if(!key||env.EVERPATH_SAVED_SPELLS!=='1')return null;
+  const base='https://sabqnocmojsvqchufplj.supabase.co';
+  if((env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base)return null;
+  try{
+   const headers={apikey:key,'Content-Type':'application/json'};
+   if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
+   const res=await fetch(base+'/rest/v1/rpc/everpath_read_spell',{method:'POST',headers,body:JSON.stringify({p_id:spellId}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   if(!res.ok)return null;
+   const raw=await res.json();
+   if(!raw||Number(raw.data?.id)!==spellId||!raw.savedAt)return null;
+   const age=Date.now()-Date.parse(raw.savedAt);
+   if(!Number.isFinite(age)||age<0||age>24*60*60*1000)return null;
+   return raw;
+  }catch{return null;}
+ }
  async function get(path,params={}){
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
   const u=new URL('https://api.foreverdb.net/api/v1/'+path);
@@ -27,7 +45,7 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
    case 'classes':return get('classes');
    case 'class':return get('classes/'+validClass(className));
    case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
-   case 'spell':return get('spells/'+id(body.id));
+   case 'spell':{const spellId=id(body.id);return (await savedSpell(spellId))??get('spells/'+spellId);}
    case 'builds':return get('builds',page(body));
    case 'build':{const type=body.type??'ability';if(!['ability','talent','spell'].includes(type))throw Error('Invalid change type');return get('builds/'+build(body.build),{...page(body),class:validClass(className),type})}
    case 'changes':return get('buffs-nerfs',{...page(body),class:validClass(className),...(body.build?{build:build(body.build)}:{})});
