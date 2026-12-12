@@ -8,12 +8,13 @@ import {Search,Menu,X,House,Hammer,Mountain,Shield,Flame,BookOpen,Store,Leaf,Map
 import {DataSourceBand} from './DataSourceBand';
 import {GriffinMark} from './GriffinMark';
 const SiteSearch=lazy(()=>import('./SiteSearch').then(m=>({default:m.SiteSearch})));
-export type Page='home'|'professions'|'pets'|'mounts'|'gathering'|'auction'|'story'|'atlas'|'coverage';
+export type Page='home'|'professions'|'pets'|'mounts'|'gathering'|'auction'|'story'|'atlas'|'coverage'|'workshop';
 export function Layout({page,navigate,children,faction,setFaction}:{page:Page;navigate:(p:Page)=>void;children:ReactNode;faction:'alliance'|'horde';setFaction:(f:'alliance'|'horde')=>void}){
  const {language,setLanguage}=useLanguage();const t=useTranslation();
  const[menu,setMenu]=useState(false);const[searchOpen,setSearchOpen]=useState(false);const closeSearch=useCallback(()=>setSearchOpen(false),[]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const typing=e.target instanceof HTMLElement&&Boolean(e.target.closest('input,textarea,select,[contenteditable=true]'));if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();setSearchOpen(true)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
  const links:[Page,string,typeof House | typeof GriffinMark][]=[['home',t('Home','Ana sayfa','Startseite'),House],['professions',t('Professions','Meslekler','Berufe'),Hammer],['mounts',t('Mounts','Binekler','Reittiere'),GriffinMark],['auction',t('Auction House','Müzayede','Auktionshaus'),Store],['atlas',t('Living Atlas','Yaşayan Atlas','Lebender Atlas'),MapPinned],['story',t('Our Story','Hikâyemiz','Unsere Geschichte'),BookOpen]];
+ if(import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true')links.splice(5,0,['workshop',t('Class Workshop','Sınıf Atölyesi','Klassenwerkstatt'),Shield]);
  const nav=(p:Page)=>{navigate(p);setMenu(false)};
  const openSearch=()=>{setMenu(false);setSearchOpen(true)};
  useEffect(()=>{const media=window.matchMedia('(min-width:1551px)');const close=()=>{if(media.matches)setMenu(false)};media.addEventListener('change',close);return()=>media.removeEventListener('change',close)},[]);

@@ -1,0 +1,37 @@
+import {foreverFetch} from './forever-budget.mjs';
+const CLASSES=new Set(['druid','hunter','mage','paladin','priest','rogue','shaman','warlock','warrior']);
+const validClass=v=>{if(!CLASSES.has(v))throw Error('Invalid workshop class');return v};
+const page=({limit=25,offset=0}={})=>{if(!Number.isInteger(limit)||limit<1||limit>100||!Number.isInteger(offset)||offset<0||offset>100000)throw Error('Invalid page');return {limit,offset}};
+const query=v=>{if(typeof v!=='string'||v.length>120)throw Error('Invalid spell query');return v.trim()};
+const id=v=>{if(!Number.isSafeInteger(v)||v<1||v>100000000)throw Error('Invalid spell ID');return v};
+const build=v=>{if(typeof v!=='string'||!/^\d+\.\d+\.\d+\.\d+$/.test(v))throw Error('Invalid build');return v};
+export function createWorkshopClassService({env=process.env,fetchImpl=foreverFetch}={}){
+ async function get(path,params={}){
+  if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
+  const u=new URL('https://api.foreverdb.net/api/v1/'+path);
+  for(const [k,v] of Object.entries(params))if(v!==undefined&&v!=='')u.searchParams.set(k,String(v));
+  const res=await fetchImpl(u.toString(),{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000),redirect:'error'});
+  if(!res.ok)throw Error('ForeverDB HTTP '+res.status);
+  const raw=await res.json();
+  if(env.FOREVERDB_DEVELOPER_ID&&raw.meta?.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('Source identity mismatch');
+  if(!raw.data||typeof raw.data!=='object')throw Error('Invalid source response');
+  // The documented endpoints return public game data. Preserve their nested schemas,
+  // rather than dropping unrecognized rank, tree, media and licensing fields.
+  // Do not expose the developer identity or other private metadata.
+  return {data:raw.data,build:raw.meta?.build??null,attribution:'Data from ForeverDB.net',attributionUrl:'https://foreverdb.net',attributionRequired:raw.meta?.attributionRequired??null,pagination:Object.fromEntries(['total','limit','offset','nextOffset','next','hasMore'].filter(k=>raw.meta?.[k]!==undefined).map(k=>[k,raw.meta[k]]))};
+ }
+ return async body=>{
+  const {kind='class',className='druid'}=body;
+  switch(kind){
+   case 'meta':return get('meta');
+   case 'classes':return get('classes');
+   case 'class':return get('classes/'+validClass(className));
+   case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
+   case 'spell':return get('spells/'+id(body.id));
+   case 'builds':return get('builds',page(body));
+   case 'build':{const type=body.type??'ability';if(!['ability','talent','spell'].includes(type))throw Error('Invalid change type');return get('builds/'+build(body.build),{...page(body),class:validClass(className),type})}
+   case 'changes':return get('buffs-nerfs',{...page(body),class:validClass(className),...(body.build?{build:build(body.build)}:{})});
+   default:throw Error('Invalid workshop request');
+  }
+ };
+}
