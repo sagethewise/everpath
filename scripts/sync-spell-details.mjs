@@ -21,7 +21,16 @@ for(const row of queue){
  const id=Number(row.spell_id);
  try{
   if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid spell ID');
-  const result=await spell({kind:'spell',id});
+  let result;
+  for(let attempt=0;attempt<3;attempt++){
+   try{result=await spell({kind:'spell',id});break;}
+   catch(e){
+    if(attempt===2||!/^ForeverDB HTTP (500|502|503|504)$/.test(String(e.message)))throw e;
+    const delay=15000*(attempt+1);
+    console.error('Transient upstream error for spell '+id+'; retry in '+delay/1000+' seconds');
+    await new Promise(r=>setTimeout(r,delay));
+   }
+  }
   const d=result.data;
   if(!d||Array.isArray(d)||typeof d!=='object'||!Object.keys(d).length)throw Error('Invalid spell data');
   const returned=d.id??d.spellId;
