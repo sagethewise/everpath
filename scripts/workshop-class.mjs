@@ -24,6 +24,18 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
    return raw;
   }catch{return null;}
  }
+ async function savedClass(className){
+  const key=env.SUPABASE_SECRET_KEY,base='https://sabqnocmojsvqchufplj.supabase.co';
+  if(!key||env.EVERPATH_SAVED_SPELLS!=='1'||(env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base)return null;
+  try{
+   const headers={apikey:key,'Content-Type':'application/json'};
+   if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
+   const res=await fetch(base+'/rest/v1/rpc/everpath_read_class',{method:'POST',headers,body:JSON.stringify({p_class:className}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   if(!res.ok)return null;
+   const raw=await res.json();
+   return raw?.dataSource==='supabase-class-snapshot'&&Array.isArray(raw.data?.abilities)&&raw.data.abilities.length&&raw.data?.talentTrees?.length===3&&raw.savedAt?raw:null;
+  }catch{return null;}
+ }
  async function attachAbilityIcons(raw,className){
   const key=env.SUPABASE_SECRET_KEY,base='https://sabqnocmojsvqchufplj.supabase.co';
   if(!key||env.EVERPATH_SAVED_SPELLS!=='1'||(env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base||typeof raw.build!=='string')return raw;
@@ -61,7 +73,7 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
   switch(kind){
    case 'meta':return get('meta');
    case 'classes':return get('classes');
-   case 'class':{const name=validClass(className);return attachAbilityIcons(await get('classes/'+name),name);}
+   case 'class':{const name=validClass(className);let raw;try{raw=await get('classes/'+name);if(!Array.isArray(raw.data?.abilities)||!raw.data.abilities.length||raw.data?.talentTrees?.length!==3||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete class source');}catch(e){raw=await savedClass(name);if(!raw)throw e;}return attachAbilityIcons(raw,name);}
    case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
    case 'spell':{const spellId=id(body.id);return (await savedSpell(spellId))??get('spells/'+spellId);}
    case 'builds':return get('builds',page(body));
