@@ -17,7 +17,7 @@ export function WorldAtlas({scope,zones,onScope,onExplore}:Props){
  const islands=zones.filter(z=>z.continent==='Other regions'&&z.name.toLowerCase().includes(query.trim().toLowerCase()));
  const aspect=navigation.width*crop.width/(navigation.height*crop.height);
  return <section className="ep-world-atlas" aria-label="Azeroth region navigator">
-  <aside className="ep-atlas-sidebar">
+  <aside className="ep-atlas-sidebar ep-world-sidebar">
    <div className="ep-explore-sidebar-title"><h2>Choose your next chapter</h2><Compass size={19}/></div>
    <label className="ep-atlas-field">Zone<select aria-label="Atlas zone" value={scope} onChange={e=>{const v=e.target.value;if(crops[v])onScope(v);else onExplore(v)}}>
     <optgroup label="World & continents">{Object.keys(crops).map(name=><option key={name}>{name}</option>)}</optgroup>
@@ -25,7 +25,7 @@ export function WorldAtlas({scope,zones,onScope,onExplore}:Props){
    </select></label>
    <label className="ep-atlas-search"><Search size={16}/><input aria-label="Search regions" placeholder="Find a region…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
    <p className="ep-explore-muted">Find a level range at a glance. Select a region to open its quests, services and gathering.</p>
-   <div className="ep-world-zone-list">{shown.map(z=><button key={z.name} onClick={()=>onExplore(z.name)}>
+   <div className="ep-world-zone-list" role="region" aria-label="Region results" tabIndex={0}>{shown.map(z=><button key={z.name} onClick={()=>onExplore(z.name)}>
     <MapPin size={14}/><span><strong>{z.name}</strong><small>{z.continent}</small></span><em>{zoneLevelLabel(z.name)}</em><ArrowRight size={13}/>
    </button>)}{!shown.length&&<p>No matching regions in this continent.</p>}</div>
   </aside>
