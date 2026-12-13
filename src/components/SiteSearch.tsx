@@ -14,6 +14,7 @@ const pages:Result[]=[
  {kind:'page',page:'professions',id:2,name:'Professions',query:'',meta:'Page'},
  {kind:'page',page:'mounts',id:4,name:'Mount Explorer',query:'',meta:'Page'},
  {kind:'page',page:'story',id:5,name:'Our Story',query:'',meta:'Page'},
+ {kind:'page',page:'dungeons',id:7,name:'Dungeons & Raids',query:'',meta:'Bosses · Loot · Zindanlar ve baskınlar'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
 ];
 function makeIndex():Result[]{
@@ -31,7 +32,7 @@ const catalog=makeIndex();
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
- const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
+ const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
  const dialog=useRef<HTMLElement>(null);useDialogFocus(dialog,open,onClose);
  const [query,setQuery]=useState('');const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
  useEffect(()=>{if(!open)return;setActive(0);input.current?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onClose();}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[open]);
