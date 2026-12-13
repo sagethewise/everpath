@@ -1,11 +1,12 @@
 import {useEffect,useMemo,useState} from 'react';
 import {MapPin,ScrollText,ChevronRight,ArrowUpRight,RefreshCw} from 'lucide-react';
 import {useTranslation} from '../lib/language';
+import {DungeonQuestChain,type QuestChainData} from './DungeonQuestChain';
 type Contact={name:string;zone:string;instance:string;coordinates:{x:number;y:number}|null;source:string};
 type Link={id:number;name:string;relation:string;source:string};
-type Quest={id:number;name:string;level:number|null;requiredLevel:number|null;side:string;starts:Contact[];ends:Contact[];stage:'before'|'inside'|'unknown';knownInForever:boolean|null;source:string;sourceUrl:string;linkEvidence:string;previous?:Link[]};
+type Quest={id:number;name:string;level:number|null;requiredLevel:number|null;side:string;starts:Contact[];ends:Contact[];stage:'before'|'inside'|'unknown';knownInForever:boolean|null;source:string;sourceUrl:string;linkEvidence:string;chain?:QuestChainData|null};
 type Plan={quests:Quest[];partial:boolean;explicitAvailable:boolean;zoneAvailable:boolean;sourceUrl:string};
-type QuestDetails={chain?:{previous:Link[];next:Link[]};description?:string;objectives?:{name:string;count:number|null}[];rewards?:{id:number|null;name:string;quantity:number|null;source:string}[];xp?:number|null;shareable?:boolean|null};
+type QuestDetails={chain?:QuestChainData;notImplemented?:boolean;requiredFactions?:{id:number|null;name:string;standing:string|number|null;source:string}[];description?:string;objectives?:{name:string;count:number|null}[];rewards?:{id:number|null;name:string;quantity:number|null;source:string}[];xp?:number|null;shareable?:boolean|null};
 const sideKey=(s:string)=>s.toLowerCase()==='alliance'?'alliance':s.toLowerCase()==='horde'?'horde':/^(both|neutral|both factions)$/i.test(s)?'both':'unknown';
 async function fetchJson<T>(path:string,body:object,signal:AbortSignal):Promise<T>{const r=await fetch('/__everpath/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});if(!r.ok)throw Error('Unavailable');return r.json()}
 function QuestRow({quest:q,onQuest,checked,toggle}:{quest:Quest;onQuest:(id:number,name:string)=>void;checked:boolean;toggle:()=>void}){
@@ -13,18 +14,22 @@ function QuestRow({quest:q,onQuest,checked,toggle}:{quest:Quest;onQuest:(id:numb
  useEffect(()=>{if(!expanded||details)return;const ctrl=new AbortController();setFailed(false);fetchJson<{quest:QuestDetails}>('quest-detail',{id:q.id},ctrl.signal).then(r=>{if(!ctrl.signal.aborted)setDetails(r.quest)}).catch(()=>{if(!ctrl.signal.aborted)setFailed(true)});return()=>ctrl.abort()},[expanded,details,q.id,retry]);
  const location=(c:Contact)=>[c.name,c.instance||c.zone,c.coordinates?c.coordinates.x+', '+c.coordinates.y:''].filter(Boolean).join(' · ');
  const sk=sideKey(q.side),side=sk==='alliance'?'Alliance':sk==='horde'?'Horde':sk==='both'?t('Both factions','İki taraf','Beide Fraktionen'):t('Faction unknown','Taraf bilinmiyor','Fraktion unbekannt');
- const previous=details?.chain?.previous?.length?details.chain.previous:q.previous??[],next=details?.chain?.next??[];
+ const liveChain=details?.chain??q.chain??null,previous=liveChain?.previous??[],next=liveChain?.next??[];
  const chain=(rows:Link[])=>rows.map(link=><button type="button" className="dj-quest-chain" key={link.id+link.relation} onClick={()=>onQuest(link.id,link.name)}><ScrollText size={16}/><span><strong>{link.name}</strong><small>{[link.relation,link.source].filter(Boolean).join(' · ')}</small></span><ChevronRight size={14}/></button>);
  return <article className="dj-quest-card"><div className="dj-quest-head"><label className="dj-quest-check"><input type="checkbox" checked={checked} onChange={toggle} aria-label={t('Mark prepared: ','Hazır olarak işaretle: ','Als vorbereitet markieren: ')+q.name}/></label><button type="button" className="dj-quest-title" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><span><strong>{q.name}</strong><small>{[q.requiredLevel!==null?t('Min. level ','Min. seviye ','Mindeststufe ')+q.requiredLevel:q.level!==null?t('Quest level ','Görev seviyesi ','Queststufe ')+q.level:'',side].filter(Boolean).join(' · ')}</small></span><ChevronRight size={17}/></button></div>
  <div className="dj-quest-meta"><span className={'dj-faction '+sk}>{side}</span><span>{q.knownInForever===true?t('Known in Forever','Forever’da biliniyor','In Forever bekannt'):q.source}</span></div>
  {q.starts?.length>0&&<div className="dj-quest-locations"><strong><MapPin size={15}/> {t('Pick up','Görevi al','Annehmen')}</strong>{q.starts.map((c,i)=><small key={i}>{location(c)}{c.source?' · '+c.source:''}</small>)}</div>}
  {expanded&&<div className="dj-quest-expanded">{!details&&!failed&&<p role="status">{t('Loading quest details…','Görev detayları yükleniyor…','Questdetails werden geladen…')}</p>}{failed&&<div className="dj-notice">{t('Live details unavailable.','Canlı detay alınamadı.','Live-Details nicht verfügbar.')}<button onClick={()=>setRetry(v=>v+1)}><RefreshCw size={14}/></button></div>}
+ {details?.notImplemented&&<p className="dj-notice">{t('Not implemented in the current client.','Mevcut istemcide oynanabilir değil.','Im aktuellen Client nicht implementiert.')}</p>}
+ {liveChain?.questLine?.name&&<p className="dj-questline-label">{liveChain.questLine.name}{liveChain.questLine.part!=null&&liveChain.questLine.of!=null?' · '+liveChain.questLine.part+' / '+liveChain.questLine.of:''}</p>}
  {previous.length>0&&<><h4>{t('Pre-quests & related steps','Ön görevler ve ilişkili adımlar','Vorquests und verwandte Schritte')}</h4>{chain(previous)}<small>{t('Relationships may include alternatives or observed order, not mandatory prerequisites.','İlişkiler alternatifler veya gözlemlenen sıra olabilir; hepsi zorunlu ön koşul değildir.','Beziehungen können Alternativen oder beobachtete Reihenfolgen sein, nicht zwingende Voraussetzungen.')}</small></>}
+ {details?.requiredFactions?.length?<><h4>{t('Reputation requirements','İtibar gereksinimleri','Rufanforderungen')}</h4>{details.requiredFactions.map((f,i)=><p key={i}>{f.name} · {f.standing??'—'} <small>{f.source}</small></p>)}</>:null}
  {details?.description&&<p>{details.description}</p>}{details?.objectives?.length?<><h4>{t('Objectives','Hedefler','Ziele')}</h4>{details.objectives.map((o,i)=><p key={i}>{o.name}{o.count!==null?' × '+o.count:''}</p>)}</>:null}
  {q.ends?.length>0&&<div className="dj-quest-locations"><strong><MapPin size={15}/> {t('Turn in','Teslim et','Abgeben')}</strong>{q.ends.map((c,i)=><small key={i}>{location(c)}{c.source?' · '+c.source:''}</small>)}</div>}
  {details?.rewards?.length?<><h4>{t('Rewards','Ödüller','Belohnungen')}</h4>{details.rewards.map((r,i)=><p key={i}>{r.name}{r.quantity&&r.quantity>1?' × '+r.quantity:''}</p>)}</>:null}
  {details?.xp!=null&&<p>{details.xp.toLocaleString()} XP</p>}{details?.shareable!=null&&<p>{details.shareable?t('Shareable','Paylaşılabilir','Teilbar'):t('Not shareable','Paylaşılamaz','Nicht teilbar')}</p>}
  {next.length>0&&<><h4>{t('Follow-up quests','Devam görevleri','Folgequests')}</h4>{chain(next)}</>}
+ {liveChain&&(previous.length>0||next.length>0)&&<DungeonQuestChain root={{id:q.id,name:q.name,chain:liveChain}} onQuest={onQuest}/>}
  <button className="dj-chain-detail" onClick={()=>onQuest(q.id,q.name)}>{t('Open full details','Tüm detayları aç','Alle Details öffnen')} <ChevronRight size={15}/></button><a className="dj-atlas-link" href={q.sourceUrl} target="_blank" rel="noreferrer">{t('Quest source','Görev kaynağı','Questquelle')} <ArrowUpRight size={14}/></a></div>}</article>
 }
 export function DungeonQuestPlanner({instance,onQuest}:{instance:{id:number|null;name:string};onQuest:(id:number,name:string)=>void}){
