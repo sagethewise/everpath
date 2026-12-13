@@ -1,4 +1,4 @@
-import {createProviderArchiveReader} from './provider-archive-reader.mjs';
+import {createProviderArchiveReader,createArchivedZoneReader} from './provider-archive-reader.mjs';
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
 import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
@@ -86,6 +86,9 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   }
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='provider-archive'){
    try{const read=createProviderArchiveReader({env}),results=[];for(const [path,params] of [['meta',{}],['dungeons',{limit:100,offset:0}],['dungeons/389',{loot:'full'}],['dungeons/3052',{loot:'full'}],['professions',{}]]){const saved=await read(path,params);results.push({path,source:saved?.dataSource??null,build:saved?.meta?.build??null,savedAt:saved?.savedAt??null,records:Array.isArray(saved?.data)?saved.data.length:null})}return json({results})}catch{return json({status:'unavailable'},502)}
+  }
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='archived-zones'){
+   try{const read=createArchivedZoneReader({env}),results=[];for(const zone of ['Teldrassil','Elwynn Forest','Durotar','Razorfen Downs']){const q=await read('quests',zone);results.push({zone,count:q?.data?.quests?.length??null,source:q?.sourceStatus??null,complete:q?.complete??false})}return json({results})}catch{return json({status:'unavailable'},502)}
   }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);

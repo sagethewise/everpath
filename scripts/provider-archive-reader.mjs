@@ -31,3 +31,17 @@ export function withProviderArchive(transport,{env=process.env,reader=createProv
   return saved?Response.json(saved,{headers:{'X-Everpath-Source':'supabase-snapshot'}}):transport(input,init);
  };
 }
+
+/** Full-catalog region lookup; null means coverage insufficient, not an empty region. */
+export function createArchivedZoneReader({env=process.env,fetchImpl=fetch,now=Date.now}={}){
+ const key=env.SUPABASE_SECRET_KEY,configured=Boolean(key&&(env.NEXT_PUBLIC_SUPABASE_URL??env.SUPABASE_URL??'').replace(/\/$/,'')===BASE),cache=new Map();
+ return async function read(kind,zone){
+  if(!configured||!['quests','vendors','creatures'].includes(kind)||typeof zone!=='string'||!zone.trim()||zone.length>90)return null;
+  const cacheKey=kind+':'+zone.trim().toLowerCase(),old=cache.get(cacheKey);if(old&&now()-old.at<60000)return old.value;
+  try{const headers={apikey:key,'Content-Type':'application/json'};if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
+   const r=await fetchImpl(BASE+'/rest/v1/rpc/everpath_read_archived_zone',{method:'POST',headers,body:JSON.stringify({p_kind:kind,p_zone:zone.trim()}),redirect:'error',signal:AbortSignal.timeout(5000)});
+   if(!r.ok)return null;const v=await r.json();if(!v||v.complete!==true||!Array.isArray(v.data)||!['supabase-quest-catalog','supabase-provider-catalog'].includes(v.source))return null;
+   const value={data:{[kind]:v.data},complete:true,sourceStatus:v.source,savedAt:v.savedAt??null,build:v.build??null};if(cache.size>=100)cache.delete(cache.keys().next().value);cache.set(cacheKey,{at:now(),value});return value;
+  }catch{return null}
+ };
+}
