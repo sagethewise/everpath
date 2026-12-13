@@ -1,3 +1,4 @@
+import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
 import {text,num,id,list,norm,name,zoneName,source,contact,items,costs,normalizeQuest,rank,recipeForTrainer} from './atlas-fields.mjs';
@@ -5,7 +6,7 @@ import {normalizeItemTooltip} from './item-tooltip.mjs';
 const SLUGS=new Set(['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing']);
 function validId(v){if(!id(v)||v>100000000)throw Error('Invalid resource ID');return v;}
 function validZone(v){if(typeof v!=='string'||!v.trim()||v.length>90||/[^\w\s'’\-]/.test(v))throw Error('Invalid zone');return v;}
-export function createDetailClient({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createDetailClient({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
  const cache=new Map(),pending=new Map();let blockedUntil=0;const recent=[];
  return async function get(path,params={}){
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');

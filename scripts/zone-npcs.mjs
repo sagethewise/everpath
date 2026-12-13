@@ -1,3 +1,4 @@
+import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Local-only zone discovery. Secrets and raw upstream responses stay on the server. */
 import {contacts,chain,vendorItem,questSide} from './atlas-fields.mjs';
@@ -26,7 +27,7 @@ export function summarizeZoneNpcs(vendors,quests,zone){
  for(const q of entries(quests?.data??quests,'quests'))for(const [field,role] of [['starts','Quest giver'],['ends','Quest turn-in']])for(const npc of sources(q?.[field])){if(npc?.type!=='npc'||norm(zoneOf(npc))!==norm(zone)||!text(npc.name))continue;push({kind:'quest NPC',id:numeric(npc.id),name:text(npc.name),zone,coordinates:coordOf(npc),source:sourceLabel(npc),seenInForever:npc.seenInForever===true,title:null,specialty:null,roles:[role],quests:text(q.name)&&numeric(q.id)?[{id:numeric(q.id),name:text(q.name),role}]:[],hasGossip:typeof npc.hasGossip==='boolean'?npc.hasGossip:null});}
  return [...results.values()].map(n=>({...n,categories:npcCategories(n)}));
 }
-export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
  const cache=new Map(),pending=new Map();
  const get=async(type,zone)=>{
   zone=validZone(zone);if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
@@ -46,7 +47,7 @@ export function createZoneNpcService(options={}){const repo=options.repository??
  const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records,coverage:{vendors:vendors?.data?.vendors?.length??0,quests:quests?.data?.quests?.length??0,vendorsComplete:vendors?.complete===true,questsComplete:quests?.complete===true},partial:!vendors||!quests||!vendors.complete||!quests.complete,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
 }}
 export function createZoneQuestService(options={}){const repo=options.repository??createZoneRepository(options);return async zone=>{validZone(zone);const raw=await repo.get('quests',zone);return {zone,quests:summarizeZoneQuests(raw,zone),partial:!raw.complete,checkedAt:new Date().toISOString(),attributionUrl:'https://foreverdb.net'}}}
-export function createVendorService({env=process.env,fetchImpl=foreverFetch}={}){const cache=new Map();return async({id,zone,offset=0})=>{
+export function createVendorService({env=process.env,fetchImpl=foreverFetch}={}){fetchImpl=withProviderArchive(fetchImpl,{env});const cache=new Map();return async({id,zone,offset=0})=>{
  if(!Number.isSafeInteger(offset)||offset<0||offset>100000||offset%30)throw Error('Invalid inventory offset');
  validZone(zone);if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid vendor ID');if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
  const old=cache.get(id);let raw;if(old&&Date.now()-old.at<300000)raw=old.raw;else{const r=await fetchImpl(new URL(`https://api.foreverdb.net/api/v1/vendors/${id}`),{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(`Vendor lookup HTTP ${r.status}`);const j=await r.json();raw=j.data??j;if(Number(raw.id)!==id)throw Error('Vendor identity mismatch');if(cache.size>=100)cache.clear();cache.set(id,{raw,at:Date.now()})}

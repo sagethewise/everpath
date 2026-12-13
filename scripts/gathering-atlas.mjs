@@ -1,3 +1,4 @@
+import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Everpath Gathering Atlas – local dev only; ForeverDB key never leaves server. */
 const ALLOWED=new Set(['herbalism','mining','skinning','fishing']);
@@ -35,7 +36,7 @@ export function mergeGatheringReference(live,saved){
  for(const z of saved.zones)if(!zones.some(v=>normalizedName(v.name)===normalizedName(z.name)))zones.push(z);
  return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,zones,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
 }
-export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
  const cache=new Map();
  return async function getGathering(slug,zone='',mapId=null){
   if(!ALLOWED.has(slug))throw Error('Unsupported gathering profession');

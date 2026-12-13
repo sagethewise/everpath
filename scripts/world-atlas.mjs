@@ -1,3 +1,4 @@
+import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Documented ForeverDB endpoints only; no inferred POIs or invented positions. */
 import {scopeForeverJournal} from './dungeon-journal-scope.mjs';
@@ -34,7 +35,7 @@ export function normalizeInstance(raw){
  const range=Array.isArray(d.levelRange)?d.levelRange:Array.isArray(d.levels)?d.levels:[],levels=d.levels&&typeof d.levels==='object'?d.levels:{};
  return {id:id(d.id),name:text(d.name),kind,zone,minLevel:num(d.minLevel??d.levelMin??levels.min??d.levelRange?.min??range[0]),maxLevel:num(d.maxLevel??d.levelMax??levels.max??d.levelRange?.max??range[1]),capacity:num(d.groupSize??d.maxPlayers??d.players??d.capacity),coordinates:entrance&&zoneName(entrance.zone)===zone?coordinates(entrance):null,loot:normalizeLoot(d),bosses:arr(d.bosses).slice(0,40).map(b=>({id:id(b?.id),name:text(typeof b==='string'?b:b?.name)})).filter(b=>b.name),source:text(d.source)||'ForeverDB dungeon API',newInForever:d.newInForever===true,sourceUrl:typeof d.url==='string'&&d.url.startsWith('https://foreverdb.net/')?d.url:'https://foreverdb.net/dungeons'};
 }
-export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
  const readGuide=createSharedGuideService({env,fetchImpl});
  const archive=createQuestArchive({env});
  const cache=new Map(),pending=new Map();let blockedUntil=0;

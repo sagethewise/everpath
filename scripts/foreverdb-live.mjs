@@ -1,3 +1,4 @@
+import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Server-only ForeverDB adapter. Does not expose the key or raw responses. */
 const SLUGS = new Set(['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing']);
@@ -18,7 +19,7 @@ export function sanitizeRecipe(r,meta={}){
   }).filter(Boolean);
   return {spellId:Number(r.spellId),name:onlyText(r.name,150),skill:{orange:Number.isFinite(skill.orange)?skill.orange:null,yellow:Number.isFinite(skill.yellow)?skill.yellow:null,green:Number.isFinite(skill.green)?skill.green:null,grey:Number.isFinite(skill.grey)?skill.grey:null,orangeSource:onlyText(skill.orangeSource,30)},newInForever:r.newInForever===true,changedFromClassic:r.changedFromClassic===true,sources,scrolls,sourceCount:src.length,hasLearningInfo:Boolean(r.learnedFrom),speculation:r.speculation===true,build:onlyText(meta.build,60),url:typeof r.url==='string'&&r.url.startsWith('https://foreverdb.net/')?r.url:null};
 }
-export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
   return async function lookup({slug,spellId,name}){
     const apiKey=env.FOREVERDB_API_KEY;
     if(!apiKey)throw new Error('FOREVERDB_API_KEY is missing in the local .env');
@@ -65,7 +66,7 @@ export function foreverDbPlugin(){
 }
 
 // One paged profession request, not one request per recipe. No guessed requirements.
-export function createProfessionSkillsService({env=process.env,fetchImpl=foreverFetch}={}){
+export function createProfessionSkillsService({env=process.env,fetchImpl=foreverFetch}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
  return async ({slug,offset=0})=>{
   if(!SLUGS.has(slug)||!Number.isSafeInteger(offset)||offset<0||offset>3000||offset%100!==0)throw Error('Invalid profession page');
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
