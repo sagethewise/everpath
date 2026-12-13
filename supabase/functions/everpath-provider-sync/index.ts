@@ -20,7 +20,7 @@ function validate(j:any){
  if(!key){if(!single.has(root)&&!roots.has(root))throw Error("Invalid root")}
  else if(!(numeric.has(root)&&ident(key)||root==="classes"&&classes.has(key)||root==="professions"&&professions.has(key)||root==="gathering"&&["herbalism","mining","skinning","fishing"].includes(key)||root==="builds"&&buildId(key)||["bis","articles"].includes(root)&&slug(key)))throw Error("Invalid child path");
  const params=j.params??{};for(const [k,v] of Object.entries(params)){
-  if(k==="limit"&&v===100||k==="offset"&&Number.isSafeInteger(v)&&Number(v)>=0&&Number(v)<=10000000||k==="full"&&root==="vendors"&&v===true||k==="loot"&&root==="dungeons"&&v==="full"||k==="zone"&&root==="gathering"&&ident(v)||k==="type"&&root==="builds"&&["ability","talent","spell","item","set"].includes(String(v))||k==="mode"&&root==="bis"&&["pve","pvp"].includes(String(v))||k==="side"&&root==="bis"&&["a","h"].includes(String(v))||k==="easy"&&root==="bis"&&v===1||k==="level"&&root==="bis"&&Number.isInteger(v)&&Number(v)>=1&&Number(v)<=60)continue;
+  if(k==="limit"&&v===100||k==="offset"&&Number.isSafeInteger(v)&&Number(v)>=0&&Number(v)<=10000000||k==="full"&&root==="vendors"&&v===true||k==="loot"&&root==="dungeons"&&v==="full"||k==="zone"&&["gathering","vendors","creatures"].includes(root)&&(ident(v)||typeof v==="string"&&v.length<=90&&/^[A-Za-z0-9][A-Za-z0-9 .’\'-]*$/.test(v))||k==="type"&&root==="builds"&&["ability","talent","spell","item","set"].includes(String(v))||k==="mode"&&root==="bis"&&["pve","pvp"].includes(String(v))||k==="side"&&root==="bis"&&["a","h"].includes(String(v))||k==="easy"&&root==="bis"&&v===1||k==="level"&&root==="bis"&&Number.isInteger(v)&&Number(v)>=1&&Number(v)<=60)continue;
   throw Error("Invalid archive parameter")
  }
 }
@@ -41,7 +41,7 @@ function expansion(j:any,raw:any){
   if(more){if(!rows.length){coverage="pagination-mismatch";return {children,entities,coverage,rowCount:0}}add(j.path,{...j.params,offset:next!==null&&next>offset?next:offset+rows.length},j.family,j.mode,j.priority)}
   coverage=more?"page-saved":"terminal-page";
   for(let i=0;i<rows.length;i++){const v=rows[i];if(!v||typeof v!=="object")continue;
-   if(numeric.has(root)&&!key){
+   if(numeric.has(root)&&!key&&!j.params.zone){
     const k=ident(v.id??v.itemId??v.spellId??v.creatureId??v.npcId??v.mapId??v.setId);
     if(!k){coverage="identity-unverified";continue}
     const path=root+"/"+k,params=root==="dungeons"?{loot:"full"}:{};

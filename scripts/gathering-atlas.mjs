@@ -54,7 +54,7 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    const json=await r.json();
    if(env.FOREVERDB_DEVELOPER_ID&&json?.meta?.client&&json.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');
    const live=normalizeGathering(json,slug,zone,mapId);
-   const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
+   const data={...mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources')),sourceStatus:json.dataSource==='supabase-provider-archive'?'supabase-snapshot':'live-provider',savedAt:json.savedAt??null};
    cache.set(key,{at:now(),data});return data;
   }catch(error){
    if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;

@@ -10,7 +10,9 @@ export function createProviderArchiveReader({env=process.env,fetchImpl=fetch,now
   const cacheKey=JSON.stringify([path,normalized]),old=cache.get(cacheKey);if(old&&now()-old.at<60000)return old.result;
   if(pending.has(cacheKey))return pending.get(cacheKey);
   const work=(async()=>{try{const headers={apikey:key,'Content-Type':'application/json'};if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
-   const response=await fetchImpl(BASE+'/rest/v1/rpc/everpath_read_provider_payload',{method:'POST',headers,body:JSON.stringify({p_path:path,p_params:normalized}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   const gatheringZone=path.startsWith('gathering/')&&typeof normalized.zone==='string'&&Object.keys(normalized).length===1;
+   const rpc=gatheringZone?'everpath_read_gathering_archive':'everpath_read_provider_payload',body=gatheringZone?{p_path:path,p_zone:normalized.zone}:{p_path:path,p_params:normalized};
+   const response=await fetchImpl(BASE+'/rest/v1/rpc/'+rpc,{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(4000)});
    if(!response.ok)return null;const v=await response.json();
    if(!v?.data||!v.savedAt||v.reviewStatus!=='source-record'||['identity-unverified','schema-unverified','pagination-mismatch'].includes(v.meta?.coverageStatus))return null;
    const result={data:v.data,meta:{...v.meta?.pagination,build:v.build,attributionRequired:v.meta?.attributionRequired,sourceStatus:'saved-snapshot',savedAt:v.savedAt},savedAt:v.savedAt,dataSource:'supabase-provider-archive'};
