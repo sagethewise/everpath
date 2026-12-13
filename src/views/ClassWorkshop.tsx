@@ -38,7 +38,7 @@ function SpellReference({name}:{name:string}){const t=useTranslation(),live=useC
 const trees=['Balance','Feral Combat','Restoration'];
 const forms=[{name:'Bear Form',Icon:PawPrint},{name:'Aquatic Form',Icon:Fish},{name:'Cat Form',Icon:Cat},{name:'Travel Form',Icon:Footprints},{name:'Dire Bear Form',Icon:Shield}];
 const combatGroups={cat:['Claw','Rake','Rip','Shred','Ferocious Bite','Ravage','Pounce'],bear:['Growl','Maul','Swipe (Bear Form)','Demoralizing Roar','Challenging Roar','Frenzied Regeneration'],mobility:['Travel Form','Dash','Aquatic Form','Teleport: Moonglade']};
-const tabs=[['overview',Leaf],['talents',GitFork],['calculator',GitFork],['book',BookOpen],['journey',Route],['changes',Zap]] as const;
+const tabs=[['overview',Leaf],['talents',GitFork],['book',BookOpen],['journey',Route],['changes',Zap]] as const;
 const classes=[
  {name:'Druid',color:'#ff9b48',Icon:Leaf,ready:true},
  {name:'Rogue',color:'#fff06a',Icon:Swords,ready:true},
@@ -85,9 +85,9 @@ type SavedProfile={name:string;side:CharacterSide;raceId:string;level:number;spe
 function readProfile(className:string):SavedProfile{
  const params=new URLSearchParams(location.hash.split('?')[1]??'');
  let raw:Partial<SavedProfile>={};try{raw=JSON.parse(localStorage.getItem('everpath:character:'+className)||'{}')??{}}catch{}
- if(params.get('tab')==='calculator'){raw.tab='calculator';const spec=params.get('spec');if(spec&&classSpecs[className]?.includes(spec))raw.spec=spec;const lv=Number(params.get('level'));if(Number.isInteger(lv)&&lv>=1&&lv<=60)raw.level=lv;const role=params.get('role');if(className==='druid'&&role&&['cat','bear','balance','resto'].includes(role))raw.role=role;}
+ if(params.get('tab')==='calculator'){raw.tab='talents';const spec=params.get('spec');if(spec&&classSpecs[className]?.includes(spec))raw.spec=spec;const lv=Number(params.get('level'));if(Number.isInteger(lv)&&lv>=1&&lv<=60)raw.level=lv;const role=params.get('role');if(className==='druid'&&role&&['cat','bear','balance','resto'].includes(role))raw.role=role;}
  const side=raw.side==='horde'?'horde':'alliance',races=eligibleRaces(className,side);
- return {name:typeof raw.name==='string'?raw.name.slice(0,32):'',side,raceId:races.some(r=>r.id===raw.raceId)?raw.raceId!:races[0]?.id??'',level:typeof raw.level==='number'&&Number.isInteger(raw.level)&&raw.level>=1&&raw.level<=60?raw.level:className==='druid'?20:60,spec:classSpecs[className]?.includes(raw.spec??'')?raw.spec!:'',role:['cat','bear','balance','resto'].includes(raw.role??'')?raw.role!:'cat',tab:tabs.some(([id])=>id===raw.tab)?raw.tab!:'overview'};
+ return {name:typeof raw.name==='string'?raw.name.slice(0,32):'',side,raceId:races.some(r=>r.id===raw.raceId)?raw.raceId!:races[0]?.id??'',level:typeof raw.level==='number'&&Number.isInteger(raw.level)&&raw.level>=1&&raw.level<=60?raw.level:className==='druid'?20:60,spec:classSpecs[className]?.includes(raw.spec??'')?raw.spec!:'',role:['cat','bear','balance','resto'].includes(raw.role??'')?raw.role!:'cat',tab:raw.tab==='calculator'?'talents':tabs.some(([id])=>id===raw.tab)?raw.tab!:'overview'};
 }
 function saveProfile(className:string,profile:SavedProfile){try{localStorage.setItem('everpath:character:'+className,JSON.stringify(profile))}catch{}}
 function CharacterName({name,onChange}:{name:string;onChange:(v:string)=>void}){const t=useTranslation();return <label style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap',margin:'10px 0',fontSize:13}}>{t('Character name (optional)','Karakter adı (isteğe bağlı)','Charaktername (optional)')}<input value={name} maxLength={32} onChange={e=>onChange(e.target.value)} placeholder={t('Your character','Karakterin','Dein Charakter')} style={{border:'1px solid var(--f-hairline)',borderRadius:7,padding:8,color:'var(--f-text)',background:'var(--f-base)'}}/><small style={{color:'var(--f-muted)'}}>{t('Saved on this device','Bu cihazda saklanır','Auf diesem Gerät gespeichert')}</small></label>}
