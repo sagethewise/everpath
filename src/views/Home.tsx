@@ -12,7 +12,7 @@ export function Home({navigate}:{navigate:(p:Page)=>void}){
    {href:'#/atlas?mode=npcs',Icon:Users,title:t('NPCs & vendors','NPC ve satıcılar','NPCs und Händler'),description:t('Find vendors, innkeepers and other services.','Satıcıları, hancıları ve diğer hizmetleri bul.','Finde Händler, Gastwirte und weitere Dienste.')},
    {href:'#/atlas?mode=trainers',Icon:GraduationCap,title:t('Trainers','Eğitmenler','Lehrer'),description:t('Find class, weapon and profession trainers.','Sınıf, silah ve meslek eğitmenlerini bul.','Finde Klassen-, Waffen- und Berufslehrer.')},
    {href:'#/atlas?mode=travel',Icon:Route,title:t('Travel','Ulaşım','Reisen'),description:t('Find flight masters and transport connections.','Uçuş noktalarını ve ulaşım bağlantılarını bul.','Finde Flugmeister und Verkehrsverbindungen.')},
-   {href:'#/atlas?mode=instances',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Explore instances and entrance locations.','Zindanları, baskınları ve giriş noktalarını keşfet.','Entdecke Instanzen und Eingänge.')}
+   {href:'#/dungeons',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Browse bosses, loot and entrance locations.','Bossları, ganimetleri ve giriş noktalarını incele.','Entdecke Bosse, Beute und Eingänge.')}
   ]},
   {title:t('Develop your character','Karakterini geliştir','Entwickle deinen Charakter'),id:'character',tasks:[
    {href:'#/atlas?mode=gathering',Icon:Leaf,title:t('Gathering','Toplama','Sammeln'),description:t('Find resources by zone and profession.','Bölge ve mesleğe göre kaynakları bul.','Finde Ressourcen nach Gebiet und Beruf.')},
