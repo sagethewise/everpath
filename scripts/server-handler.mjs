@@ -27,6 +27,9 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   const route=requestRoute(request);
   if(route==='sync-class-snapshots')return syncClassSnapshots(request,env);
   if(route==='recipe-catalog')return sharedRecipeCatalog(request);
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='workshop-archive'){
+   try{const {createWorkshopClassService}=await import('./workshop-class.mjs');const read=createWorkshopClassService({env,preferArchive:true,fetchImpl:async()=>{throw Error('Live fetch disabled for archive check')}}),classes=[];for(const className of ['druid','hunter','mage','paladin','priest','rogue','shaman','warlock','warrior']){const r=await read({kind:'class',className});classes.push({className,source:r.dataSource,origin:r.archiveOrigin,build:r.build,stale:r.archiveStale,abilities:r.data.abilities.length,trees:r.data.talentTrees.length})}const r=await read({kind:'spell',id:17});return json({classes,spell:{id:r.data.id,source:r.dataSource,build:r.build,stale:r.archiveStale,cdn:Boolean(r.cdnIcon)}})}catch{return json({status:'archive-unavailable'},502)}
+  }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});

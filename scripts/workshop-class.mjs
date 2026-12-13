@@ -5,44 +5,26 @@ const page=({limit=25,offset=0}={})=>{if(!Number.isInteger(limit)||limit<1||limi
 const query=v=>{if(typeof v!=='string'||v.length>120)throw Error('Invalid spell query');return v.trim()};
 const id=v=>{if(!Number.isSafeInteger(v)||v<1||v>100000000)throw Error('Invalid spell ID');return v};
 const build=v=>{if(typeof v!=='string'||!/^\d+\.\d+\.\d+\.\d+$/.test(v))throw Error('Invalid build');return v};
-export function createWorkshopClassService({env=process.env,fetchImpl=foreverFetch}={}){
- async function savedSpell(spellId){
-  // The importer must always read the upstream source; opt in only in deployed server routes.
-  const key=env.SUPABASE_SECRET_KEY;
-  if(!key||env.EVERPATH_SAVED_SPELLS!=='1')return null;
-  const base='https://sabqnocmojsvqchufplj.supabase.co';
-  if((env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base)return null;
-  try{
-   const headers={apikey:key,'Content-Type':'application/json'};
-   if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
-   const res=await fetch(base+'/rest/v1/rpc/everpath_read_spell',{method:'POST',headers,body:JSON.stringify({p_id:spellId}),redirect:'error',signal:AbortSignal.timeout(4000)});
-   if(!res.ok)return null;
-   const raw=await res.json();
-   if(!raw||Number(raw.data?.id)!==spellId||!raw.savedAt)return null;
-   const age=Date.now()-Date.parse(raw.savedAt);
-   if(!Number.isFinite(age)||age<0||age>24*60*60*1000)return null;
-   return raw;
-  }catch{return null;}
- }
- async function savedClass(className){
+export function createWorkshopClassService({env=process.env,fetchImpl=foreverFetch,preferArchive=env.EVERPATH_SAVED_SPELLS==='1',archiveFetch=fetch}={}){
+ async function savedRecord(kind,keyValue){
   const key=env.SUPABASE_SECRET_KEY,base='https://sabqnocmojsvqchufplj.supabase.co';
-  if(!key||env.EVERPATH_SAVED_SPELLS!=='1'||(env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base)return null;
+  if(!preferArchive||!key||(env.NEXT_PUBLIC_SUPABASE_URL??env.SUPABASE_URL??'').replace(/\/$/,'')!==base)return null;
   try{
-   const headers={apikey:key,'Content-Type':'application/json'};
-   if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
-   const res=await fetch(base+'/rest/v1/rpc/everpath_read_class',{method:'POST',headers,body:JSON.stringify({p_class:className}),redirect:'error',signal:AbortSignal.timeout(4000)});
-   if(!res.ok)return null;
-   const raw=await res.json();
-   return raw?.dataSource==='supabase-class-snapshot'&&Array.isArray(raw.data?.abilities)&&raw.data.abilities.length&&raw.data?.talentTrees?.length===3&&raw.savedAt?raw:null;
-  }catch{return null;}
+   const headers={apikey:key,'Content-Type':'application/json'};if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
+   const res=await archiveFetch(base+'/rest/v1/rpc/everpath_read_workshop_record',{method:'POST',headers,body:JSON.stringify({p_kind:kind,p_key:String(keyValue)}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   if(!res.ok)return null;const raw=await res.json();
+   if(!raw?.savedAt||typeof raw.build!=='string'||!raw.data||typeof raw.archiveStale!=='boolean')return null;
+   if(kind==='spell')return raw.dataSource==='supabase-snapshot'&&Number(raw.data.id)===keyValue?raw:null;
+   return raw.dataSource==='supabase-class-snapshot'&&String(raw.data.name).toLowerCase()===keyValue&&Array.isArray(raw.data.abilities)&&raw.data.abilities.length&&raw.data.talentTrees?.length===3?raw:null;
+  }catch{return null}
  }
  async function attachAbilityIcons(raw,className){
   const key=env.SUPABASE_SECRET_KEY,base='https://sabqnocmojsvqchufplj.supabase.co';
-  if(!key||env.EVERPATH_SAVED_SPELLS!=='1'||(env.NEXT_PUBLIC_SUPABASE_URL||'').replace(/\/$/,'')!==base||typeof raw.build!=='string')return raw;
+  if(!key||!preferArchive||(env.NEXT_PUBLIC_SUPABASE_URL??env.SUPABASE_URL??'').replace(/\/$/,'')!==base||typeof raw.build!=='string')return raw;
   try{
    const headers={apikey:key,'Content-Type':'application/json'};
    if(key.startsWith('eyJ'))headers.Authorization='Bearer '+key;
-   const res=await fetch(base+'/rest/v1/rpc/everpath_class_ability_icons',{method:'POST',headers,body:JSON.stringify({p_class:className,p_build:raw.build}),redirect:'error',signal:AbortSignal.timeout(4000)});
+   const res=await archiveFetch(base+'/rest/v1/rpc/everpath_class_ability_icons',{method:'POST',headers,body:JSON.stringify({p_class:className,p_build:raw.build}),redirect:'error',signal:AbortSignal.timeout(4000)});
    if(!res.ok)return raw;
    const icons=await res.json();
    if(!icons||typeof icons!=='object'||Array.isArray(icons))return raw;
@@ -73,9 +55,9 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
   switch(kind){
    case 'meta':return get('meta');
    case 'classes':return get('classes');
-   case 'class':{const name=validClass(className);let raw;try{raw=await get('classes/'+name);if(!Array.isArray(raw.data?.abilities)||!raw.data.abilities.length||raw.data?.talentTrees?.length!==3||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete class source');}catch(e){raw=await savedClass(name);if(!raw)throw e;}return attachAbilityIcons(raw,name);}
+   case 'class':{const name=validClass(className),saved=await savedRecord('class',name);if(saved&&!saved.archiveStale)return attachAbilityIcons(saved,name);let raw;try{raw=await get('classes/'+name);if(!Array.isArray(raw.data?.abilities)||!raw.data.abilities.length||raw.data?.talentTrees?.length!==3||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete class source');}catch(e){if(!saved)throw e;raw=saved;}return attachAbilityIcons(raw,name);}
    case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
-   case 'spell':{const spellId=id(body.id);return (await savedSpell(spellId))??get('spells/'+spellId);}
+   case 'spell':{const spellId=id(body.id),saved=await savedRecord('spell',spellId);if(saved&&!saved.archiveStale)return saved;try{return await get('spells/'+spellId)}catch(e){if(saved)return saved;throw e}}
    case 'builds':return get('builds',page(body));
    case 'build':{const type=body.type??'ability';if(!['ability','talent','spell'].includes(type))throw Error('Invalid change type');return get('builds/'+build(body.build),{...page(body),class:validClass(className),type})}
    case 'changes':return get('buffs-nerfs',{...page(body),class:validClass(className),...(body.build?{build:build(body.build)}:{})});
