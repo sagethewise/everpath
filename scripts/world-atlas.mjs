@@ -3,6 +3,7 @@ import {foreverFetch} from './forever-budget.mjs';
 import {scopeForeverJournal} from './dungeon-journal-scope.mjs';
 import journalReference from '../src/data/dungeon-journal-reference.json' with {type:'json'};
 import {createQuestPlan} from './dungeon-quests.mjs';
+import {createQuestArchive} from './quest-archive.mjs';
 import {createSharedGuideService} from './shared-instance-guides.mjs';
 import {normalizeFullLoot} from './dungeon-loot.mjs';
 import {rank,normalizeLoot} from './atlas-fields.mjs';
@@ -35,6 +36,7 @@ export function normalizeInstance(raw){
 }
 export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
  const readGuide=createSharedGuideService({env,fetchImpl});
+ const archive=createQuestArchive({env});
  const cache=new Map(),pending=new Map();let blockedUntil=0;
  async function get(path,params={}){if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');if(now()<blockedUntil)throw Error('ForeverDB request limit reached; try again later');const u=new URL('https://api.foreverdb.net/api/v1/'+path);for(const [k,v]of Object.entries(params))u.searchParams.set(k,String(v));const key=u.href,old=cache.get(key);if(old&&now()-old.at<60000)return old.value;if(pending.has(key))return pending.get(key);const work=(async()=>{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.7 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok){if(r.status===429||r.status===402)blockedUntil=now()+Math.max(60000,Math.min(300000,Number(r.headers?.get?.('Retry-After'))*1000||60000));const body=await r.json().catch(()=>null);const rawCode=body?.error?.code??body?.code??body?.error;const code=typeof rawCode==='string'&&['website_unverified','key_revoked','no_key','bad_key','subscription_required','rate_limit','daily_limit','not_ready'].includes(rawCode)?rawCode:'';throw Error(`ForeverDB HTTP ${r.status}${code?' '+code:''}`)}const value=await r.json();if(cache.size>100)cache.clear();cache.set(key,{at:now(),value});return value})();pending.set(key,work);try{return await work}finally{pending.delete(key)}}
  let trainerSnapshot=null,trainerPending=null,instanceSnapshot=null;
@@ -45,7 +47,7 @@ export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,
   return {zone,records:trainerSnapshot.records.filter(t=>(!zone||norm(t.zone)===norm(zone))&&(training==='all'||t.training.includes(label(training)))),partial:trainerSnapshot.partial,status:'live',coverage:{loaded:trainerSnapshot.loaded,total:12},checkedAt:new Date(trainerSnapshot.at).toISOString(),note:'Profession trainers from 12 profession endpoints. General class / weapon trainers are not exposed by a dedicated documented API; use the linked provider directory.',attributionUrl:'https://foreverdb.net'};
  }
  async function instances(body={}){
-  if(body.questPlan===true){if(typeof body.name!=='string'||body.name.length>100)throw Error('Invalid dungeon name');const catalog=await instances({journalCatalog:true});const entry=catalog.instances.find(i=>norm(i.name)===norm(body.name)&&(body.id==null||i.id===body.id));if(!entry)throw Error('Invalid dungeon selection');const shared=await readGuide({name:entry.name});return createQuestPlan({get,dungeon:entry.name,dungeonId:entry.id,editorial:shared.guides.flatMap(g=>Array.isArray(g.payload.quests)?g.payload.quests:[]),guideStatus:shared.status})}
+  if(body.questPlan===true){if(typeof body.name!=='string'||body.name.length>100)throw Error('Invalid dungeon name');const catalog=await instances({journalCatalog:true});const entry=catalog.instances.find(i=>norm(i.name)===norm(body.name)&&(body.id==null||i.id===body.id));if(!entry)throw Error('Invalid dungeon selection');const shared=await readGuide({name:entry.name});const questGet=async(path,params)=>{const m=/^quests\/(\d+)$/.exec(path);if(m){const saved=await archive.readQuest(Number(m[1]));if(saved)return {data:saved.quest}}return get(path,params)};return createQuestPlan({get:questGet,dungeon:entry.name,dungeonId:entry.id,editorial:shared.guides.flatMap(g=>Array.isArray(g.payload.quests)?g.payload.quests:[]),guideStatus:shared.status})}
 
   if(body.journalCatalog===true&&body.id===undefined){
    const fallback=reason=>({instances:journalReference.instances,status:'saved-reference',partial:true,checkedAt:journalReference.checkedAt,attributionUrl:'https://foreverdb.net',reason});

@@ -1,0 +1,7 @@
+# Quest archive pipeline
+
+Schema: forever.quests, quest_sources, quest_chains, quest_instances, quest_sync_pages, quest_sync_state. Derived objective/contact/reward/reputation views avoid duplicating the detail payload. All archive tables and RPCs are service-role only (RLS enabled, no public writes). No service key is sent to browsers. Source payloads, per-record source licences, retrieval date and build are retained; reference-only starter coordinates are explicitly unverified.
+
+Run from a trusted Node 20+ environment with existing FOREVERDB_API_KEY, SUPABASE_SECRET_KEY, NEXT_PUBLIC_SUPABASE_URL. Default is dry run. `node scripts/sync-quests.mjs --apply` resumes missing catalogue pages; `node scripts/sync-quests.mjs --details --apply` hydrates queued quest IDs. EVERPATH_QUEST_BATCH_SIZE (default 20, max 100) bounds requests; calls are paced >=3.2 seconds apart. Run only one importer at a time; quota is account-wide. Stop on 402/429; 404/transient errors are deferred. No schedule has been enabled. Catalogue and detail coverage are independent; a page scan is not proof of all in-game quests. Raw provider records are private; preserve attribution and verify record licences before wider redistribution.
+
+Server quest-detail reads saved details first, then existing live/EG fallback. Zone quest results incorporate saved detail and existing sources. Dungeon planner detail hydration uses the same archive. Existing preview-only probes must be removed before release.
