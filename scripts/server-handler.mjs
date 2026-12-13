@@ -37,6 +37,9 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='quest-chain'){
    try{routes??=createRoutes();const result=await routes.get('quest-detail')({id:3525});const q=result.quest;return json({id:q.id,name:q.name,source:q.source,notImplemented:q.notImplemented??null,chain:q.chain??null,sourceStatus:result.sourceStatus??null})}catch{return json({status:'unavailable'},502)}
   }
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='item-tooltip'){
+   try{routes??=createRoutes();const item=await routes.get('item-details')({id:10823});return json(item)}catch{return json({status:'unavailable'},502)}
+  }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});

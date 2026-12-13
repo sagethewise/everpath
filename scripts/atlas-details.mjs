@@ -1,6 +1,7 @@
 import {foreverFetch} from './forever-budget.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
 import {text,num,id,list,norm,name,zoneName,source,contact,items,costs,normalizeQuest,rank,recipeForTrainer} from './atlas-fields.mjs';
+import {normalizeItemTooltip} from './item-tooltip.mjs';
 const SLUGS=new Set(['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing']);
 function validId(v){if(!id(v)||v>100000000)throw Error('Invalid resource ID');return v;}
 function validZone(v){if(typeof v!=='string'||!v.trim()||v.length>90||/[^\w\s'’\-]/.test(v))throw Error('Invalid zone');return v;}
@@ -47,8 +48,7 @@ export function createAtlasDetailsService(options={}){
   changes:async({kind,id:entityId})=>{validId(entityId);if(!['item','npc','vendor','trainer','quest'].includes(kind))throw Error('Invalid change kind');return normalizeChanges(await get('changes-seen',{kind,limit:100,offset:0}),kind,entityId)},
   item:async({id:itemId})=>{
    const raw=await get(`items/${validId(itemId)}`),d=raw.data??raw;if(id(d.id)!==itemId||!name(d))throw Error('Item identity mismatch');
-   const dis=d.disenchant;
-   return {id:itemId,name:name(d),requiredLevel:num(d.requiredLevel),itemLevel:num(d.itemLevel),binding:text(typeof d.binding==='object'?d.binding?.name:d.binding,100),sellPriceCopper:num(d.sellPrice??d.sellPriceCopper),description:text(d.description,400),stats:list(d.stats).slice(0,25).map(s=>({name:text(s?.name??s?.stat?.name),value:typeof (s?.value??s?.amount)==='number'&&Number.isFinite(s?.value??s?.amount)?s?.value??s?.amount:null})).filter(s=>s.name&&s.value!==null),disenchant:items(Array.isArray(dis)?dis:dis?.materials??dis?.results??dis?.loot),disenchantSource:source(dis?.source),source:source(d.source),sourceUrl:`https://foreverdb.net/item/${itemId}`};
+   return normalizeItemTooltip(d);
   },
   favor:async()=>normalizeFavor(await get('merchants-favor'))
  };
