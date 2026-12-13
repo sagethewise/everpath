@@ -18,9 +18,13 @@ export function normalizeDungeonItem(v){
  return {itemId,name:itemName||'Item #'+itemId,icon:icon(meta.icon),quality:typeof meta.quality==='number'?number(meta.quality):name(meta.quality),slot:name(meta.slot??meta.inventoryType),itemLevel:number(meta.itemLevel),requiredLevel:number(meta.requiredLevel),classes,source,observed,seen:number(v.timesSeen??v.seen??v.count),chance,kills:number(v.kills??v.killCount??v.dropChance?.kills),sources:provenance(v.sources)};
 }
 const items=v=>list(v).map(normalizeDungeonItem).filter(Boolean);
+const abilityRows=b=>list(b?.abilities??b?.spells??b?.mechanics??b?.creature?.abilities).slice(0,60).flatMap(a=>{
+ const ability=name(a?.name??a?.spell??a),spellId=id(a?.spellId??a?.spell?.id??a?.id);if(!ability&&!spellId)return [];
+ return [{id:spellId,name:ability||'Spell #'+spellId,description:text(a?.description??a?.spell?.description??a?.text,1200),source:text(a?.source??a?.source?.label??a?.source?.name),interruptible:typeof a?.interruptible==='boolean'?a.interruptible:null,dispellable:typeof a?.dispellable==='boolean'?a.dispellable:null}];
+});
 export function normalizeFullLoot(raw){
  const d=raw?.data??raw??{};
- const bosses=list(d.bosses).map(b=>({id:id(b?.id??b?.creatureId??b?.creature?.id),name:name(b?.name??b?.creature??b),loot:items(b?.loot??b?.items),lootProvided:Array.isArray(b?.loot??b?.items)})).filter(b=>b.name);
+ const bosses=list(d.bosses).map(b=>({id:id(b?.id??b?.creatureId??b?.creature?.id),name:name(b?.name??b?.creature??b),abilities:abilityRows(b),source:text(b?.source??b?.source?.label),loot:items(b?.loot??b?.items),lootProvided:Array.isArray(b?.loot??b?.items)})).filter(b=>b.name);
  const trash=list(d.trashLoot).flatMap(row=>{
   if(Array.isArray(row?.loot??row?.items))return items(row.loot??row.items).map(item=>({...item,creature:name(row.creature??row.name)}));
   const item=normalizeDungeonItem(row);return item?[{...item,creature:name(row.creature??row.creatureName??row.mobName)}]:[];
