@@ -14,3 +14,10 @@
 .ep-explore .ep-atlas-pin>span{display:block;transform:rotate(45deg)}
 
 .ep-page-loading{min-height:40vh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
+
+/* Keep the filters, scrollable result list and pagination inside the sidebar, even with many filters. */
+.ep-atlas-app.ep-explore .ep-atlas-layout > .ep-atlas-sidebar{align-self:start;height:auto;max-height:none;min-height:0;overflow:visible;min-width:0}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > :not(.ep-explore-results){flex-shrink:0}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-results{flex:0 1 auto;min-height:0;max-height:320px;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-gutter:stable}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-pagination{flex:0 0 auto;position:static;margin-top:0;padding-bottom:2px}
+@media(max-width:700px){.ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-results{max-height:230px}}
