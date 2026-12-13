@@ -13,7 +13,7 @@ export function persistentForeverCache(env=process.env,fetchImpl=fetch){
  const rpc=async(name,body)=>{try{const headers={apikey:secret,'Content-Type':'application/json'};if(secret.startsWith('eyJ'))headers.Authorization='Bearer '+secret;const r=await fetchImpl(base+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(2500)});return r.ok?(r.status===204?null:await r.json()):null}catch{return null}};
  return {read:key=>rpc('everpath_cache_read',{p_key:key}),write:(key,endpoint,payload)=>rpc('everpath_cache_write',{p_key:key,p_endpoint:endpoint,p_payload:payload})};
 }
-const ttlFor=endpoint=>/^(meta|changes-seen)$/.test(endpoint)?300000:86400000;
+const ttlFor=()=>60000; // Published API cache window; durable datasets are governed separately.
 
 export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=60000,sharedCache=null,persistentCache=null}={}){
  const recent=[],cache=new Map(),pending=new Map();let ledger={day:'',count:0,blockedUntil:0},lock=Promise.resolve();
@@ -38,9 +38,9 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
   if(pending.has(key))return (await pending.get(key)).clone();
   const endpoint=u.pathname.slice('/api/v1/'.length),persist=!!persistentCache&&!!credential&&CACHE_ENDPOINT.test(endpoint);
   const work=(async()=>{
-   if(persist){try{const stored=await persistentCache.read(key);const age=now()-Date.parse(stored?.fetched_at);if(stored?.payload?.data!=null&&Number.isFinite(age)&&age>=0&&age<ttlFor(endpoint))return new Response(JSON.stringify(stored.payload),{headers:{'Content-Type':'application/json'}})}catch{/* database unavailable: retain existing source path */}}
    // Runtime Cache is regional and ephemeral; it is not an atomic account-wide quota counter.
    if(sharedCache){const saved=await sharedCache.get('response:'+key);if(saved&&saved.status===200&&typeof saved.body==='string'&&saved.body.length<=1000000&&now()-saved.at<cacheMs)return new Response(saved.body,{headers:{'Content-Type':'application/json'}});const blocked=await sharedCache.get('cooldown');if(typeof blocked?.until==='number'&&now()<blocked.until)return limited('The source asked us to wait. Saved information remains available.',blocked.until)}
+   if(persist){try{const stored=await persistentCache.read(key);const age=now()-Date.parse(stored?.fetched_at);if(stored?.payload?.data!=null&&Number.isFinite(age)&&age>=0&&age<ttlFor(endpoint))return new Response(JSON.stringify(stored.payload),{headers:{'Content-Type':'application/json'}})}catch{/* database unavailable: retain existing source path */}}
    const denied=await serial(async()=>{await loaded;if(ledger.day!==day())ledger={day:day(),count:0,blockedUntil:0};while(recent.length&&recent[0]<=now()-60000)recent.shift();
     if(now()<ledger.blockedUntil)return limited('The source asked us to wait. Saved information remains available.',ledger.blockedUntil);
     if(ledger.count>=dayLimit)return limited('The local daily safety budget is used. Try again after the UTC reset.',reset());
