@@ -28,6 +28,6 @@ export function DungeonItemTooltip({item,compact=false}:{item:ItemDetail;compact
  {!compact&&data.speculationReasons.map((s,i)=><p className="dj-tooltip-warning" key={i}>{s}</p>)}
  {!compact&&data.sellPriceCopper!==null&&<p>{t('Sell price','Satış fiyatı','Verkaufspreis')}: {Math.floor(data.sellPriceCopper/10000)}g {Math.floor(data.sellPriceCopper%10000/100)}s {data.sellPriceCopper%100}c</p>}
  {!compact&&data.disenchant.length>0&&<div className="dj-spell-totals"><small>{t('Disenchant','Disenchant','Entzaubern')} · {data.disenchantSource}</small>{data.disenchant.map((v,i)=><p key={i}>{v.name}{v.quantity!==null?' × '+v.quantity:''}</p>)}</div>}
- <p className="dj-tooltip-muted">ForeverDB · {data.source}</p>{!compact&&data.sources.map((s,i)=><small className="dj-tooltip-muted" key={i}>{s.label}{s.licence?' · '+s.licence:''}</small>)}
+ {!compact&&data.sources.map((s,i)=><small className="dj-tooltip-muted" key={i}>{s.label}{s.licence?' · '+s.licence:''}</small>)}
  </div>
 }
