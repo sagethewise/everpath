@@ -1,5 +1,7 @@
 import {foreverFetch} from './forever-budget.mjs';
 /** Documented ForeverDB endpoints only; no inferred POIs or invented positions. */
+import {scopeForeverJournal} from './dungeon-journal-scope.mjs';
+import journalReference from '../src/data/dungeon-journal-reference.json' with {type:'json'};
 import {normalizeFullLoot} from './dungeon-loot.mjs';
 import {rank,normalizeLoot} from './atlas-fields.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
@@ -40,10 +42,16 @@ export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,
   return {zone,records:trainerSnapshot.records.filter(t=>(!zone||norm(t.zone)===norm(zone))&&(training==='all'||t.training.includes(label(training)))),partial:trainerSnapshot.partial,status:'live',coverage:{loaded:trainerSnapshot.loaded,total:12},checkedAt:new Date(trainerSnapshot.at).toISOString(),note:'Profession trainers from 12 profession endpoints. General class / weapon trainers are not exposed by a dedicated documented API; use the linked provider directory.',attributionUrl:'https://foreverdb.net'};
  }
  async function instances(body={}){
+  if(body.journalCatalog===true&&body.id===undefined){
+   const fallback=reason=>({instances:journalReference.instances,status:'saved-reference',partial:true,checkedAt:journalReference.checkedAt,attributionUrl:'https://foreverdb.net',reason});
+   if(!env.FOREVERDB_API_KEY)return fallback('missing-key');
+   try{const live=await instances({});const scoped=scopeForeverJournal(live.instances,journalReference.instances);return {...live,instances:scoped.instances,referenceCount:scoped.referenceCount,partial:live.partial||scoped.referenceCount>0,status:scoped.referenceCount?'mixed':live.status,reason:scoped.referenceCount?'partial-provider':undefined}}catch(error){return fallback(/402|429|limit/i.test(String(error))?'quota':'provider-unavailable')}
+  }
   if(body.id!==undefined){if(!id(body.id))throw Error('Invalid dungeon ID');const full=body.loot==='full';if(body.loot!==undefined&&!full)throw Error('Invalid loot mode');const raw=await get(`dungeons/${body.id}`,full?{loot:'full'}:{});const normalized=normalizeInstance(raw);if(!normalized||normalized.id!==body.id)throw Error('Dungeon identity mismatch');return {instance:normalized,...(full?{journal:normalizeFullLoot(raw)}:{}),attributionUrl:'https://foreverdb.net'}}
   if(!env.FOREVERDB_API_KEY)return {instances:reference.instances,status:'saved-reference',partial:true,checkedAt:reference.checkedAt,attributionUrl:'https://foreverdb.net',note:'Partial public-page reference. Your local ForeverDB connection loads the full available dungeon / raid index.'};
   if(instanceSnapshot&&now()-instanceSnapshot.at<1800000)return instanceSnapshot.value;
   const records=[];let complete=false;for(let page=0;page<3;page++){try{const raw=await get('dungeons',{limit:100,offset:page*100}),data=raw.data??raw;if(!Array.isArray(data)&&!Array.isArray(data?.dungeons)&&!Array.isArray(data?.instances))break;const rows=Array.isArray(data?.instances)?data.instances:arr(data,'dungeons');records.push(...rows.map(normalizeInstance).filter(Boolean));const total=Number(raw.meta?.total);if(rows.length<100||(Number.isFinite(total)&&records.length>=total)){complete=true;break}}catch(error){if(!records.length)throw error;break}}
+  if(!records.length)throw Error('ForeverDB dungeon index unavailable or empty');
   const value={instances:[...new Map(records.map(v=>[v.id??norm(v.name),v])).values()],status:'live',partial:!complete,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net'};instanceSnapshot={at:now(),value};return value;
  }
  return {trainers,instances};
