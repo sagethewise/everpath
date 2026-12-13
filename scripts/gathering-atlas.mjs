@@ -46,7 +46,7 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
   const key=slug+':'+zone.toLowerCase()+':'+(mapId??'');
   const prior=cache.get(key);if(prior&&now()-prior.at<60000)return prior.data;
   try{
-   const url=new URL('https://foreverdb.net/api/v1/gathering/'+slug);
+   const url=new URL('https://api.foreverdb.net/api/v1/gathering/'+slug);
    if(zone)url.searchParams.set('zone',String(mapId??zone));
    const r=await fetchImpl(url.href,{headers:{'X-API-Key':token,Accept:'application/json','User-Agent':'Everpath/2.12 (companion)'},signal:AbortSignal.timeout(15000)});
    if(!r.ok)throw Error(r.status===429?'ForeverDB request limit reached':`ForeverDB HTTP ${r.status}`);

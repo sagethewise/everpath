@@ -9,7 +9,7 @@ export function createDetailClient({env=process.env,fetchImpl=foreverFetch,now=D
  return async function get(path,params={}){
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
   if(!/^(quests\/\d+|items\/\d+|professions\/[a-z-]+|changes-seen|merchants-favor)$/.test(path))throw Error('Invalid detail resource');
-  const u=new URL('https://foreverdb.net/api/v1/'+path);for(const [k,v]of Object.entries(params))u.searchParams.set(k,String(v));
+  const u=new URL('https://api.foreverdb.net/api/v1/'+path);for(const [k,v]of Object.entries(params))u.searchParams.set(k,String(v));
   const key=u.href,old=cache.get(key);if(old&&now()-old.at<300000)return old.value;if(pending.has(key))return pending.get(key);
   if(now()<blockedUntil)throw Error('ForeverDB request limit reached; retry later');
   while(recent.length&&recent[0]<=now()-60000)recent.shift();if(recent.length>=20)throw Error('Detail lookup budget reached; retry in a minute');recent.push(now());

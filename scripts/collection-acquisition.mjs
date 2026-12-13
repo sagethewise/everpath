@@ -28,7 +28,7 @@ export function createAcquisitionService({env=process.env,fetchImpl=foreverFetch
  const cache=new Map(),pending=new Map();
  async function get(path,params={}){
   if(!env.FOREVERDB_API_KEY)throw Error('Local ForeverDB connection is not configured. The saved acquisition reference remains available.');
-  const u=new URL('https://foreverdb.net'+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
+  const u=new URL('https://api.foreverdb.net'+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
   const cacheKey=u.href,old=cache.get(cacheKey);if(old&&now()-old.at<300000)return old.value;if(pending.has(cacheKey))return pending.get(cacheKey);
   const work=(async()=>{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.5 (local companion)'},redirect:'error',signal:AbortSignal.timeout(15000)});
    if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached; try again later.':`ForeverDB lookup unavailable (HTTP ${r.status}).`);

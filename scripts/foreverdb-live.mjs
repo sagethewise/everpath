@@ -30,7 +30,7 @@ export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,n
     // Name filtering bounds API use; final match MUST be exact spell ID.
     let offset=0,matched=null,meta={},count=0;
     while(offset<200){
-      const u=new URL(`https://foreverdb.net/api/v1/professions/${slug}`);
+      const u=new URL(`https://api.foreverdb.net/api/v1/professions/${slug}`);
       u.searchParams.set('q',name);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
       const response=await fetchImpl(u.toString(),{headers:{'X-API-Key':apiKey,'Accept':'application/json','User-Agent':'Everpath/2.4 (local companion)'},signal:AbortSignal.timeout(12000)});
       if(!response.ok){if(response.status===429)throw new Error('ForeverDB rate limit exceeded; retry later');throw new Error(`ForeverDB API returned HTTP ${response.status}`)}
@@ -69,7 +69,7 @@ export function createProfessionSkillsService({env=process.env,fetchImpl=forever
  return async ({slug,offset=0})=>{
   if(!SLUGS.has(slug)||!Number.isSafeInteger(offset)||offset<0||offset>3000||offset%100!==0)throw Error('Invalid profession page');
   if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
-  const u=new URL('https://foreverdb.net/api/v1/professions/'+slug);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
+  const u=new URL('https://api.foreverdb.net/api/v1/professions/'+slug);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
   const res=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
   if(!res.ok)throw Error('ForeverDB HTTP '+res.status);
   const raw=await res.json(),rows=raw.data?.recipes;if(!Array.isArray(rows))throw Error('Invalid source response');

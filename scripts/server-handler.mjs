@@ -26,6 +26,14 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
  return async request=>{
   const route=requestRoute(request);
   if(route==='recipe-catalog')return sharedRecipeCatalog(request);
+  // Fixed, preview-only diagnostic; no credential, raw payload, or arbitrary resource ID is exposed.
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='dungeons'){
+   try{
+    routes??=createRoutes();const handle=routes.get('instances');const catalog=await handle({journalCatalog:true});
+    const rows=Array.isArray(catalog.instances)?catalog.instances:[];const live=rows.filter(i=>Number.isSafeInteger(i.id)&&i.id>0);
+    return json({configured:Boolean(env.FOREVERDB_API_KEY),status:catalog.status,reason:catalog.reason??null,partial:catalog.partial,total:rows.length,live:live.length,reference:rows.length-live.length,dungeons:rows.filter(i=>i.kind==='dungeon').length,raids:rows.filter(i=>i.kind==='raid').map(i=>i.name)});
+   }catch(error){return json({status:'unavailable',configured:Boolean(env.FOREVERDB_API_KEY)},502)}
+  }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});
