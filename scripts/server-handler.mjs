@@ -1,7 +1,7 @@
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
 import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
-import {createQuestSource,createQuestArchive} from './quest-archive.mjs';
+import {createQuestArchive} from './quest-archive.mjs';
 const VERSION='2.12.0';
 const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','instance-guide','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','profession-skills','item-media','ah-explorer','ah-quote','travel','hunter-pets','coverage','observed-trainer']);
 const json=(body,status=200,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extra}});
@@ -79,10 +79,6 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   // Bounded preview-only export of the already public normalized raid journal. No raw provider payload.
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='raid-snapshot'){
    try{routes??=createRoutes();const names={'barrow-deeps':'Barrow Deeps','hyjal-summit':'Hyjal Summit','onyxias-lair':"Onyxia's Lair"};const key=new URL(request.url).searchParams.get('raid');if(!Object.hasOwn(names,key))return json({status:'invalid-raid'},400);const read=routes.get('instances');const catalog=await read({journalCatalog:true});const entry=catalog.instances.find(i=>i.kind==='raid'&&i.name===names[key]&&Number.isSafeInteger(i.id)&&i.id>0);if(!entry)return json({status:'not-mapped'},404);const result=await read({id:entry.id,loot:'full'});return json({slug:key,capturedAt:new Date().toISOString(),instance:result.instance,journal:result.journal})}catch{return json({status:'unavailable'},502)}
-  }
-  // Temporary protected preview pilot: fixed catalog page and two previously reviewed IDs only.
-  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='quest-archive-pilot'){
-   try{const source=createQuestSource({env}),archive=createQuestArchive({env});const page=await source.page(0),details=[];for(const id of [3523,3525]){try{details.push(await source.detail(id))}catch(e){details.push({id,status:'unavailable',http:e.http??null})}}return json({page,details,archiveConfigured:archive.configured})}catch(e){return json({status:'unavailable',http:e.http??null},502)}
   }
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='quest-archive-status'){
    try{const archive=createQuestArchive({env});const p=await archive.rpc('everpath_quest_catalog_progress'),q=await archive.readQuest(3525);return json({configured:archive.configured,indexed:p.indexed,detailed:p.detailed,reference:p.reference,pages:p.pages.length,sample:q?{id:q.quest.id,name:q.quest.name,previous:q.quest.chain?.previous?.length??0,savedAt:q.savedAt}:null})}catch{return json({status:'unavailable'},502)}
