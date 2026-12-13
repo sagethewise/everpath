@@ -1,0 +1,19 @@
+# Everpath Addon Data Core — implementation contract
+
+## Source separation
+First-party add-on observations belong in the private Supabase schema `addon_data` (`observations`). API responses, reviewed snapshots and provider assertions remain in the `forever` schema or in their own licensed source-specific tables. Do not relabel external reference information embedded in an add-on export as first-party observation. Keep all source evidence independent; a canonical read model can join only verified, compatible fields and preserve provenance.
+
+## Import
+The database migration `everpath_addon_data_observations` creates a private append-only observation table (RLS, no anonymous/authenticated access) and service-role-only RPC `public.everpath_import_addon_batch(p_rows jsonb)`. Import up to 100 observations in one call, <=1.5 MB total. Store source add-on, hashed dataset identity, record ID, schema/version, game build, observed timestamp, sanitized payload, payload hash and quality. The unique key (addon, dataset_hash, record_id, payload_hash) suppresses identical replays and retains changed record revisions. Do not run Lua exports as code. Parse a bounded data-only grammar, validate metadata, remove GUID/profile mapping, raw item links and arbitrary personal text before import. Use a field allowlist. Exclude activeJourney; quarantine completed transport journeys until route and type are verified. Reject missing or unsupported schema versions. An observed coordinate is not an exact spawn; displayed prices are not undiscounted base prices; observed inventories and taxi maps are not exhaustive. Preserve these distinctions.
+
+## Add-on priorities (requires current source code)
+- Explorer: collect stable NPC/item/spell IDs, explicit faction context, displayed price/stack, stock, currencies, reputation when exposed; preserve missing fields. Do not infer trainer rank or base cost from a price alone.
+- Gathering: separate successful cast, loot window, acquisition, skill change and resource positions; retain map ID and precision. Label embedded external references separately. Test Mining and Skinning in game.
+- Flight: validate departure/arrival state machine, distinguish boat/zeppelin/tram/portal with evidence; use unknown if type cannot be established; time out stale journeys and keep unfinished journeys out of confirmed routes. Record directed hops, node IDs, observed fares, faction and visibility. Test logout and reload.
+- Collector: export a privacy-filtered bundle, version manifest, per-file checksums and import report; never ship a database service key to the add-on or collector distribution.
+
+## API refresh strategy
+Keep Blizzard, ForeverDB and Wiki connections. On a bounded daily check, fetch supported metadata and hotfix/build indicators, compare against the last successful checkpoint, then queue only changed or missing entities. Blizzard first where Forever compatibility is established; ForeverDB for gaps; Wiki for appropriate licensed and pinned revisions. Reuse approved durable datasets; keep short-lived API cache within provider rules. Maintain backoff, global quota safety, attribution and source build. Do not mark an entire dataset current if only metadata was checked. Stage new data and preserve previous valid records during outages. A read model may prefer current verified observations for location and displayed prices and provider assertions for game definitions; conflicts must be reviewed, not silently overwritten. EG Link is transitional only; retire after field-level replacement parity.
+
+## Current status
+The add-on import schema exists; no production read path, automatic sync, public upload endpoint or new paid service is enabled by this document. The current add-on source package is required before modifying client Lua code. Raw user exports must not be committed to Git.
