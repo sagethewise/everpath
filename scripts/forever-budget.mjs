@@ -12,7 +12,7 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
  const limited=(message,until)=>new Response(JSON.stringify({error:'local_free_tier_budget',message}),{status:429,headers:{'Content-Type':'application/json','Retry-After':String(Math.max(1,Math.ceil((until-now())/1000)))}});
  return async function guarded(input,init={}){
   const u=new URL(typeof input==='string'||input instanceof URL?input:input.url);
-  if(u.origin!=='https://foreverdb.net'||!u.pathname.startsWith('/api/v1/')||(init.method??'GET').toUpperCase()!=='GET')return fetchImpl(input,init);
+  if(!['https://foreverdb.net','https://api.foreverdb.net'].includes(u.origin)||!u.pathname.startsWith('/api/v1/')||(init.method??'GET').toUpperCase()!=='GET')return fetchImpl(input,init);
   if(init.signal?.aborted)throw init.signal.reason;
   if(process.env.VERCEL){const headers=new Headers(init.headers);headers.set('User-Agent','Everpath/2.12 (+https://everpath.zindangunlukleri.com)');init={...init,headers};}
   const credential=new Headers(init.headers).get('X-API-Key')??'';
@@ -35,4 +35,12 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
   })();pending.set(key,work);try{return (await work).clone()}finally{pending.delete(key)}
  };
 }
-export const foreverFetch=createForeverFetch({ledgerFile:process.env.VERCEL?null:resolve('imports/runtime/forever-usage.json'),sharedCache:productionCache()});
+/** The provider's documented server API host. Do not forward credentials to redirects. */
+export function foreverApiTransport(input,init={},transport=fetch){
+ const u=new URL(typeof input==='string'||input instanceof URL?input:input.url);
+ if(!['https://foreverdb.net','https://api.foreverdb.net'].includes(u.origin)||!u.pathname.startsWith('/api/v1/')||(init.method??'GET').toUpperCase()!=='GET')return transport(input,init);
+ u.hostname='api.foreverdb.net';
+ const headers=new Headers(init.headers);headers.set('User-Agent','Everpath/2.12 (+https://everpath.zindangunlukleri.com)');
+ return transport(u,{...init,headers,redirect:'error'});
+}
+export const foreverFetch=createForeverFetch({fetchImpl:foreverApiTransport,cacheMs:60000,ledgerFile:process.env.VERCEL?null:resolve('imports/runtime/forever-usage.json'),sharedCache:productionCache()});
