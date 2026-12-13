@@ -40,6 +40,27 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='item-tooltip'){
    try{routes??=createRoutes();const item=await routes.get('item-details')({id:10823});return json(item)}catch{return json({status:'unavailable'},502)}
   }
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='loot-coverage'){
+   try{
+    routes??=createRoutes();const handle=routes.get('instances'),itemDetails=routes.get('item-details');const catalog=await handle({journalCatalog:true});
+    const rows=catalog.instances.filter(i=>i.id),unmapped=catalog.instances.filter(i=>!i.id).map(i=>({name:i.name,kind:i.kind}));
+    const bucket=new URL(request.url).searchParams.get('batch')??'raids';
+    const dungeons=rows.filter(i=>i.kind==='dungeon'),index=/^[0-6]$/.test(bucket)?Number(bucket):-1;
+    const chosen=bucket==='raids'?rows.filter(i=>i.kind==='raid'):index>=0?dungeons.slice(index*4,index*4+4):[];
+    if(!chosen.length)return json({status:'invalid-batch'},400);
+    const results=[];
+    for(const instance of chosen){
+     try{
+      const d=await handle({id:instance.id,loot:'full'}),j=d.journal;
+      const bossLoot=j.bosses.flatMap(b=>b.loot),all=[...new Map([...bossLoot,...j.trash,...(j.notable??[])].map(i=>[i.itemId,i])).values()];
+      const sample=all.find(i=>i.slot&&/rare|epic|uncommon|[234]/i.test(String(i.quality)))??all[0];let item=null;
+      if(sample){try{const q=await itemDetails({id:sample.itemId});item={id:q.id,name:q.name,stats:q.stats.length,effects:q.effects.length,armor:q.armor,damage:q.damage,hiddenInClient:q.hiddenInClient,statsConfirmed:q.statsConfirmed}}catch{item={id:sample.itemId,status:'unavailable'}}}
+      results.push({name:instance.name,id:instance.id,kind:instance.kind,bosses:j.bosses.length,bossLoot:bossLoot.length,trashLoot:j.trash.length,notableLoot:j.notable?.length??0,uniqueItems:all.length,sample:item});
+     }catch{results.push({name:instance.name,id:instance.id,kind:instance.kind,status:'unavailable'})}
+    }
+    return json({batch:bucket,total:catalog.instances.length,live:rows.length,unmapped,results});
+   }catch{return json({status:'unavailable'},502)}
+  }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});
