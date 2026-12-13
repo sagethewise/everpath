@@ -27,3 +27,17 @@
 .dj-strategy{padding:12px 0}.dj-strategy>.dj-segments{width:fit-content;flex-wrap:wrap;margin:14px 0}.dj-strategy-note{display:flex;align-items:start;gap:10px;padding:12px;border:1px solid var(--ep-glass-rim,#ffffff26);border-radius:10px;margin:14px 0;background:var(--f-base2)}.dj-strategy-note svg{flex-shrink:0;color:var(--f-primary)}.dj-strategy-note p,.dj-strategy-body p{font-size:13px;line-height:1.6;margin:6px 0}.dj-strategy-note a{font-size:12px;display:inline-flex;gap:4px;align-items:center}.dj-strategy-body{padding:12px}.dj-strategy-body h4{font-size:13px;margin:12px 0 6px}.dj-strategy-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}.dj-strategy-roles>div,.dj-strategy-ability{border:1px solid var(--ep-glass-rim,#ffffff26);border-radius:8px;padding:10px;background:var(--f-base2)}.dj-strategy-roles strong{display:flex;align-items:center;gap:6px;font-size:13px}.dj-strategy-ability{margin:6px 0}.dj-strategy-ability small{font-size:11px;color:var(--f-muted)}.dj-inline-chain{margin-left:28px}
 
 .dj-editorial-quest{padding:10px;margin:8px 0;background:var(--f-base2);border-radius:9px;border:1px solid var(--ep-glass-rim,#ffffff26)}.dj-editorial-quest p{font-size:13px;line-height:1.5;margin:7px 0}.dj-editorial-quest>small{color:var(--f-muted);font-size:11px}
+
+/* Shared encounter role colors: independent of faction, consistent across phases. */
+.dj-strategy .dj-role-tank{--dj-role-color:#8abaff;--dj-role-rgb:74,144,226}
+.dj-strategy .dj-role-heal{--dj-role-color:#86d8a3;--dj-role-rgb:52,168,103}
+.dj-strategy .dj-role-dps{--dj-role-color:#e8b17e;--dj-role-rgb:196,122,62}
+.dj-strategy .dj-role-group{--dj-role-color:var(--f-muted);--dj-role-rgb:132,145,164}
+.dj-strategy .dj-role-filters button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.dj-strategy .dj-role-filters button:is(.dj-role-tank,.dj-role-heal,.dj-role-dps){color:var(--dj-role-color);border:1px solid rgba(var(--dj-role-rgb),.26);background:rgba(var(--dj-role-rgb),.07)}
+.dj-strategy .dj-role-filters button:is(.dj-role-tank,.dj-role-heal,.dj-role-dps):hover{background:rgba(var(--dj-role-rgb),.15)}
+.dj-strategy .dj-role-filters button:is(.dj-role-tank,.dj-role-heal,.dj-role-dps)[aria-pressed=true]{color:var(--dj-role-color);border-color:rgba(var(--dj-role-rgb),.75);background:rgba(var(--dj-role-rgb),.22);box-shadow:inset 0 0 0 1px rgba(var(--dj-role-rgb),.15)}
+.dj-strategy .dj-role-filters button:focus-visible{outline:2px solid var(--dj-role-color,var(--f-primary));outline-offset:2px}
+.dj-strategy .dj-strategy-roles>.dj-role-card{border-color:rgba(var(--dj-role-rgb),.35);border-inline-start:3px solid rgba(var(--dj-role-rgb),.85);background:linear-gradient(135deg,rgba(var(--dj-role-rgb),.12),rgba(var(--dj-role-rgb),.035)),var(--f-base2)}
+.dj-strategy .dj-role-card>strong{color:var(--dj-role-color)}
+.dj-strategy .dj-role-card>p{color:inherit}
