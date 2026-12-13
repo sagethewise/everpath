@@ -4,7 +4,7 @@ import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
 import {createQuestArchive} from './quest-archive.mjs';
 const VERSION='2.12.0';
-const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','instance-guide','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','profession-skills','item-media','ah-explorer','ah-quote','travel','hunter-pets','coverage','observed-trainer','workshop-class','archive-search']);
+const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','instance-guide','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','profession-skills','item-media','ah-explorer','ah-quote','travel','hunter-pets','coverage','observed-trainer','workshop-class','archive-search','sync-progress']);
 const json=(body,status=200,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extra}});
 export function requestRoute(request){const u=new URL(request.url);return u.searchParams.get('route')??u.pathname.replace(/^\/__everpath\//,'')}
 export function trustedOrigin(request){try{const target=new URL(request.url),origin=new URL(request.headers.get('origin')||'');return origin.origin===target.origin&&(target.protocol==='https:'||target.protocol==='http:'&&['localhost','127.0.0.1'].includes(target.hostname))}catch{return false}}
@@ -98,6 +98,9 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   }
   if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='archive-search'){
    try{routes??=createRoutes();const search=routes.get('archive-search'),results=[];for(const query of ['3525','Power Word: Shield','Onyxia','Razorfen Downs']){const r=await search({query});results.push({query,status:r.status,source:r.source,count:r.results.length,first:r.results[0]??null})}return json({results})}catch{return json({status:'unavailable'},502)}
+  }
+  if(route==='health'&&env.VERCEL_ENV==='preview'&&request.method==='GET'&&new URL(request.url).searchParams.get('probe')==='sync-progress'){
+   try{routes??=createRoutes();return json(await routes.get('sync-progress')({}))}catch{return json({status:'unavailable'},502)}
   }
   if(route==='health')return ['GET','HEAD'].includes(request.method)?(request.method==='HEAD'?new Response(null,{status:200}):json({status:'ok',version:VERSION,configured:{blizzard:Boolean(env.BLIZZARD_CLIENT_ID&&env.BLIZZARD_CLIENT_SECRET),foreverdb:Boolean(env.FOREVERDB_API_KEY)},source:'Blizzard / ForeverDB.net',mode:env.VERCEL?'production-functions':'local'})):json({error:'Method not allowed'},405,{Allow:'GET, HEAD'});
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
