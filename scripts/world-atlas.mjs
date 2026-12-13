@@ -2,6 +2,7 @@ import {foreverFetch} from './forever-budget.mjs';
 /** Documented ForeverDB endpoints only; no inferred POIs or invented positions. */
 import {scopeForeverJournal} from './dungeon-journal-scope.mjs';
 import journalReference from '../src/data/dungeon-journal-reference.json' with {type:'json'};
+import {createQuestPlan} from './dungeon-quests.mjs';
 import {normalizeFullLoot} from './dungeon-loot.mjs';
 import {rank,normalizeLoot} from './atlas-fields.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
@@ -42,6 +43,8 @@ export function createWorldAtlasService({env=process.env,fetchImpl=foreverFetch,
   return {zone,records:trainerSnapshot.records.filter(t=>(!zone||norm(t.zone)===norm(zone))&&(training==='all'||t.training.includes(label(training)))),partial:trainerSnapshot.partial,status:'live',coverage:{loaded:trainerSnapshot.loaded,total:12},checkedAt:new Date(trainerSnapshot.at).toISOString(),note:'Profession trainers from 12 profession endpoints. General class / weapon trainers are not exposed by a dedicated documented API; use the linked provider directory.',attributionUrl:'https://foreverdb.net'};
  }
  async function instances(body={}){
+  if(body.questPlan===true){if(typeof body.name!=='string'||body.name.length>100)throw Error('Invalid dungeon name');const catalog=await instances({journalCatalog:true});const entry=catalog.instances.find(i=>norm(i.name)===norm(body.name)&&(body.id==null||i.id===body.id));if(!entry)throw Error('Invalid dungeon selection');return createQuestPlan({get,dungeon:entry.name,dungeonId:entry.id})}
+
   if(body.journalCatalog===true&&body.id===undefined){
    const fallback=reason=>({instances:journalReference.instances,status:'saved-reference',partial:true,checkedAt:journalReference.checkedAt,attributionUrl:'https://foreverdb.net',reason});
    if(!env.FOREVERDB_API_KEY)return fallback('missing-key');

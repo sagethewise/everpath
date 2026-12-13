@@ -1,0 +1,30 @@
+/** Dungeon quest discovery: explicit dungeon relations, exact dungeon zone and reviewed ID seeds only. */
+import {name,id,list,norm,num,text,zoneName,questSide,contacts,source} from './atlas-fields.mjs';
+const RFD='https://foreverdb.net/dungeon/129-razorfen-downs';
+export const QUEST_SEEDS={razorfendowns:[
+ {id:6626,name:'A Host of Evil',stage:'before',side:'Both',sourceUrl:'https://foreverdb.net/quest/6626-a-host-of-evil'},
+ {id:3523,name:'Scourge of the Downs',stage:'inside',side:'Both',sourceUrl:'https://foreverdb.net/quest/3523-scourge-of-the-downs'},
+ {id:3525,name:'Extinguishing the Idol',stage:'inside',side:'Both',sourceUrl:'https://foreverdb.net/quest/3525-extinguishing-the-idol',previous:[{id:3523,name:'Scourge of the Downs',relation:'Complete first',source:'Classic reference'}]},
+ {id:3341,name:'Bring the End',stage:'before',side:'Horde',sourceUrl:'https://foreverdb.net/quest/3341'},
+ {id:3636,name:'Bring the Light',stage:'before',side:'Alliance',sourceUrl:'https://foreverdb.net/quest/3636'},
+ {id:96773,name:"The Coldbringer's Eye",stage:'before',side:'',sourceUrl:'https://foreverdb.net/quest/96773-the-coldbringers-eye'},
+ {id:97196,name:"The Coldbringer's Eye",stage:'before',side:'',sourceUrl:'https://foreverdb.net/quest/97196-the-coldbringers-eye'}
+]};
+export function normalizeQuestCandidate(row,dungeon,{explicit=false,seed=null}={}){
+ const q=row?.quest??row,questId=id(q?.id??q?.questId),questName=name(q);if(!questId||!questName)return null;
+ const target=norm(dungeon),zone=zoneName(q.zone),starts=contacts(q.starts),ends=contacts(q.ends);
+ const inside=c=>norm(c.instance)===target;
+ if(!explicit&&!seed&&norm(zone)!==target&&![...starts,...ends].some(inside))return null;
+ const stage=starts.length?(starts.some(inside)?'inside':starts.some(c=>c.zone&&!c.instance)?'before':seed?.stage??'unknown'):seed?.stage??'unknown';
+ return {id:questId,name:questName,level:num(q.level),requiredLevel:num(q.requiredLevel),side:questSide(q.side??q.faction)||seed?.side||'',zone,starts,ends,stage,source:source(q.source),knownInForever:typeof q.knownInForever==='boolean'?q.knownInForever:null,linkEvidence:explicit?'dungeon-api':seed?'reviewed-id':'exact-dungeon-zone',sourceUrl:'https://foreverdb.net/quest/'+questId,previous:seed?.previous??[]};
+}
+export async function createQuestPlan({get,dungeon,dungeonId}){
+ const seeds=QUEST_SEEDS[norm(dungeon)]??[],merged=new Map(seeds.map(q=>[q.id,{...q,level:null,requiredLevel:null,zone:'',starts:[],ends:[],source:'Reviewed quest ID; live details pending',knownInForever:null,linkEvidence:'reviewed-id'}]));
+ let partial=false,explicitAvailable=false,zoneAvailable=false;
+ if(dungeonId){try{const raw=await get('dungeons/'+dungeonId,{loot:'full'}),d=raw?.data??raw,qs=d?.quests??d?.dungeonQuests;explicitAvailable=Array.isArray(qs);for(const q of list(qs)){const v=normalizeQuestCandidate(q,dungeon,{explicit:true,seed:seeds.find(s=>s.id===(q.id??q.questId))});if(v)merged.set(v.id,v)}}catch{partial=true}}
+ try{for(let offset=0;offset<200;offset+=100){const raw=await get('quests',{zone:dungeon,limit:100,offset}),d=raw?.data??raw,rows=Array.isArray(d)?d:d?.quests;if(!Array.isArray(rows)){partial=true;break}zoneAvailable=true;for(const q of rows){const qid=q.id??q.questId,old=merged.get(qid),seed=seeds.find(s=>s.id===qid);const v=normalizeQuestCandidate(q,dungeon,{explicit:old?.linkEvidence==='dungeon-api',seed});if(v)merged.set(v.id,v)}const total=num(raw?.meta?.total);if(rows.length<100||(total!==null&&offset+rows.length>=total))break;if(offset===100)partial=true}}catch{partial=true}
+ // For the reviewed IDs, fill NPC and faction data with bounded, sequential lookups.
+ for(const seed of seeds){const old=merged.get(seed.id);if(old?.starts?.length)continue;try{const raw=await get('quests/'+seed.id);const v=normalizeQuestCandidate(raw?.data??raw,dungeon,{seed});if(v&&v.id===seed.id)merged.set(v.id,v);else partial=true}catch{partial=true;break}}
+ const quests=[...merged.values()].sort((a,b)=>a.stage.localeCompare(b.stage)||(a.requiredLevel??999)-(b.requiredLevel??999)||a.name.localeCompare(b.name));
+ return {quests,partial:partial||!explicitAvailable,explicitAvailable,zoneAvailable,sourceUrl:norm(dungeon)==='razorfendowns'?RFD:'https://foreverdb.net/dungeons',checkedAt:new Date().toISOString()};
+}

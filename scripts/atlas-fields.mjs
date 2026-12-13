@@ -28,7 +28,7 @@ export function chain(v){
 }
 export function normalizeQuest(raw,expectedId){
  const d=raw?.data??raw;if(!d||!name(d)||id(d.id)!==expectedId)throw Error('Quest identity mismatch');
- return {id:d.id,name:name(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:questSide(d.side),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
+ return {id:d.id,name:name(d),zone:zoneName(d.zone),level:num(d.level),requiredLevel:num(d.requiredLevel),side:questSide(d.side),source:source(d.source),knownInForever:typeof d.knownInForever==='boolean'?d.knownInForever:null,starts:contacts(d.starts),ends:contacts(d.ends),objectives:list(d.objectives).slice(0,30).map(o=>({name:text(o?.description??o?.text??o?.name,300),count:num(o?.count??o?.quantity)})).filter(o=>o.name),description:text(d.objectiveText??d.objective??d.description,500),rewards:items(d.rewards?.items??d.rewards?.choiceItems??(Array.isArray(d.rewards)?d.rewards:[])),xp:num(d.rewards?.xp??d.xp??d.experience),money:num(d.rewards?.money??d.money),shareable:typeof d.shareable==='boolean'?d.shareable:null,chain:chain(d.chain),sourceUrl:`https://foreverdb.net/quest/${d.id}`};
 }
 export function vendorItem(v){
  if(!v||typeof v!=='object')return null;const itemName=name(v),itemId=id(v.itemId??v.item?.id);
