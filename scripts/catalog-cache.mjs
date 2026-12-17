@@ -1,0 +1,32 @@
+// One cache per server instance. Never persist player, auction or session data.
+const routes = new Set(['vendor','quest-detail','item-details','trainer-details','profession-skills','foreverdb-recipe','instances','travel','zone-quests','zone-npcs','gathering'])
+export function catalogCache(now=Date.now) {
+  const pending=new Map(), saved=new Map()
+  let bytes=0
+  return async (route,body,handler)=>{
+    if(!routes.has(route)) return handler(body)
+    const key=route+':'+JSON.stringify(Object.fromEntries(Object.entries(body).sort(([a],[b])=>a<b?-1:a>b?1:0)))
+    const previous=saved.get(key)
+    if(previous && previous.until>now())return JSON.parse(previous.value)
+    if(pending.has(key))return pending.get(key)
+    if(pending.size>=64)throw Error('Request limit reached')
+    const run=Promise.resolve().then(()=>handler(body)).then(result=>{
+      if(!result||typeof result!=='object'||result.error||result.ok===false||result.partial||result.warning||result.warnings?.length||result.status==='unavailable')return result
+      const values=Object.values(result)
+      if(!values.some(v=>Array.isArray(v)&&v.length>0)||values.some(v=>Array.isArray(v)&&!v.length))return result
+      const value=JSON.stringify(result), size=2*(value.length+key.length)
+      if(size>512*1024)return result
+      if(previous&&saved.delete(key))bytes-=previous.size
+      while(saved.size>=128||bytes+size>8*1024*1024){
+        const first=saved.keys().next().value
+        bytes-=saved.get(first).size
+        saved.delete(first)
+      }
+      saved.set(key,{value,size,until:now()+300000})
+      bytes+=size
+      return result
+    }).finally(()=>pending.delete(key))
+    pending.set(key,run)
+    return run
+  }
+}
