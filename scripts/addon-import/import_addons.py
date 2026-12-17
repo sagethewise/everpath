@@ -125,6 +125,28 @@ def prepare(bundle):
    if key not in seen: rows.append(row);seen.add(key)
  return rows
 
+
+def compare_observations(incoming, existing):
+ """Conservative offline comparison. Never auto-approve a changed identity."""
+ def identity(row):
+  return (row['addon'], row['dataset_hash'], row['record_id'])
+ known=collections.defaultdict(set)
+ for row in existing:
+  known[identity(row)].add(row['payload_hash'])
+ candidates=collections.defaultdict(dict)
+ for row in incoming:
+  candidates[identity(row)][row['payload_hash']]=row
+ result={'new':[], 'unchanged':[], 'review':[]}
+ for key, variants in candidates.items():
+  for fingerprint,row in variants.items():
+   if fingerprint in known[key]:
+    result['unchanged'].append(row)
+   elif known[key] or len(variants)>1:
+    result['review'].append(row)
+   else:
+    result['new'].append(row)
+ return result
+
 def batches(rows):
  batch=[]
  for row in rows:
@@ -134,5 +156,16 @@ def batches(rows):
 
 if __name__=='__main__':
  p=argparse.ArgumentParser(description='Offline addon dry-run; no database writes')
- p.add_argument('zip');a=p.parse_args();rows=prepare(read_bundle(a.zip))
- print(json.dumps({'rows':len(rows),'addons':dict(collections.Counter(x['addon'] for x in rows)),'quality':dict(collections.Counter(x['quality'] for x in rows)),'batches':len(list(batches(rows)))},indent=2))
+ p.add_argument('zip')
+ p.add_argument('--existing-index',type=pathlib.Path,help='Private JSON array of existing addon, dataset_hash, record_id, payload_hash rows')
+ a=p.parse_args()
+ rows=prepare(read_bundle(a.zip))
+ summary={'rows':len(rows),'addons':dict(collections.Counter(x['addon'] for x in rows)),'quality':dict(collections.Counter(x['quality'] for x in rows)),'batches':len(list(batches(rows)))}
+ if a.existing_index:
+  if a.existing_index.stat().st_size>LIMIT: raise ValueError('Existing index too large')
+  existing=json.loads(a.existing_index.read_text(encoding='utf-8'))
+  if not isinstance(existing,list): raise ValueError('Expected existing index array')
+  plan=compare_observations(rows,existing)
+  summary['comparison']={k:len(v) for k,v in plan.items()}
+  summary['new_batches']=len(list(batches(plan['new'])))
+ print(json.dumps(summary,indent=2))
