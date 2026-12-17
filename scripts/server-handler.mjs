@@ -56,7 +56,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   if(!KNOWN.has(route))return json({error:'Unknown Everpath endpoint'},404);
   if(request.method!=='POST')return json({error:'POST required'},405,{Allow:'POST'});
   if(!trustedOrigin(request))return json({error:'Same-origin request required'},403);
-  if(!/^application\\/json(?:\\s*;|$)/i.test(request.headers.get('content-type')||''))return json({error:'JSON required'},415);
+  if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return json({error:'JSON required'},415);
   try{
    const client=admit(request);
    const body=await readBody(request,route==='ah-explorer'||route==='ah-quote'?8192:1024);
