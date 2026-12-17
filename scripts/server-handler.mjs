@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {windowAllowed} from './api-window.mjs';
 import {catalogCache} from './catalog-cache.mjs';
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
 import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
@@ -23,6 +25,7 @@ function failure(error){
  return {status:502,message:'The source could not be reached. Saved information remains available.'};
 }
 export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console}={}){
+ const local=new Map();
  let routes=null;const cached=catalogCache();
  return async request=>{
   const route=requestRoute(request);
@@ -35,7 +38,25 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   try{
    const body=await readBody(request,route==='ah-explorer'||route==='ah-quote'?8192:1024);
    routes??=createRoutes();const handle=routes.get(route);if(!handle)return json({error:'Unknown Everpath endpoint'},404);
-   return json(await cached(route,body,handle));
+   return json(await cached(route,body,async input=>{
+    if(env.API_WINDOW_KEY){
+      const ip=request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
+      if(!ip)throw Error('Missing request context')
+      const now=Date.now()
+      if(local.size>0)for(const [id,slot] of local)if(slot.until<=now)local.delete(id)
+      const clientId=createHash('sha256').update(ip).digest('hex')
+      const slot=local.get(clientId)
+      if(!slot&&local.size>=1024)throw Error('Request limit')
+      const current=slot&&slot.until>now?slot:{hits:0,until:now+60000}
+      local.set(clientId,current)
+      if(++current.hits>180||current.blocked)throw Error('Request limit')
+      const allowed=await windowAllowed(ip,'catalog',env)
+      if(allowed===false){current.blocked=true;throw Error('Request limit')}
+      // Keep local protection during a counter outage.
+      if(allowed===null&&current.hits>30)throw Error('Request limit')
+    }
+    return handle(input)
+   }));
   }catch(error){const outcome=failure(error);if(outcome.status>=500)logger.error('Everpath source lookup unavailable',{route,status:outcome.status,providerStatus:Number(/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1])||null});return json({error:outcome.message},outcome.status,outcome.status===429?{'Retry-After':'60'}:{});}
  };
 }
