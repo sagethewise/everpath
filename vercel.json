@@ -85,5 +85,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/everpath-technical-hardening": false
+    }
+  }
 }
