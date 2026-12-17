@@ -1,6 +1,8 @@
 name: Technical checks
 on:
   pull_request:
+  push:
+    branches: [feature/everpath-technical-hardening]
   workflow_dispatch:
   schedule:
     - cron: '20 5 * * 1'
@@ -16,5 +18,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      - run: node --check scripts/server-handler.mjs
+      - run: node --test tests/api-admission.test.mjs
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
