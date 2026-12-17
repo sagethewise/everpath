@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: python3 -m unittest discover -s scripts/addon-import -p 'test_*.py' -v
       - run: npm ci
       - run: node --check scripts/server-handler.mjs
       - run: node --test tests/api-admission.test.mjs
