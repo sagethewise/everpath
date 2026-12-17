@@ -6,9 +6,9 @@ import {createGatheringService} from '../scripts/gathering-atlas.mjs';
 const origin='https://everpath.zindangunlukleri.com';
 const request=(route,body={},options={})=>new Request(`${origin}/__everpath/${route}`,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...options.headers},body:JSON.stringify(body),...options});
 const logger={error:()=>{}};
-test('production health exposes configuration flags and version without returning credentials',async()=>{
+test('production health exposes only minimal status without configuration or credentials',async()=>{
  const service=createServerHandler({env:{VERCEL:'1',FOREVERDB_API_KEY:'secret-key',BLIZZARD_CLIENT_ID:'private-id',BLIZZARD_CLIENT_SECRET:'private-secret'},createRoutes:()=>{throw Error('Should not create source clients')},logger});
- const response=await service(new Request(`${origin}/__everpath/health`));const body=await response.json();assert.equal(response.status,200);assert.deepEqual(body.configured,{blizzard:true,foreverdb:true});assert.equal(body.version,'2.12.0');assert.doesNotMatch(JSON.stringify(body),/secret-key|private-id|private-secret/);
+ const response=await service(new Request(`${origin}/__everpath/health`));const body=await response.json();assert.equal(response.status,200);assert.deepEqual(body,{status:'ok'});assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');assert.equal(response.headers.get('cache-control'),'private, no-store');assert.doesNotMatch(JSON.stringify(body),/secret-key|private-id|private-secret/);
 });
 test('same-origin HTTPS source requests work on the custom domain and Vercel preview URLs',async()=>{
  const seen=[],service=createServerHandler({createRoutes:()=>new Map([['zone-npcs',body=>{seen.push(body);return {records:[]}}]]),logger});
