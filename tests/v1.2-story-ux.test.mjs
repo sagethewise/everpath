@@ -19,7 +19,9 @@ test('profession guided planning keeps skill claims qualified',()=>{
  assert.match(page,/Target skill/);
  assert.match(page,/crafting does not guarantee a skill-up/);
  assert.match(page,/canPlanReal\(r\)/);
- assert.match(page,/Add craft/);
+ assert.match(page,/<RecipeCard[\s\S]*?onAdd=/);
+ assert.match(read('src/components/RecipeCard.tsx'),/onAdd\(crafts\)/);
+ assert.match(read('src/components/RecipeCard.tsx'),/Add to shopping list/);
 });
 test('pet collection has how-to and ownership filters',()=>{
  const pets=read('src/views/Pets.tsx');

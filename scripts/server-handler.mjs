@@ -1,3 +1,4 @@
+import {catalogCache} from './catalog-cache.mjs';
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
 import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
@@ -22,7 +23,7 @@ function failure(error){
  return {status:502,message:'The source could not be reached. Saved information remains available.'};
 }
 export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console}={}){
- let routes=null;
+ let routes=null;const cached=catalogCache();
  return async request=>{
   const route=requestRoute(request);
   if(route==='recipe-catalog')return sharedRecipeCatalog(request);
@@ -34,7 +35,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
   try{
    const body=await readBody(request,route==='ah-explorer'||route==='ah-quote'?8192:1024);
    routes??=createRoutes();const handle=routes.get(route);if(!handle)return json({error:'Unknown Everpath endpoint'},404);
-   return json(await handle(body));
+   return json(await cached(route,body,handle));
   }catch(error){const outcome=failure(error);if(outcome.status>=500)logger.error('Everpath source lookup unavailable',{route,status:outcome.status,providerStatus:Number(/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1])||null});return json({error:outcome.message},outcome.status,outcome.status===429?{'Retry-After':'60'}:{});}
  };
 }
