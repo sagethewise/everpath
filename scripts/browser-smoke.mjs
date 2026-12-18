@@ -196,7 +196,16 @@ try{
   await page.waitForTimeout(250);
   assert.equal(requests,before,'Local instance filters must not refetch the catalog');
   assert.equal(requests,4);
-  console.log('PASS atlas data states and request count',requests);
+  await page.locator('select[aria-label="Atlas zone"]').selectOption('Teldrassil');
+  const record=results.getByRole('button',{name:/QA Instance/});await record.click();
+  await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('id')==='instance:990001');
+  await page.reload({waitUntil:'domcontentloaded'});await state('ready');
+  await page.waitForFunction(()=>document.querySelector('.ep-explore-results button.is-selected')?.textContent.includes('QA Instance'));
+  assert.equal(await record.getAttribute('aria-pressed'),'true');
+  await page.locator('select[aria-label="Instance type"]').selectOption('raid');await state('empty');
+  await page.waitForFunction(()=>!new URLSearchParams(location.hash.split('?')[1]).has('id'));
+  assert.equal(requests,5);
+  console.log('PASS atlas data states, request count and selection restoration',requests);
  }catch(e){errors.push({test:'atlas-data-states',error:e.message})}finally{await atlasContext.close()}
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
