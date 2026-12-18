@@ -21,7 +21,11 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
    const width=image.naturalWidth,height=image.naturalHeight;dimensions.current={width,height};
    const bounds:LatLngBoundsExpression=[[0,0],[height,width]];
    const instance=L.map(container.current,{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,scrollWheelZoom:false,zoomSnap:0.1,zoomDelta:0.5,attributionControl:false});
-   map.current=instance;L.imageOverlay(image,bounds,{alt:`${zone.name} zone map`}).addTo(instance);layer.current=L.layerGroup().addTo(instance);
+   map.current=instance;
+   // Leaflet 1.9 ImageOverlay accepts an existing HTMLImageElement at runtime,
+   // but @types/leaflet 1.9 declares the factory argument as string only.
+   const imageOverlay=L.imageOverlay as unknown as (image:HTMLImageElement,bounds:LatLngBoundsExpression,options?:import('leaflet').ImageOverlayOptions)=>import('leaflet').ImageOverlay;
+   imageOverlay(image,bounds,{alt:`${zone.name} zone map`}).addTo(instance);layer.current=L.layerGroup().addTo(instance);
    instance.fitBounds(bounds,{padding:[10,10]});instance.setMaxBounds([[-height,-width],[height*2,width*2]]);
    observer=new ResizeObserver(()=>instance.invalidateSize({pan:false}));observer.observe(container.current);
    setReady(true);
