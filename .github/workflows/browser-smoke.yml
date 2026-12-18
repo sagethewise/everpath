@@ -29,3 +29,4 @@ jobs:
           for i in $(seq 1 30); do curl --fail --silent http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node scripts/browser-csp.mjs
           node scripts/browser-smoke.mjs
+          node scripts/browser-performance.mjs

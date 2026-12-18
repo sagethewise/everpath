@@ -1,0 +1,3 @@
+# Everpath performance lab
+
+Browser smoke CI runs five cold Chromium contexts on the local Vite preview, including both home factions, mobile professions and desktop Atlas. External requests are blocked to isolate local frontend work. Reports include observed LCP, FCP, CLS session-window maximum, local resource transfer and observed interaction durations (not field INP). Missing interaction timing is null, not zero. Timing thresholds are report-only until a stable baseline exists; existing bundle budgets remain enforced. Field Core Web Vitals require real-user measurements at the 75th percentile. No analytics, tracking or paid service is introduced.
