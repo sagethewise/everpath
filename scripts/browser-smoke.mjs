@@ -102,10 +102,11 @@ try{
    page.on('pageerror',e=>errors.push({test:'keyboard',width,error:e.message}));
    await page.goto(base,{waitUntil:'domcontentloaded'});
    await page.locator('.ep-language-select').waitFor({state:'attached'});
-   const trigger=page.locator('.ep-header-search');
+   const trigger=page.locator(width===375?'#ep-menu-toggle':'.ep-header-search');
    await trigger.waitFor({state:'visible'});
    await trigger.focus();
    await page.keyboard.press('Enter');
+   if(width===375){const mobileSearch=page.locator('.ep-mobile-search');await mobileSearch.waitFor();await mobileSearch.focus();await page.keyboard.press('Enter');}
    const dialog=page.locator('.ep-global-search');
    const input=dialog.locator('input');
    await input.waitFor();
@@ -117,13 +118,15 @@ try{
    assert.equal(await input.evaluate(e=>e===document.activeElement),true);
    await page.keyboard.press('Escape');
    await dialog.waitFor({state:'detached'});
-   await page.waitForFunction(()=>document.activeElement===document.querySelector('.ep-header-search'));
+   await page.waitForFunction(selector=>document.activeElement===document.querySelector(selector),width===375?'#ep-menu-toggle':'.ep-header-search');
    assert.notEqual(await page.evaluate(()=>document.body.style.overflow),'hidden');
    await page.keyboard.press('Control+k');
    await input.waitFor();
    await page.waitForFunction(()=>document.activeElement===document.querySelector('.ep-global-search input'));
    await page.keyboard.press('ArrowDown');
    assert.equal(await dialog.locator('[role="option"]').nth(1).getAttribute('aria-selected'),'true');
+   assert.equal(await input.getAttribute('aria-activedescendant'),await dialog.locator('[role="option"]').nth(1).getAttribute('id'));
+   assert.equal(await dialog.locator('[role="option"]').filter({hasText:'Auction House'}).count(),1);
    await page.keyboard.press('Enter');
    await dialog.waitFor({state:'detached'});
    await page.waitForFunction(()=>location.hash==='#/professions');
