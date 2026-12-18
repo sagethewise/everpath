@@ -1,0 +1,36 @@
+name: Asset conversion candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install isolated conversion tools
+        run: sudo apt-get update && sudo apt-get install -y webp woff2
+      - name: Convert without changing source assets
+        run: |
+          set -euo pipefail
+          mkdir -p candidates/assets candidates/maps candidates/fonts
+          cwebp -lossless -z 6 public/assets/horde-castle.png -o candidates/assets/horde-castle.webp
+          cwebp -lossless -z 6 public/maps/azeroth-approved-v230.png -o candidates/maps/azeroth-approved-v230.webp
+          cp public/fonts/{dm-sans,outfit}.ttf candidates/fonts/
+          for font in candidates/fonts/*.ttf; do woff2_compress "$font"; done
+          rm candidates/fonts/*.ttf
+          cp public/fonts/{NOTICE.txt,dm-sans-OFL.txt,outfit-OFL.txt} candidates/fonts/
+          for pair in "assets/horde-castle" "maps/azeroth-approved-v230" "fonts/dm-sans" "fonts/outfit"; do
+            if [[ "$pair" == fonts/* ]]; then old=ttf; new=woff2; else old=png; new=webp; fi
+            before=$(stat -c%s "public/$pair.$old")
+            after=$(stat -c%s "candidates/$pair.$new")
+            printf '%s: %s -> %s bytes\n' "$pair" "$before" "$after" | tee -a candidates/sizes.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everpath-asset-candidates
+          path: candidates/
+          retention-days: 7
