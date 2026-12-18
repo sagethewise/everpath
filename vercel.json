@@ -42,6 +42,42 @@
       "destination": "/de/professions.html"
     },
     {
+      "source": "/tr/mounts",
+      "destination": "/tr/mounts.html"
+    },
+    {
+      "source": "/en/mounts",
+      "destination": "/en/mounts.html"
+    },
+    {
+      "source": "/de/mounts",
+      "destination": "/de/mounts.html"
+    },
+    {
+      "source": "/tr/auction",
+      "destination": "/tr/auction.html"
+    },
+    {
+      "source": "/en/auction",
+      "destination": "/en/auction.html"
+    },
+    {
+      "source": "/de/auction",
+      "destination": "/de/auction.html"
+    },
+    {
+      "source": "/tr/story",
+      "destination": "/tr/story.html"
+    },
+    {
+      "source": "/en/story",
+      "destination": "/en/story.html"
+    },
+    {
+      "source": "/de/story",
+      "destination": "/de/story.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

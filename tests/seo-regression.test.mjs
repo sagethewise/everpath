@@ -5,7 +5,7 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const exists=p=>existsSync(new URL('../'+p,import.meta.url));
 const base='https://everpath.zindangunlukleri.com';
 const languages=['tr','en','de'];
-const topics=['atlas','professions'];
+const topics=['atlas','professions','mounts','auction','story'];
 const sitemap=read('public/sitemap.xml');
 const config=JSON.parse(read('vercel.json'));
 const blocks=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
