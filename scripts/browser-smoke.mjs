@@ -65,5 +65,33 @@ try{
    console.log(errors.length===beforeErrors?'PASS':'FAIL',width,language,faction,JSON.stringify(metrics));
   }catch(e){errors.push({width,language,faction,error:e.message})}finally{await context.close()}
  }
+ // Verify real guide links using Vite's physical HTML files; clean URLs require Vercel preview.
+ for(const language of ['tr','en','de']){
+  const context=await browser.newContext({viewport:{width:375,height:812}});
+  try{
+   await context.addInitScript(({language})=>{if(!localStorage.getItem('everpath:language'))localStorage.setItem('everpath:language',language==='en'?'de':'en')},{language});
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({test:'guide-language',language,error:e.message}));
+   for(const topic of ['atlas','professions','mounts','auction','story']){
+    await page.goto(base+'/'+language+'/'+topic+'.html',{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('html').getAttribute('lang'),language);
+    const link=page.locator('a[href="/?lang='+language+'#/'+topic+'"]');
+    assert.equal(await link.count(),1);
+    await link.click();
+    await page.locator('.ep-language-select').waitFor({state:'attached',timeout:15000});
+    await page.waitForFunction(l=>document.documentElement.lang===l&&localStorage.getItem('everpath:language')===l&&!new URLSearchParams(location.search).has('lang'),language);
+    assert.equal(await page.locator('.ep-language-select').inputValue(),language);
+    assert.equal(new URL(page.url()).hash.split('?')[0],'#/'+topic);
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('.ep-language-select').waitFor({state:'attached',timeout:15000});
+    assert.equal(await page.locator('.ep-language-select').inputValue(),language);
+    console.log('PASS guide-language',language,topic);
+   }
+   await page.goto(base+'/?lang=invalid#/story',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(l=>document.documentElement.lang===l&&!new URLSearchParams(location.search).has('lang'),language);
+   assert.equal(await page.locator('.ep-language-select').inputValue(),language);
+  }catch(e){errors.push({test:'guide-language',language,error:e.message})}finally{await context.close()}
+ }
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
