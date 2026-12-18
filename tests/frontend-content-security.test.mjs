@@ -23,3 +23,8 @@ test('journal rejects malformed and oversized imports without replacing existing
  assert.throws(()=>validateJournal(journal([entry,entry])));
  assert.deepEqual(mergeJournal([entry],validateJournal(journal([{...entry,note:'replacement'}]))),[entry]);
 });
+
+test('EG Link attribution remains available without allowing arbitrary GitHub destinations',()=>{
+ assert.equal(safeProviderUrl('https://github.com/JIVESCORP/eg-link-output-wowf'),'https://github.com/JIVESCORP/eg-link-output-wowf');
+ for(const url of ['https://github.com/JIVESCORP/eg-link-output-wowf-evil','https://github.com/other/repo','https://github.com.evil.example/JIVESCORP/eg-link-output-wowf','https://github.com/JIVESCORP/eg-link-output-wowf?redirect=https://evil.example'])assert.equal(safeProviderUrl(url),undefined);
+});
