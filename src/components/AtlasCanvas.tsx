@@ -20,13 +20,14 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
    if(disposed||!container.current)return;
    const width=image.naturalWidth,height=image.naturalHeight;dimensions.current={width,height};
    const bounds:LatLngBoundsExpression=[[0,0],[height,width]];
-   const instance=L.map(container.current,{crs:L.CRS.Simple,minZoom:-3,maxZoom:3,scrollWheelZoom:false,zoomSnap:0.1,zoomDelta:0.5,attributionControl:false});
+   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const instance=L.map(container.current,{zoomAnimation:!reduceMotion,fadeAnimation:!reduceMotion,markerZoomAnimation:!reduceMotion,crs:L.CRS.Simple,minZoom:-3,maxZoom:3,scrollWheelZoom:false,zoomSnap:0.1,zoomDelta:0.5,attributionControl:false});
    map.current=instance;
    // Leaflet 1.9 ImageOverlay accepts an existing HTMLImageElement at runtime,
    // but @types/leaflet 1.9 declares the factory argument as string only.
    const imageOverlay=L.imageOverlay as unknown as (image:HTMLImageElement,bounds:LatLngBoundsExpression,options?:import('leaflet').ImageOverlayOptions)=>import('leaflet').ImageOverlay;
    imageOverlay(image,bounds,{alt:`${zone.name} zone map`}).addTo(instance);layer.current=L.layerGroup().addTo(instance);
-   instance.fitBounds(bounds,{padding:[10,10]});instance.setMaxBounds([[-height,-width],[height*2,width*2]]);
+   instance.fitBounds(bounds,{padding:[10,10],animate:!reduceMotion});instance.setMaxBounds([[-height,-width],[height*2,width*2]]);
    observer=new ResizeObserver(()=>instance.invalidateSize({pan:false}));observer.observe(container.current);
    setReady(true);
   }).catch(()=>{if(!disposed)setFailure('The interactive map could not load. The location list remains available.')})};
@@ -61,6 +62,6 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
   map.current?.setView(point,Math.max(map.current.getZoom(),0),{animate:false});
   for(const [id,marker] of markers.current)marker.getElement()?.classList.toggle('ep-atlas-selected-pin',id===selectedId||entries.find(e=>e.id===id)?.ownerId===selectedId);
  },[selectedId,ready,entries,zone.name]);
- useEffect(()=>{map.current?.fitBounds([[0,0],[dimensions.current.height,dimensions.current.width]],{padding:[10,10]})},[reset]);
+ useEffect(()=>{map.current?.fitBounds([[0,0],[dimensions.current.height,dimensions.current.width]],{padding:[10,10],animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches})},[reset]);
  return <><div className="ep-atlas-leaflet" ref={container} role="region" aria-label={`${zone.name} interactive map`}/>{failure?<div className="ep-atlas-error" role="alert">{failure.startsWith('The interactive')?t('The interactive map could not load. The location list remains available.','Etkileşimli harita yüklenemedi. Konum listesi kullanılabilir.','Die interaktive Karte konnte nicht geladen werden. Die Ortsliste bleibt verfügbar.'):t('This zone artwork is unavailable. Choose another zone or use the location list.','Bölge haritası mevcut değil. Başka bir bölge seç veya konum listesini kullan.','Diese Gebietskarte ist nicht verfügbar. Wähle ein anderes Gebiet oder nutze die Ortsliste.')}</div>:!ready?<div className="ep-atlas-loading" role="status">{t(`Loading ${zone.name} map…`,`${zone.name} haritası yükleniyor…`, `Karte von ${zone.name} wird geladen…`)}</div>:null}</>;
 }

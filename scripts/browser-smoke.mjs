@@ -143,5 +143,15 @@ try{
    console.log('PASS keyboard navigation',width);
   }catch(e){errors.push({test:'keyboard',width,error:e.message})}finally{await context.close()}
  }
+ // Reduced motion is opt-in via the browser; normal presentation is unchanged.
+ const reduced=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ try{
+  const page=await reduced.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('.ep-language-select').waitFor({state:'attached'});
+  assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
+  assert.ok(await page.locator('.brand-button').evaluate(e=>parseFloat(getComputedStyle(e).transitionDuration)<=0.001));
+  assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior),'auto');
+  console.log('PASS reduced motion');
+ }catch(e){errors.push({test:'reduced-motion',error:e.message})}finally{await reduced.close()}
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}

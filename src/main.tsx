@@ -54,3 +54,5 @@ import './faction-new-modules.css';
 import './ux2-glass-shell.css';
 import './shared-design-system.css';
 
+
+import './reduced-motion.css';
