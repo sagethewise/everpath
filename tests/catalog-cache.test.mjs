@@ -37,3 +37,11 @@ test('cached response is isolated from callers and expiry does not keep stale en
  now=300001;
  assert.equal((await get('vendor',{id:1},handler)).rows[0].call,2);
 });
+
+test('concurrent cache callers receive isolated nested response objects',async()=>{
+ const get=catalogCache();let calls=0;
+ const handler=async()=>({rows:[{name:'original'}],partial:++calls===1});
+ const [a,b]=await Promise.all([get('vendor',{id:1},handler),get('vendor',{id:1},handler)]);
+ a.rows[0].name='mutated';
+ assert.equal(b.rows[0].name,'original');assert.equal(calls,1);
+});
