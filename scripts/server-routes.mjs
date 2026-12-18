@@ -1,3 +1,4 @@
+import {createAddonCoverageService} from './addon-coverage.mjs';
 /** Shared service registry for the production API. Catalogs and provider keys remain server-side. */
 import {createZoneRepository,createZoneNpcService,createZoneQuestService,createVendorService} from './zone-npcs.mjs';
 import {createAtlasDetailsService} from './atlas-details.mjs';
@@ -21,6 +22,7 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
  const auction=createAuctionExplorerService({...options,projectRoot}),quotes=createQuoteService({env,fetcher:fetchImpl});
  const cumulative=cumulativeRoutes({env,fetchImpl,npcs,quests,vendor,trainers:world.trainers,quest:details.quest,gathering});
  return new Map([
+  ['addon-coverage',createAddonCoverageService({env})],
   ['zone-npcs',cumulative.npcs],['zone-quests',cumulative.quests],['vendor',cumulative.vendor],
   ['quest-detail',cumulative.quest],['trainer-details',details.trainer],['world-updates',details.changes],['item-details',details.item],['merchants-favor',details.favor],
   ['trainers',cumulative.trainers],['instances',world.instances],['gathering',cumulative.gathering],['travel',cumulative.travel],['hunter-pets',cumulative.hunterPets],['coverage',cumulative.coverage],['observed-trainer',cumulative.observedTrainer],
