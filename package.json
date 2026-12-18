@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "node scripts/check-shared-window.mjs && tsc -b && vite build",
+    "build": "node scripts/check-shared-window.mjs && tsc -b && vite build && node scripts/scan-frontend-secrets.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
     "data:blizzard": "node scripts/sync-blizzard.mjs",
