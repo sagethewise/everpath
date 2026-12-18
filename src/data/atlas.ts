@@ -14,7 +14,7 @@ export const localAtlasZones:AtlasZone[]=[{name:'Darkspear Islands',imagePath:'/
 export const overviewNames=['Azeroth','Kalimdor','Eastern Kingdoms'];
 export const isOverview=(name:string)=>overviewNames.includes(name);
 export function atlasZones(data:AtlasDataset|null):AtlasZone[]{
- const zones:AtlasZone[]=[...overviewNames.map(name=>({name,imagePath:'/maps/azeroth-approved-v230.png',continent:'World & continents',mapId:null})),...localAtlasZones.map(z=>({...z}))];
+ const zones:AtlasZone[]=[...overviewNames.map(name=>({name,imagePath:'/maps/azeroth-approved-v230.webp',continent:'World & continents',mapId:null})),...localAtlasZones.map(z=>({...z}))];
  for(const map of data?.maps??[]){const index=zones.findIndex(z=>z.imagePath===map.imagePath);const value={name:map.name,imagePath:map.imagePath,continent:map.continent,mapId:map.id};if(index>=0)zones[index]=value;else zones.push(value)}
  for(const z of zones){const pair=Object.entries(worldSummary.maps).find(([,name])=>name===z.name);if(z.mapId===null&&pair)z.mapId=Number(pair[0]);}
  return zones.sort((a,b)=>a.name.localeCompare(b.name));
