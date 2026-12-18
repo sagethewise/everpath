@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {normalizeClientIp} from './client-ip.mjs';
 import {windowAllowed} from './api-window.mjs';
+import {createApiBudget} from './api-budget-rpc.mjs';
 import {catalogCache} from './catalog-cache.mjs';
 /** Web-standard production adapter. Public read-only services accept same-origin JSON requests only. */
 import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
@@ -27,7 +28,7 @@ function failure(error){
  if(/402|429|budget|limit/i.test(message))return {status:429,message:'The source request limit was reached. Saved information remains available; retry later.'};
  return {status:502,message:'The source could not be reached. Saved information remains available.'};
 }
-export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console,checkWindow=windowAllowed,now=Date.now,maxActive=32,maxMissesPerMinute=240,maxFallbackPerMinute=60,bodyTimeoutMs=3000,maxReading=32}={}){
+export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console,checkWindow=windowAllowed,checkGlobal=env.VERCEL&&['production','preview'].includes(env.VERCEL_ENV)?createApiBudget({env}):null,now=Date.now,maxActive=32,maxMissesPerMinute=240,maxFallbackPerMinute=60,bodyTimeoutMs=3000,maxReading=32}={}){
  const local=new Map();
  let routes=null;const cached=catalogCache(now);
  let reading=0,active=0,misses=0,fallbackMisses=0,windowEnd=0;
@@ -78,6 +79,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
      if(allowed===false){slot.blocked=true;throw Error('Request limit')}
      if(allowed===null&&(slot.misses>30||++fallbackMisses>maxFallbackPerMinute))throw Error('Request limit');
     }
+    if(checkGlobal){let allowed=null;try{allowed=await checkGlobal()}catch{}if(allowed!==true)throw Error('Request limit');}
     return await handle(input)
     }finally{if(client)active--;}
    }));
