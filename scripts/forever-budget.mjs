@@ -2,8 +2,9 @@
 import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {createProviderBudget} from './provider-budget-rpc.mjs';
 import {productionCache} from './production-cache.mjs';
-export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=300000,sharedCache=null}={}){
+export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=300000,sharedCache=null,globalBudget=null}={}){
  const recent=[],cache=new Map(),pending=new Map();let ledger={day:'',count:0,blockedUntil:0},lock=Promise.resolve();
  const loaded=ledgerFile?readFile(ledgerFile,'utf8').then(s=>{const j=JSON.parse(s);if(typeof j.day==='string'&&Number.isSafeInteger(j.count)&&j.count>=0)ledger={day:j.day,count:j.count,blockedUntil:Number(j.blockedUntil)||0}}).catch(()=>{}):Promise.resolve();
  const day=()=>new Date(now()).toISOString().slice(0,10),reset=()=>Date.parse(day()+'T00:00:00Z')+86400000;
@@ -19,6 +20,7 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
   const key=createHash('sha256').update(credential+'\n'+u.href).digest('hex');
   const old=cache.get(key);if(old&&now()-old.at<cacheMs)return old.response.clone();
   if(pending.has(key))return (await pending.get(key)).clone();
+  if(pending.size>=64)return limited('The source is busy. Saved information remains available.',now()+60000);
   const work=(async()=>{
    // Runtime Cache is regional and ephemeral; it is not an atomic account-wide quota counter.
    if(sharedCache){const saved=await sharedCache.get('response:'+key);if(saved&&saved.status===200&&typeof saved.body==='string'&&saved.body.length<=1000000&&now()-saved.at<cacheMs)return new Response(saved.body,{headers:{'Content-Type':'application/json'}});const blocked=await sharedCache.get('cooldown');if(typeof blocked?.until==='number'&&now()<blocked.until)return limited('The source asked us to wait. Saved information remains available.',blocked.until)}
@@ -28,6 +30,8 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
     if(recent.length>=minuteLimit)return limited('The local minute budget is used. Please wait before checking another source.',recent[0]+60000);
     ledger.count++;recent.push(now());await save();return null;
    });if(denied)return denied;
+   if(globalBudget){let allowed=null;try{allowed=await globalBudget()}catch{}if(allowed!==true)return limited('The shared source budget is unavailable or exhausted. Saved information remains available.',now()+60000);}
+   if(init.signal?.aborted)throw init.signal.reason;
    const response=await fetchImpl(input,init);
    if(response.status===402||response.status===429)await serial(async()=>{const raw=response.headers.get('Retry-After');const seconds=Number(raw);const until=raw&&Number.isFinite(seconds)?now()+Math.max(1,seconds)*1000:raw?Date.parse(raw):NaN;ledger.blockedUntil=response.status===402?reset():Math.max(now()+60000,Number.isFinite(until)?until:0);await save();if(sharedCache)await sharedCache.set('cooldown',{until:ledger.blockedUntil},Math.max(1,Math.ceil((ledger.blockedUntil-now())/1000)))});
    if(response.ok){const size=Number(response.headers.get('Content-Length'));if(!size||size<=2000000){const copy=response.clone();const bytes=await copy.arrayBuffer();if(bytes.byteLength<=2000000){if(cache.size>=100)cache.delete(cache.keys().next().value);cache.set(key,{at:now(),response:new Response(bytes,{status:response.status,headers:response.headers})});if(sharedCache&&bytes.byteLength<=1000000)await sharedCache.set('response:'+key,{at:now(),status:response.status,body:new TextDecoder().decode(bytes)},Math.max(1,Math.floor(cacheMs/1000)))}}}
@@ -35,4 +39,4 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
   })();pending.set(key,work);try{return (await work).clone()}finally{pending.delete(key)}
  };
 }
-export const foreverFetch=createForeverFetch({ledgerFile:process.env.VERCEL?null:resolve('imports/runtime/forever-usage.json'),sharedCache:productionCache()});
+export const foreverFetch=createForeverFetch({ledgerFile:process.env.VERCEL?null:resolve('imports/runtime/forever-usage.json'),sharedCache:productionCache(),globalBudget:process.env.VERCEL?createProviderBudget():null});
