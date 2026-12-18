@@ -16,11 +16,13 @@ export function archiveScope(input,init={}){
 }
 export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetch,now=Date.now,freshMs=86400000,maxAgeMs=604800000}={}){
  const pending=new Map(),cache=new Map();
+ const usable=saved=>{const age=now()-Date.parse(saved?.fetchedAt);return Number.isFinite(age)&&age>=0&&age<=maxAgeMs;};
  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
  async function lookup(scope){
   if(!base||!key)return null;
   const cacheKey=JSON.stringify([scope.path,Object.entries(scope.params).sort()]);
-  const old=cache.get(cacheKey);if(old&&old.until>now())return old.value;
+  const old=cache.get(cacheKey);if(old&&old.until>now()&&usable(old.value))return old.value;
+  if(old)cache.delete(cacheKey);
   if(pending.has(cacheKey))return pending.get(cacheKey);
   if(pending.size>=32)return null;
   const work=(async()=>{
@@ -52,14 +54,14 @@ export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetc
   if(!scope||!base||!key)return liveFetch(input,init);
   const saved=await lookup(scope);
   if(init.signal?.aborted)throw init.signal.reason;
-  if(saved&&now()-Date.parse(saved.fetchedAt)<=freshMs)return archived(saved,false);
+  if(usable(saved)&&now()-Date.parse(saved.fetchedAt)<=freshMs)return archived(saved,false);
   try{
    const response=await liveFetch(input,init);
-   if(saved&&[402,408,429,500,502,503,504].includes(response.status))return archived(saved,true);
+   if(usable(saved)&&[402,408,429,500,502,503,504].includes(response.status))return archived(saved,true);
    return response;
   }catch(error){
    if(init.signal?.aborted)throw error;
-   if(saved)return archived(saved,true);
+   if(usable(saved))return archived(saved,true);
    throw error;
   }
  };
