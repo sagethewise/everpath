@@ -4,7 +4,7 @@ const browser=await chromium.launch({headless:true});
 const base=process.env.EVERPATH_BROWSER_URL||'http://127.0.0.1:4173';
 const widths=[320,375,768,1024,1440,1920];
 const labels={en:'Home',tr:'Ana sayfa',de:'Startseite'};
-const hero={en:'Less Searching.',tr:'Daha az arama.',de:'Weniger suchen.'};
+const hero={en:'What will you do in Azeroth today?',tr:'Bugün Azeroth’ta ne yapmak istiyorsun?',de:'Was möchtest du heute in Azeroth tun?'};
 const errors=[];
 try{
  for(const width of widths)for(const language of ['en','tr','de'])for(const faction of ['alliance','horde']){
@@ -46,7 +46,8 @@ try{
    }
    if(width===1440&&faction==='alliance'){
     const next=language==='en'?'tr':language==='tr'?'de':'en';
-    await select.selectOption(next);
+    if(await select.isVisible())await select.selectOption(next);
+    else {await page.locator('.menu-btn').click();await page.locator('.ep-mobile-language-tabs').getByRole('button',{name:next.toUpperCase(),exact:true}).click();if(await page.locator('.menu-btn').getAttribute('aria-expanded')==='true')await page.locator('.menu-btn').click();}
     await page.waitForFunction(v=>document.documentElement.lang===v,next);
     assert.ok((await page.locator('h1').innerText()).includes(hero[next]));
     assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
