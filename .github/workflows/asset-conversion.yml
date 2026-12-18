@@ -50,3 +50,33 @@ jobs:
           name: everpath-asset-candidates
           path: candidates/
           retention-days: 7
+  stage-verified-assets:
+    # A narrowly scoped branch-only write, after pixel verification. No production ref or force push.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/everpath-technical-hardening'
+    needs: convert
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/everpath-technical-hardening
+      - uses: actions/download-artifact@v4
+        with:
+          name: everpath-asset-candidates
+          path: candidates/
+      - name: Stage verified binary files on the feature branch
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Branch advanced; refusing to stage stale candidates."
+            exit 1
+          fi
+          for file in assets/horde-castle.webp maps/azeroth-approved-v230.webp fonts/dm-sans.woff2 fonts/outfit.woff2; do
+            cp "candidates/$file" "public/$file"
+            git add -- "public/$file"
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified lossless WebP and WOFF2 assets'
+          git push origin HEAD:refs/heads/feature/everpath-technical-hardening
