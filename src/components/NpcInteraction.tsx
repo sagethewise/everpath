@@ -22,7 +22,7 @@ export function NpcInteraction({entry}:{entry:AtlasEntry}){
     <div className="ep-detail-pagination"><button disabled={offset===0} onClick={()=>setOffset(v=>Math.max(0,v-30))}>{t("Previous items","Önceki eşyalar","Vorherige Gegenstände")}</button><span>{inventory.inventoryCount?`${offset+1}–${Math.min(offset+30,inventory.inventoryCount)} / ${inventory.inventoryCount}`:t("0 items","0 eşya","0 Gegenstände")}</span><button disabled={inventory.nextOffset===null} onClick={()=>setOffset(inventory.nextOffset!)}>{t("More items","Diğer eşyalar","Weitere Gegenstände")}</button></div>
     {inventory.partial&&<small>{t("Inventory coverage may be incomplete; historical stock can differ in game.","Envanter kapsamı eksik olabilir; geçmiş stok oyunda farklılaşabilir.","Die Inventarabdeckung kann unvollständig sein; historischer Bestand kann im Spiel abweichen.")}</small>}
     <AddonObservations group={inventory.addonInventoryObservations} kind="vendor"/>
-    <a href={safeProviderUrl(inventory.sourceUrl)} target="_blank" rel="noreferrer">{t("Full vendor record ↗","Satıcı kaydının tamamı ↗","Vollständiger Händlereintrag ↗")}</a>
+    {safeProviderUrl(inventory.sourceUrl)&&<a href={safeProviderUrl(inventory.sourceUrl)} target="_blank" rel="noreferrer">{t("Full vendor record ↗","Satıcı kaydının tamamı ↗","Vollständiger Händlereintrag ↗")}</a>}
    </>}
   </>}
  </section>;
