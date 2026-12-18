@@ -55,14 +55,46 @@ export function mergeObservedNpcResponse(saved,live){
  const records=mergeNpcRecords(primary,observations);
  return {...live,records,partial:true,databaseEvidence:evidence,coverage:{...live.coverage,addonUnique:observations.length,addonAdded:records.length-primary.length,merged:records.length},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
 }
+export function createObservedServiceReader({env=process.env,send=fetch}={}){
+ return async(kind,input)=>{
+  if(!['vendor','trainer'].includes(kind)||!positiveId(input?.id)||!validZone(input.zone)||!input.zone.trim())return [];
+  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!base||!key)return [];
+  try{
+   const url=new URL('/rest/v1/rpc/everpath_observed_services',base);
+   if(url.protocol!=='https:'||url.username||url.password)return [];
+   const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_zone:input.zone,p_id:input.id,p_kind:kind}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+   if(!response.ok)return [];
+   const rows=await response.json();
+   if(!Array.isArray(rows)||rows.length>1000)return [];
+   const str=v=>typeof v==='string'&&v.trim()&&v.length<=180?v:null;
+   const num=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+   return rows.filter(r=>r&&num(r.observedAt)>0&&(kind==='vendor'?positiveId(r.id):str(r.name))).map(r=>kind==='vendor'?{id:r.id,name:str(r.name)||'Item #'+r.id,observedPriceCopper:num(r.priceCopper),stack:positiveId(r.stack)?r.stack:null,extendedCost:typeof r.extendedCost==='boolean'?r.extendedCost:null,observedAt:r.observedAt,source:'Everpath Explorer'}:{name:str(r.name),rankText:str(r.rankText),observedCostCopper:num(r.costCopper),requiredLevel:num(r.requiredLevel),requiredSkill:str(r.requiredSkill),requiredSkillRank:num(r.requiredSkillRank),observedAt:r.observedAt,source:'Everpath Explorer'});
+  }catch{return []}
+ };
+}
+// Historical observations do not replace live prices, pagination, recipes or faction eligibility.
+export function mergeServiceObservations(kind,saved,live){
+ const {records=[],...evidence}=saved;
+ if(!records.length)return {...live,databaseEvidence:evidence};
+ const latest=new Map();
+ for(const row of records){
+  const key=kind==='vendor'?row.id+':'+row.stack+':'+row.extendedCost+':'+row.observedPriceCopper:row.name+':'+row.rankText+':'+row.requiredSkill+':'+row.requiredSkillRank+':'+row.observedCostCopper;
+  if(!latest.has(key)||latest.get(key).observedAt<row.observedAt)latest.set(key,row);
+ }
+ const observations=[...latest.values()];
+ return {...live,databaseEvidence:evidence,[kind==='vendor'?'addonInventoryObservations':'addonTrainingObservations']:{records:observations,partial:true,priceBasis:'observed-not-base',source:'Everpath Explorer'},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
+}
 export function createAtlasDatabaseServices({routes,env=process.env,send=fetch}){
  const read=createAddonEvidenceReader({env,send});
  const observedNpcs=createObservedNpcReader({env,send});
  const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||/^Invalid/i.test(error?.message??''))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
+ const observedServices=createObservedServiceReader({env,send});
+ const wrapDetail=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedServices(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeServiceObservations(kind,saved,live)});
  const wrap=(service,fallback)=>createDatabaseFirstService({read:input=>read(service,input),fallback});
  return {
   npcs:npcService,quests:wrap('quest',routes.quests),quest:wrap('quest',routes.quest),
-  vendor:wrap('vendor',routes.vendor),trainers:wrap('trainer',routes.trainers),trainer:wrap('trainer',routes.trainer),
+  vendor:wrapDetail('vendor',routes.vendor),trainers:wrap('trainer',routes.trainers),trainer:wrapDetail('trainer',routes.trainer),
   gathering:wrap('gathering',routes.gathering),travel:wrap('travel',routes.travel)
  };
 }
