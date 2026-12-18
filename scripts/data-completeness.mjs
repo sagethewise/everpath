@@ -28,5 +28,5 @@ export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,qu
 export function completenessPlugin(){return {name:'everpath-data-completeness',apply:'serve',async configureServer(server){
  if(typeof process.loadEnvFile==='function')try{process.loadEnvFile('.env')}catch{}
  const {createServerRoutes}=await import('./server-routes.mjs');const routes=createServerRoutes({env:{...process.env}});
- for(const name of ['zone-npcs','zone-quests','vendor','trainers','quest-detail','gathering','travel','hunter-pets','coverage','observed-trainer'])localEndpoint(server,`/__everpath/${name}`,routes.get(name));
+ for(const name of ['zone-npcs','zone-quests','vendor','trainers','quest-detail','gathering','travel','hunter-pets','coverage','observed-trainer','addon-coverage'])localEndpoint(server,`/__everpath/${name}`,routes.get(name));
 }}}
