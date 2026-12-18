@@ -26,17 +26,36 @@ export function summarizeZoneNpcs(vendors,quests,zone){
  for(const q of entries(quests?.data??quests,'quests'))for(const [field,role] of [['starts','Quest giver'],['ends','Quest turn-in']])for(const npc of sources(q?.[field])){if(npc?.type!=='npc'||norm(zoneOf(npc))!==norm(zone)||!text(npc.name))continue;push({kind:'quest NPC',id:numeric(npc.id),name:text(npc.name),zone,coordinates:coordOf(npc),source:sourceLabel(npc),seenInForever:npc.seenInForever===true,title:null,specialty:null,roles:[role],quests:text(q.name)&&numeric(q.id)?[{id:numeric(q.id),name:text(q.name),role}]:[],hasGossip:typeof npc.hasGossip==='boolean'?npc.hasGossip:null});}
  return [...results.values()].map(n=>({...n,categories:npcCategories(n)}));
 }
-export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createZoneQuestArchive({env=process.env,send=fetch}={}){
+ return async zone=>{
+  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!base||!key)return null;
+  try{
+   const url=new URL('/rest/v1/rpc/everpath_zone_quest_archive',base);
+   if(url.protocol!=='https:'||url.username||url.password)return null;
+   const r=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_zone:validZone(zone)}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+   if(!r.ok)return null;
+   const b=await r.json();
+   if(!Array.isArray(b?.records)||b.records.length>500||b.complete!==false)return null;
+   const records=b.records.filter(q=>Number.isSafeInteger(q?.id)&&q.id>0&&text(q.name));
+   if(!records.length)return null;
+   return {records,oldestFetchedAt:typeof b.oldestFetchedAt==='string'?b.oldestFetchedAt:null,newestFetchedAt:typeof b.newestFetchedAt==='string'?b.newestFetchedAt:null,truncated:b.truncated===true};
+  }catch{return null}
+ };
+}
+export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now=Date.now,archive=createZoneQuestArchive({env})}={}){
  const cache=new Map(),pending=new Map();
  const get=async(type,zone)=>{
-  zone=validZone(zone);if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
+  zone=validZone(zone);
   const key=`${type}:${norm(zone)}`,old=cache.get(key);if(old&&now()-old.at<300000)return old.value;if(pending.has(key))return pending.get(key);
-  const work=(async()=>{const combined=[];let complete=false;
-   for(let page=0;page<5;page++){
+  const work=(async()=>{const saved=type==='quests'?await archive(zone):null;const combined=[];let complete=false,upstreamError=null;
+   if(!env.FOREVERDB_API_KEY&&!saved)throw Error('FOREVERDB_API_KEY is missing');
+   for(let page=0;env.FOREVERDB_API_KEY&&page<5;page++){
     const u=new URL(`https://foreverdb.net/api/v1/${type}`);u.searchParams.set('zone',zone);u.searchParams.set('limit','100');u.searchParams.set('offset',String(page*100));
-    try{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached':`ForeverDB ${type}: HTTP ${r.status}`);const j=await r.json(),payload=j.data??j;if(!Array.isArray(payload)&&!Array.isArray(payload?.[type])&&!Array.isArray(payload?.results))throw Error('Unrecognized '+type+' response');const rows=entries(payload,type);combined.push(...rows);const total=Number(j?.meta?.total??j?.meta?.pagination?.total);if(rows.length<100||(Number.isFinite(total)&&combined.length>=total)){complete=true;break}}catch(e){if(!combined.length)throw e;break}
+    try{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.6 (local companion)'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached':`ForeverDB ${type}: HTTP ${r.status}`);const j=await r.json(),payload=j.data??j;if(!Array.isArray(payload)&&!Array.isArray(payload?.[type])&&!Array.isArray(payload?.results))throw Error('Unrecognized '+type+' response');const rows=entries(payload,type);combined.push(...rows);const total=Number(j?.meta?.total??j?.meta?.pagination?.total);if(rows.length<100||(Number.isFinite(total)&&combined.length>=total)){complete=true;break}}catch(e){upstreamError=e;if(!combined.length&&!saved)throw e;break}
    }
-   const value={data:{[type]:combined},complete};if(cache.size>100)cache.clear();cache.set(key,{at:now(),value});return value;
+   const ids=new Set(combined.map(q=>Number(q.id)));const extra=(saved?.records??[]).filter(q=>!ids.has(q.id));
+   const value={data:{[type]:[...combined,...extra]},complete:complete&&!extra.length,archive:saved?{count:saved.records.length,added:extra.length,oldestFetchedAt:saved.oldestFetchedAt,newestFetchedAt:saved.newestFetchedAt,truncated:saved.truncated,partial:true}:null,upstreamAvailable:!upstreamError&&Boolean(env.FOREVERDB_API_KEY)};if(cache.size>100)cache.clear();cache.set(key,{at:now(),value});return value;
   })();pending.set(key,work);try{return await work}finally{pending.delete(key)}
  };return {get};
 }
@@ -45,7 +64,7 @@ export function createZoneNpcService(options={}){const repo=options.repository??
  if(!vendors&&!quests)throw Error(options.env&&!options.env.FOREVERDB_API_KEY?'FOREVERDB_API_KEY is missing':'Vendor and quest NPC lookups failed');
  const records=summarizeZoneNpcs(vendors,quests,zone);return {zone,records,coverage:{vendors:vendors?.data?.vendors?.length??0,quests:quests?.data?.quests?.length??0,vendorsComplete:vendors?.complete===true,questsComplete:quests?.complete===true},partial:!vendors||!quests||!vendors.complete||!quests.complete,checkedAt:new Date(now()).toISOString(),attributionUrl:'https://foreverdb.net',note:'Vendors and quest interactions only. General conversation is unknown unless explicitly reported.'};
 }}
-export function createZoneQuestService(options={}){const repo=options.repository??createZoneRepository(options);return async zone=>{validZone(zone);const raw=await repo.get('quests',zone);return {zone,quests:summarizeZoneQuests(raw,zone),partial:!raw.complete,checkedAt:new Date().toISOString(),attributionUrl:'https://foreverdb.net'}}}
+export function createZoneQuestService(options={}){const repo=options.repository??createZoneRepository(options);return async zone=>{validZone(zone);const raw=await repo.get('quests',zone);return {zone,quests:summarizeZoneQuests(raw,zone),partial:!raw.complete,archive:raw.archive,status:raw.upstreamAvailable===false?'saved-archive':raw.archive?'live-with-archive':'available',checkedAt:new Date().toISOString(),attributionUrl:'https://foreverdb.net'}}}
 export function createVendorService({env=process.env,fetchImpl=foreverFetch}={}){const cache=new Map();return async({id,zone,offset=0})=>{
  if(!Number.isSafeInteger(offset)||offset<0||offset>100000||offset%30)throw Error('Invalid inventory offset');
  validZone(zone);if(!Number.isSafeInteger(id)||id<1)throw Error('Invalid vendor ID');if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
