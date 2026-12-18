@@ -76,10 +76,6 @@
     {
       "source": "/de/story",
       "destination": "/de/story.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [

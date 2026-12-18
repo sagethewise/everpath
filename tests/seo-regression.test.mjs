@@ -57,3 +57,13 @@ test('homepage canonical, social metadata and structured data are consistent',()
  assert.equal(data.url,base+'/');assert.equal(data['@type'],'WebApplication');
  assert.deepEqual([...data.inLanguage].sort(),[...languages].sort());
 });
+
+test('unknown paths are not rewritten to the homepage and have a non-indexable error document',()=>{
+ assert.ok(!config.rewrites.some(r=>r.source==='/(.*)'&&r.destination==='/index.html'));
+ assert.ok(config.rewrites.some(r=>r.source==='/__everpath/:path'&&r.destination==='/api/everpath?route=:path'));
+ const html=read('public/404.html');
+ assert.ok(metas(html).some(a=>a.name==='robots'&&/noindex/i.test(a.content)));
+ assert.ok(!links(html).some(a=>a.rel==='canonical'));
+ assert.ok(html.includes('href="/"'));
+ assert.ok(!locs.includes(base+'/404.html'));
+});
