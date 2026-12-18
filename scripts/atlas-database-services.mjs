@@ -1,3 +1,5 @@
+import {mergeNpcRecords} from './world-data.mjs';
+import {npcCategories} from '../src/lib/atlas-categories.mjs';
 import {createDatabaseFirstService} from './database-first.mjs';
 const services=new Set(['npc','quest','vendor','trainer','gathering','travel']);
 const validZone=v=>typeof v==='string'&&v.length<=90&&/^[\w\s'’\-]*$/.test(v);
@@ -25,11 +27,41 @@ export function createAddonEvidenceReader({env=process.env,send=fetch}={}){
   }catch{return null}
  };
 }
+export function createObservedNpcReader({env=process.env,send=fetch}={}){
+ return async input=>{
+  const zone=input?.zone;
+  if(!validZone(zone)||!zone.trim()||input.scope==='all')return [];
+  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!base||!key)return [];
+  try{
+   const url=new URL('/rest/v1/rpc/everpath_observed_npcs',base);
+   if(url.protocol!=='https:'||url.username||url.password)return [];
+   const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_zone:zone}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+   if(!response.ok)return [];
+   const rows=await response.json();
+   if(!Array.isArray(rows)||rows.length>1000)return [];
+   return rows.filter(r=>positiveId(r?.id)&&typeof r.name==='string'&&r.name.trim()&&r.name.length<=180&&typeof r.zone==='string'&&r.zone.toLowerCase()===zone.toLowerCase()&&Number.isSafeInteger(r.observations)&&r.observations>0&&Number.isSafeInteger(r.lastObserved)&&r.lastObserved>0&&typeof r.vendor==='boolean'&&typeof r.trainer==='boolean').map(r=>{
+    const roles=[...(r.vendor?['Vendor']:[]),...(r.trainer?['Trainer']:[])];
+    const record={id:r.id,name:r.name,zone:r.zone,kind:r.vendor?'vendor':'NPC',roles,quests:[],coordinates:null,title:null,specialty:null,hasGossip:null,isVendor:r.vendor,seenInForever:true,source:'Everpath Explorer · observed interaction',observationCount:r.observations,lastObserved:r.lastObserved};
+    return {...record,categories:npcCategories(record)};
+   });
+  }catch{return []}
+ };
+}
+export function mergeObservedNpcResponse(saved,live){
+ const {records:observations=[],...evidence}=saved;
+ if(!observations.length)return {...live,databaseEvidence:evidence};
+ const primary=Array.isArray(live.records)?live.records:[];
+ const records=mergeNpcRecords(primary,observations);
+ return {...live,records,partial:true,databaseEvidence:evidence,coverage:{...live.coverage,addonUnique:observations.length,addonAdded:records.length-primary.length,merged:records.length},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
+}
 export function createAtlasDatabaseServices({routes,env=process.env,send=fetch}){
  const read=createAddonEvidenceReader({env,send});
+ const observedNpcs=createObservedNpcReader({env,send});
+ const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse});
  const wrap=(service,fallback)=>createDatabaseFirstService({read:input=>read(service,input),fallback});
  return {
-  npcs:wrap('npc',routes.npcs),quests:wrap('quest',routes.quests),quest:wrap('quest',routes.quest),
+  npcs:npcService,quests:wrap('quest',routes.quests),quest:wrap('quest',routes.quest),
   vendor:wrap('vendor',routes.vendor),trainers:wrap('trainer',routes.trainers),trainer:wrap('trainer',routes.trainer),
   gathering:wrap('gathering',routes.gathering),travel:wrap('travel',routes.travel)
  };
