@@ -1,10 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://everpath.zindangunlukleri.com/</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/tr/atlas</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/en/atlas</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/de/atlas</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/tr/professions</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/en/professions</loc></url>
-  <url><loc>https://everpath.zindangunlukleri.com/de/professions</loc></url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/tr/atlas</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/atlas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/atlas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+  </url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/en/atlas</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/atlas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/atlas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+  </url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/de/atlas</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/atlas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/atlas"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/atlas"/>
+  </url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/tr/professions</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/professions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/professions"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/professions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/professions"/>
+  </url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/en/professions</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/professions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/professions"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/professions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/professions"/>
+  </url>
+  <url>
+    <loc>https://everpath.zindangunlukleri.com/de/professions</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://everpath.zindangunlukleri.com/tr/professions"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everpath.zindangunlukleri.com/en/professions"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/professions"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/professions"/>
+  </url>
 </urlset>
