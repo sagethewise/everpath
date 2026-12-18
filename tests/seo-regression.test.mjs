@@ -67,3 +67,14 @@ test('unknown paths are not rewritten to the homepage and have a non-indexable e
  assert.ok(html.includes('href="/"'));
  assert.ok(!locs.includes(base+'/404.html'));
 });
+
+for(const topic of topics)for(const lang of languages)test('localized social metadata and WebPage schema: '+lang+'/'+topic,()=>{
+ const locales={tr:'tr_TR',en:'en_GB',de:'de_DE'};
+ const url=base+'/'+lang+'/'+topic,html=read('public/'+lang+'/'+topic+'.html'),mm=metas(html);
+ const one=(key,value)=>{const found=mm.filter(a=>a.property===key||a.name===key);assert.equal(found.length,1,url+' '+key);assert.ok(found[0].content);if(value!==undefined)assert.equal(found[0].content,value);return found[0].content};
+ one('og:type','website');one('og:site_name','Everpath');one('og:locale',locales[lang]);one('og:url',url);
+ assert.deepEqual(mm.filter(a=>a.property==='og:locale:alternate').map(a=>a.content).sort(),languages.filter(l=>l!==lang).map(l=>locales[l]).sort());
+ one('twitter:card','summary_large_image');one('twitter:title',one('og:title'));one('twitter:description',one('og:description',one('description')));one('twitter:image',one('og:image'));one('twitter:image:alt',one('og:image:alt'));
+ const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];assert.equal(schemas.length,1);
+ const data=JSON.parse(schemas[0][1]);assert.equal(data['@type'],'WebPage');assert.equal(data.url,url);assert.equal(data['@id'],url+'#webpage');assert.equal(data.inLanguage,lang);assert.equal(data.about['@id'],base+'/#application');assert.equal(data.isPartOf.url,base+'/');assert.equal(data.publisher.name,'Dungeon Diaries');
+});
