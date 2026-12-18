@@ -1,3 +1,4 @@
+import {archiveFreshness} from './archive-freshness.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Everpath Gathering Atlas – local dev only; ForeverDB key never leaves server. */
 const ALLOWED=new Set(['herbalism','mining','skinning','fishing']);
@@ -53,7 +54,8 @@ export function createGatheringService({env=process.env,fetchImpl=foreverFetch,n
    const json=await r.json();
    if(env.FOREVERDB_DEVELOPER_ID&&json?.meta?.client&&json.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');
    const live=normalizeGathering(json,slug,zone,mapId);
-   const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
+   const freshness=archiveFreshness(r);
+   const data={...mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources')),archiveFreshness:freshness,...(freshness?{fetchedAt:freshness.fetchedAt,liveAvailable:false,status:'archive-with-reference',fallbackReason:freshness.source}:{})};
    cache.set(key,{at:now(),data});return data;
   }catch(error){
    if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;
