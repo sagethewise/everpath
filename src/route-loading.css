@@ -1,1 +1,1 @@
-.ep-page-loading{min-height:40vh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
+.ep-page-loading{min-height:100vh;min-height:100svh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
