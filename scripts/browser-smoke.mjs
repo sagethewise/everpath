@@ -93,5 +93,52 @@ try{
    assert.equal(await page.locator('.ep-language-select').inputValue(),language);
   }catch(e){errors.push({test:'guide-language',language,error:e.message})}finally{await context.close()}
  }
+ // Keyboard-only interaction checks for the global search and mobile navigation.
+ for(const width of [375,1920]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({test:'keyboard',width,error:e.message}));
+   await page.goto(base,{waitUntil:'domcontentloaded'});
+   await page.locator('.ep-language-select').waitFor({state:'attached'});
+   const trigger=page.locator('.ep-header-search');
+   await trigger.waitFor({state:'visible'});
+   await trigger.focus();
+   await page.keyboard.press('Enter');
+   const dialog=page.locator('.ep-global-search');
+   const input=dialog.locator('input');
+   await input.waitFor();
+   await page.waitForFunction(()=>document.activeElement===document.querySelector('.ep-global-search input'));
+   assert.equal(await page.evaluate(()=>document.body.style.overflow),'hidden');
+   await page.keyboard.press('Shift+Tab');
+   assert.equal(await dialog.locator('[role="option"]').last().evaluate(e=>e===document.activeElement),true);
+   await page.keyboard.press('Tab');
+   assert.equal(await input.evaluate(e=>e===document.activeElement),true);
+   await page.keyboard.press('Escape');
+   await dialog.waitFor({state:'detached'});
+   await page.waitForFunction(()=>document.activeElement===document.querySelector('.ep-header-search'));
+   assert.notEqual(await page.evaluate(()=>document.body.style.overflow),'hidden');
+   await page.keyboard.press('Control+k');
+   await input.waitFor();
+   await page.waitForFunction(()=>document.activeElement===document.querySelector('.ep-global-search input'));
+   await page.keyboard.press('ArrowDown');
+   assert.equal(await dialog.locator('[role="option"]').nth(1).getAttribute('aria-selected'),'true');
+   await page.keyboard.press('Enter');
+   await dialog.waitFor({state:'detached'});
+   await page.waitForFunction(()=>location.hash==='#/professions');
+   if(width===375){
+    const menu=page.locator('#ep-menu-toggle');
+    await menu.focus();await page.keyboard.press('Enter');
+    await page.locator('#ep-mobile-menu').waitFor();
+    assert.equal(await menu.getAttribute('aria-expanded'),'true');
+    await page.keyboard.press('Escape');
+    await page.locator('#ep-mobile-menu').waitFor({state:'detached'});
+    assert.equal(await menu.getAttribute('aria-expanded'),'false');
+    assert.equal(await menu.evaluate(e=>e===document.activeElement),true);
+   }
+   console.log('PASS keyboard navigation',width);
+  }catch(e){errors.push({test:'keyboard',width,error:e.message})}finally{await context.close()}
+ }
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
