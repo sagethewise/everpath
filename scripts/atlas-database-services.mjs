@@ -85,16 +85,62 @@ export function mergeServiceObservations(kind,saved,live){
  const observations=[...latest.values()];
  return {...live,databaseEvidence:evidence,[kind==='vendor'?'addonInventoryObservations':'addonTrainingObservations']:{records:observations,partial:true,priceBasis:'observed-not-base',source:'Everpath Explorer'},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
 }
+export function createObservedAtlasReader({env=process.env,send=fetch}={}){
+ const string=v=>typeof v==='string'&&v.trim()&&v.length<=180?v:null;
+ const number=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+ return async(kind,input)=>{
+  if(!['quest','gathering','travel'].includes(kind)||!input||typeof input!=='object'||Array.isArray(input))return [];
+  const zone=kind==='travel'||input.scope==='all'?null:input.zone||null;
+  const id=kind==='quest'?input.id??null:null,profession=kind==='gathering'?input.profession:null;
+  if(zone!==null&&!validZone(zone)||id!==null&&!positiveId(id)||kind==='gathering'&&!professions.has(profession))return [];
+  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!base||!key)return [];
+  try{
+   const url=new URL('/rest/v1/rpc/everpath_observed_atlas',base);
+   if(url.protocol!=='https:'||url.username||url.password)return [];
+   const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_kind:kind,p_zone:zone,p_id:id,p_profession:profession}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+   if(!response.ok)return [];
+   const rows=await response.json();
+   if(!Array.isArray(rows)||rows.length>1000)return [];
+   const result=[];
+   for(const r of rows){
+    if(!r||!string(r.zone)||!number(r.observedAt)||zone&&r.zone.toLowerCase()!==zone.toLowerCase())continue;
+    if(kind==='gathering'){
+     if(r.profession!==profession||!string(r.name))continue;
+     result.push({name:r.name,zone:r.zone,profession,observedAt:r.observedAt,lootObserved:r.lootObserved===true,source:'Everpath Gathering',locationPrecision:'zone-only'});
+    }else{
+     if(!positiveId(r.id)||!positiveId(r.npcId)||!string(r.name)||!string(r.npcName)||id!==null&&r.id!==id)continue;
+     result.push({id:r.id,name:r.name,npcId:r.npcId,npcName:r.npcName,zone:r.zone,observedAt:r.observedAt,...(kind==='quest'?{level:number(r.level),relation:'available-at-interaction',source:'Everpath Explorer'}:{source:'Everpath Flight',relation:'observed-flight-master'})});
+    }
+   }
+   return result;
+  }catch{return []}
+ };
+}
+export function mergeAtlasObservations(kind,saved,live){
+ const {records=[],...evidence}=saved;
+ if(!records.length)return {...live,databaseEvidence:evidence};
+ const latest=new Map();
+ for(const r of records){
+  const key=kind==='gathering'?r.profession+':'+r.zone+':'+r.name+':'+r.lootObserved:r.id+':'+r.npcId+':'+r.zone;
+  if(!latest.has(key)||latest.get(key).observedAt<r.observedAt)latest.set(key,r);
+ }
+ const observations=[...latest.values()];
+ const property={quest:'addonQuestObservations',gathering:'addonGatheringObservations',travel:'addonFlightObservations'}[kind];
+ return {...live,databaseEvidence:evidence,[property]:{records:observations,partial:true,source:'first-party-addon'},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
+}
 export function createAtlasDatabaseServices({routes,env=process.env,send=fetch}){
  const read=createAddonEvidenceReader({env,send});
  const observedNpcs=createObservedNpcReader({env,send});
  const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||/^Invalid/i.test(error?.message??''))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
  const observedServices=createObservedServiceReader({env,send});
  const wrapDetail=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedServices(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeServiceObservations(kind,saved,live)});
+ const observedAtlas=createObservedAtlasReader({env,send});
+ const wrapAtlas=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedAtlas(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeAtlasObservations(kind,saved,live)});
  const wrap=(service,fallback)=>createDatabaseFirstService({read:input=>read(service,input),fallback});
  return {
-  npcs:npcService,quests:wrap('quest',routes.quests),quest:wrap('quest',routes.quest),
+  npcs:npcService,quests:wrapAtlas('quest',routes.quests),quest:wrapAtlas('quest',routes.quest),
   vendor:wrapDetail('vendor',routes.vendor),trainers:wrap('trainer',routes.trainers),trainer:wrapDetail('trainer',routes.trainer),
-  gathering:wrap('gathering',routes.gathering),travel:wrap('travel',routes.travel)
+  gathering:wrapAtlas('gathering',routes.gathering),travel:wrapAtlas('travel',routes.travel)
  };
 }
