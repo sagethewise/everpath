@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {completenessPlugin} from './scripts/data-completeness.mjs';
 import {collectionSourcePlugin} from './scripts/collection-source.mjs';
 import {atlasDetailsPlugin} from './scripts/atlas-details.mjs';
@@ -36,4 +37,6 @@ function localAuctionPrices(mode:string):Plugin{
   });
  }};
 }
-export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],build:{target:'es2022'}}));
+// Use the same response headers in browser QA as the deployed static site.
+const previewHeaders=Object.fromEntries(JSON.parse(readFileSync(new URL('./vercel.json',import.meta.url),'utf8')).headers.find((rule:{source:string})=>rule.source==='/(.*)').headers.map((h:{key:string;value:string})=>[h.key,h.value]));
+export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],build:{target:'es2022'},preview:{headers:previewHeaders}}));
