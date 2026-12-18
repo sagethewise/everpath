@@ -45,3 +45,19 @@ test('health is minimal and API responses are noindex',async()=>{
  assert.deepEqual(await r.json(),{status:'ok'});assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
  const q=await s.handle(request());assert.equal(q.headers.get('x-robots-tag'),'noindex, nofollow');
 });
+
+test('many distinct clients share an instance-wide outage fallback ceiling',async()=>{
+ const s=setup({decision:null});
+ for(let i=1;i<=60;i++)assert.equal((await s.handle(request('quest-detail',{id:i},'192.0.2.'+i))).status,200);
+ assert.equal((await s.handle(request('quest-detail',{id:61},'192.0.2.61'))).status,429);
+ assert.equal(s.calls(),60);
+});
+test('concurrent distinct requests are bounded before shared counter and released after completion',async()=>{
+ let release;const gate=new Promise(r=>release=r);let calls=0;
+ const handle=createServerHandler({env:{VERCEL:'1',API_WINDOW_KEY:'test'},now:()=>0,maxActive:2,checkWindow:async()=>true,createRoutes:()=>new Map([['quest-detail',async()=>{calls++;await gate;return {quests:[1]}}]])});
+ const first=handle(request('quest-detail',{id:1})),second=handle(request('quest-detail',{id:2},'192.0.2.11'));
+ while(calls<2)await new Promise(r=>setImmediate(r));
+ try{assert.equal((await handle(request('quest-detail',{id:3},'192.0.2.12'))).status,429)}finally{release()}
+ await Promise.all([first,second]);
+ assert.equal((await handle(request('quest-detail',{id:4},'192.0.2.13'))).status,200);
+});
