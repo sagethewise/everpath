@@ -58,7 +58,7 @@ export function mergeObservedNpcResponse(saved,live){
 export function createAtlasDatabaseServices({routes,env=process.env,send=fetch}){
  const read=createAddonEvidenceReader({env,send});
  const observedNpcs=createObservedNpcReader({env,send});
- const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse});
+ const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||/^Invalid/i.test(error?.message??''))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
  const wrap=(service,fallback)=>createDatabaseFirstService({read:input=>read(service,input),fallback});
  return {
   npcs:npcService,quests:wrap('quest',routes.quests),quest:wrap('quest',routes.quest),
