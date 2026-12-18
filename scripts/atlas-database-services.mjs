@@ -83,6 +83,15 @@ export function mergeServiceObservations(kind,saved,live){
   if(!latest.has(key)||latest.get(key).observedAt<row.observedAt)latest.set(key,row);
  }
  const observations=[...latest.values()];
+ // Keep live pagination intact: only expose historical extras in a distinct complete observation list.
+ if(kind==='vendor'&&Array.isArray(live.items)){
+  const currentIds=new Set(live.items.map(i=>i.id));
+  const matches=new Map();
+  for(const r of observations)if(currentIds.has(r.id)){
+   const rows=matches.get(r.id)??[];rows.push(r);matches.set(r.id,rows);
+  }
+  live={...live,items:live.items.map(i=>matches.has(i.id)?{...i,addonObservations:matches.get(i.id)}:i)};
+ }
  return {...live,databaseEvidence:evidence,[kind==='vendor'?'addonInventoryObservations':'addonTrainingObservations']:{records:observations,partial:true,priceBasis:'observed-not-base',source:'Everpath Explorer'},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
 }
 export function createObservedAtlasReader({env=process.env,send=fetch}={}){
@@ -155,10 +164,15 @@ export function createAtlasDatabaseServices({routes,env=process.env,send=fetch})
  const wrapDetail=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedServices(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeServiceObservations(kind,saved,live)});
  const observedAtlas=createObservedAtlasReader({env,send});
  const wrapAtlas=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedAtlas(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeAtlasObservations(kind,saved,live)});
- const wrap=(service,fallback)=>createDatabaseFirstService({read:input=>read(service,input),fallback});
+ const trainerList=createDatabaseFirstService({read:async input=>{
+  const [evidence,npcs]=await Promise.all([read('trainer',input),input.training===undefined||input.training==='all'?observedNpcs(input):Promise.resolve([])]);
+  const records=npcs.filter(n=>n.roles.includes('Trainer'));
+  return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null;
+ },fallback:routes.trainers,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||/^Invalid/i.test(error?.message??''))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
+
  return {
   npcs:npcService,quests:wrapAtlas('quest',routes.quests),quest:wrapAtlas('quest',routes.quest),
-  vendor:wrapDetail('vendor',routes.vendor),trainers:wrap('trainer',routes.trainers),trainer:wrapDetail('trainer',routes.trainer),
+  vendor:wrapDetail('vendor',routes.vendor),trainers:trainerList,trainer:wrapDetail('trainer',routes.trainer),
   gathering:wrapAtlas('gathering',routes.gathering),travel:wrapAtlas('travel',routes.travel)
  };
 }
