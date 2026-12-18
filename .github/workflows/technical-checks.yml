@@ -23,7 +23,8 @@ jobs:
       - run: node --test tests/api-admission.test.mjs
       - run: npm audit --omit=dev --audit-level=high
       - run: npm test
-      - run: npm run build
+      - run: node scripts/check-shared-window.mjs
+      - run: npm run build:frontend
         env:
           FOREVERDB_API_KEY: ci_canary_foreverdb_4b92e110
           SUPABASE_SERVICE_ROLE_KEY: ci_canary_service_role_8aa2b730
