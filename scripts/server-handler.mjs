@@ -24,9 +24,12 @@ function failure(error){
  if(/402|429|budget|limit/i.test(message))return {status:429,message:'The source request limit was reached. Saved information remains available; retry later.'};
  return {status:502,message:'The source could not be reached. Saved information remains available.'};
 }
-export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console,checkWindow=windowAllowed,now=Date.now}={}){
+export function createServerHandler({env=process.env,createRoutes=()=>createServerRoutes({env}),logger=console,checkWindow=windowAllowed,now=Date.now,maxActive=32,maxMissesPerMinute=240,maxFallbackPerMinute=60}={}){
  const local=new Map();
- let routes=null;const cached=catalogCache();
+ let routes=null;const cached=catalogCache(now);
+ let active=0,misses=0,fallbackMisses=0,windowEnd=0;
+ function admitWork(){const t=now();if(t>=windowEnd){windowEnd=t+60000;misses=0;fallbackMisses=0;}if(active>=maxActive||misses>=maxMissesPerMinute)throw Error('Request limit');misses++;active++;}
+
  // Cheap instance guard counts every accepted request, including cache hits.
  // The existing shared catalog counter still counts only upstream/cache-miss work.
  function admit(request){
@@ -62,15 +65,17 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
    const body=await readBody(request,route==='ah-explorer'||route==='ah-quote'?8192:1024);
    routes??=createRoutes();const handle=routes.get(route);if(!handle)return json({error:'Unknown Everpath endpoint'},404);
    return json(await cached(route,body,async input=>{
-    if(client){
+    if(client)admitWork();
+    try{if(client){
      const {ip,slot}=client;
      ++slot.misses;
      // Missing key or counter outage must never disable the local fallback.
      const allowed=env.API_WINDOW_KEY?await checkWindow(ip,'catalog',env):null;
      if(allowed===false){slot.blocked=true;throw Error('Request limit')}
-     if(allowed===null&&slot.misses>30)throw Error('Request limit');
+     if(allowed===null&&(slot.misses>30||++fallbackMisses>maxFallbackPerMinute))throw Error('Request limit');
     }
-    return handle(input)
+    return await handle(input)
+    }finally{if(client)active--;}
    }));
   }catch(error){const outcome=failure(error);if(outcome.status>=500)logger.error('Everpath source lookup unavailable',{route,status:outcome.status,providerStatus:Number(/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1])||null});return json({error:outcome.message},outcome.status,outcome.status===429?{'Retry-After':'60'}:{});}
  };
