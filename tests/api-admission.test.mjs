@@ -82,3 +82,31 @@ test('slow request bodies time out and release reading capacity',async()=>{
  assert.equal(cancelled,true);assert.equal(calls,0);
  assert.equal((await handle(request())).status,200);assert.equal(calls,1);
 });
+
+test('ambiguous route selectors are rejected without route work',async()=>{
+ const s=setup();
+ for(const path of ['/__everpath/quest-detail?route=vendor','/api/everpath?route=quest-detail&route=quest-detail','/unrelated?route=quest-detail']){
+  const r=await s.handle(new Request(origin+path,{method:'POST',headers:{origin,'content-type':'application/json','x-vercel-forwarded-for':'192.0.2.10'},body:'{"id":1}'}));
+  assert.equal(r.status,404);
+ }
+ assert.equal(s.calls(),0);assert.equal(s.checks(),0);
+ const r=await s.handle(new Request(origin+'/api/everpath?route=quest-detail',{method:'POST',headers:{origin,'content-type':'application/json','x-vercel-forwarded-for':'192.0.2.10'},body:'{"id":1}'}));
+ assert.equal(r.status,200);assert.equal(s.calls(),1);
+});
+test('unsafe JSON structures fail before shared quota or route calls',async()=>{
+ const s=setup();
+ for(const body of [JSON.parse('{"__proto__":{"polluted":true}}'),{a:{constructor:{prototype:{polluted:true}}}},{nested:JSON.parse('['.repeat(14)+'0'+']'.repeat(14))}]){
+  const r=await s.handle(request('quest-detail',body));assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'Invalid request parameters'});
+ }
+ assert.equal(s.calls(),0);assert.equal(s.checks(),0);assert.equal({}.polluted,undefined);
+});
+test('large JSON node count is rejected before backend work',async()=>{
+ let calls=0;
+ const handle=createServerHandler({env:{},createRoutes:()=>new Map([['ah-quote',async()=>{calls++;return {ok:true}}]])});
+ const r=await handle(request('ah-quote',{items:Array(2050).fill(0)}));
+ assert.equal(r.status,400);assert.equal(calls,0);
+});
+test('validation error response does not expose internal details',async()=>{
+ const handle=createServerHandler({env:{},createRoutes:()=>new Map([['quest-detail',async()=>{throw Error('Invalid provider response: synthetic-private-value')} ]])});
+ const r=await handle(request());assert.equal(r.status,400);assert.deepEqual(await r.json(),{error:'Invalid request parameters'});
+});
