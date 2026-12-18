@@ -153,5 +153,18 @@ try{
   assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).scrollBehavior),'auto');
   console.log('PASS reduced motion');
  }catch(e){errors.push({test:'reduced-motion',error:e.message})}finally{await reduced.close()}
+ // World map tooltips remain keyboard dismissible and exclusive.
+ const tooltipContext=await browser.newContext({viewport:{width:1920,height:1000}});
+ try{
+  await tooltipContext.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+  const page=await tooltipContext.newPage();await page.goto(base+'/#/atlas',{waitUntil:'domcontentloaded'});
+  const pins=page.locator('.ep-world-region-pin');await pins.first().waitFor({timeout:20000});
+  await pins.first().focus();assert.equal(await pins.first().getAttribute('data-tooltip-open'),'true');
+  await page.keyboard.press('Escape');assert.equal(await pins.first().getAttribute('data-tooltip-open'),'false');
+  await pins.nth(1).focus();assert.equal(await pins.nth(1).getAttribute('data-tooltip-open'),'true');
+  assert.equal(await page.locator('.ep-world-region-pin[data-tooltip-open="true"]').count(),1);
+  assert.equal(await pins.nth(1).getAttribute('title'),null);
+  console.log('PASS world map tooltip keyboard');
+ }catch(e){errors.push({test:'world-tooltip',error:e.message})}finally{await tooltipContext.close()}
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}

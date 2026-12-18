@@ -47,9 +47,11 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
     const approximate=entry.positionKind==='search-area';
     if(approximate){glyph.style.borderStyle='dashed';glyph.style.opacity='0.82';glyph.style.outline='2px dashed '+category.color;glyph.style.outlineOffset='3px';}
     const evidence=approximate?t('Suggested gathering area','Önerilen toplama alanı','Empfohlenes Sammelgebiet'):entry.kind==='resource'?t('Explicit source position (not necessarily Forever-verified)','Kaynakta belirtilen konum (Forever doğrulaması kesin değil)','Explizite Quellenposition (nicht unbedingt in Forever bestätigt)'):category.label;
-    const marker=L.marker(point,{title:`${entry.name} · ${evidence}`,alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
+    const marker=L.marker(point,{alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
     const label=document.createElement('span');label.textContent=`${entry.name} · ${evidence}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
+    marker.on('tooltipopen',()=>{for(const other of markers.current.values())if(other!==marker)other.closeTooltip()});
     marker.on('click',()=>onSelectRef.current(entry.id));marker.addTo(layer.current);markers.current.set(entry.id,marker);
+    const element=marker.getElement();element?.setAttribute('aria-label',`${entry.name} · ${evidence}`);element?.addEventListener('keydown',event=>{if(event.key==='Escape'&&marker.isTooltipOpen()){event.stopPropagation();marker.closeTooltip()}});
    }
   });
   return()=>{disposed=true};
