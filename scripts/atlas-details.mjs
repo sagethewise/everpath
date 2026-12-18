@@ -1,3 +1,4 @@
+import {archiveFreshness} from './archive-freshness.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
 import {text,num,id,list,norm,name,zoneName,source,contact,items,costs,normalizeQuest,rank,recipeForTrainer} from './atlas-fields.mjs';
@@ -15,7 +16,7 @@ export function createDetailClient({env=process.env,fetchImpl=foreverFetch,now=D
   while(recent.length&&recent[0]<=now()-60000)recent.shift();if(recent.length>=20)throw Error('Detail lookup budget reached; retry in a minute');recent.push(now());
   const work=(async()=>{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.10 (local companion)'},signal:AbortSignal.timeout(15000)});
    if(!r.ok){if(r.status===402||r.status===429)blockedUntil=now()+Math.max(60000,Math.min(300000,Number(r.headers?.get?.('Retry-After'))*1000||60000));throw Error(`ForeverDB HTTP ${r.status}`)}
-   const j=await r.json();if(cache.size>=150)cache.delete(cache.keys().next().value);cache.set(key,{at:now(),value:j});return j;
+   const j=await r.json();j.archiveFreshness=archiveFreshness(r);if(cache.size>=150)cache.delete(cache.keys().next().value);cache.set(key,{at:now(),value:j});return j;
   })();pending.set(key,work);try{return await work}finally{pending.delete(key)}
  };
 }
@@ -38,11 +39,11 @@ export function normalizeFavor(raw){
 export function createAtlasDetailsService(options={}){
  const get=options.get??createDetailClient(options);
  return {
-  quest:async({id:questId})=>({quest:normalizeQuest(await get(`quests/${validId(questId)}`),questId),attributionUrl:'https://foreverdb.net'}),
+  quest:async({id:questId})=>{const raw=await get(`quests/${validId(questId)}`);return {quest:normalizeQuest(raw,questId),archiveFreshness:raw.archiveFreshness??null,attributionUrl:'https://foreverdb.net'}},
   trainer:async({id:trainerId,zone,profession,offset=0})=>{
    validId(trainerId);validZone(zone);if(!SLUGS.has(profession))throw Error('Invalid profession');if(!Number.isSafeInteger(offset)||offset<0||offset>2000||offset%100)throw Error('Invalid recipe offset');
    const raw=await get(`professions/${profession}`,{limit:100,offset}),d=raw.data??raw,recipes=list(d.recipes);
-   const total=num(raw.meta?.total??d.recipeCount);return {profession,ranks:list(d.ranks).slice(0,15).map(rank),recipes:recipes.map(r=>recipeForTrainer(r,trainerId,zone)).filter(Boolean),offset,scanned:offset+recipes.length,total,nextOffset:recipes.length===100&&(total===null||offset+recipes.length<total)&&offset<2000?offset+100:null,partial:true,sourceUrl:`https://foreverdb.net/profession/${profession}`};
+   const total=num(raw.meta?.total??d.recipeCount);return {profession,archiveFreshness:raw.archiveFreshness??null,ranks:list(d.ranks).slice(0,15).map(rank),recipes:recipes.map(r=>recipeForTrainer(r,trainerId,zone)).filter(Boolean),offset,scanned:offset+recipes.length,total,nextOffset:recipes.length===100&&(total===null||offset+recipes.length<total)&&offset<2000?offset+100:null,partial:true,sourceUrl:`https://foreverdb.net/profession/${profession}`};
   },
   changes:async({kind,id:entityId})=>{validId(entityId);if(!['item','npc','vendor','trainer','quest'].includes(kind))throw Error('Invalid change kind');return normalizeChanges(await get('changes-seen',{kind,limit:100,offset:0}),kind,entityId)},
   item:async({id:itemId})=>{
