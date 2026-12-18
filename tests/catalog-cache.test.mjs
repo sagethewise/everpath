@@ -20,3 +20,20 @@ test('failed, partial and empty reads are retried',async()=>{
  for(const result of [{rows:[]},{partial:true,rows:[1]},{error:true,rows:[1]},{rows:[2]}])
    assert.deepEqual(await get('travel',{},()=>result),result)
 })
+
+test('archive and degraded source evidence cannot become fresh cache hits',async()=>{
+ for(const marker of [{archiveFreshness:{source:'foreverdb-archive-stale'}},{archivePages:[{source:'foreverdb-archive'}]},{archive:{partial:true}},{databaseEvidence:{count:1}},{sourceStatus:{foreverdb:'limited'}},{status:'addon-only'}]){
+  const get=catalogCache();let calls=0;
+  const handler=()=>({...marker,rows:[++calls]});
+  await get('vendor',{id:1},handler);
+  assert.equal((await get('vendor',{id:1},handler)).rows[0],2);
+ }
+});
+test('cached response is isolated from callers and expiry does not keep stale entries',async()=>{
+ let now=0,calls=0;const get=catalogCache(()=>now);
+ const handler=()=>({rows:[{name:'original',call:++calls}]});
+ const a=await get('vendor',{id:1},handler);a.rows[0].name='changed';
+ assert.equal((await get('vendor',{id:1},handler)).rows[0].name,'original');
+ now=300001;
+ assert.equal((await get('vendor',{id:1},handler)).rows[0].call,2);
+});
