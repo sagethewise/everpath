@@ -23,3 +23,12 @@ jobs:
       - run: node --test tests/api-admission.test.mjs
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run check
+        env:
+          FOREVERDB_API_KEY: ci_canary_foreverdb_4b92e110
+          SUPABASE_SERVICE_ROLE_KEY: ci_canary_service_role_8aa2b730
+          BLIZZARD_CLIENT_SECRET: ci_canary_blizzard_35f9c451
+          SUPABASE_SECRET_KEY: ci_canary_supabase_secret_f70d2a13
+          API_WINDOW_KEY: ci_canary_api_window_89a1c230
+          VERCEL_TOKEN: ci_canary_vercel_72a1d190
+          DATABASE_URL: postgresql://ci:synthetic-canary@localhost/ci
+          POSTGRES_PASSWORD: ci_canary_postgres_f9e61a20
