@@ -384,8 +384,6 @@ export const legalDocuments = {
     ]
   }
 } as const;
-export type LegalLocale=keyof typeof legalDocuments;
-export type LegalSlug=keyof typeof legalDocuments.en;
-export const legalSlugs=Object.keys(legalDocuments.en) as LegalSlug[];
-export const isLegalSlug=(value:string):value is LegalSlug=>legalSlugs.some(s=>s===value);
+export {legalSlugs,isLegalSlug} from './legal-navigation';
+export type {LegalLocale,LegalSlug} from './legal-navigation';
 export const legalContact='asligungorgiray@zindangunlukleri.com';
