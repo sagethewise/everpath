@@ -1,6 +1,13 @@
 name: Asset conversion candidates
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/everpath-technical-hardening]
+    paths:
+      - '.github/workflows/asset-conversion.yml'
+      - 'public/assets/horde-castle.png'
+      - 'public/maps/azeroth-approved-v230.png'
+      - 'public/fonts/*.ttf'
 permissions:
   contents: read
 jobs:
@@ -12,13 +19,21 @@ jobs:
         with:
           persist-credentials: false
       - name: Install isolated conversion tools
-        run: sudo apt-get update && sudo apt-get install -y webp woff2
+        run: sudo apt-get update && sudo apt-get install -y webp woff2 python3-pil
       - name: Convert without changing source assets
         run: |
           set -euo pipefail
           mkdir -p candidates/assets candidates/maps candidates/fonts
-          cwebp -lossless -z 6 public/assets/horde-castle.png -o candidates/assets/horde-castle.webp
-          cwebp -lossless -z 6 public/maps/azeroth-approved-v230.png -o candidates/maps/azeroth-approved-v230.webp
+          cwebp -lossless -exact -z 6 public/assets/horde-castle.png -o candidates/assets/horde-castle.webp
+          cwebp -lossless -exact -z 6 public/maps/azeroth-approved-v230.png -o candidates/maps/azeroth-approved-v230.webp
+          python3 - <<'PY'
+          from PIL import Image
+          for path in ('assets/horde-castle','maps/azeroth-approved-v230'):
+              with Image.open('public/'+path+'.png') as original, Image.open('candidates/'+path+'.webp') as converted:
+                  assert original.size == converted.size, path
+                  assert original.convert('RGBA').tobytes() == converted.convert('RGBA').tobytes(), path
+                  print(path + ': pixel-identical')
+          PY
           cp public/fonts/{dm-sans,outfit}.ttf candidates/fonts/
           for font in candidates/fonts/*.ttf; do woff2_compress "$font"; done
           rm candidates/fonts/*.ttf
@@ -29,6 +44,7 @@ jobs:
             after=$(stat -c%s "candidates/$pair.$new")
             printf '%s: %s -> %s bytes\n' "$pair" "$before" "$after" | tee -a candidates/sizes.txt
           done
+          cat candidates/sizes.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: everpath-asset-candidates
