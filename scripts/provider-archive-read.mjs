@@ -25,9 +25,11 @@ export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetc
   if(pending.size>=32)return null;
   const work=(async()=>{
    try{
-    const url=new URL('/rest/v1/rpc/everpath_provider_archive_read',base);
+    const quest=/^quests\/(\d+)$/.exec(scope.path);
+    const exactQuest=quest&&Object.keys(scope.params).length===0;
+    const url=new URL('/rest/v1/rpc/'+(exactQuest?'everpath_quest_archive_read':'everpath_provider_archive_read'),base);
     if(url.protocol!=='https:'||url.username||url.password)return null;
-    const r=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_path:scope.path,p_params:scope.params}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2000)});
+    const r=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(exactQuest?{p_id:Number(quest[1])}:{p_path:scope.path,p_params:scope.params}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2000)});
     if(!r.ok)return null;
     const b=await r.json(),age=now()-Date.parse(b?.fetchedAt);
     if(!b||!b.data||typeof b.data!=='object'||!b.meta||typeof b.meta!=='object'||Array.isArray(b.meta)||!Number.isFinite(age)||age<0||age>maxAgeMs)return null;
