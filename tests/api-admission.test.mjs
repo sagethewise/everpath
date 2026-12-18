@@ -61,3 +61,24 @@ test('concurrent distinct requests are bounded before shared counter and release
  await Promise.all([first,second]);
  assert.equal((await handle(request('quest-detail',{id:4},'192.0.2.13'))).status,200);
 });
+
+test('equivalent IPv6 and mapped IPv4 addresses share their admission window',async()=>{
+ for(const pair of [['2001:db8::1','2001:0DB8:0:0:0:0:0:1'],['192.0.2.10','::ffff:192.0.2.10']]){
+  const s=setup();
+  for(let i=0;i<180;i++)assert.equal((await s.handle(request('quest-detail',{id:1},pair[i%2]))).status,200);
+  assert.equal((await s.handle(request('quest-detail',{id:1},pair[1]))).status,429);
+ }
+ const s=setup();
+ for(const ip of ['192.0.2.1, 192.0.2.2','fe80::1%eth0','unknown'])assert.equal((await s.handle(request('quest-detail',{id:1},ip))).status,403);
+});
+test('slow request bodies time out and release reading capacity',async()=>{
+ let calls=0;
+ const handle=createServerHandler({env:{VERCEL:'1',API_WINDOW_KEY:'test'},bodyTimeoutMs:20,maxReading:1,checkWindow:async()=>true,createRoutes:()=>new Map([['quest-detail',async()=>{calls++;return {quests:[1]}}]])});
+ let cancelled=false;
+ const slow=new Request(origin+'/__everpath/quest-detail',{method:'POST',headers:{origin,'content-type':'application/json','x-vercel-forwarded-for':'192.0.2.1'},body:new ReadableStream({start(){},cancel(){cancelled=true}}),duplex:'half'});
+ const pending=handle(slow);
+ assert.equal((await handle(request('quest-detail',{id:2},'192.0.2.2'))).status,429);
+ assert.equal((await pending).status,408);
+ assert.equal(cancelled,true);assert.equal(calls,0);
+ assert.equal((await handle(request())).status,200);assert.equal(calls,1);
+});
