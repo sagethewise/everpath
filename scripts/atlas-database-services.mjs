@@ -188,16 +188,53 @@ export function recoverObservedService(kind,saved,error,input){
  // Travel is a local route catalogue. Its failure must not manufacture routes from isolated NPC sightings.
  throw error;
 }
+// Bundle only eligible pairs; reuse the existing readers to validate and project both parts.
+export function createAddonBundleReader({env=process.env,send=fetch,now=Date.now}={}){
+ let retryAfter=0;
+ return async(service,input,recordKind)=>{
+  if(now()<retryAfter||!input||typeof input!=='object'||Array.isArray(input)||!services.has(service))return null;
+  const zone=input.scope==='all'?null:input.zone??null;
+  const id=['quest','vendor','trainer'].includes(service)?input.id??null:null;
+  const profession=service==='gathering'?input.profession??null:null;
+  if(zone!==null&&!validZone(zone)||id!==null&&!positiveId(id)||profession!==null&&!professions.has(profession))return null;
+  let recordZone=recordKind==='travel'||input.scope==='all'?null:input.zone||null;
+  if(recordKind==='npc'&&(!validZone(recordZone)||!recordZone.trim()))return null;
+  if(['vendor','trainer'].includes(recordKind)){
+   recordZone=input.zone;
+   if(!positiveId(id)||!validZone(recordZone)||!recordZone.trim())return null;
+  }
+  if(recordKind==='gathering'&&!professions.has(profession)||recordZone!==null&&!validZone(recordZone))return null;
+  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+  if(!base||!key)return null;
+  try{
+   const url=new URL('/rest/v1/rpc/everpath_addon_bundle',base);
+   if(url.protocol!=='https:'||url.username||url.password)return null;
+   const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_service:service,p_zone:zone||null,p_id:id,p_profession:profession,p_record_kind:recordKind,p_record_zone:recordZone}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+   if(!response.ok)throw Error('Bundle unavailable');
+   const bundle=await response.json();
+   if(!Array.isArray(bundle?.records)||bundle.records.length>1000)throw Error('Invalid bundle');
+   const localSend=async url=>Response.json(url.pathname.endsWith('/everpath_addon_service_evidence')?bundle.evidence??null:bundle.records);
+   const options={env,send:localSend};
+   const evidence=await createAddonEvidenceReader(options)(service,input);
+   if(!evidence)throw Error('Invalid bundle evidence');
+   const records=recordKind==='npc'?await createObservedNpcReader(options)(input):['vendor','trainer'].includes(recordKind)?await createObservedServiceReader(options)(recordKind,input):await createObservedAtlasReader(options)(recordKind,input);
+   return [evidence,records];
+  }catch{retryAfter=now()+5000;return null}
+ };
+}
+
 export function createAtlasDatabaseServices({routes,env=process.env,send=fetch}){
  const read=createAddonEvidenceReader({env,send});
+ const bundle=createAddonBundleReader({env,send});
+ const pair=async(kind,input,recordKind,legacy)=>await bundle(kind,input,recordKind)??await Promise.all([read(kind,input),legacy()]);
  const observedNpcs=createObservedNpcReader({env,send});
- const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read('npc',input),observedNpcs(input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||!isAvailabilityFailure(error))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
+ const npcService=createDatabaseFirstService({read:async input=>{const [evidence,records]=await pair('npc',input,'npc',()=>observedNpcs(input));return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback:routes.npcs,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||!isAvailabilityFailure(error))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
  const observedServices=createObservedServiceReader({env,send});
- const wrapDetail=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedServices(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeServiceObservations(kind,saved,live),recover:(saved,error,input)=>recoverObservedService(kind,saved,error,input)});
+ const wrapDetail=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await pair(kind,input,kind,()=>observedServices(kind,input));return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeServiceObservations(kind,saved,live),recover:(saved,error,input)=>recoverObservedService(kind,saved,error,input)});
  const observedAtlas=createObservedAtlasReader({env,send});
- const wrapAtlas=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await Promise.all([read(kind,input),observedAtlas(kind,input)]);return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeAtlasObservations(kind,saved,live),recover:(saved,error,input)=>recoverObservedService(kind,saved,error,input)});
+ const wrapAtlas=(kind,fallback)=>createDatabaseFirstService({read:async input=>{const [evidence,records]=await pair(kind,input,kind,()=>observedAtlas(kind,input));return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null},fallback,merge:(saved,live)=>mergeAtlasObservations(kind,saved,live),recover:(saved,error,input)=>recoverObservedService(kind,saved,error,input)});
  const trainerList=createDatabaseFirstService({read:async input=>{
-  const [evidence,npcs]=await Promise.all([read('trainer',input),input.training===undefined||input.training==='all'?observedNpcs(input):Promise.resolve([])]);
+  const [evidence,npcs]=input.training===undefined||input.training==='all'?await pair('trainer',input,'npc',()=>observedNpcs(input)):[await read('trainer',input),[]];
   const records=npcs.filter(n=>n.roles.includes('Trainer'));
   return evidence||records.length?{...(evidence??{status:'available',complete:false,reviewed:false,source:'first-party-addon'}),records}:null;
  },fallback:routes.trainers,merge:mergeObservedNpcResponse,recover:(saved,error,input)=>{if(!saved.records?.length||!validZone(input.zone)||!input.zone.trim()||input.scope==='all'||!isAvailabilityFailure(error))throw error;return mergeObservedNpcResponse(saved,{zone:input.zone,records:[],partial:true,sourceStatus:{foreverdb:'unavailable',egLink:'unavailable'}})}});
