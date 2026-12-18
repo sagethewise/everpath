@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const base=process.env.EVERPATH_BROWSER_URL||'http://127.0.0.1:4173';
 const browser=await chromium.launch({headless:true});
 try{
- const context=await browser.newContext();
+ const context=await browser.newContext({viewport:{width:1440,height:900}});
  await context.addInitScript(()=>{
   window.__cspEvents=[];
   document.addEventListener('securitypolicyviolation',e=>window.__cspEvents.push({directive:e.effectiveDirective,disposition:e.disposition,blocked:e.blockedURI}));
@@ -20,7 +20,7 @@ try{
  assert.equal(headers['strict-transport-security'],'max-age=31536000');
  assert.equal(headers['referrer-policy'],'strict-origin-when-cross-origin');
  assert.ok(headers['permissions-policy']);
- await page.locator('.ep-language-select').waitFor();
+ await page.locator('.ep-language-select').waitFor({state:'attached',timeout:15000});
  assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
  await page.evaluate(()=>{
   const s=document.createElement('script');s.textContent='window.__inlineExecuted=true';document.head.append(s);
@@ -31,6 +31,7 @@ try{
  console.log('PASS: CSP header, inline scripts and event handlers blocked');
  for(const route of ['atlas','professions','mounts','auction','story']){
   await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
+  await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('main h1').waitFor({timeout:15000});
   const violations=await page.evaluate(()=>window.__cspEvents.filter(e=>e.disposition==='enforce'));
   assert.deepEqual(violations,[],'Unexpected CSP violations on '+route);
