@@ -30,3 +30,24 @@ test('counter outage and invalid decisions fail closed without provider calls',a
  const get=createForeverFetch({globalBudget:async()=>{throw Error('offline')},fetchImpl:async()=>{assert.fail('provider must not be called')}});
  assert.equal((await get(url(1))).status,429);
 });
+
+test('provider counter outage is throttled and recovers after cooldown',async()=>{
+ let clock=0,calls=0;
+ const consume=createProviderBudget({env,now:()=>clock,send:async()=>++calls===1?new Response('',{status:503}):Response.json(true)});
+ assert.equal(await consume(),null);assert.equal(await consume(),null);assert.equal(calls,1);
+ clock=5001;assert.equal(await consume(),true);assert.equal(calls,2);
+});
+test('invalid or future-dated shared provider cache entries are ignored',async()=>{
+ for(const saved of [{status:200,at:1001,body:'{"id":9}'},{status:200,at:999,body:'not json'},{status:200,at:999,body:'{"error":"unavailable"}'},{status:200,at:999,body:'{"partial":true}'}]){
+  let calls=0;const cache={get:async k=>k.startsWith('response:')?saved:null,set:async()=>{}};
+  const get=createForeverFetch({now:()=>1000,sharedCache:cache,fetchImpl:async()=>{calls++;return Response.json({id:1})}});
+  assert.deepEqual(await (await get(url(1))).json(),{id:1});assert.equal(calls,1);
+ }
+});
+test('invalid live JSON and partial payloads never become reusable cache hits',async()=>{
+ for(const body of ['not json','{"partial":true}','{"error":"unavailable"}']){
+  let calls=0,sets=0;const cache={get:async()=>null,set:async()=>{sets++}};
+  const get=createForeverFetch({sharedCache:cache,fetchImpl:async()=>{calls++;return new Response(body,{headers:{'Content-Type':'application/json'}})}});
+  await get(url(1));await get(url(1));assert.equal(calls,2);assert.equal(sets,0);
+ }
+});
