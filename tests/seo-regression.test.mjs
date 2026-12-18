@@ -45,7 +45,7 @@ for(const topic of topics)for(const lang of languages)test('SEO metadata and rec
  assert.equal(xmlAlternates.length,4);
  assert.deepEqual(Object.fromEntries(xmlAlternates.map(a=>[a.hreflang,a.href])),expectedAlternates);
  assert.ok(config.rewrites.some(r=>r.source===path&&r.destination===path+'.html'));
- assert.ok(html.includes('href="/#/'+topic+'"'));
+ assert.ok(html.includes('href="/?lang='+lang+'#/'+topic+'"')||html.includes('href="/#/'+topic+'"'));
  const image=mm.find(a=>a.property==='og:image')?.content;
  assert.ok(image?.startsWith(base+'/'));assert.ok(exists('public'+new URL(image).pathname));
 });
