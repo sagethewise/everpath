@@ -7,7 +7,8 @@ export async function windowAllowed(ip,scope,env=process.env,send=fetch){
  const target=scope+'-'+env.VERCEL_ENV
  const client=createHmac('sha256',key).update(target+'|'+Math.floor(Date.now()/86400000)+'|'+ip).digest('hex')
  try{
-  const response=await send(new URL('/rest/v1/rpc/consume_request_window',base),{
+  const url=new URL('/rest/v1/rpc/consume_request_window',base);if(url.protocol!=='https:'||url.username||url.password)return null;
+  const response=await send(url,{
    method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(1500),
    headers:{apikey:anon,'content-type':'application/json'},
    body:JSON.stringify({p_scope:target,p_client:client,p_key:key})
