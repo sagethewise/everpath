@@ -53,7 +53,8 @@ try{
     assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
     await page.reload({waitUntil:'domcontentloaded'});
     await select.waitFor({state:'attached'});assert.equal(await select.inputValue(),next);
-    const opposite=page.locator('.faction-option[aria-pressed="false"]').first();await opposite.click();
+    const opposite=page.locator('.faction-option[aria-pressed="false"]').first();
+    if(await opposite.isVisible())await opposite.click();else{await page.locator('.menu-btn').click();await page.locator('.ep-mobile-faction-tabs button[data-theme="horde"]').click();}
     await page.waitForFunction(()=>document.documentElement.dataset.faction==='horde');
     await page.reload({waitUntil:'domcontentloaded'});await select.waitFor({state:'attached'});assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
     for(const route of ['professions','mounts','auction','story']){
