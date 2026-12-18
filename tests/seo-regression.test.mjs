@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const exists=p=>existsSync(new URL('../'+p,import.meta.url));
+const base='https://everpath.zindangunlukleri.com';
+const languages=['tr','en','de'];
+const topics=['atlas','professions'];
+const sitemap=read('public/sitemap.xml');
+const config=JSON.parse(read('vercel.json'));
+const blocks=[...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+const locs=blocks.map(b=>b.match(/<loc>([^<]+)<\/loc>/)?.[1]);
+function attrs(tag){return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*["']([^"']*)["']/g)].map(m=>[m[1],m[2]]))}
+function links(html){return [...html.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0]))}
+function metas(html){return [...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]))}
+const expected=[base+'/',...topics.flatMap(t=>languages.map(l=>base+'/'+l+'/'+t))];
+test('sitemap lists exactly the canonical public routes without hashes or duplicates',()=>{
+ assert.deepEqual([...locs].sort(),[...expected].sort());
+ assert.equal(new Set(locs).size,locs.length);
+ for(const url of locs){const u=new URL(url);assert.equal(u.origin,base);assert.equal(u.hash,'');assert.equal(u.search,'')}
+ assert.match(sitemap,/xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+});
+test('robots permits public pages and points to the canonical sitemap',()=>{
+ const robots=read('public/robots.txt');
+ assert.match(robots,/^Allow: \/$/m);
+ assert.match(robots,/^Disallow: \/api\/$/m);
+ assert.match(robots,/^Disallow: \/__everpath\/$/m);
+ assert.ok(robots.includes('Sitemap: '+base+'/sitemap.xml'));
+});
+for(const topic of topics)for(const lang of languages)test('SEO metadata and reciprocal alternates: '+lang+'/'+topic,()=>{
+ const path='/'+lang+'/'+topic,url=base+path,html=read('public'+path+'.html'),ll=links(html),mm=metas(html);
+ assert.equal(html.match(/<html\b[^>]*\blang="([^"]+)"/i)?.[1],lang);
+ assert.deepEqual(ll.filter(a=>a.rel==='canonical').map(a=>a.href),[url]);
+ assert.ok(html.match(/<title>[^<]+<\/title>/i));
+ assert.equal([...html.matchAll(/<h1\b/gi)].length,1);
+ assert.ok(mm.find(a=>a.name==='description')?.content);
+ assert.equal(mm.find(a=>a.property==='og:url')?.content,url);
+ assert.ok(!mm.some(a=>a.name==='robots'&&/noindex/i.test(a.content)));
+ const expectedAlternates=Object.fromEntries([...languages,'x-default'].map(l=>[l,base+'/'+(l==='x-default'?'en':l)+'/'+topic]));
+ const alternates=ll.filter(a=>a.rel==='alternate'&&a.hreflang);
+ assert.equal(alternates.length,4);
+ assert.deepEqual(Object.fromEntries(alternates.map(a=>[a.hreflang,a.href])),expectedAlternates);
+ const block=blocks[locs.indexOf(url)];
+ const xmlAlternates=[...block.matchAll(/<xhtml:link\b[^>]*>/g)].map(m=>attrs(m[0]));
+ assert.equal(xmlAlternates.length,4);
+ assert.deepEqual(Object.fromEntries(xmlAlternates.map(a=>[a.hreflang,a.href])),expectedAlternates);
+ assert.ok(config.rewrites.some(r=>r.source===path&&r.destination===path+'.html'));
+ assert.ok(html.includes('href="/#/'+topic+'"'));
+ const image=mm.find(a=>a.property==='og:image')?.content;
+ assert.ok(image?.startsWith(base+'/'));assert.ok(exists('public'+new URL(image).pathname));
+});
+test('homepage canonical, social metadata and structured data are consistent',()=>{
+ const html=read('index.html'),mm=metas(html);
+ assert.deepEqual(links(html).filter(a=>a.rel==='canonical').map(a=>a.href),[base+'/']);
+ assert.equal(mm.find(a=>a.property==='og:url')?.content,base+'/');
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(data.url,base+'/');assert.equal(data['@type'],'WebApplication');
+ assert.deepEqual([...data.inLanguage].sort(),[...languages].sort());
+});
