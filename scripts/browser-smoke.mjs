@@ -166,5 +166,37 @@ try{
   assert.equal(await pins.nth(1).getAttribute('title'),null);
   console.log('PASS world map tooltip keyboard');
  }catch(e){errors.push({test:'world-tooltip',error:e.message})}finally{await tooltipContext.close()}
+ // Isolated Atlas state and request-count regression; no live provider quota is used.
+ const atlasContext=await browser.newContext({viewport:{width:1440,height:900}});
+ try{
+  let requests=0,reply='error',release;
+  const gate=new Promise(resolve=>{release=resolve});
+  await atlasContext.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+  await atlasContext.route('**/__everpath/instances',async route=>{
+   requests++;
+   if(requests===1)await gate;
+   const instance={id:990001,name:'QA Instance',kind:'dungeon',zone:'Teldrassil',minLevel:10,maxLevel:20,capacity:5,bosses:[],source:'QA fixture',sourceUrl:'https://foreverdb.net/'};
+   await route.fulfill({status:reply==='error'?503:200,contentType:'application/json',body:JSON.stringify(reply==='error'?{error:'Fixture unavailable'}:{instances:reply==='ready'?[instance]:[],partial:reply==='partial',status:reply==='partial'?'saved-reference':'live'})});
+  });
+  const page=await atlasContext.newPage();
+  await page.goto(base+'/#/atlas?mode=instances&zone=Teldrassil',{waitUntil:'domcontentloaded'});
+  const results=page.locator('.ep-explore-results');
+  const state=async expected=>{await page.waitForFunction(s=>document.querySelector('.ep-explore-results')?.getAttribute('data-results-state')===s,expected);assert.equal(await results.getAttribute('aria-busy'),String(expected==='loading'))};
+  await state('loading');release();await state('error');
+  reply='empty';await results.getByRole('button',{name:'Retry lookup'}).click();await state('empty');
+  // Explicit reload starts a new request; filters on the same catalog must not.
+  reply='partial';await page.reload({waitUntil:'domcontentloaded'});await state('partial');
+  reply='ready';await page.reload({waitUntil:'domcontentloaded'});await state('ready');
+  assert.equal(await results.getByRole('button',{name:/QA Instance/}).count(),1);
+  const before=requests;
+  await page.locator('select[aria-label="Instance type"]').selectOption('raid');await state('empty');
+  await results.getByRole('button',{name:'Clear filters'}).click();await state('ready');
+  await page.locator('select[aria-label="Atlas zone"]').selectOption('Durotar');
+  await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('zone')==='Durotar');
+  await page.waitForTimeout(250);
+  assert.equal(requests,before,'Local instance filters must not refetch the catalog');
+  assert.equal(requests,4);
+  console.log('PASS atlas data states and request count',requests);
+ }catch(e){errors.push({test:'atlas-data-states',error:e.message})}finally{await atlasContext.close()}
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
