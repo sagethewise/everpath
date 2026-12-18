@@ -1,5 +1,5 @@
 // Shared database-first adapter. Only a reviewed, complete response may bypass the fallback.
-export function createDatabaseFirstService({read,fallback,merge=(saved,live)=>({...live,databaseEvidence:saved}),validate=()=>{},now=Date.now,ttl=60000}){
+export function createDatabaseFirstService({read,fallback,merge=(saved,live)=>({...live,databaseEvidence:saved}),recover,validate=()=>{},now=Date.now,ttl=60000}){
  const cache=new Map(),pending=new Map();
  return async input=>{
   validate(input);
@@ -21,7 +21,8 @@ export function createDatabaseFirstService({read,fallback,merge=(saved,live)=>({
   }
   const value=saved.value;
   if(value?.status==='available'&&value.complete===true&&value.reviewed===true&&value.response)return structuredClone(value.response);
-  const live=await fallback(input);
+  let live;
+  try{live=await fallback(input)}catch(error){if(recover&&value?.status==='available')return recover(value,error,input);throw error}
   return value?.status==='available'?merge(value,live):live;
  };
 }
