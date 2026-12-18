@@ -32,8 +32,12 @@ try{
    if(throttled){const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});}
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+(scenario.route?'/#/'+scenario.route:''),{waitUntil:'domcontentloaded'});
-   await page.locator('.ep-language-select').waitFor({state:'attached',timeout:15000});
-   await page.locator('main h1').waitFor({timeout:15000});
+   await page.locator('.ep-language-select').waitFor({state:'attached',timeout:throttled?60000:15000});
+   await page.locator('main h1').waitFor({timeout:throttled?60000:15000});
+   // Observe the final route and its image, not merely the static homepage or loading shell.
+   if(scenario.route==='atlas')await page.locator('.ep-atlas-app').waitFor({timeout:60000});
+   if(scenario.route==='professions')await page.locator('.page-body--wide .page-hero').waitFor({timeout:60000});
+   if(throttled)await page.waitForLoadState('networkidle',{timeout:90000});
    await page.evaluate(()=>document.fonts.ready);
    await page.waitForTimeout(1500);
    const initial=await page.evaluate(()=>({lcp:window.__everpathLab.lcp,cls:window.__everpathLab.cls,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,resources:performance.getEntriesByType('resource').filter(e=>e.name.startsWith(location.origin)).map(e=>({path:new URL(e.name).pathname,transfer:e.transferSize,encoded:e.encodedBodySize,initiator:e.initiatorType,startMs:e.startTime,durationMs:e.duration})),shifts:window.__everpathLab.shifts,supported:window.__everpathLab.supported}));
