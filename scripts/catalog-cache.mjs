@@ -9,7 +9,7 @@ export function catalogCache(now=Date.now) {
     const previous=saved.get(key)
     if(previous && previous.until>now())return JSON.parse(previous.value)
     if(previous){saved.delete(key);bytes-=previous.size}
-    if(pending.has(key))return pending.get(key)
+    if(pending.has(key))return structuredClone(await pending.get(key))
     if(pending.size>=64)throw Error('Request limit reached')
     const run=Promise.resolve().then(()=>handler(body)).then(result=>{
       if(!result||typeof result!=='object'||result.error||result.ok===false||result.partial||result.warning||result.warnings?.length||result.status==='unavailable')return result
@@ -29,6 +29,6 @@ export function catalogCache(now=Date.now) {
       return result
     }).finally(()=>pending.delete(key))
     pending.set(key,run)
-    return run
+    return structuredClone(await run)
   }
 }
