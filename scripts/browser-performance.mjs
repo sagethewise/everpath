@@ -35,7 +35,7 @@ try{
    await page.locator('.ep-language-select').waitFor({state:'attached',timeout:throttled?60000:15000});
    await page.locator('main h1').waitFor({timeout:throttled?60000:15000});
    // Observe the final route and its image, not merely the static homepage or loading shell.
-   if(scenario.route==='atlas')await page.locator('.ep-atlas-app').waitFor({timeout:60000});
+   if(scenario.route==='atlas'){await page.locator('.ep-atlas-app').waitFor({timeout:60000});await page.waitForFunction(()=>{const image=document.querySelector('.ep-world-art img');return image?.complete&&image.naturalWidth>0},null,{timeout:90000});}
    if(scenario.route==='professions')await page.locator('.page-body--wide .page-hero').waitFor({timeout:60000});
    if(throttled)await page.waitForLoadState('networkidle',{timeout:90000});
    await page.evaluate(()=>document.fonts.ready);
@@ -57,7 +57,11 @@ try{
    assert.deepEqual(errors,[],'Unhandled browser errors in '+scenario.name);
    assert.ok(initial.supported.includes('layout-shift'),'Layout shift observer unavailable');
    assert.ok(initial.supported.includes('largest-contentful-paint'),'LCP observer unavailable');
-   // Report timing only initially: local unthrottled results are not field CWV.
+   // Deterministic asset checks, independent of runner timing variation.
+   assert.ok(!initial.resources.some(r=>/\/fonts\/(dm-sans|outfit)\.ttf$/.test(r.path)),'Legacy font transferred');
+   if(scenario.route==='atlas'){assert.equal(initial.resources.filter(r=>r.path==='/maps/azeroth-approved-v230.webp'&&r.transfer>0).length,1,'Expected a single optimized world map transfer');assert.ok(!initial.resources.some(r=>r.path==='/maps/azeroth-approved-v230.png'),'Legacy world map transferred');}
+   if(scenario.faction==='horde'){assert.ok(initial.resources.some(r=>r.path==='/assets/horde-castle.webp'&&r.transfer>0),'Optimized Horde artwork missing');assert.ok(!initial.resources.some(r=>r.path==='/assets/horde-castle.png'),'Legacy Horde artwork transferred');}
+   // Report timing only: local results are not field CWV.
   }finally{await context.close()}
  }
 }finally{await browser.close()}
