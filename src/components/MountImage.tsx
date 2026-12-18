@@ -13,5 +13,5 @@ export function MountImage({mount}:{mount:ForeverMount}){
  useEffect(()=>{const refresh=()=>{setBroken(false);setRevision(v=>v+1)};window.addEventListener('everpath:mount-media-refresh',refresh);return()=>window.removeEventListener('everpath:mount-media-refresh',refresh)},[]);
  useEffect(()=>{if(!visible||safeMediaUrl(mount.imageUrl))return;let cancelled=false;setChecked(false);void enqueue(mount.id).then(v=>{if(!cancelled){if(v?.name===mount.name)setMedia(v);setChecked(true)}});return()=>{cancelled=true}},[visible,mount.id,mount.name,mount.imageUrl,revision]);
  const url=safeMediaUrl(mount.imageUrl)||safeMediaUrl(media?.imageUrl);
- return <span ref={root} className="ep-mount-media" title={media?.source||undefined}>{url&&!broken?<img src={url} alt={mount.name} loading="lazy" onError={()=>setBroken(true)}/>:<span className="ep-mount-media-empty"><GriffinMark size={48}/><small>{visible&&!checked?'Loading image…':'Image not supplied'}</small></span>}</span>
+ return <span ref={root} className="ep-mount-media" title={media?.source||undefined}>{url&&!broken?<img decoding="async" src={url} alt={mount.name} loading="lazy" onError={()=>setBroken(true)}/>:<span className="ep-mount-media-empty"><GriffinMark size={48}/><small>{visible&&!checked?'Loading image…':'Image not supplied'}</small></span>}</span>
 }

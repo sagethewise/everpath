@@ -1,4 +1,3 @@
-import {LegalPage} from './components/LegalPage';
 import {LanguageProvider} from './lib/language';
 // v1.7.1 site search
 // Everpath v1.7 unified
@@ -8,6 +7,7 @@ import {Layout,type Page} from './components/Layout';
 import {Home} from './views/Home';
 import {readState,writeState} from './lib/storage';
 import type {PlanItem} from './lib/planner';
+const LegalPage=lazy(()=>import('./components/LegalPage').then(m=>({default:m.LegalPage})));
 const Professions=lazy(()=>import('./views/Professions').then(m=>({default:m.Professions})));
 const Mounts=lazy(()=>import('./views/Mounts').then(m=>({default:m.Mounts})));
 const Story=lazy(()=>import('./views/Story').then(m=>({default:m.Story})));
@@ -53,4 +53,3 @@ import './faction-new-modules.css';
 import './ux2-glass-shell.css';
 import './shared-design-system.css';
 
-import './legal.css';

@@ -18,7 +18,7 @@ type Base={region:string;rulesetId:number;houseId:number;houseName:string;fetche
 type Results=Base&{total:number;page:number;pageSize:number;items:Item[];unresolvedNames?:number};
 type Detail=Base&{details:{item:Item;offers:Offer[];page:number;pageSize:number}|null};
 type Configuration={configured:boolean;region:string;rulesetId:number;defaultHouseId:number};
-function Icon({id,iconUrl}:{id:number;iconUrl?:string|null}){const [broken,setBroken]=useState(false);const src=iconUrl||itemIcon(id);useEffect(()=>setBroken(false),[src]);return <span className="ep-ah-itemicon" aria-hidden="true">{src&&!broken?<img src={src} alt="" width={30} height={30} loading="lazy" onError={()=>setBroken(true)}/>:null}</span>}
+function Icon({id,iconUrl}:{id:number;iconUrl?:string|null}){const [broken,setBroken]=useState(false);const src=iconUrl||itemIcon(id);useEffect(()=>setBroken(false),[src]);return <span className="ep-ah-itemicon" aria-hidden="true">{src&&!broken?<img decoding="async" src={src} alt="" width={30} height={30} loading="lazy" onError={()=>setBroken(true)}/>:null}</span>}
 function craftingBasket(){try{const raw:unknown=JSON.parse(localStorage.getItem('everpath:blizzard-crafting-plan:v1')||'[]');if(!Array.isArray(raw))return [];return validateBasket(aggregateRealMaterials(raw,liveRecipeData.recipes))}catch{return []}}
 export function AuctionExplorer(){
  const t=useTranslation();
