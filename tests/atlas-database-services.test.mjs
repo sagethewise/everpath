@@ -30,3 +30,23 @@ test('reviewed complete data can bypass fallback, partial data cannot',async()=>
  const partial=createDatabaseFirstService({read:async()=>({status:'available',complete:false,reviewed:true}),fallback:async()=>{calls++;return {records:[]}}});
  assert.deepEqual((await partial({})).records,[]);assert.equal(calls,1);
 });
+
+const npcRow={id:7,name:'Observed NPC',zone:'Darkshore',vendor:true,trainer:false,observations:2,lastObserved:1700000000};
+const npcSend=async url=>Response.json(url.pathname.endsWith('/everpath_observed_npcs')?[npcRow,{...npcRow,id:8,name:'New NPC'}]:available);
+test('hybrid NPC catalogue preserves provider-only NPCs and provider coordinates',async()=>{
+ const db=createAtlasDatabaseServices({env,send:npcSend,routes:{npcs:async()=>({records:[{id:7,name:'Provider NPC',zone:'Darkshore',roles:['Quest giver'],coordinates:{x:12,y:34},quests:[],source:'ForeverDB'},{id:9,name:'Provider only',zone:'Darkshore',roles:[],quests:[]}],partial:false})}});
+ const result=await db.npcs({zone:'Darkshore'});
+ assert.deepEqual(result.records.map(r=>r.id).sort(),[7,8,9]);
+ const shared=result.records.find(r=>r.id===7);
+ assert.deepEqual(shared.coordinates,{x:12,y:34});
+ assert.ok(shared.roles.includes('Vendor'));assert.ok(shared.roles.includes('Quest giver'));
+ assert.equal(result.records.find(r=>r.id===8).coordinates,null);
+ assert.equal(result.coverage.addonAdded,1);assert.equal(result.partial,true);
+});
+test('NPC outage returns explicitly partial observations, never hides invalid requests',async()=>{
+ const db=createAtlasDatabaseServices({env,send:npcSend,routes:{npcs:async()=>{throw Error('upstream unavailable')}}});
+ const result=await db.npcs({zone:'Darkshore'});
+ assert.equal(result.records.length,2);assert.equal(result.partial,true);assert.equal(result.sourceStatus.foreverdb,'unavailable');
+ const invalid=createAtlasDatabaseServices({env,send:npcSend,routes:{npcs:async()=>{throw Error('Invalid zone')}}});
+ await assert.rejects(invalid.npcs({zone:'Darkshore'}),/Invalid zone/);
+});
