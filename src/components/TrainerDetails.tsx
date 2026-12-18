@@ -1,3 +1,4 @@
+import {AddonObservations,type AddonObservationGroup} from './AddonObservations';
 import {useTranslation} from '../lib/language';
 import {useState} from 'react';
 import type {AtlasEntry} from '../data/atlas';
@@ -21,7 +22,7 @@ export function TrainerDetails({entry,onRecipe}:{entry:AtlasEntry;onRecipe:(id:n
  const t=useTranslation();
  const slugs=entry.trainingSlugs?.length?entry.trainingSlugs:(entry.training??[]).map(v=>v.toLowerCase().replace(/\s+/g,'-')).filter(v=>known.has(v));
  const [profession,setProfession]=useState(slugs[0]??''),[open,setOpen]=useState(false),[offset,setOffset]=useState(0);
- const lookup=useAtlasLookup<TrainerPage>('trainer-details',open&&profession&&entry.entityId?{id:entry.entityId,zone:entry.zone,profession,offset}:null),page=lookup.data;
+ const lookup=useAtlasLookup<TrainerPage & {addonTrainingObservations?:AddonObservationGroup}>('trainer-details',open&&profession&&entry.entityId?{id:entry.entityId,zone:entry.zone,profession,offset}:null),page=lookup.data;
  const ranks=page?.ranks??(slugs.length===1?entry.professionRanks??[]:[]);
  return <section className="ep-atlas-detail-block" aria-label={t("Trainer lessons","Eğitmen dersleri","Lehrerstunden")}><h3>{t("Trainer lessons","Eğitmen dersleri","Lehrerstunden")}</h3>
   {slugs.length>1&&<label className="ep-atlas-field">{t("Profession","Meslek","Beruf")}<select aria-label={t("Trainer lesson profession","Eğitmenin öğrettiği meslek","Unterrichteter Beruf")} value={profession} onChange={e=>{setProfession(e.target.value);setOffset(0);setOpen(false)}}>{slugs.map(s=><option key={s} value={s}>{s.replace('-',' ')}</option>)}</select></label>}
@@ -29,6 +30,7 @@ export function TrainerDetails({entry,onRecipe}:{entry:AtlasEntry;onRecipe:(id:n
   {profession&&entry.entityId&&!open&&<button onClick={()=>setOpen(true)}>{t("Find recipes taught by this trainer","Bu eğitmenin öğrettiği tarifleri bul","Rezepte dieses Lehrers finden")}</button>}
   <LookupState loading={lookup.loading} error={lookup.error} retry={lookup.retry}/>
   {page&&<><p>{page.recipes.length} trainer matches in recipe records {page.scanned===offset?'none':`${offset+1}–${page.scanned}`}{page.total!==null?` of ${page.total}`:''}.</p><ul className="ep-detail-links">{page.recipes.map(r=><li key={r.id}><button onClick={()=>onRecipe(r.id)}>{r.name}</button><small>{r.skill!==null?t(`Skill ${r.skill}`,`Beceri ${r.skill}`,`Fertigkeit ${r.skill}`):t("Skill not reported","Beceri bildirilmedi","Fertigkeit nicht gemeldet")}{r.costCopper!==null?<> · <Copper value={r.costCopper}/></>:''}</small><small>{r.seenInForever?t("Observed in Forever","Forever'da gözlemlendi","In Forever beobachtet"):r.source}</small></li>)}</ul>{!page.recipes.length&&<p>{t("No matching lessons in this page. Other pages may contain more.","Bu sayfada eşleşen ders yok. Diğer sayfalarda bulunabilir.","Keine passenden Lektionen auf dieser Seite. Weitere Seiten können Treffer enthalten.")}</p>}<div className="ep-detail-pagination"><button disabled={offset===0} onClick={()=>setOffset(v=>Math.max(0,v-100))}>{t("Previous page","Önceki sayfa","Vorherige Seite")}</button><button disabled={page.nextOffset===null} onClick={()=>setOffset(page.nextOffset!)}>{t("Search next 100 recipes","Sonraki 100 tarifi ara","Weitere 100 Rezepte durchsuchen")}</button></div><a href={page.sourceUrl} target="_blank" rel="noreferrer">{t("Profession source ↗","Meslek kaynağı ↗","Berufsquelle ↗")}</a></>}
+  <AddonObservations group={page?.addonTrainingObservations} kind="trainer"/>
   <ObservedLessons id={entry.entityId}/>
   {!profession&&!hasObservedTrainer(entry.entityId)&&<p>{t("No specific profession was reported for this trainer.","Bu eğitmen için belirli bir meslek bildirilmedi.","Für diesen Lehrer wurde kein bestimmter Beruf gemeldet.")}</p>}
  </section>;
