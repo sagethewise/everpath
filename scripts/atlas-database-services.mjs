@@ -126,6 +126,24 @@ export function mergeAtlasObservations(kind,saved,live){
   if(!latest.has(key)||latest.get(key).observedAt<r.observedAt)latest.set(key,r);
  }
  const observations=[...latest.values()];
+ // Only zone-level facts enter the catalog; do not infer exact coordinates, requirements or routes.
+ if(kind==='quest'&&Array.isArray(live.quests)){
+  const quests=[...live.quests],seen=new Set(quests.map(q=>q.id));
+  for(const r of observations)if(!seen.has(r.id)){
+   seen.add(r.id);quests.push({id:r.id,name:r.name,zone:r.zone,level:r.level,requiredLevel:null,side:'unknown',starts:[],ends:[],chain:{previous:[],next:[],questLine:null},coordinates:null,starterType:'npc',source:r.source,seenInForever:true});
+  }
+  live={...live,quests,partial:true};
+ }
+ if(kind==='gathering'&&Array.isArray(live.resources)){
+  const norm=v=>String(v??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const resources=[...live.resources];
+  const seen=new Set(resources.flatMap(r=>(r.zones??[]).map(z=>norm(r.name)+':'+norm(z))));
+  for(const r of observations){
+   const key=norm(r.name)+':'+norm(r.zone);if(seen.has(key))continue;seen.add(key);
+   resources.push({id:null,name:r.name,type:r.profession==='skinning'?'beasts':r.profession==='fishing'?'pools':'node',skill:null,skillScope:'resource',products:[],zones:[r.zone],positions:[],source:r.source});
+  }
+  live={...live,resources,partial:true};
+ }
  const property={quest:'addonQuestObservations',gathering:'addonGatheringObservations',travel:'addonFlightObservations'}[kind];
  return {...live,databaseEvidence:evidence,[property]:{records:observations,partial:true,source:'first-party-addon'},sourceStatus:{...live.sourceStatus,everpathAddon:'observed-interactions'}};
 }
