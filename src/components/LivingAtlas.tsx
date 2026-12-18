@@ -1,3 +1,4 @@
+import {safeProviderUrl} from '../lib/safe-url.mjs';
 import {AtlasFreshness,type ArchiveFreshness,type RegionalArchive} from './AtlasFreshness';
 import {AddonObservations,type AddonObservationGroup} from './AddonObservations';
 import {TravelNetwork} from './TravelNetwork';
@@ -195,7 +196,7 @@ export default function LivingAtlas(){
      {(mode==='trainers'||mode==='npcs')&&(!!selected.training?.length||selected.category==='trainer'||hasObservedTrainer(selected.entityId))&&<TrainerDetails key={`trainer:${selected.id}`} entry={selected} onRecipe={openTrainerRecipe}/>}
      {!journalOpen&&<ReportedChanges key={`changes:${selected.id}`} entry={selectedQuestId?{...selected,questId:selectedQuestId}:selected}/>}
 
-     {selected.training?.length&&<p className="ep-explore-data-note">Teaches: {selected.training.join(' · ')}</p>}{selected.sourceUrl&&mode!=='instances'&&<a href={selected.sourceUrl} target="_blank" rel="noreferrer">Provider record ↗</a>}
+     {selected.training?.length&&<p className="ep-explore-data-note">Teaches: {selected.training.join(' · ')}</p>}{selected.sourceUrl&&mode!=='instances'&&<a href={safeProviderUrl(selected.sourceUrl)} target="_blank" rel="noreferrer">Provider record ↗</a>}
      {selected.description&&<p className="ep-explore-muted">{selected.description}</p>}
      {!savedEntry?<button className="ep-explore-save" onClick={()=>save(selected)}><Bookmark size={16}/>Save to field journal</button>:<section className="ep-explore-note"><label className="ep-atlas-field">Your RP / field notes<textarea aria-label="Your RP / field notes" maxLength={2000} value={savedEntry.note} onChange={e=>journal.update(savedEntry.id,{note:e.target.value})} placeholder="A meeting place, a character idea, a reason to return…"/></label><label className="ep-atlas-check"><input type="checkbox" checked={savedEntry.status==='visited'} onChange={e=>journal.update(savedEntry.id,{status:e.target.checked?'visited':'planned'})}/>Visited / completed · my record</label><button className="ep-explore-remove" onClick={()=>{journal.remove(savedEntry.id);setMessage('Entry removed.')}}>Remove from journal</button></section>}
      {displayLocation&&hasAtlasCoordinates(displayLocation,zone.name)&&<div className="ep-explore-coordinate"><span><MapPin size={14}/>{displayLocation.x?.toFixed(1)}, {displayLocation.y?.toFixed(1)}</span><button aria-label="Copy zone coordinates" onClick={()=>void copy(`${displayLocation.zone}: ${displayLocation.x}, ${displayLocation.y} (candidate source coordinates)`)}><Copy size={14}/>Copy</button><small>{t("Reference coordinate · local image alignment unverified","Referans koordinatı · harita hizası doğrulanmadı","Referenzkoordinate · Kartenausrichtung nicht verifiziert")}</small></div>}
