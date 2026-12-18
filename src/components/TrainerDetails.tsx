@@ -7,10 +7,11 @@ import type {AtlasEntry} from '../data/atlas';
 import type {TrainerPage} from '../data/atlas-details';
 import {useAtlasLookup} from '../lib/use-atlas-lookup';
 import {Copper,LookupState} from './AtlasDetailParts';
-import observed from '../data/eg-world-summary.json';
+import {hasObservedTrainer} from '../lib/observed-trainer';
+export {hasObservedTrainer} from '../lib/observed-trainer';
 type ObservedTrainer={id:number;type:number|null;trainingKind:string;lessons:{id:number;name:string;level:number|null;skill:number|null;costs:Record<string,number>;build:string}[]};
 const standingNames:Record<string,[string,string,string]>={'4':['Neutral','Tarafsız','Neutral'],'5':['Friendly','Dost','Freundlich'],'6':['Honored','Onurlu','Wohlwollend'],'7':['Revered','Saygın','Respektvoll'],'8':['Exalted','Yüceltilmiş','Ehrfürchtig']};
-export function hasObservedTrainer(id:number|null|undefined){return observed.trainerIds.some(value=>value===id)}
+
 function ObservedLessons({id}:{id:number|null|undefined}){
  const t=useTranslation(),[query,setQuery]=useState(''),[standing,setStanding]=useState('4'),[page,setPage]=useState(0);
  const lookup=useAtlasLookup<{record:ObservedTrainer|null}>('observed-trainer',id?{id}:null),record=lookup.data?.record;
