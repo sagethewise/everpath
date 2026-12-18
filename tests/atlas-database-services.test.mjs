@@ -50,3 +50,54 @@ test('NPC outage returns explicitly partial observations, never hides invalid re
  const invalid=createAtlasDatabaseServices({env,send:npcSend,routes:{npcs:async()=>{throw Error('Invalid zone')}}});
  await assert.rejects(invalid.npcs({zone:'Darkshore'}),/Invalid zone/);
 });
+
+test('combined RPC uses one HTTP request per eligible addon service, preserves live fallback and validates evidence',async()=>{
+ const calls=[],names=['npcs','quests','quest','vendor','trainers','trainer','gathering','travel'];
+ const routes=Object.fromEntries(names.map(name=>[name,async()=>({records:[],quests:[],resources:[],items:[],live:true})]));
+ const db=createAtlasDatabaseServices({env,routes,send:async(url,init)=>{
+  calls.push({path:url.pathname,body:JSON.parse(init.body)});
+  assert.equal(init.redirect,'error');assert.equal(init.cache,'no-store');
+  return Response.json({evidence:available,records:[]});
+ }});
+ for(const [name,input,kind,recordKind] of [
+ ['npcs',{zone:'Darkshore'},'npc','npc'],
+ ['quests',{zone:'Darkshore'},'quest','quest'],
+ ['quest',{id:7},'quest','quest'],
+ ['vendor',{id:7,zone:'Darkshore'},'vendor','vendor'],
+ ['trainers',{zone:'Darkshore'},'trainer','npc'],
+ ['trainer',{id:7,zone:'Darkshore',profession:'alchemy'},'trainer','trainer'],
+ ['gathering',{zone:'Darkshore',profession:'herbalism'},'gathering','gathering'],
+ ['travel',{zone:'Darkshore'},'travel','travel']]){
+  calls.length=0;const result=await db[name](input);
+  assert.equal(calls.length,1,name);assert.equal(calls[0].path,'/rest/v1/rpc/everpath_addon_bundle');
+  assert.equal(calls[0].body.p_service,kind);assert.equal(calls[0].body.p_record_kind,recordKind);
+  if(name==='travel')assert.equal(calls[0].body.p_record_zone,null);
+  assert.equal(result.live,true);assert.equal(result.databaseEvidence.complete,false);assert.equal(result.databaseEvidence.reviewed,false);
+  assert.doesNotMatch(JSON.stringify(result),/unsafe|private|test-secret/);
+ }
+});
+test('bundle NPC result uses the existing projection and rejects wrong-zone records',async()=>{
+ const calls=[];
+ const db=createAtlasDatabaseServices({env,routes:{npcs:async()=>({records:[{id:9,name:'Provider only',zone:'Darkshore',roles:[],quests:[]}]})},send:async(url)=>{
+  calls.push(url.pathname);
+  return Response.json({evidence:available,records:[npcRow,{...npcRow,id:8,zone:'Wrong zone'}]});
+ }});
+ const result=await db.npcs({zone:'Darkshore'});
+ assert.equal(calls.length,1);assert.deepEqual(result.records.map(x=>x.id).sort(),[7,9]);
+ assert.equal(result.records.find(x=>x.id===7).coordinates,null);
+});
+test('bundle outage or malformed envelope uses legacy readers and briefly suppresses bundle retries',async()=>{
+ for(const broken of [()=>new Response('',{status:503}),()=>Response.json({evidence:available,records:{}}),()=>Response.json({evidence:{...available,count:999},records:[]})]){
+  const paths=[];
+  const db=createAtlasDatabaseServices({env,routes:{npcs:async()=>({records:[]})},send:async(url)=>{
+   paths.push(url.pathname.split('/').pop());
+   if(url.pathname.endsWith('/everpath_addon_bundle'))return broken();
+   return Response.json(url.pathname.endsWith('/everpath_observed_npcs')?[npcRow]:available);
+  }});
+  assert.equal((await db.npcs({zone:'Darkshore'})).records.length,1);
+  assert.equal((await db.npcs({zone:'Darkshore',offset:1})).records.length,1);
+  assert.equal(paths.filter(x=>x==='everpath_addon_bundle').length,1);
+  assert.equal(paths.filter(x=>x==='everpath_addon_service_evidence').length,2);
+  assert.equal(paths.filter(x=>x==='everpath_observed_npcs').length,2);
+ }
+});
