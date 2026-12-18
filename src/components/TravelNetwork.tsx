@@ -1,3 +1,4 @@
+import {AddonObservations,type AddonObservationGroup} from './AddonObservations';
 import {useEffect,useState} from 'react';
 import {useTranslation} from '../lib/language';
 import {transportOrigins,transportDepartures} from '../lib/transport-departures.mjs';
@@ -6,7 +7,7 @@ import {RegionalFlights}from'./RegionalFlights';
 import {LookupState}from'./AtlasDetailParts';
 import './travel-network.css';
 const initialTravel=()=>{const p=new URLSearchParams(location.hash.split('?')[1]||'');return {kind:['ship','flight','air','tram','portal'].includes(p.get('travelKind')||'')?p.get('travelKind')!:'flight',side:['alliance','horde'].includes(p.get('travelFaction')||'')?p.get('travelFaction')!:'all',origin:(p.get('departure')||'').slice(0,80)}};
-export function TravelNetwork({services,portals,nodes,directory,zones,initialZone,loading,error,retry}:{services:TransportService[];portals:PortalDestination[];nodes:FlightNode[];directory:RegionalFlightDirectory|null;zones:{name:string;continent:string}[];initialZone:string;loading:boolean;error:string;retry:()=>void}){
+export function TravelNetwork({addonObservations,services,portals,nodes,directory,zones,initialZone,loading,error,retry}:{addonObservations?:AddonObservationGroup;services:TransportService[];portals:PortalDestination[];nodes:FlightNode[];directory:RegionalFlightDirectory|null;zones:{name:string;continent:string}[];initialZone:string;loading:boolean;error:string;retry:()=>void}){
  const t=useTranslation(),[initial]=useState(initialTravel),[kind,setKind]=useState(initial.kind),[side,setSide]=useState(initial.side),[port,setPort]=useState(initial.kind==='flight'?'':initial.origin),[query,setQuery]=useState('');
  const names={ship:t('Ships & ferries','Gemi ve feribot','Schiffe & Fähren'),flight:t('Flight points','Uçuş noktaları','Flugpunkte'),air:t('Zeppelins & airships','Zeplin ve hava gemisi','Zeppeline & Luftschiffe'),tram:t('Tram','Tramvay','Straßenbahn'),portal:t('Mage portals','Büyücü portalları','Magierportale')};
  const sides={alliance:'Alliance',horde:'Horde',both:t('Both factions','İki taraf','Beide Fraktionen'),unknown:t('Faction unconfirmed','Taraf doğrulanmadı','Fraktion unbestätigt')};
@@ -27,6 +28,7 @@ export function TravelNetwork({services,portals,nodes,directory,zones,initialZon
  </div>}
  {kind==='ship'&&<div className="ep-travel-quick" aria-label={t('Popular departure ports','Sık kullanılan kalkış limanları','Häufige Abfahrtshäfen')}>{origins.filter(o=>['menethil','auberdine','stormwind'].includes(o.id)).map(o=><button key={o.id} aria-pressed={origin===o.id} onClick={()=>{setPort(o.id);setQuery('')}}>{o.name}</button>)}</div>}
  <LookupState loading={loading} error={error} retry={retry}/>
+ {kind==='flight'&&<AddonObservations group={addonObservations} kind="travel"/>}
  {!loading&&!error&&kind==='flight'&&<RegionalFlights nodes={nodes} directory={directory} zones={zones} initialZone={initialZone} side={side==='horde'?'horde':'alliance'} onSide={setSide}/>}
  {!loading&&!error&&!['flight','portal'].includes(kind)&&<>
  <div className="ep-travel-results-title"><h3>{current?`${current.name} ${t('departures','kalkışları','Abfahrten')}`:origin==='all'?t('All departures','Tüm kalkışlar','Alle Abfahrten'):t('Where are you boarding?','Nereden bineceksin?','Wo steigst du ein?')}</h3>{origin&&<p role="status">{rows.length} {t('departure options','kalkış seçeneği','Abfahrtsmöglichkeiten')}</p>}</div>
