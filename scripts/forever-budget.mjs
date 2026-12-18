@@ -4,6 +4,7 @@ import {dirname,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {createProviderBudget} from './provider-budget-rpc.mjs';
 import {productionCache} from './production-cache.mjs';
+function validJsonBody(body){try{const value=JSON.parse(body);return value!==null&&typeof value==='object'&&!value.error&&value.ok!==false&&value.partial!==true}catch{return false}}
 export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,dayLimit=4500,ledgerFile=null,cacheMs=300000,sharedCache=null,globalBudget=null}={}){
  const recent=[],cache=new Map(),pending=new Map();let ledger={day:'',count:0,blockedUntil:0},lock=Promise.resolve();
  const loaded=ledgerFile?readFile(ledgerFile,'utf8').then(s=>{const j=JSON.parse(s);if(typeof j.day==='string'&&Number.isSafeInteger(j.count)&&j.count>=0)ledger={day:j.day,count:j.count,blockedUntil:Number(j.blockedUntil)||0}}).catch(()=>{}):Promise.resolve();
@@ -23,7 +24,7 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
   if(pending.size>=64)return limited('The source is busy. Saved information remains available.',now()+60000);
   const work=(async()=>{
    // Runtime Cache is regional and ephemeral; it is not an atomic account-wide quota counter.
-   if(sharedCache){const saved=await sharedCache.get('response:'+key);if(saved&&saved.status===200&&typeof saved.body==='string'&&saved.body.length<=1000000&&now()-saved.at<cacheMs)return new Response(saved.body,{headers:{'Content-Type':'application/json'}});const blocked=await sharedCache.get('cooldown');if(typeof blocked?.until==='number'&&now()<blocked.until)return limited('The source asked us to wait. Saved information remains available.',blocked.until)}
+   if(sharedCache){const saved=await sharedCache.get('response:'+key);if(saved&&saved.status===200&&typeof saved.body==='string'&&Buffer.byteLength(saved.body)<=1000000&&Number.isFinite(saved.at)&&now()-saved.at>=0&&now()-saved.at<cacheMs&&validJsonBody(saved.body))return new Response(saved.body,{headers:{'Content-Type':'application/json'}});const blocked=await sharedCache.get('cooldown');if(typeof blocked?.until==='number'&&now()<blocked.until)return limited('The source asked us to wait. Saved information remains available.',blocked.until)}
    const denied=await serial(async()=>{await loaded;if(ledger.day!==day())ledger={day:day(),count:0,blockedUntil:0};while(recent.length&&recent[0]<=now()-60000)recent.shift();
     if(now()<ledger.blockedUntil)return limited('The source asked us to wait. Saved information remains available.',ledger.blockedUntil);
     if(ledger.count>=dayLimit)return limited('The local daily safety budget is used. Try again after the UTC reset.',reset());
@@ -34,7 +35,7 @@ export function createForeverFetch({fetchImpl=fetch,now=Date.now,minuteLimit=25,
    if(init.signal?.aborted)throw init.signal.reason;
    const response=await fetchImpl(input,init);
    if(response.status===402||response.status===429)await serial(async()=>{const raw=response.headers.get('Retry-After');const seconds=Number(raw);const until=raw&&Number.isFinite(seconds)?now()+Math.max(1,seconds)*1000:raw?Date.parse(raw):NaN;ledger.blockedUntil=response.status===402?reset():Math.max(now()+60000,Number.isFinite(until)?until:0);await save();if(sharedCache)await sharedCache.set('cooldown',{until:ledger.blockedUntil},Math.max(1,Math.ceil((ledger.blockedUntil-now())/1000)))});
-   if(response.ok){const size=Number(response.headers.get('Content-Length'));if(!size||size<=2000000){const copy=response.clone();const bytes=await copy.arrayBuffer();if(bytes.byteLength<=2000000){if(cache.size>=100)cache.delete(cache.keys().next().value);cache.set(key,{at:now(),response:new Response(bytes,{status:response.status,headers:response.headers})});if(sharedCache&&bytes.byteLength<=1000000)await sharedCache.set('response:'+key,{at:now(),status:response.status,body:new TextDecoder().decode(bytes)},Math.max(1,Math.floor(cacheMs/1000)))}}}
+   if(response.ok){const size=Number(response.headers.get('Content-Length'));if(!size||size<=2000000){const copy=response.clone();const bytes=await copy.arrayBuffer();const body=new TextDecoder().decode(bytes);if(bytes.byteLength<=2000000&&validJsonBody(body)){if(cache.size>=100)cache.delete(cache.keys().next().value);cache.set(key,{at:now(),response:new Response(bytes,{status:response.status,headers:response.headers})});if(sharedCache&&bytes.byteLength<=1000000)await sharedCache.set('response:'+key,{at:now(),status:response.status,body},Math.max(1,Math.floor(cacheMs/1000)))}}}
    return response;
   })();pending.set(key,work);try{return (await work).clone()}finally{pending.delete(key)}
  };
