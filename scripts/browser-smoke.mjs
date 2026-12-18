@@ -15,7 +15,7 @@ try{
    page.on('pageerror',e=>errors.push({width,language,faction,error:e.message}));
    await page.goto(base,{waitUntil:'domcontentloaded'});
    const select=page.locator('.ep-language-select');
-   await select.waitFor({timeout:15000});
+   await select.waitFor({state:'attached',timeout:15000});
    assert.equal(await select.inputValue(),language);
    assert.equal(await page.locator('html').getAttribute('lang'),language);
    assert.equal(await page.locator('html').getAttribute('data-faction'),faction);
@@ -42,7 +42,7 @@ try{
     }
     await page.locator('select[aria-label="Atlas zone"]').selectOption('Teldrassil');
     await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('zone')==='Teldrassil');
-    await page.goto(base,{waitUntil:'domcontentloaded'});await select.waitFor();
+    await page.goto(base,{waitUntil:'domcontentloaded'});await select.waitFor({state:'attached'});
    }
    if(width===1440&&faction==='alliance'){
     const next=language==='en'?'tr':language==='tr'?'de':'en';
@@ -51,10 +51,10 @@ try{
     assert.ok((await page.locator('h1').innerText()).includes(hero[next]));
     assert.equal(await page.evaluate(()=>localStorage.getItem('everpath:language')),next);
     await page.reload({waitUntil:'domcontentloaded'});
-    await select.waitFor();assert.equal(await select.inputValue(),next);
+    await select.waitFor({state:'attached'});assert.equal(await select.inputValue(),next);
     const opposite=page.locator('.faction-option[aria-pressed="false"]').first();await opposite.click();
     await page.waitForFunction(()=>document.documentElement.dataset.faction==='horde');
-    await page.reload({waitUntil:'domcontentloaded'});await select.waitFor();assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
+    await page.reload({waitUntil:'domcontentloaded'});await select.waitFor({state:'attached'});assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
     for(const route of ['professions','mounts','auction','story']){
      await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
      await page.locator('main h1').waitFor({timeout:15000});
