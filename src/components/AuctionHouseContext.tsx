@@ -1,3 +1,4 @@
+import '../material-price.css';
 import {houseAccess,houseLabel} from '../lib/auction-house.mjs';
 export type AuctionHouse={id:number;name:string;city?:string|null};
 export function AuctionHouseContext({house,region,rulesetId}:{house:AuctionHouse|undefined;region?:string;rulesetId?:number}){

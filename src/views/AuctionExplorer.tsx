@@ -1,3 +1,4 @@
+import '../auction-explorer.css';
 import {useTranslation} from '../lib/language';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Search,Store,RefreshCw,X,Coins,Clock,Package,ChevronLeft,ChevronRight,Info,ShoppingBasket} from 'lucide-react';

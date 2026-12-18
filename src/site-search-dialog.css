@@ -1,0 +1,17 @@
+.ep-global-search-shade{position:fixed;inset:0;z-index:1500;background:rgba(0,9,17,.78);padding:clamp(18px,7vh,80px) 16px 20px;display:flex;align-items:flex-start;justify-content:center;backdrop-filter:blur(8px)}
+.ep-global-search{width:min(650px,100%);max-height:min(740px,85vh);background:var(--f-base2,#102c3c);color:var(--f-text,#f4e9d6);border:1px solid var(--f-stroke,#416175);border-radius:17px;box-shadow:0 24px 90px #0009;overflow:hidden;display:flex;flex-direction:column}
+.ep-global-search__input{display:flex;align-items:center;gap:12px;padding:17px 20px;border-bottom:1px solid var(--f-stroke,#416175);color:var(--f-primary,#e5b979)}
+.ep-global-search__input input{flex:1;min-width:0;color:var(--f-text,#f4e9d6);background:transparent;outline:0;border:0;font-size:16px}
+.ep-global-search__input input::placeholder{color:var(--f-muted,#bed0d6);opacity:.9}
+.ep-global-search__input button{background:transparent;border:0;color:var(--f-muted,#bed0d6);display:flex}
+.ep-global-search__caption{font-size:11px;color:var(--f-muted,#bed0d6);padding:11px 20px;margin:0;border-bottom:1px solid var(--f-hairline,#345)}
+.ep-global-search__results{padding:8px;overflow:auto;min-height:90px;overscroll-behavior:contain}
+.ep-global-search__results button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:1px solid transparent;color:var(--f-text,#f4e9d6);border-radius:11px;padding:10px 12px;text-align:left}
+.ep-global-search__results button.is-active,.ep-global-search__results button:hover{border-color:var(--f-stroke,#345);background:var(--f-panel-hover,#294a5e)}
+.ep-global-search__icon{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;background:var(--f-panel,#23475c);color:var(--f-primary,#d7ad72);flex:none}
+.ep-global-search__result-text{display:grid;gap:4px;flex:1;min-width:0}
+.ep-global-search__result-text strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ep-global-search__result-text small{font-size:11px;color:var(--f-muted,#bdd1d9)}
+.ep-global-search__empty{padding:28px 16px;color:var(--f-muted,#bdd1d9);text-align:center}
+.ep-global-search__foot{padding:13px 18px;border-top:1px solid var(--f-stroke,#345);font-size:11px;color:var(--f-muted,#bdd1d9)}
+@media(max-width:750px){.ep-global-search-shade{padding-top:20px}.ep-global-search{max-height:90vh}}

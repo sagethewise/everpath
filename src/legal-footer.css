@@ -1,0 +1,2 @@
+.legal-footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin:16px auto;font-size:12px;padding:12px 16px}
+.legal-footer-links a{text-decoration:underline;text-underline-offset:3px}

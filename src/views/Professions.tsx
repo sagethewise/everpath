@@ -1,3 +1,4 @@
+import '../recipe-cards.css';
 import {recipeSkill,skillColor,useProfessionSkills} from '../lib/profession-skills';
 import {MaterialLeads} from '../components/MaterialLeads';
 import {RecipeCard} from '../components/RecipeCard';

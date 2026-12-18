@@ -1,3 +1,4 @@
+import '../site-search-dialog.css';
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Search,X,BookOpen,Hammer,ArrowRight} from 'lucide-react';

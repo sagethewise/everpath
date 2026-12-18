@@ -1,3 +1,4 @@
+import '../foreverdb-recipe.css';
 import {useTranslation} from '../lib/language';
 import {useEffect,useState} from 'react';
 import type {LiveRecipe} from '../data/recipes-imported';

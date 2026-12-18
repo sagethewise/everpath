@@ -1,3 +1,4 @@
+import '../material-price.css';
 import {useTranslation} from '../lib/language';
 import {useEffect,useRef,useState} from 'react';
 import {ShoppingBasket,ArrowUpRight,RefreshCw} from 'lucide-react';

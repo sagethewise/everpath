@@ -1,3 +1,5 @@
+import '../collection-explorer.css';
+import '../mount-page.css';
 import {useTranslation} from '../lib/language';
 // v1.7.1 site search
 import {useDialogFocus} from '../lib/dialog-focus';
