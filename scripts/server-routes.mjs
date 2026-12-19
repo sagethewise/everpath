@@ -16,7 +16,7 @@ import {cumulativeRoutes} from './data-completeness.mjs';
 import {createItemMediaService} from './item-media.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,projectRoot=process.cwd()}={}){
- const options={env,fetchImpl:createArchivedProviderFetch({env,liveFetch:fetchImpl})},repository=createZoneRepository(options);
+ const options={env,fetchImpl:createArchivedProviderFetch({env,liveFetch:fetchImpl,workerManaged:true})},repository=createZoneRepository(options);
  const npcs=createZoneNpcService({...options,repository}),quests=createZoneQuestService({...options,repository}),vendor=createVendorService(options);
  const details=createAtlasDetailsService(options),world=createWorldAtlasService(options),gathering=createGatheringService(options);
  const acquisition=createAcquisitionService(options),collections=createCollectionService({...options,acquisition});
