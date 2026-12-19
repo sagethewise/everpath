@@ -164,7 +164,18 @@ try{
   await pins.nth(1).focus();assert.equal(await pins.nth(1).getAttribute('data-tooltip-open'),'true');
   assert.equal(await page.locator('.ep-world-region-pin[data-tooltip-open="true"]').count(),1);
   assert.equal(await pins.nth(1).getAttribute('title'),null);
-  console.log('PASS world map tooltip keyboard');
+  await pins.first().dispatchEvent('pointerenter',{pointerType:'mouse'});
+  await page.waitForFunction(()=>document.querySelectorAll('.ep-world-region-pin[data-tooltip-open="true"]').length===1);
+  assert.equal(await pins.first().getAttribute('data-tooltip-open'),'true');
+  await pins.nth(2).focus();
+  await page.waitForFunction(()=>document.querySelectorAll('.ep-world-region-pin[data-tooltip-open="true"]').length===1);
+  assert.equal(await pins.nth(2).getAttribute('data-tooltip-open'),'true');
+  assert.equal(await pins.first().getAttribute('data-tooltip-open'),'false');
+  await page.keyboard.press('Escape');
+  assert.equal(await pins.nth(2).getAttribute('data-tooltip-open'),'false');
+  await pins.first().dispatchEvent('pointerenter',{pointerType:'touch'});
+  assert.equal(await pins.first().getAttribute('data-tooltip-open'),'false');
+  console.log('PASS world map tooltip keyboard, pointer transition and touch hover suppression');
  }catch(e){errors.push({test:'world-tooltip',error:e.message})}finally{await tooltipContext.close()}
  // Isolated Atlas state and request-count regression; no live provider quota is used.
  const atlasContext=await browser.newContext({viewport:{width:1440,height:900}});
