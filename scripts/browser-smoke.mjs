@@ -329,7 +329,7 @@ try{
    assert.equal(await page.locator('html').getAttribute('data-faction'),faction);
    const measurements=await page.evaluate(()=>{
     const parse=s=>{const m=s.match(/^rgba?\(([^)]+)\)$/);if(!m)throw Error('Unsupported computed color: '+s);const values=m[1].split(/[,\s/]+/).filter(Boolean).map(Number);return [values[0],values[1],values[2],values[3]??1]};
-    const blend=(fg,bg)=>{const a=fg[3]+bg[3]*(1-fg[3]);return [0,1,2].map(i=>(fg[i]*fg[3]+bg[i]*bg[3]*(1-fg[3]))/a).concat(a)};
+    const blend=(fg,bg)=>{const a=fg[3]+bg[3]*(1-fg[3]);if(a===0)return [0,0,0,0];return [0,1,2].map(i=>(fg[i]*fg[3]+bg[i]*bg[3]*(1-fg[3]))/a).concat(a)};
     const lum=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
     return ['.ep-explore-heading p','.ep-explore-heading h1','.ep-explore-heading small','select[aria-label="Instance type"]','.ep-explore-modes button[aria-pressed="true"]'].map(selector=>{
      const el=document.querySelector(selector);if(!el)throw Error('Missing contrast target '+selector);
@@ -341,8 +341,8 @@ try{
     })
    });
    console.log('CONTRAST',faction,touch,JSON.stringify(measurements));
-   assert.ok(measurements.filter(m=>m.ratio!==null).length>=3,'Insufficient solid contrast targets');
-   for(const m of measurements)if(m.ratio!==null)assert.ok(m.ratio>=4.5,m.selector+' contrast '+m.ratio);else console.log('MANUAL CONTRAST REVIEW',faction,touch,m.selector,m.reason);
+   assert.ok(measurements.filter(m=>Number.isFinite(m.ratio)).length>=3,'Insufficient solid contrast targets');
+   for(const m of measurements)if(m.ratio!==null)assert.ok(Number.isFinite(m.ratio)&&m.ratio>=4.5,m.selector+' contrast '+m.ratio);else console.log('MANUAL CONTRAST REVIEW',faction,touch,m.selector,m.reason);
    if(touch){
     assert.equal(await page.evaluate(()=>matchMedia('(pointer: coarse)').matches),true);
     assert.ok((await select.boundingBox()).height>=44);
