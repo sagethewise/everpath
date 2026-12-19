@@ -50,6 +50,12 @@ export function createZoneRepository({env=process.env,fetchImpl=foreverFetch,now
   zone=validZone(zone);
   const key=`${type}:${norm(zone)}`,old=cache.get(key);if(old&&now()-old.at<300000)return old.value;if(pending.has(key))return pending.get(key);
   const work=(async()=>{const saved=type==='quests'?await archive(zone):null;const combined=[];let complete=false,upstreamError=null;const archivePages=[];
+   // Worker-managed quest records are the primary catalogue, even when coverage is partial.
+   // The browser must not trigger pagination against the provider simply to refresh a saved zone.
+   if(type==='quests'&&saved){
+    const value={data:{quests:saved.records},complete:false,archivePages:[],archive:{count:saved.records.length,added:saved.records.length,oldestFetchedAt:saved.oldestFetchedAt,newestFetchedAt:saved.newestFetchedAt,truncated:saved.truncated,partial:true},upstreamAvailable:false};
+    if(cache.size>100)cache.clear();cache.set(key,{at:now(),value});return value;
+   }
    if(!env.FOREVERDB_API_KEY&&!saved)throw Error('FOREVERDB_API_KEY is missing');
    for(let page=0;env.FOREVERDB_API_KEY&&page<5;page++){
     const u=new URL(`https://foreverdb.net/api/v1/${type}`);u.searchParams.set('zone',zone);u.searchParams.set('limit','100');u.searchParams.set('offset',String(page*100));
