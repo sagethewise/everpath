@@ -14,3 +14,15 @@
 .ep-explore .ep-atlas-pin>span{display:block;transform:rotate(45deg)}
 
 
+
+/* Accessible focus across faction palettes; inset rings remain visible in scroll panels. */
+.ep-explore :is(button,input,select,textarea,a,summary,[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ep-explore .ep-explore-results>button:focus-visible,.ep-explore .ep-explore-modes button:focus-visible,.ep-explore .ep-world-zone-list button:focus-visible{outline-offset:-3px}
+.ep-explore .ep-atlas-pin-wrap:focus-visible,.ep-explore .ep-world-region-pin:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #101820}
+.ep-explore .ep-atlas-search:focus-within{border-color:var(--ink)}
+@media(pointer:coarse){
+ .ep-explore :is(.ep-explore-actions button,.ep-explore-save,.ep-explore-remove,.ep-explore-pagination button,.ep-detail-pagination button,.ep-atlas-field select,.ep-world-islands button){min-height:44px}
+ .ep-explore .ep-atlas-check{min-height:44px}
+ .ep-explore .ep-atlas-check input{width:24px;height:24px}
+ .ep-explore .ep-world-region-pin{min-height:34px}
+}
