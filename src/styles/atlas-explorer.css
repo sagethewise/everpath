@@ -26,3 +26,15 @@
  .ep-explore .ep-atlas-check input{width:24px;height:24px}
  .ep-explore .ep-world-region-pin{min-height:34px}
 }
+
+/* The quest sidebar can contain more controls than its capped desktop height.
+   Keep all controls reachable and avoid forcing the result list outside the panel. */
+.ep-explore .ep-atlas-sidebar{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.ep-explore .ep-atlas-sidebar>*{flex-shrink:0;min-width:0;max-width:100%}
+.ep-explore .ep-atlas-sidebar .ep-explore-results{flex:1 0 160px;min-height:160px}
+.ep-explore .ep-atlas-sidebar .ep-atlas-field select,.ep-explore .ep-atlas-sidebar .ep-atlas-field input{min-width:0;max-width:100%;box-sizing:border-box}
+.ep-explore .ep-atlas-sidebar :is(label,small,p,summary,strong){overflow-wrap:anywhere}
+@media(max-width:700px){
+ .ep-explore .ep-atlas-sidebar{overflow:visible;scrollbar-gutter:auto}
+ .ep-explore .ep-atlas-sidebar .ep-explore-results{flex:0 1 auto;min-height:90px;max-height:230px}
+}
