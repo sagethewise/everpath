@@ -376,9 +376,9 @@ try{
    await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).click();
    await panel.getByText(/0g 0s 45c/).waitFor();
    assert.ok(await panel.getByText(/Build 71346/).isVisible());
-   await page.locator('select[aria-label="Flight faction"]').selectOption('horde');
+   await page.getByRole('combobox',{name:{en:'Flight faction',tr:'Uçuş tarafı',de:'Flugfraktion'}[language],exact:true}).selectOption('horde');
    await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).waitFor({state:'detached'});
-   await page.locator('select[aria-label="Flight faction"]').selectOption('alliance');
+   await page.getByRole('combobox',{name:{en:'Flight faction',tr:'Uçuş tarafı',de:'Flugfraktion'}[language],exact:true}).selectOption('alliance');
    await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).waitFor();
    assert.equal(requests,1);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
