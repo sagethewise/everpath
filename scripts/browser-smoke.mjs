@@ -313,5 +313,46 @@ try{
    console.log('PASS localized atlas and journal',language,width);
   }catch(e){errors.push({test:'localized-atlas',language,width,error:e.message})}finally{await context.close()}
  }
+
+ // Measure actual computed colors on opaque Atlas surfaces, and mobile interaction sizes.
+ for(const faction of ['alliance','horde'])for(const touch of [false,true]){
+  const context=await browser.newContext({viewport:{width:touch?375:1440,height:900},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
+  try{
+   await context.addInitScript(({faction})=>{localStorage.setItem('everpath:language','en');localStorage.setItem('everpath:faction',faction)},{faction});
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   await context.route('**/__everpath/**',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"QA isolated"}'}));
+   const page=await context.newPage();
+   await page.goto(base+'/#/atlas?mode=instances&zone=Teldrassil',{waitUntil:'domcontentloaded'});
+   const select=page.locator('select[aria-label="Instance type"]');
+   await select.waitFor();
+   assert.equal(await page.locator('html').getAttribute('data-faction'),faction);
+   const measurements=await page.evaluate(()=>{
+    const parse=s=>{const m=s.match(/^rgba?\(([^)]+)\)$/);if(!m)throw Error('Unsupported computed color: '+s);const values=m[1].split(/[,\s/]+/).filter(Boolean).map(Number);return [values[0],values[1],values[2],values[3]??1]};
+    const blend=(fg,bg)=>{const a=fg[3]+bg[3]*(1-fg[3]);return [0,1,2].map(i=>(fg[i]*fg[3]+bg[i]*bg[3]*(1-fg[3]))/a).concat(a)};
+    const lum=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
+    return ['.ep-explore-heading p','.ep-explore-heading h1','.ep-explore-heading small','select[aria-label="Instance type"]','.ep-explore-modes button[aria-pressed="true"]'].map(selector=>{
+     const el=document.querySelector(selector);if(!el)throw Error('Missing contrast target '+selector);
+     let bg=[0,0,0,0],node=el;
+     while(node&&bg[3]<.999){const style=getComputedStyle(node);if(style.backgroundImage!=='none')throw Error('Non-solid contrast surface '+selector);bg=blend(bg,parse(style.backgroundColor));node=node.parentElement}
+     if(bg[3]<.999)throw Error('Non-opaque contrast surface '+selector);
+     const fg=blend(parse(getComputedStyle(el).color),bg),a=lum(fg),b=lum(bg);
+     return {selector,ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+    })
+   });
+   console.log('CONTRAST',faction,touch,JSON.stringify(measurements));
+   for(const m of measurements)assert.ok(m.ratio>=4.5,m.selector+' contrast '+m.ratio);
+   if(touch){
+    assert.equal(await page.evaluate(()=>matchMedia('(pointer: coarse)').matches),true);
+    assert.ok((await select.boundingBox()).height>=44);
+    const check=page.locator('.ep-explore .ep-atlas-check input[type=checkbox]').first();
+    await check.waitFor();const size=await check.boundingBox();assert.ok(size.width>=24&&size.height>=24);
+   }else{
+    await page.keyboard.press('Tab');await select.focus();
+    const ring=await select.evaluate(el=>{const s=getComputedStyle(el);return {visible:el.matches(':focus-visible'),width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
+    assert.ok(ring.visible&&ring.width>=2&&ring.style!=='none',JSON.stringify(ring));
+   }
+   console.log('PASS atlas contrast and interaction sizing',faction,touch);
+  }catch(e){errors.push({test:'atlas-accessibility',faction,touch,error:e.message})}finally{await context.close()}
+ }
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
