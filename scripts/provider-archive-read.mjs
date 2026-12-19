@@ -14,7 +14,7 @@ export function archiveScope(input,init={}){
   return {path,params};
  }catch{return null}
 }
-export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetch,now=Date.now,freshMs=86400000,maxAgeMs=604800000}={}){
+export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetch,now=Date.now,freshMs=86400000,maxAgeMs=604800000,workerManaged=false}={}){
  const pending=new Map(),cache=new Map();
  const usable=saved=>{const age=now()-Date.parse(saved?.fetchedAt);return Number.isFinite(age)&&age>=0&&age<=maxAgeMs;};
  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
@@ -55,6 +55,8 @@ export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetc
   const saved=await lookup(scope);
   if(init.signal?.aborted)throw init.signal.reason;
   if(usable(saved)&&now()-Date.parse(saved.fetchedAt)<=freshMs)return archived(saved,false);
+  // Worker-managed catalogs preserve valid archived data without on-demand refresh.
+  if(workerManaged&&usable(saved))return archived(saved,true);
   try{
    const response=await liveFetch(input,init);
    if(usable(saved)&&[402,408,429,500,502,503,504].includes(response.status))return archived(saved,true);
