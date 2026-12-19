@@ -45,3 +45,21 @@ test('concurrent cache callers receive isolated nested response objects',async()
  a.rows[0].name='mutated';
  assert.equal(b.rows[0].name,'original');assert.equal(calls,1);
 });
+
+test('diagnostics distinguish miss, coalesced, hit, expiration and bypass',async()=>{
+ let clock=0,calls=0;const get=catalogCache(()=>clock), outcomes=[];
+ const handler=async()=>({rows:[++calls]});
+ const observe=value=>outcomes.push(value);
+ await Promise.all([get('travel',{id:1},handler,observe),get('travel',{id:1},handler,observe)]);
+ await get('travel',{id:1},handler,observe);
+ clock=300000;
+ await get('travel',{id:1},handler,observe);
+ await get('ah-quote',{},handler,observe);
+ assert.deepEqual(outcomes,['MISS','COALESCED','HIT','MISS','BYPASS']);
+ assert.equal(calls,3);
+});
+test('degraded responses never produce a diagnostic hit',async()=>{
+ const get=catalogCache(),outcomes=[];
+ for(let i=0;i<2;i++)await get('travel',{},()=>({partial:true,rows:[1]}),v=>outcomes.push(v));
+ assert.deepEqual(outcomes,['MISS','MISS']);
+});
