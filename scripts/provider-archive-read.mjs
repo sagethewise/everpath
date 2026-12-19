@@ -16,12 +16,13 @@ export function archiveScope(input,init={}){
 }
 export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetch,now=Date.now,freshMs=86400000,maxAgeMs=604800000,workerManaged=false}={}){
  const pending=new Map(),cache=new Map();
- const usable=saved=>{const age=now()-Date.parse(saved?.fetchedAt);return Number.isFinite(age)&&age>=0&&age<=maxAgeMs;};
+ const ageAllowed=(age,scope)=>Number.isFinite(age)&&age>=0&&(age<=maxAgeMs||(workerManaged&&/^quests\/\d+$/.test(scope.path)&&Object.keys(scope.params).length===0));
+ const usable=(saved,scope)=>ageAllowed(now()-Date.parse(saved?.fetchedAt),scope);
  const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
  async function lookup(scope){
   if(!base||!key)return null;
   const cacheKey=JSON.stringify([scope.path,Object.entries(scope.params).sort()]);
-  const old=cache.get(cacheKey);if(old&&old.until>now()&&usable(old.value))return old.value;
+  const old=cache.get(cacheKey);if(old&&old.until>now()&&usable(old.value,scope))return old.value;
   if(old)cache.delete(cacheKey);
   if(pending.has(cacheKey))return pending.get(cacheKey);
   if(pending.size>=32)return null;
@@ -34,7 +35,7 @@ export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetc
     const r=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(exactQuest?{p_id:Number(quest[1])}:{p_path:scope.path,p_params:scope.params}),redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2000)});
     if(!r.ok)return null;
     const b=await r.json(),age=now()-Date.parse(b?.fetchedAt);
-    if(!b||!b.data||typeof b.data!=='object'||!b.meta||typeof b.meta!=='object'||Array.isArray(b.meta)||!Number.isFinite(age)||age<0||age>maxAgeMs)return null;
+    if(!b||!b.data||typeof b.data!=='object'||!b.meta||typeof b.meta!=='object'||Array.isArray(b.meta)||!ageAllowed(age,scope))return null;
     const expectedId=/^(?:items|vendors|quests)\/(\d+)$/.exec(scope.path);
     if(expectedId&&Number(b.data.id)!==Number(expectedId[1]))return null;
     // Preserve source attribution and pagination; do not fabricate provider client identity.
@@ -54,16 +55,16 @@ export function createArchivedProviderFetch({env=process.env,liveFetch,send=fetc
   if(!scope||!base||!key)return liveFetch(input,init);
   const saved=await lookup(scope);
   if(init.signal?.aborted)throw init.signal.reason;
-  if(usable(saved)&&now()-Date.parse(saved.fetchedAt)<=freshMs)return archived(saved,false);
+  if(usable(saved,scope)&&now()-Date.parse(saved.fetchedAt)<=freshMs)return archived(saved,false);
   // Worker-managed catalogs preserve valid archived data without on-demand refresh.
-  if(workerManaged&&usable(saved))return archived(saved,true);
+  if(workerManaged&&usable(saved,scope))return archived(saved,true);
   try{
    const response=await liveFetch(input,init);
-   if(usable(saved)&&[402,408,429,500,502,503,504].includes(response.status))return archived(saved,true);
+   if(usable(saved,scope)&&[402,408,429,500,502,503,504].includes(response.status))return archived(saved,true);
    return response;
   }catch(error){
    if(init.signal?.aborted)throw error;
-   if(usable(saved))return archived(saved,true);
+   if(usable(saved,scope))return archived(saved,true);
    throw error;
   }
  };
