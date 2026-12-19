@@ -59,8 +59,8 @@ try{
    assert.ok(initial.supported.includes('largest-contentful-paint'),'LCP observer unavailable');
    // Deterministic asset checks, independent of runner timing variation.
    assert.ok(!initial.resources.some(r=>/\/fonts\/(dm-sans|outfit)\.ttf$/.test(r.path)),'Legacy font transferred');
-   if(scenario.route==='atlas'){assert.equal(initial.resources.filter(r=>r.path==='/maps/azeroth-approved-v230.webp'&&r.transfer>0).length,1,'Expected a single optimized world map transfer');assert.ok(!initial.resources.some(r=>r.path==='/maps/azeroth-approved-v230.png'),'Legacy world map transferred');}
-   if(scenario.faction==='horde'){assert.ok(initial.resources.some(r=>r.path==='/assets/horde-castle.webp'&&r.transfer>0),'Optimized Horde artwork missing');assert.ok(!initial.resources.some(r=>r.path==='/assets/horde-castle.png'),'Legacy Horde artwork transferred');}
+   if(scenario.route==='atlas'){assert.equal(initial.resources.filter(r=>r.path==='/maps/azeroth-approved-v230-optimized.webp'&&r.transfer>0).length,1,'Expected a single optimized world map transfer');assert.ok(!initial.resources.some(r=>['/maps/azeroth-approved-v230.png','/maps/azeroth-approved-v230.webp'].includes(r.path)),'Legacy world map transferred');}
+   if(scenario.faction==='horde'){assert.ok(initial.resources.some(r=>r.path===(scenario.width<=750?'/assets/horde-castle-mobile.webp':'/assets/horde-castle-desktop.webp')&&r.transfer>0),'Optimized Horde artwork missing');assert.ok(!initial.resources.some(r=>['/assets/horde-castle.png','/assets/horde-castle.webp'].includes(r.path)),'Legacy Horde artwork transferred');}
    // Report timing only: local results are not field CWV.
   }finally{await context.close()}
  }
