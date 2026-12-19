@@ -95,13 +95,22 @@ jobs:
           js=js.replace("r.path==='/maps/azeroth-approved-v230.png'","['/maps/azeroth-approved-v230.png','/maps/azeroth-approved-v230.webp'].includes(r.path)")
           js=js.replace("r.path==='/assets/horde-castle.png'","['/assets/horde-castle.png','/assets/horde-castle.webp'].includes(r.path)")
           path.write_text(js)
+          path=Path('tests/primary-catalog.test.mjs')
+          tests=path.read_text()
+          old=r"horde-castle\.webp'\)/"
+          assert old in tests
+          tests=tests.replace(old,r"horde-castle-desktop\.webp'\)/")
+          tests=tests.replace("'../public/assets/horde-castle.webp'","'../public/assets/horde-castle-desktop.webp'")
+          tests=tests.replace("assert.equal(nav.imagePath,'/maps/azeroth-approved-v230.webp')","assert.equal(nav.imagePath,'/maps/azeroth-approved-v230-optimized.webp')")
+          tests+="\ntest('Responsive artwork meets transfer budgets and preserves originals',()=>{for(const [name,budget] of [['assets/horde-castle-mobile.webp',250000],['assets/horde-castle-desktop.webp',650000],['assets/azeroth-village-mobile.webp',180000],['assets/azeroth-village-desktop.webp',350000],['maps/azeroth-approved-v230-optimized.webp',850000]]){const data=readFileSync(new URL('../public/'+name,import.meta.url));assert.equal(data.subarray(8,12).toString(),'WEBP');assert.ok(data.length<=budget,name)}});\n"
+          path.write_text(tests)
           PY
           npm ci
           npm run check
           git diff --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/assets/horde-castle-mobile.webp public/assets/horde-castle-desktop.webp public/assets/azeroth-village-mobile.webp public/assets/azeroth-village-desktop.webp public/maps/azeroth-approved-v230-optimized.webp src/factions.css src/app.css src/data/world-navigation.json scripts/browser-performance.mjs
+          git add public/assets/horde-castle-mobile.webp public/assets/horde-castle-desktop.webp public/assets/azeroth-village-mobile.webp public/assets/azeroth-village-desktop.webp public/maps/azeroth-approved-v230-optimized.webp src/factions.css src/app.css src/data/world-navigation.json scripts/browser-performance.mjs tests/primary-catalog.test.mjs
           git diff --cached --stat
           git commit -m "Integrate optimized faction artwork and world map"
           git push origin HEAD:refs/heads/feature/everpath-technical-hardening
