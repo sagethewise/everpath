@@ -1,4 +1,4 @@
-import {egWorld,observedNpcs,observedQuests,mergeNpcRecords,mergeQuestRecords,observedVendor,observedGathering,travelData,hunterPetData} from './world-data.mjs';
+import {egWorld,observedNpcs,observedQuests,mergeNpcRecords,mergeQuestRecords,observedVendor,observedGathering,travelData,hunterPetData,departureReference} from './world-data.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
 import report from '../src/data/data-coverage.json' with {type:'json'};
@@ -6,7 +6,37 @@ const matches=(a,b)=>String(a??'').toLowerCase().replace(/[^a-z0-9]/g,'')===Stri
 const validZone=z=>{if(typeof z!=='string'||z.length>90||/[^\w\s'’\-]/.test(z))throw Error('Invalid zone');return z};
 const errorState=e=>/402|429|budget|limit/i.test(e.message)?'limited':/KEY|configured|missing/i.test(e.message)?'not-configured':'unavailable';
 export function safeSourceDiagnostic(error){const status=errorState(error),providerStatus=Number(/HTTP (\d{3})/.exec(error.message??'')?.[1])||null;const code=String(error?.cause?.code??'');return {status,providerStatus,...(error.providerCode?{providerCode:error.providerCode}:{}),...(error.responseKind?{responseKind:error.responseKind}:{}),reason:providerStatus?'upstream-http':error?.name==='TimeoutError'?'timeout':['ENOTFOUND','ECONNREFUSED','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(code)?code:error?.name==='SyntaxError'?'invalid-json':'source-unavailable'}}
-export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,quest,gathering,fetchImpl=foreverFetch}){
+// Cache the source catalog independently of route query parameters.
+export function createTravelReferenceReader({env=process.env,send=fetch,now=Date.now}={}){
+ const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+ let saved=null,until=0,pending=null;
+ return async()=>{
+  if(!base||!key)return null;
+  if(now()<until)return saved;
+  if(pending)return pending;
+  pending=(async()=>{
+   try{
+    const url=new URL('/rest/v1/rpc/everpath_travel_openmap_read',base);
+    if(url.protocol!=='https:'||url.username||url.password)return null;
+    const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+    if(!response.ok)return null;
+    const raw=await response.text();if(Buffer.byteLength(raw)>1000000)return null;
+    const b=JSON.parse(raw);
+    if(b?.source?.name!=='OpenMap client data tables'||b.source.commit!==departureReference.source.commit||b.source.build!==departureReference.source.build||b.source.flightBuild!==departureReference.source.flightBuild||b.source.license!=='MIT')return null;
+    const {flightIdentities:n,flightPaths:r,services:t}=b;
+    if(!Array.isArray(n)||!Array.isArray(r)||!Array.isArray(t)||n.length!==departureReference.flightIdentities.length||r.length!==departureReference.flightPaths.length||t.length!==departureReference.services.length)return null;
+    // This RPC serves the pinned import; reject unexpected content instead of mixing builds.
+    const same=(a,b)=>{const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;return JSON.stringify(canonical(a))===JSON.stringify(canonical(b))};
+    const exact=(a,b,key)=>{const m=new Map(b.map(v=>[key(v),v]));return new Set(a.map(key)).size===a.length&&a.every(v=>m.has(key(v))&&same(v,m.get(key(v))))};
+    if(!exact(n,departureReference.flightIdentities,v=>v.id)||!exact(r,departureReference.flightPaths,v=>v.from+':'+v.to)||!exact(t,departureReference.services,v=>v.id))return null;
+    return {...departureReference,source:b.source,flightIdentities:n,flightPaths:r,services:t};
+   }catch{return null}
+  })().then(value=>{saved=value;until=now()+(value?300000:15000);return value}).finally(()=>{pending=null});
+  return pending;
+ };
+}
+
+export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,quest,gathering,fetchImpl=foreverFetch,travelReferenceRead=createTravelReferenceReader({env})}){
  const withSource=async(remote,local,merge,key)=>{let response=null,reason=null;try{response=await remote()}catch(e){reason=errorState(e)}const records=merge(response?.[key]??[],local);if(!response&&!local.length&&reason==='not-configured')throw Error('FOREVERDB_API_KEY is missing');return {...response,[key]:records,partial:true,snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:response?(response.status??'available'):reason,egLink:'saved-observations'},coverage:{...response?.coverage,foreverdbReturned:response?.[key]?.length??0,egLinkReturned:local.length,merged:records.length,upstreamComplete:response?.partial===false},attributionUrl:'https://foreverdb.net',sourceUrl:egWorld.source}};
  return {
   npcs:async b=>{validZone(b.zone);return {...await withSource(()=>npcs(b.zone),observedNpcs(b.scope==='all'?'':b.zone),mergeNpcRecords,'records'),zone:b.zone}},
@@ -16,7 +46,7 @@ export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,qu
   quest:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid quest ID');const saved=egWorld.quests.find(q=>q.id===b.id);let live;try{live=await quest(b)}catch(e){if(!saved)throw e;return {quest:{...saved,zone:saved.starts[0]?.zone??saved.ends[0]?.zone??saved.catalogZone??'',knownInForever:saved.observed===false?null:true,source:saved.observed===false?'EG Link · client definition; availability unconfirmed':'EG Link · observed quest interaction',sourceUrl:egWorld.source},sourceStatus:{foreverdb:errorState(e),egLink:'saved-observations'}}}return saved?{...live,quest:mergeQuestRecords([live.quest],[saved])[0]}:live},
   gathering:async b=>{const value=await gathering(b.profession,b.zone??'',b.mapId??null),extra=observedGathering(b.profession,b.zone??'');return {...value,resources:[...(value.resources??[]),...extra.map(r=>({...r,name:`${r.name} · EG observation`}))],snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:value.liveAvailable?'available':value.fallbackReason??value.status,egLink:'saved-observations'},partial:true}},
   observedTrainer:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid trainer ID');return {record:egWorld.trainers.find(t=>t.id===b.id)??null}},
-  travel:async b=>travelData(b),hunterPets:async b=>hunterPetData(b),
+  travel:async b=>{const reference=await travelReferenceRead();return {...travelData(b,reference??departureReference),travelCatalogStorage:reference?'supabase':'bundled-fallback'}},hunterPets:async b=>hunterPetData(b),
   coverage:async b=>{
    if(b.live!==undefined&&typeof b.live!=='boolean')throw Error('Invalid live audit');
    let sourceCheck=null;
