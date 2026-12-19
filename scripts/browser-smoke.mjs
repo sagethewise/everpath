@@ -358,6 +358,34 @@ try{
   }catch(e){errors.push({test:'real-travel',width,error:e.message})}finally{await context.close()}
  }
 
+ // Addon evidence must render separately from the global travel catalogue in all languages.
+ for(const [language,label] of Object.entries({en:'Everpath Flight · observed connections',tr:'Everpath Flight · gözlemlenen bağlantılar',de:'Everpath Flight · beobachtete Verbindungen'}))for(const width of [375,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   const {travelData}=await import('./world-data.mjs');
+   const fixture={...travelData({}),addonFlightSnapshots:{partial:true,source:'first-party-addon',records:[{nodeId:6,npcId:1573,npcName:'Gryth Thurden',zone:'Ironforge',build:'71346',observedAt:1797094784,faction:'Alliance',destinations:[{nodeId:2,connection:'direct',legs:[{fromNodeId:6,toNodeId:2}],observedCostCopper:45}]}]}};
+   await context.addInitScript(language=>{localStorage.setItem('everpath:language',language);localStorage.setItem('everpath:faction','alliance')},language);
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   let requests=0;
+   await context.route('**/__everpath/travel',route=>{requests++;return route.fulfill({json:fixture})});
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({test:'addon-flight-panel',language,width,error:e.message}));
+   await page.goto(base+'/#/atlas?mode=travel&zone=Ironforge&travelKind=flight&travelFaction=alliance',{waitUntil:'domcontentloaded'});
+   const summary=page.getByText(label,{exact:true});await summary.waitFor();await summary.click();
+   const panel=summary.locator('..');
+   await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).click();
+   await panel.getByText(/0g 0s 45c/).waitFor();
+   assert.ok(await panel.getByText(/Build 71346/).isVisible());
+   await page.locator('select[aria-label="Flight faction"]').selectOption('horde');
+   await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).waitFor({state:'detached'});
+   await page.locator('select[aria-label="Flight faction"]').selectOption('alliance');
+   await panel.getByText(/Gryth Thurden · Ironforge · Alliance/).waitFor();
+   assert.equal(requests,1);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   console.log('PASS addon flight evidence',language,width);
+  }catch(e){errors.push({test:'addon-flight-panel',language,width,error:e.message})}finally{await context.close()}
+ }
+
  // Measure actual computed colors on opaque Atlas surfaces, and mobile interaction sizes.
  for(const faction of ['alliance','horde'])for(const touch of [false,true]){
   const context=await browser.newContext({viewport:{width:touch?375:1440,height:900},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
