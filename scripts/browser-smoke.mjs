@@ -258,5 +258,49 @@ try{
   await page.reload({waitUntil:'domcontentloaded'});await results.getByText('Your journal is quiet.').waitFor();
   console.log('PASS travel filters, reload and journal persistence');
  }catch(e){errors.push({test:'travel-journal',error:e.message})}finally{await journeyContext.close()}
+
+ // Localized Atlas labels and journal error recovery, using no external network.
+ const localeCases={
+  en:{empty:'Your journal is quiet.',notes:'Your RP / field notes',remove:'Remove from journal',invalid:'Could not import this file.',raid:'Raids',trainer:'Alchemy'},
+  tr:{empty:'Saha günlüğün henüz boş.',notes:'RP / saha notların',remove:'Günlükten sil',invalid:'Bu dosya içe aktarılamadı.',raid:'Baskınlar',trainer:'Simyacılık'},
+  de:{empty:'Dein Feldtagebuch ist noch leer.',notes:'Deine RP- / Feldnotizen',remove:'Aus dem Tagebuch entfernen',invalid:'Diese Datei konnte nicht importiert werden.',raid:'Schlachtzüge',trainer:'Alchemie'}
+ };
+ for(const [language,labels] of Object.entries(localeCases))for(const width of [375,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   await context.addInitScript(({language})=>{localStorage.setItem('everpath:language',language);localStorage.setItem('everpath:faction','alliance')},{language});
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   await context.route('**/__everpath/**',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"QA isolated"}'}));
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({test:'localized-atlas',language,width,error:e.message}));
+   const overflow=async()=>{const size=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(size.scroll<=size.width+2,JSON.stringify(size))};
+   await page.goto(base+'/#/atlas?mode=instances&zone=Teldrassil',{waitUntil:'domcontentloaded'});
+   const instance=page.locator('select[aria-label="Instance type"]');
+   await instance.waitFor();assert.equal(await instance.locator('option[value="raid"]').textContent(),labels.raid);
+   await instance.selectOption('raid');
+   await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('type')==='raid');
+   await overflow();
+   await page.goto(base+'/#/atlas?mode=trainers&zone=Teldrassil',{waitUntil:'domcontentloaded'});
+   const trainer=page.locator('select[aria-label="Training profession"]');
+   await trainer.waitFor();assert.equal(await trainer.locator('option[value="alchemy"]').textContent(),labels.trainer);
+   await overflow();
+   await page.goto(base+'/#/atlas?mode=quests&zone=Teldrassil&view=journal',{waitUntil:'domcontentloaded'});
+   const results=page.locator('.ep-explore-results');
+   await results.getByText(labels.empty,{exact:true}).waitFor();
+   const upload=page.locator('input[type=file][accept="application/json,.json"]');
+   const entry={id:'zone:Teldrassil',kind:'zone',name:'Teldrassil',zone:'Teldrassil',note:'QA note',status:'planned'};
+   await upload.setInputFiles({name:'journal.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'everpath-field-journal',version:1,entries:[entry]}))});
+   await results.getByRole('button',{name:/Teldrassil/}).click();
+   const notes=page.getByRole('textbox',{name:labels.notes,exact:true});
+   await notes.waitFor();assert.equal(await notes.inputValue(),'QA note');
+   await upload.setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{invalid')});
+   await page.getByText(labels.invalid,{exact:true}).waitFor();
+   assert.equal(await notes.inputValue(),'QA note');
+   await overflow();
+   await page.getByRole('button',{name:labels.remove,exact:true}).click();
+   await results.getByText(labels.empty,{exact:true}).waitFor();
+   console.log('PASS localized atlas and journal',language,width);
+  }catch(e){errors.push({test:'localized-atlas',language,width,error:e.message})}finally{await context.close()}
+ }
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
