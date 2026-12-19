@@ -58,7 +58,7 @@ test('travel reads pinned Supabase catalog once across route filters',async()=>{
   calls++;assert.equal(url.pathname,'/rest/v1/rpc/everpath_travel_openmap_read');assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
   return Response.json({...departureReference,flightPaths:[...departureReference.flightPaths].reverse()});
  }});
- const service=cumulativeRoutes({env,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel;
+ const service=cumulativeRoutes({env,addonFlightRead:async()=>null,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel;
  const a=await service({side:'alliance'}),b=await service({side:'horde'});
  assert.equal(a.travelCatalogStorage,'supabase');assert.equal(b.travelCatalogStorage,'supabase');
  assert.equal(a.clientRouteCount,290);assert.equal(a.services.length,13);assert.equal(calls,1);
@@ -68,7 +68,7 @@ test('travel rejects changed source identity or payload and uses local catalog',
  const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
  for(const value of [null,{...departureReference,source:{...departureReference.source,build:'wrong'}},{...departureReference,flightPaths:departureReference.flightPaths.map((r,i)=>i===0?{...r,baseCopper:r.baseCopper+1}:r)}]){
   const reader=createTravelReferenceReader({env,send:async()=>Response.json(value)});
-  const result=await cumulativeRoutes({env,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel({});
+  const result=await cumulativeRoutes({env,addonFlightRead:async()=>null,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel({});
   assert.equal(result.travelCatalogStorage,'bundled-fallback');assert.equal(result.clientRouteCount,290);
  }
 });
@@ -86,7 +86,7 @@ test('EG Link RPC preserves travel payload and order across concurrent faction f
   const f=egFixture();
   return Response.json({...f,masters:[...f.masters].reverse(),routes:[...f.routes].reverse(),portals:[...f.portals].reverse(),teleports:[...f.teleports].reverse()});
  }});
- const service=cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel;
+ const service=cumulativeRoutes({env:egEnv,addonFlightRead:async()=>null,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel;
  const from=egWorld.flights.routes[0].from;
  const queries=[{side:'alliance',from},{side:'horde'},{evidence:'observed',from},{evidence:'client',playerClass:'druid'}];
  const results=await Promise.all(queries.map(q=>service(q)));
@@ -106,14 +106,14 @@ test('EG Link rejects mismatched identity, missing, duplicate or altered observa
   {...f,portals:[]},{...f,teleports:[]}];
  for(const value of invalid){
   const reader=createTravelObservationReader({env:egEnv,send:async()=>Response.json(value)});
-  const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel({});
+  const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,addonFlightRead:async()=>null,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel({});
   assert.equal(travelCatalogStorage,'supabase');assert.equal(travelObservationStorage,'bundled-fallback');
   assert.deepEqual(payload,travelData({}));
  }
 });
 test('EG Link remains available if OpenMap fails',async()=>{
  const reader=createTravelObservationReader({env:egEnv,send:async()=>Response.json(egFixture())});
- const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>null,travelObservationRead:reader}).travel({});
+ const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,addonFlightRead:async()=>null,travelReferenceRead:async()=>null,travelObservationRead:reader}).travel({});
  assert.equal(travelCatalogStorage,'bundled-fallback');assert.equal(travelObservationStorage,'supabase');
  assert.deepEqual(payload,travelData({}));
 });
@@ -139,4 +139,24 @@ test('EG Link avoids external calls without credentials or with unsafe URL and r
   const reader=createTravelObservationReader({env:egEnv,send:async()=>makeResponse()});
   assert.equal(await reader(),null);
  }
+});
+
+import {resolveAddonFlightEvidence,createAddonFlightSnapshotReader} from '../scripts/data-completeness.mjs';
+test('addon flight evidence validates exact identity, build and directed contiguous legs without changing catalog',async()=>{
+ const master=egWorld.flights.masters.find(m=>departureReference.flightIdentities.some(n=>n.id===m.node));
+ const target=departureReference.flightIdentities.find(n=>n.id!==master.node).id;
+ const row={nodeId:master.node,npcId:master.id,npcName:master.name,zone:'Observed zone',build:'71346',observedAt:1797094784,faction:'Alliance',destinations:[{nodeId:target,connection:'direct',costCopper:0,legs:[{fromNodeId:master.node,toNodeId:target}]}]};
+ const rows=[row,{...row,observedAt:row.observedAt-1},{...row,npcId:99999999},{...row,build:'00000'},{...row,nodeId:-1}];
+ const result=resolveAddonFlightEvidence(rows,departureReference,egWorld.flights);
+ assert.equal(result.length,1);assert.equal(result[0].destinations[0].observedCostCopper,0);assert.equal(result[0].priceBasis,'observed-character-only');
+ const invalid={...row,destinations:[{...row.destinations[0],legs:[{fromNodeId:target,toNodeId:master.node}]}]};
+ assert.equal(resolveAddonFlightEvidence([invalid],departureReference,egWorld.flights)[0].destinations.length,0);
+ const {addonFlightSnapshots,travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:{},addonFlightRead:async()=>rows}).travel({});
+ assert.deepEqual(payload,travelData({}));assert.equal(addonFlightSnapshots.records.length,1);
+});
+test('addon flight reader shares concurrent requests and fails closed without credentials',async()=>{
+ let calls=0;
+ const read=createAddonFlightSnapshotReader({env:egEnv,send:async(url,init)=>{calls++;assert.equal(url.pathname,'/rest/v1/rpc/everpath_addon_flight_snapshots_read');assert.equal(init.redirect,'error');return Response.json([])}});
+ assert.deepEqual(await Promise.all([read(),read()]),[[],[]]);assert.equal(calls,1);
+ assert.equal(await createAddonFlightSnapshotReader({env:{},send:async()=>{throw Error('unexpected')}})(),null);
 });
