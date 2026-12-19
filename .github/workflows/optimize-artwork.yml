@@ -1,0 +1,51 @@
+name: Artwork optimization candidates
+on:
+  push:
+    branches: [feature/everpath-technical-hardening]
+    paths: ['.github/workflows/optimize-artwork.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  artwork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate WebP candidates without changing originals
+        run: |
+          python -m pip install Pillow==11.3.0
+          mkdir -p artwork-candidates
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import json
+          cases = [
+            ('public/assets/horde-castle.webp','horde-castle-mobile.webp',960,250000),
+            ('public/assets/horde-castle.webp','horde-castle-desktop.webp',1920,650000),
+            ('public/assets/azeroth-village-clean.webp','azeroth-village-mobile.webp',960,180000),
+            ('public/assets/azeroth-village-clean.webp','azeroth-village-desktop.webp',1920,350000),
+            ('public/maps/azeroth-approved-v230.webp','azeroth-approved-v230-optimized.webp',None,850000),
+          ]
+          report=[]
+          for source,name,width,budget in cases:
+              original=Image.open(source)
+              image=ImageOps.exif_transpose(original).convert('RGB')
+              if width and image.width>width:
+                  image=image.resize((width,round(image.height*width/image.width)),Image.Resampling.LANCZOS)
+              out=Path('artwork-candidates')/name
+              for quality in (90,85,80,75,70,65):
+                  image.save(out,format='WEBP',quality=quality,method=6)
+                  if out.stat().st_size<=budget: break
+              row=dict(source=source,output=name,original_bytes=Path(source).stat().st_size,bytes=out.stat().st_size,width=image.width,height=image.height,quality=quality,budget=budget,within_budget=out.stat().st_size<=budget)
+              report.append(row)
+              print(json.dumps(row))
+          Path('artwork-candidates/report.json').write_text(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artwork-candidates
+          path: artwork-candidates/
+          retention-days: 7
