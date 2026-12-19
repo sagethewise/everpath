@@ -70,6 +70,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
    if(reading>=maxReading)throw Error('Request limit');
    let body;reading++;try{body=await readBody(request,route==='ah-explorer'||route==='ah-quote'?8192:1024,bodyTimeoutMs)}finally{reading--;}
    routes??=createRoutes();const handle=routes.get(route);if(!handle)return json({error:'Unknown Everpath endpoint'},404);
+   let cacheOutcome='BYPASS';
    return json(await cached(route,body,async input=>{
     if(client)admitWork();
     try{if(client){
@@ -83,7 +84,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
     if(checkGlobal){let allowed=null;try{allowed=await checkGlobal()}catch{}if(allowed!==true)throw Error('Request limit');}
     return await handle(input)
     }finally{if(client)active--;}
-   }));
+   }, outcome=>{cacheOutcome=outcome}),200,env.VERCEL_ENV==='preview'?{'X-Everpath-Catalog-Cache':cacheOutcome}:{});
   }catch(error){const outcome=failure(error);if(outcome.status>=500)logger.error('Everpath source lookup unavailable',{route,status:outcome.status,providerStatus:Number(/HTTP (\d{3})/.exec(error instanceof Error?error.message:'')?.[1])||null});return json({error:outcome.message},outcome.status,outcome.status===429?{'Retry-After':'60'}:{});}
  };
 }
