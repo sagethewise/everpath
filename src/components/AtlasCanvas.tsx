@@ -1,3 +1,4 @@
+import {categoryLabel} from '../lib/atlas-labels';
 import {useTranslation} from '../lib/language';
 import {useEffect,useRef,useState} from 'react';
 import type {Map as LeafletMap,LayerGroup,Marker,LatLngBoundsExpression} from 'leaflet';
@@ -42,11 +43,11 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
    layer.current.clearLayers();markers.current.clear();
    for(const entry of entries){
     if(!hasAtlasCoordinates(entry,zone.name))continue;
-    const category=entryCategory(entry),glyph=document.createElement('span');glyph.className='ep-atlas-pin';glyph.style.backgroundColor=category.color;glyph.dataset.category=category.id;glyph.setAttribute('aria-label',`${entry.name} · ${category.label}`);const glyphText=document.createElement('span');glyphText.textContent=category.glyph;glyph.appendChild(glyphText);
+    const category=entryCategory(entry),glyph=document.createElement('span');glyph.className='ep-atlas-pin';glyph.style.backgroundColor=category.color;glyph.dataset.category=category.id;glyph.setAttribute('aria-label',`${entry.name} · ${categoryLabel(category.id,category.label,t)}`);const glyphText=document.createElement('span');glyphText.textContent=category.glyph;glyph.appendChild(glyphText);
     const point:[number,number]=[dimensions.current.height*(1-entry.y!/100),dimensions.current.width*entry.x!/100];
     const approximate=entry.positionKind==='search-area';
     if(approximate){glyph.style.borderStyle='dashed';glyph.style.opacity='0.82';glyph.style.outline='2px dashed '+category.color;glyph.style.outlineOffset='3px';}
-    const evidence=approximate?t('Suggested gathering area','Önerilen toplama alanı','Empfohlenes Sammelgebiet'):entry.kind==='resource'?t('Explicit source position (not necessarily Forever-verified)','Kaynakta belirtilen konum (Forever doğrulaması kesin değil)','Explizite Quellenposition (nicht unbedingt in Forever bestätigt)'):category.label;
+    const evidence=approximate?t('Suggested gathering area','Önerilen toplama alanı','Empfohlenes Sammelgebiet'):entry.kind==='resource'?t('Explicit source position (not necessarily Forever-verified)','Kaynakta belirtilen konum (Forever doğrulaması kesin değil)','Explizite Quellenposition (nicht unbedingt in Forever bestätigt)'):categoryLabel(category.id,category.label,t);
     const marker=L.marker(point,{alt:`${entry.name} · ${evidence}`,keyboard:true,icon:L.divIcon({html:glyph,className:'ep-atlas-pin-wrap',iconSize:[31,36],iconAnchor:[15,34]})});
     const label=document.createElement('span');label.textContent=`${entry.name} · ${evidence}`;marker.bindTooltip(label,{direction:'top',offset:[0,-30]});
     marker.on('tooltipopen',()=>{for(const other of markers.current.values())if(other!==marker)other.closeTooltip()});
@@ -65,5 +66,5 @@ export function AtlasCanvas({zone,entries,selectedId,onSelect,reset}:Props){
   for(const [id,marker] of markers.current)marker.getElement()?.classList.toggle('ep-atlas-selected-pin',id===selectedId||entries.find(e=>e.id===id)?.ownerId===selectedId);
  },[selectedId,ready,entries,zone.name]);
  useEffect(()=>{map.current?.fitBounds([[0,0],[dimensions.current.height,dimensions.current.width]],{padding:[10,10],animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches})},[reset]);
- return <><div className="ep-atlas-leaflet" ref={container} role="region" aria-label={`${zone.name} interactive map`}/>{failure?<div className="ep-atlas-error" role="alert">{failure.startsWith('The interactive')?t('The interactive map could not load. The location list remains available.','Etkileşimli harita yüklenemedi. Konum listesi kullanılabilir.','Die interaktive Karte konnte nicht geladen werden. Die Ortsliste bleibt verfügbar.'):t('This zone artwork is unavailable. Choose another zone or use the location list.','Bölge haritası mevcut değil. Başka bir bölge seç veya konum listesini kullan.','Diese Gebietskarte ist nicht verfügbar. Wähle ein anderes Gebiet oder nutze die Ortsliste.')}</div>:!ready?<div className="ep-atlas-loading" role="status">{t(`Loading ${zone.name} map…`,`${zone.name} haritası yükleniyor…`, `Karte von ${zone.name} wird geladen…`)}</div>:null}</>;
+ return <><div className="ep-atlas-leaflet" ref={container} role="region" aria-label={t(`${zone.name} interactive map`,`${zone.name} etkileşimli haritası`,`Interaktive Karte: ${zone.name}`)}/>{failure?<div className="ep-atlas-error" role="alert">{failure.startsWith('The interactive')?t('The interactive map could not load. The location list remains available.','Etkileşimli harita yüklenemedi. Konum listesi kullanılabilir.','Die interaktive Karte konnte nicht geladen werden. Die Ortsliste bleibt verfügbar.'):t('This zone artwork is unavailable. Choose another zone or use the location list.','Bölge haritası mevcut değil. Başka bir bölge seç veya konum listesini kullan.','Diese Gebietskarte ist nicht verfügbar. Wähle ein anderes Gebiet oder nutze die Ortsliste.')}</div>:!ready?<div className="ep-atlas-loading" role="status">{t(`Loading ${zone.name} map…`,`${zone.name} haritası yükleniyor…`, `Karte von ${zone.name} wird geladen…`)}</div>:null}</>;
 }
