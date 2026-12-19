@@ -5,15 +5,15 @@ on:
     paths: ['.github/workflows/optimize-artwork.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   artwork:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Generate WebP candidates without changing originals
         run: |
           python -m pip install Pillow==11.3.0
@@ -49,3 +49,59 @@ jobs:
           name: artwork-candidates
           path: artwork-candidates/
           retention-days: 7
+      - name: Integrate approved artwork on hardening branch only
+        if: github.ref == 'refs/heads/feature/everpath-technical-hardening' && github.event_name == 'push'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import json, shutil
+          report=json.loads(Path('artwork-candidates/report.json').read_text())
+          assert len(report)==5 and all(r['within_budget'] for r in report)
+          for r in report:
+              source=Path(r['source'])
+              dest=source.parent/r['output']
+              candidate=Path('artwork-candidates')/r['output']
+              with Image.open(candidate) as im:
+                  assert im.format=='WEBP'
+                  if source.parent.name=='maps':
+                      assert im.size==(1448,1086)==Image.open(source).size
+              shutil.copyfile(candidate,dest)
+          path=Path('src/factions.css')
+          css=path.read_text()
+          a="url('/assets/azeroth-village-clean.webp')"
+          h="url('/assets/horde-castle.webp')"
+          assert '--f-page-image:'+a in css and '--f-page-image:'+h in css
+          css=css.replace('--f-page-image:'+a,"--f-page-image:url('/assets/azeroth-village-desktop.webp')",1)
+          css=css.replace('--f-page-image:'+h,"--f-page-image:url('/assets/horde-castle-desktop.webp')",1)
+          css=css.replace(a,'var(--f-page-image)').replace(h,'var(--f-page-image)')
+          css+="\n@media(max-width:750px){\n :root,[data-faction='alliance']{--f-page-image:url('/assets/azeroth-village-mobile.webp')}\n [data-faction='horde']{--f-page-image:url('/assets/horde-castle-mobile.webp')}\n}\n"
+          path.write_text(css)
+          path=Path('src/app.css')
+          css=path.read_text()
+          assert a in css
+          path.write_text(css.replace(a,'var(--f-page-image)'))
+          path=Path('src/data/world-navigation.json')
+          data=json.loads(path.read_text())
+          assert data['imagePath']=='/maps/azeroth-approved-v230.webp'
+          assert (data['width'],data['height'])==(1448,1086)
+          data['imagePath']='/maps/azeroth-approved-v230-optimized.webp'
+          path.write_text(json.dumps(data,indent=2)+'\n')
+          path=Path('scripts/browser-performance.mjs')
+          js=path.read_text()
+          assert '/maps/azeroth-approved-v230.webp' in js and '/assets/horde-castle.webp' in js
+          js=js.replace("r.path==='/maps/azeroth-approved-v230.webp'","r.path==='/maps/azeroth-approved-v230-optimized.webp'")
+          js=js.replace("r.path==='/assets/horde-castle.webp'","r.path===(scenario.width<=750?'/assets/horde-castle-mobile.webp':'/assets/horde-castle-desktop.webp')")
+          js=js.replace("r.path==='/maps/azeroth-approved-v230.png'","['/maps/azeroth-approved-v230.png','/maps/azeroth-approved-v230.webp'].includes(r.path)")
+          js=js.replace("r.path==='/assets/horde-castle.png'","['/assets/horde-castle.png','/assets/horde-castle.webp'].includes(r.path)")
+          path.write_text(js)
+          PY
+          npm ci
+          npm run check
+          git diff --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/assets/horde-castle-mobile.webp public/assets/horde-castle-desktop.webp public/assets/azeroth-village-mobile.webp public/assets/azeroth-village-desktop.webp public/maps/azeroth-approved-v230-optimized.webp src/factions.css src/app.css src/data/world-navigation.json scripts/browser-performance.mjs
+          git diff --cached --stat
+          git commit -m "Integrate optimized faction artwork and world map"
+          git push origin HEAD:refs/heads/feature/everpath-technical-hardening
