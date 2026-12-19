@@ -1,0 +1,8 @@
+create function public.everpath_addon_flight_snapshots_read() returns jsonb language sql stable security invoker set search_path to '' as $$
+select coalesce(jsonb_agg(r order by observed_at desc),'[]'::jsonb) from (
+select o.observed_at,jsonb_build_object('nodeId',o.payload->'origin'->'nodeID','npcId',o.payload->'master'->'npcID','npcName',o.payload->'master'->'name','zone',o.payload->'position'->'zone','build',o.client_build,'observedAt',o.observed_at,'faction',o.payload->'faction','destinations',coalesce((select jsonb_agg(jsonb_build_object('nodeId',d->'nodeID','connection',d->'connection','costCopper',d->'costCopper','legs',coalesce((select jsonb_agg(jsonb_build_object('fromNodeId',l->'fromNodeID','toNodeId',l->'toNodeID')) from jsonb_array_elements(case when jsonb_typeof(d->'legs')='array' then d->'legs' else '[]'::jsonb end) l),'[]'::jsonb))) from jsonb_array_elements(case when jsonb_typeof(o.payload->'destinations')='array' then o.payload->'destinations' else '[]'::jsonb end) d where d->>'state'='REACHABLE' and d->>'connectionEvidence'='TaxiIsDirectFlight'),'[]'::jsonb)) r
+from addon_data.observations o where o.kind='flight_master_snapshot' and o.quality='observed' and o.payload->>'masterEvidence'='interaction_unit' and o.payload->>'evidence'='open_taxi_map' and o.payload->>'clientBuild'=o.client_build and o.payload->'origin'->>'state'='CURRENT' and o.client_build ~ '^[0-9]{5,8}$' order by o.observed_at desc limit 500
+) x;
+$$;
+revoke all on function public.everpath_addon_flight_snapshots_read() from public,anon,authenticated;
+grant execute on function public.everpath_addon_flight_snapshots_read() to service_role;
