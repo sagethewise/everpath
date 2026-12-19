@@ -3,14 +3,15 @@ const routes = new Set(['vendor','quest-detail','item-details','trainer-details'
 export function catalogCache(now=Date.now) {
   const pending=new Map(), saved=new Map()
   let bytes=0
-  return async (route,body,handler)=>{
-    if(!routes.has(route)) return handler(body)
+  return async (route,body,handler,observe=()=>{})=>{
+    if(!routes.has(route)) {observe('BYPASS');return handler(body)}
     const key=route+':'+JSON.stringify(Object.fromEntries(Object.entries(body).sort(([a],[b])=>a<b?-1:a>b?1:0)))
     const previous=saved.get(key)
-    if(previous && previous.until>now())return JSON.parse(previous.value)
+    if(previous && previous.until>now()){observe('HIT');return JSON.parse(previous.value)}
     if(previous){saved.delete(key);bytes-=previous.size}
-    if(pending.has(key))return structuredClone(await pending.get(key))
+    if(pending.has(key)){observe('COALESCED');return structuredClone(await pending.get(key))}
     if(pending.size>=64)throw Error('Request limit reached')
+    observe('MISS')
     const run=Promise.resolve().then(()=>handler(body)).then(result=>{
       if(!result||typeof result!=='object'||result.error||result.ok===false||result.partial||result.warning||result.warnings?.length||result.status==='unavailable')return result
       // Archive and addon evidence may be older than this cache window; never promote it to a fresh catalog hit.
