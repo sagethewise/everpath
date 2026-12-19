@@ -315,6 +315,49 @@ try{
   }catch(e){errors.push({test:'localized-atlas',language,width,error:e.message})}finally{await context.close()}
  }
 
+ // Use the actual server handler and bundled travel records instead of a synthetic travel fixture.
+ for(const width of [375,1440]){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  try{
+   const {createServerHandler}=await import('./server-handler.mjs');
+   const {createServerRoutes}=await import('./server-routes.mjs');
+   const handle=createServerHandler({env:{},createRoutes:()=>createServerRoutes({env:{},fetchImpl:async()=>{throw Error('Unexpected upstream request')}})});
+   await context.addInitScript(()=>{localStorage.setItem('everpath:language','en');localStorage.setItem('everpath:faction','alliance')});
+   await context.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+   await context.route('**/__everpath/**',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"QA isolated"}'}));
+   let requests=0;
+   await context.route('**/__everpath/travel',async route=>{
+    const req=route.request();assert.equal(req.method(),'POST');requests++;
+    const response=await handle(new Request(req.url(),{method:req.method(),headers:{Origin:new URL(base).origin,'Content-Type':'application/json'},body:req.postData()}));
+    await route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
+   });
+   const page=await context.newPage();
+   page.on('pageerror',e=>errors.push({test:'real-travel',width,error:e.message}));
+   await page.goto(base+'/#/atlas?mode=travel&zone=Stormwind%20City&travelKind=flight',{waitUntil:'domcontentloaded'});
+   const travel=page.locator('.ep-travel-network');
+   await travel.getByRole('combobox',{name:'Flight faction'}).waitFor();
+   assert.ok(await travel.getByRole('combobox',{name:'Flight region'}).locator('option').count()>10);
+   await travel.getByRole('combobox',{name:'Flight faction'}).selectOption('horde');
+   assert.equal(await travel.getByRole('combobox',{name:'Flight faction'}).inputValue(),'horde');
+   for(const name of ['Ships & ferries','Zeppelins & airships','Tram']){
+    await travel.getByRole('button',{name,exact:true}).click();
+    await travel.getByRole('combobox',{name:'Travel faction'}).selectOption('all');
+    await travel.getByRole('combobox',{name:'Departure point'}).selectOption('all');
+    await travel.locator('.ep-travel-card').first().waitFor();
+    assert.ok(await travel.locator('.ep-travel-card').count()>0);
+   }
+   await travel.getByRole('button',{name:'Mage portals',exact:true}).click();
+   await travel.locator('.ep-travel-portals li').first().waitFor();
+   assert.equal(await travel.locator('.ep-travel-portals li').count(),4);
+   assert.equal(requests,1,'Switching transport tabs should not refetch the catalog');
+   await page.reload({waitUntil:'domcontentloaded'});
+   await travel.locator('.ep-travel-portals li').first().waitFor();
+   assert.equal(requests,2);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   console.log('PASS real travel catalog browser',width);
+  }catch(e){errors.push({test:'real-travel',width,error:e.message})}finally{await context.close()}
+ }
+
  // Measure actual computed colors on opaque Atlas surfaces, and mobile interaction sizes.
  for(const faction of ['alliance','horde'])for(const touch of [false,true]){
   const context=await browser.newContext({viewport:{width:touch?375:1440,height:900},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
