@@ -207,5 +207,56 @@ try{
   assert.equal(requests,5);
   console.log('PASS atlas data states, request count and selection restoration',requests);
  }catch(e){errors.push({test:'atlas-data-states',error:e.message})}finally{await atlasContext.close()}
+
+ // Travel and journal browser regressions use isolated fixtures, never live upstream calls.
+ const journeyContext=await browser.newContext({viewport:{width:1440,height:900},acceptDownloads:true});
+ try{
+  await journeyContext.addInitScript(()=>{localStorage.setItem('everpath:language','en');localStorage.setItem('everpath:faction','alliance')});
+  const stops=[{id:'qa-a',name:'QA Harbor',zone:'Teldrassil'},{id:'qa-b',name:'QA Destination',zone:'Darkshore'}];
+  const fixture={nodes:[],portals:[{id:1,destination:'QA Portal',requiredLevel:20}],services:[{id:'qa-ship',kind:'ship',side:'alliance',stops,legs:[{from:'qa-a',to:'qa-b'}],cyclic:false,availability:'client-reference',vehicleName:null,boarding:{}}]};
+  let requests=0;
+  await journeyContext.route('**/*',route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+  await journeyContext.route('**/__everpath/**',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"QA isolated"}'}));
+  await journeyContext.route('**/__everpath/travel',route=>{requests++;assert.equal(route.request().method(),'POST');return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixture)})});
+  const page=await journeyContext.newPage();
+  page.on('pageerror',e=>errors.push({test:'travel-journal',error:e.message}));
+  await page.goto(base+'/#/atlas?mode=travel&zone=Teldrassil&travelKind=ship&departure=all',{waitUntil:'domcontentloaded'});
+  const travel=page.locator('.ep-travel-network');
+  const departure=travel.getByRole('combobox',{name:'Departure point'});
+  await travel.getByRole('heading',{name:'QA Destination'}).waitFor();
+  await departure.selectOption('qa-a');
+  await page.waitForFunction(()=>new URLSearchParams(location.hash.split('?')[1]).get('departure')==='qa-a');
+  const filter=travel.getByRole('searchbox',{name:'Filter destinations'});
+  await filter.fill('not present');await travel.getByText('No matching departures',{exact:false}).waitFor();
+  await filter.fill('QA Destination');await travel.getByRole('heading',{name:'QA Destination'}).waitFor();
+  await travel.getByRole('combobox',{name:'Travel faction'}).selectOption('horde');
+  await travel.getByRole('heading',{name:'QA Destination'}).waitFor({state:'detached'});
+  await travel.getByRole('button',{name:'Mage portals'}).click();await travel.getByText('QA Portal',{exact:true}).waitFor();
+  assert.equal(requests,1,'Transport filters must not refetch catalog');
+  await page.reload({waitUntil:'domcontentloaded'});await travel.getByText('QA Portal',{exact:true}).waitFor();
+  assert.equal(requests,2);
+  await page.goto(base+'/#/atlas?mode=quests&zone=Teldrassil&view=journal',{waitUntil:'domcontentloaded'});
+  const results=page.locator('.ep-explore-results');
+  await results.getByText('Your journal is quiet.').waitFor();
+  const entry={id:'zone:Teldrassil',kind:'zone',name:'Teldrassil',zone:'Teldrassil',note:'QA original',status:'planned'};
+  const importEntries=async entries=>page.locator('input[type=file][accept="application/json,.json"]').setInputFiles({name:'journal.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'everpath-field-journal',version:1,entries}))});
+  await importEntries([entry]);
+  await results.getByRole('button',{name:/Teldrassil/}).click();
+  const notes=page.getByRole('textbox',{name:'Your RP / field notes'});
+  await notes.fill('QA retained note');
+  await page.getByRole('checkbox',{name:'Visited / completed · my record'}).check();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await notes.waitFor();assert.equal(await notes.inputValue(),'QA retained note');
+  assert.equal(await page.getByRole('checkbox',{name:'Visited / completed · my record'}).isChecked(),true);
+  await importEntries([{...entry,note:'must not overwrite'}]);
+  await page.getByText('Journal merged. Existing notes were kept.').waitFor();
+  assert.equal(await notes.inputValue(),'QA retained note');
+  const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Export',exact:true}).click();
+  const download=await downloadPromise;assert.equal(download.suggestedFilename(),'everpath-field-journal.json');
+  await page.getByRole('button',{name:'Remove from journal'}).click();
+  await results.getByText('Your journal is quiet.').waitFor();
+  await page.reload({waitUntil:'domcontentloaded'});await results.getByText('Your journal is quiet.').waitFor();
+  console.log('PASS travel filters, reload and journal persistence');
+ }catch(e){errors.push({test:'travel-journal',error:e.message})}finally{await journeyContext.close()}
 }finally{await browser.close()}
 if(errors.length){console.error(JSON.stringify(errors,null,2));process.exitCode=1}
