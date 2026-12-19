@@ -22,6 +22,8 @@ test('production travel handler returns real bundled catalog without provider cr
   assert.ok(data.portals.length>0,'Mage portals missing');
   assert.ok(data.flightDirectory,'Regional directory missing');
   assert.ok(data.routeCount>0,'Observed flight routes missing');
+  assert.equal(data.travelCatalogStorage,'bundled-fallback');
+  assert.equal(data.travelObservationStorage,'bundled-fallback');
   for(const kind of ['ship','air','tram']){
    assert.ok(transportDepartures(data.services,{kind,side:'all',origin:'all'}).length>0,kind+' departures missing');
   }
@@ -47,8 +49,8 @@ test('production admission permits a valid travel request and still enforces the
  assert.equal((await denied(request({},'/__everpath/travel',headers))).status,429);
 });
 
-import {createTravelReferenceReader,cumulativeRoutes} from '../scripts/data-completeness.mjs';
-import {departureReference} from '../scripts/world-data.mjs';
+import {bundledTravelObservations,createTravelObservationReader,createTravelReferenceReader,cumulativeRoutes} from '../scripts/data-completeness.mjs';
+import {departureReference,egWorld,travelData} from '../scripts/world-data.mjs';
 test('travel reads pinned Supabase catalog once across route filters',async()=>{
  const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
  let calls=0;
@@ -56,7 +58,7 @@ test('travel reads pinned Supabase catalog once across route filters',async()=>{
   calls++;assert.equal(url.pathname,'/rest/v1/rpc/everpath_travel_openmap_read');assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
   return Response.json({...departureReference,flightPaths:[...departureReference.flightPaths].reverse()});
  }});
- const service=cumulativeRoutes({env,travelReferenceRead:reader}).travel;
+ const service=cumulativeRoutes({env,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel;
  const a=await service({side:'alliance'}),b=await service({side:'horde'});
  assert.equal(a.travelCatalogStorage,'supabase');assert.equal(b.travelCatalogStorage,'supabase');
  assert.equal(a.clientRouteCount,290);assert.equal(a.services.length,13);assert.equal(calls,1);
@@ -66,7 +68,75 @@ test('travel rejects changed source identity or payload and uses local catalog',
  const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
  for(const value of [null,{...departureReference,source:{...departureReference.source,build:'wrong'}},{...departureReference,flightPaths:departureReference.flightPaths.map((r,i)=>i===0?{...r,baseCopper:r.baseCopper+1}:r)}]){
   const reader=createTravelReferenceReader({env,send:async()=>Response.json(value)});
-  const result=await cumulativeRoutes({env,travelReferenceRead:reader}).travel({});
+  const result=await cumulativeRoutes({env,travelReferenceRead:reader,travelObservationRead:async()=>null}).travel({});
   assert.equal(result.travelCatalogStorage,'bundled-fallback');assert.equal(result.clientRouteCount,290);
+ }
+});
+
+const egEnv={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
+const egFixture=()=>({...bundledTravelObservations(),source:{
+ commit:egWorld.upstreamCommit,url:egWorld.source,license:egWorld.license,
+ product:egWorld.product,generatedAt:egWorld.generatedAt,builds:egWorld.builds
+}});
+test('EG Link RPC preserves travel payload and order across concurrent faction filters',async()=>{
+ let calls=0;
+ const reader=createTravelObservationReader({env:egEnv,send:async(url,init)=>{
+  calls++;assert.equal(url.pathname,'/rest/v1/rpc/everpath_travel_eg_link_read');
+  assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
+  const f=egFixture();
+  return Response.json({...f,masters:[...f.masters].reverse(),routes:[...f.routes].reverse(),portals:[...f.portals].reverse(),teleports:[...f.teleports].reverse()});
+ }});
+ const service=cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel;
+ const from=egWorld.flights.routes[0].from;
+ const queries=[{side:'alliance',from},{side:'horde'},{evidence:'observed',from},{evidence:'client',playerClass:'druid'}];
+ const results=await Promise.all(queries.map(q=>service(q)));
+ assert.equal(calls,1);
+ for(const [i,result] of results.entries()){
+  const {travelCatalogStorage,travelObservationStorage,...payload}=result;
+  assert.equal(travelCatalogStorage,'supabase');assert.equal(travelObservationStorage,'supabase');
+  assert.equal(payload.routeCount,713);assert.equal(payload.portals.length,4);assert.equal(payload.teleports.length,4);
+  assert.deepEqual(payload,travelData(queries[i]));
+ }
+});
+test('EG Link rejects mismatched identity, missing, duplicate or altered observations independently of OpenMap',async()=>{
+ const f=egFixture();
+ const invalid=[null,{...f,source:{...f.source,commit:'wrong'}},{...f,routes:f.routes.slice(1)},
+  {...f,masters:[...f.masters.slice(1),f.masters[1]]},
+  {...f,routes:f.routes.map((v,i)=>i===0?{...v,from:-1}:v)},
+  {...f,portals:[]},{...f,teleports:[]}];
+ for(const value of invalid){
+  const reader=createTravelObservationReader({env:egEnv,send:async()=>Response.json(value)});
+  const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>departureReference,travelObservationRead:reader}).travel({});
+  assert.equal(travelCatalogStorage,'supabase');assert.equal(travelObservationStorage,'bundled-fallback');
+  assert.deepEqual(payload,travelData({}));
+ }
+});
+test('EG Link remains available if OpenMap fails',async()=>{
+ const reader=createTravelObservationReader({env:egEnv,send:async()=>Response.json(egFixture())});
+ const {travelCatalogStorage,travelObservationStorage,...payload}=await cumulativeRoutes({env:egEnv,travelReferenceRead:async()=>null,travelObservationRead:reader}).travel({});
+ assert.equal(travelCatalogStorage,'bundled-fallback');assert.equal(travelObservationStorage,'supabase');
+ assert.deepEqual(payload,travelData({}));
+});
+test('EG Link retries after a short failure cache and refreshes successful results after five minutes',async()=>{
+ let now=1000,calls=0;
+ const reader=createTravelObservationReader({env:egEnv,now:()=>now,send:async()=>{
+  calls++;if(calls===1)throw Error('Network unavailable');
+  return Response.json(egFixture());
+ }});
+ assert.equal(await reader(),null);
+ now+=14999;assert.equal(await reader(),null);assert.equal(calls,1);
+ now++;assert.ok(await reader());assert.equal(calls,2);
+ now+=299999;assert.ok(await reader());assert.equal(calls,2);
+ now++;assert.ok(await reader());assert.equal(calls,3);
+});
+test('EG Link avoids external calls without credentials or with unsafe URL and rejects malformed HTTP responses',async()=>{
+ for(const env of [{},{SUPABASE_URL:egEnv.SUPABASE_URL},{...egEnv,SUPABASE_URL:'http://example.supabase.co'},{...egEnv,SUPABASE_URL:'https://user@example.supabase.co'}]){
+  let calls=0;
+  const reader=createTravelObservationReader({env,send:async()=>{calls++;return Response.json(egFixture())}});
+  assert.equal(await reader(),null);assert.equal(calls,0);
+ }
+ for(const makeResponse of [()=>new Response('unavailable',{status:503}),()=>new Response('not json'),()=>new Response('x'.repeat(1000001))]){
+  const reader=createTravelObservationReader({env:egEnv,send:async()=>makeResponse()});
+  assert.equal(await reader(),null);
  }
 });
