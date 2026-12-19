@@ -46,3 +46,27 @@ test('production admission permits a valid travel request and still enforces the
  assert.equal((await allowed(request({},'/__everpath/travel',headers))).status,200);
  assert.equal((await denied(request({},'/__everpath/travel',headers))).status,429);
 });
+
+import {createTravelReferenceReader,cumulativeRoutes} from '../scripts/data-completeness.mjs';
+import {departureReference} from '../scripts/world-data.mjs';
+test('travel reads pinned Supabase catalog once across route filters',async()=>{
+ const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
+ let calls=0;
+ const reader=createTravelReferenceReader({env,send:async(url,init)=>{
+  calls++;assert.equal(url.pathname,'/rest/v1/rpc/everpath_travel_openmap_read');assert.equal(init.method,'POST');assert.equal(init.redirect,'error');
+  return Response.json({...departureReference,flightPaths:[...departureReference.flightPaths].reverse()});
+ }});
+ const service=cumulativeRoutes({env,travelReferenceRead:reader}).travel;
+ const a=await service({side:'alliance'}),b=await service({side:'horde'});
+ assert.equal(a.travelCatalogStorage,'supabase');assert.equal(b.travelCatalogStorage,'supabase');
+ assert.equal(a.clientRouteCount,290);assert.equal(a.services.length,13);assert.equal(calls,1);
+ assert.equal(b.flightFilters.side,'horde');
+});
+test('travel rejects changed source identity or payload and uses local catalog',async()=>{
+ const env={SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test-only'};
+ for(const value of [null,{...departureReference,source:{...departureReference.source,build:'wrong'}},{...departureReference,flightPaths:departureReference.flightPaths.map((r,i)=>i===0?{...r,baseCopper:r.baseCopper+1}:r)}]){
+  const reader=createTravelReferenceReader({env,send:async()=>Response.json(value)});
+  const result=await cumulativeRoutes({env,travelReferenceRead:reader}).travel({});
+  assert.equal(result.travelCatalogStorage,'bundled-fallback');assert.equal(result.clientRouteCount,290);
+ }
+});
