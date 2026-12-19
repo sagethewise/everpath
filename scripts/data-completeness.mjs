@@ -36,7 +36,46 @@ export function createTravelReferenceReader({env=process.env,send=fetch,now=Date
  };
 }
 
-export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,quest,gathering,fetchImpl=foreverFetch,travelReferenceRead=createTravelReferenceReader({env})}){
+// Pinned EG Link import: preserve original array order (route ties must not change).
+export function bundledTravelObservations(){
+ const portals=[...new Map(egWorld.trainers.flatMap(t=>t.lessons.filter(l=>/^Portal: /.test(l.name)).map(l=>[l.id,{...l,destination:l.name.slice(8),requiredLevel:l.level,originKind:'mage-created',sourceUrl:egWorld.source}]))).values()];
+ return {...egWorld.flights,portals};
+}
+export function createTravelObservationReader({env=process.env,send=fetch,now=Date.now}={}){
+ const base=env.SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+ let saved=null,until=0,pending=null;
+ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+ const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
+ const match=(actual,expected,keyOf)=>{
+  if(!Array.isArray(actual)||actual.length!==expected.length)return null;
+  const m=new Map(actual.map(v=>[keyOf(v),v]));
+  if(m.size!==actual.length||!expected.every(v=>m.has(keyOf(v))&&same(v,m.get(keyOf(v)))))return null;
+  return expected.map(v=>m.get(keyOf(v)));
+ };
+ return async()=>{
+  if(!base||!key)return null;
+  if(now()<until)return saved;
+  if(pending)return pending;
+  pending=(async()=>{
+   try{
+    const url=new URL('/rest/v1/rpc/everpath_travel_eg_link_read',base);
+    if(url.protocol!=='https:'||url.username||url.password)return null;
+    const response=await send(url,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(2500)});
+    if(!response.ok)return null;
+    const raw=await response.text();if(Buffer.byteLength(raw)>1000000)return null;
+    const b=JSON.parse(raw),source=b?.source;
+    if(source?.commit!==egWorld.upstreamCommit||source.url!==egWorld.source||source.license!==egWorld.license||source.product!==egWorld.product||source.generatedAt!==egWorld.generatedAt||!same(source.builds,egWorld.builds))return null;
+    const local=bundledTravelObservations();
+    const masters=match(b.masters,local.masters,v=>v.id),routes=match(b.routes,local.routes,v=>v.key),teleports=match(b.teleports,local.teleports,v=>v.id),portals=match(b.portals,local.portals,v=>v.id);
+    if(!masters||!routes||!teleports||!portals)return null;
+    return {masters,routes,teleports,portals:portals.map(({id,name,destination,requiredLevel,build,originKind,sourceUrl})=>({id,name,destination,requiredLevel,build,originKind,sourceUrl}))};
+   }catch{return null}
+  })().then(value=>{saved=value;until=now()+(value?300000:15000);return value}).finally(()=>{pending=null});
+  return pending;
+ };
+}
+
+export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,quest,gathering,fetchImpl=foreverFetch,travelReferenceRead=createTravelReferenceReader({env}),travelObservationRead=createTravelObservationReader({env})}){
  const withSource=async(remote,local,merge,key)=>{let response=null,reason=null;try{response=await remote()}catch(e){reason=errorState(e)}const records=merge(response?.[key]??[],local);if(!response&&!local.length&&reason==='not-configured')throw Error('FOREVERDB_API_KEY is missing');return {...response,[key]:records,partial:true,snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:response?(response.status??'available'):reason,egLink:'saved-observations'},coverage:{...response?.coverage,foreverdbReturned:response?.[key]?.length??0,egLinkReturned:local.length,merged:records.length,upstreamComplete:response?.partial===false},attributionUrl:'https://foreverdb.net',sourceUrl:egWorld.source}};
  return {
   npcs:async b=>{validZone(b.zone);return {...await withSource(()=>npcs(b.zone),observedNpcs(b.scope==='all'?'':b.zone),mergeNpcRecords,'records'),zone:b.zone}},
@@ -46,7 +85,7 @@ export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,qu
   quest:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid quest ID');const saved=egWorld.quests.find(q=>q.id===b.id);let live;try{live=await quest(b)}catch(e){if(!saved)throw e;return {quest:{...saved,zone:saved.starts[0]?.zone??saved.ends[0]?.zone??saved.catalogZone??'',knownInForever:saved.observed===false?null:true,source:saved.observed===false?'EG Link · client definition; availability unconfirmed':'EG Link · observed quest interaction',sourceUrl:egWorld.source},sourceStatus:{foreverdb:errorState(e),egLink:'saved-observations'}}}return saved?{...live,quest:mergeQuestRecords([live.quest],[saved])[0]}:live},
   gathering:async b=>{const value=await gathering(b.profession,b.zone??'',b.mapId??null),extra=observedGathering(b.profession,b.zone??'');return {...value,resources:[...(value.resources??[]),...extra.map(r=>({...r,name:`${r.name} · EG observation`}))],snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:value.liveAvailable?'available':value.fallbackReason??value.status,egLink:'saved-observations'},partial:true}},
   observedTrainer:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid trainer ID');return {record:egWorld.trainers.find(t=>t.id===b.id)??null}},
-  travel:async b=>{const reference=await travelReferenceRead();return {...travelData(b,reference??departureReference),travelCatalogStorage:reference?'supabase':'bundled-fallback'}},hunterPets:async b=>hunterPetData(b),
+  travel:async b=>{const [reference,observations]=await Promise.all([travelReferenceRead(),travelObservationRead()]);return {...travelData(b,reference??departureReference,observations??egWorld.flights),travelCatalogStorage:reference?'supabase':'bundled-fallback',travelObservationStorage:observations?'supabase':'bundled-fallback'}},hunterPets:async b=>hunterPetData(b),
   coverage:async b=>{
    if(b.live!==undefined&&typeof b.live!=='boolean')throw Error('Invalid live audit');
    let sourceCheck=null;
