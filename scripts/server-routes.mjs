@@ -14,6 +14,8 @@ import {createItemMediaService} from './item-media.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {createWorkshopClassService} from './workshop-class.mjs';
 import {createSyncProgressService} from './sync-progress.mjs';
+import {createCatalogueServices} from './catalogue-service.mjs';
+import {createQuestArchive} from './quest-archive.mjs';
 import {createArchiveSearch} from './archive-search.mjs';
 import {createSharedGuideService} from './shared-instance-guides.mjs';
 export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,projectRoot=process.cwd()}={}){
@@ -24,7 +26,9 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
  const media=createMountMediaService({...options,loadCatalog:()=>collections.catalog({kind:'mount'})});
  const auction=createAuctionExplorerService({...options,projectRoot}),quotes=createQuoteService({env,fetcher:fetchImpl});
  const cumulative=cumulativeRoutes({env,fetchImpl,npcs,quests,vendor,trainers:world.trainers,quest:details.quest,gathering});
+ const catalogue=createCatalogueServices({rpc:createQuestArchive({env}).rpc});
  return new Map([
+  ['spell-catalogue',catalogue.spells],['profession-recipe-catalogue',catalogue.professions],
   ['archive-search',createArchiveSearch({env})],
   ['sync-progress',createSyncProgressService({env})],
   ['workshop-class',createWorkshopClassService({...options,preferArchive:true})],
