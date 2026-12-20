@@ -17,6 +17,7 @@ import {createItemMediaService} from './item-media.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {createWorkshopClassService} from './workshop-class.mjs';
 import {createSyncProgressService} from './sync-progress.mjs';
+import {createItemCatalogueService} from './item-catalogue-service.mjs';
 import {createCatalogueServices} from './catalogue-service.mjs';
 import {createQuestArchive} from './quest-archive.mjs';
 import {createArchiveSearch} from './archive-search.mjs';
@@ -29,8 +30,10 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
  const media=createMountMediaService({...options,loadCatalog:()=>collections.catalog({kind:'mount'})});
  const auction=createAuctionExplorerService({...options,projectRoot}),quotes=createQuoteService({env,fetcher:fetchImpl});
  const cumulative=cumulativeRoutes({env,fetchImpl,npcs,quests,vendor,trainers:world.trainers,quest:details.quest,gathering});
+ const items=createItemCatalogueService({rpc:createQuestArchive({env}).rpc});
  const catalogue=createCatalogueServices({rpc:createQuestArchive({env}).rpc});
  return new Map([
+  ['item-catalogue',items.page],['item-catalogue-detail',items.detail],
   ['recipe-item-sources',createRecipeItemService({rpc:createQuestArchive({env}).rpc})],['recipe-atlas-sources',createRecipeAtlasService({rpc:createQuestArchive({env}).rpc})],['spell-catalogue',catalogue.spells],['profession-recipe-catalogue',catalogue.professions],
   ['archive-search',createArchiveSearch({env})],
   ['sync-progress',createSyncProgressService({env})],

@@ -1,0 +1,19 @@
+/** Only saved data; never call the game provider from catalogue requests. */
+const id=v=>Number.isSafeInteger(v)&&v>0&&v<=100000000;
+export function createItemCatalogueService({rpc}){
+ if(typeof rpc!=='function')throw Error('Invalid archive adapter');
+ return {
+  async page({after=0,limit=50,search=null}={}){
+   if(!(after===0||id(after))||!Number.isSafeInteger(limit)||limit<1||limit>100||search!==null&&(typeof search!=='string'||search.length>100))throw Error('Invalid item catalogue query');
+   const r=await rpc('everpath_item_catalogue_page',{p_after:after,p_limit:limit,p_search:search?.trim()||null});
+   if(r?.source!=='supabase-archive'||!Array.isArray(r.rows)||r.rows.length>limit||r.nextAfter!==null&&(!id(r.nextAfter)||r.nextAfter<=after))throw Error('Item archive unavailable');
+   return r;
+  },
+  async detail({id:itemId}={}){
+   if(!id(itemId))throw Error('Invalid item ID');
+   const r=await rpc('everpath_item_catalogue_detail',{p_id:itemId});
+   if(r?.source!=='supabase-archive'||r.item!==null&&r.item?.id!==itemId||!['recipes','quests','spells','creatures'].every(k=>Array.isArray(r[k])))throw Error('Item archive unavailable');
+   return r;
+  }
+ };
+}

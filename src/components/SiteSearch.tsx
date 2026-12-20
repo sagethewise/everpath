@@ -16,6 +16,8 @@ const pages:Result[]=[
  {kind:'page',page:'mounts',id:4,name:'Mount Explorer',query:'',meta:'Page'},
  {kind:'page',page:'story',id:5,name:'Our Story',query:'',meta:'Page'},
  {kind:'page',page:'dungeons',id:7,name:'Dungeons & Raids',query:'',meta:'Bosses · Loot · Zindanlar ve baskınlar'},
+ {kind:'page',page:'item-catalogue',id:8,name:'Item Catalogue',query:'',meta:'Items · Eşyalar · Gegenstände'},
+ {kind:'page',page:'spell-catalogue',id:9,name:'Spell Catalogue',query:'',meta:'Spells · Yetenekler · Zauber'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
 ];
 function makeIndex():Result[]{
@@ -33,7 +35,7 @@ const catalog=makeIndex();
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='quest')return <ScrollText size={18}/>;if(kind==='spell')return <Sparkles size={18}/>;if(kind==='item')return <Package size={18}/>;if(kind==='raid'||kind==='dungeon')return <Swords size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
- const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
+ const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({'item-catalogue':t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog'),'spell-catalogue':t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
  const dialog=useRef<HTMLElement>(null);useDialogFocus(dialog,open,onClose);
  const [query,setQuery]=useState('');const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
  const [archive,setArchive]=useState<{query:string;results:ArchiveResult[];status:string}>({query:'',results:[],status:'idle'});
@@ -44,12 +46,13 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
  const localResults=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
   const startA=matchesSearch(a.name.slice(0,q.length),q)?0:1;const startB=matchesSearch(b.name.slice(0,q.length),q)?0:1;return startA-startB||a.name.localeCompare(b.name);
  }).slice(0,40)},[query,t]);
- const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.filter(r=>r.kind!=='spell'||import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true').map(r=>{
+ const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.map(r=>{
   const id=Number(r.id)||0,params=new URLSearchParams(),label=r.kind==='quest'?t('Quest','Görev','Quest'):r.kind==='spell'?t('Spell','Büyü','Zauber'):r.kind==='item'?t('Item','Eşya','Gegenstand'):r.kind==='raid'?t('Raid','Baskın','Schlachtzug'):t('Dungeon','Zindan','Dungeon');
   let page:SearchDestination['page']='dungeons',href='';
-  if(r.kind==='spell'){page='workshop';href='#/spells/'+id}
+  if(r.kind==='spell'){page='spell-catalogue';href='#/spells/'+id}
   else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='#/atlas?'+params}
-  else if(r.kind==='quest'||r.kind==='item'){params.set(r.kind,String(id));params.set('name',r.name);href='#/dungeons?'+params}
+  else if(r.kind==='item'){page='item-catalogue';href='#/items/'+id}
+  else if(r.kind==='quest'){params.set(r.kind,String(id));params.set('name',r.name);href='#/dungeons?'+params}
   else{params.set('instance',r.name);href='#/dungeons?'+params}
   const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
   return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
