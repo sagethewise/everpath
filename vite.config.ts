@@ -10,6 +10,7 @@ import {auctionExplorerPlugin} from './scripts/auction-explorer.mjs';
 import {foreverDbPlugin} from './scripts/foreverdb-live.mjs';
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
+import {createRecipeItemService} from './scripts/recipe-item-service.mjs';
 import {createRecipeAtlasService} from './scripts/recipe-atlas-service.mjs';
 import {createCatalogueServices} from './scripts/catalogue-service.mjs';
 import {createQuestArchive} from './scripts/quest-archive.mjs';
@@ -43,7 +44,7 @@ function localCatalogues(mode:string):Plugin {
  const env=loadEnv(mode,process.cwd(),'');
  const services=createCatalogueServices({rpc:createQuestArchive({env}).rpc});
  return {name:'everpath-local-catalogues',apply:'serve',configureServer(server){
-  for(const [path,read] of [['spell-catalogue',services.spells],['profession-recipe-catalogue',services.professions],['recipe-atlas-sources',createRecipeAtlasService({rpc:createQuestArchive({env}).rpc})]] as const)server.middlewares.use('/__everpath/'+path,async(req,res)=>{
+  for(const [path,read] of [['spell-catalogue',services.spells],['profession-recipe-catalogue',services.professions],['recipe-atlas-sources',createRecipeAtlasService({rpc:createQuestArchive({env}).rpc})],['recipe-item-sources',createRecipeItemService({rpc:createQuestArchive({env}).rpc})]] as const)server.middlewares.use('/__everpath/'+path,async(req,res)=>{
    res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json');
    if(req.method!=='POST'){res.statusCode=405;res.end('{}');return}
    if(!/^127\.0\.0\.1(?::\d+)?$/.test(req.headers.host||'')||req.headers.origin!=='http://'+req.headers.host){res.statusCode=403;res.end('{}');return}

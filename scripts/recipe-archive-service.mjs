@@ -3,6 +3,7 @@ const professions=new Set(['alchemy','blacksmithing','cooking','enchanting','eng
 const text=(v)=>typeof v==='string'&&v.trim()?v.slice(0,180):null;
 const integer=(v)=>Number.isSafeInteger(v)&&v>=0?v:null;
 const list=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.values(v).flatMap(x=>Array.isArray(x)?x:[]):[];
+const item=x=>{const id=integer(x?.itemId),name=text(x?.name);return id&&name?{id,name,count:integer(x.count)}:null};
 export function sanitizeArchivedRecipe(raw){
  const r=raw.recipe,l=r.learnedFrom??{},s=l.sources??{},skills=r.skill??{};
  const entries=Array.isArray(s)?s.map(x=>[x.type??x.kind??'source',x]):[...list(s.trainers).map(x=>['trainer',x]),...list(s.vendors).map(x=>['vendor',x]),...list(s.quests).map(x=>['quest',x]),...list(s.drops).map(x=>['drop',x])];
@@ -12,7 +13,7 @@ export function sanitizeArchivedRecipe(raw){
  unique.set(JSON.stringify([row.type,row.id,row.name,row.zone]),row);
  }
  const scrolls=new Map();for(const x of [...list(l.recipeItems),...list(r.recipeItems),s.recipeItem,...list(l.items)].filter(Boolean)){const id=integer(x.itemId??x.id),name=text(x.name);if(id&&name)scrolls.set(id,{id,name})}
- return {name:text(r.name),spellId:r.spellId,skill:{orange:integer(skills.orange),yellow:integer(skills.yellow),green:integer(skills.green),grey:integer(skills.grey),orangeSource:text(skills.orangeSource)},newInForever:r.newInForever===true,changedFromClassic:r.changedFromClassic===true||Array.isArray(r.changedFromClassic)&&r.changedFromClassic.length>0,sources:[...unique.values()].sort((a,b)=>Number(b.seenInForever)-Number(a.seenInForever)).slice(0,80),scrolls:[...scrolls.values()],sourceCount:unique.size,speculation:r.speculation===true,url:typeof r.url==='string'&&r.url.startsWith('https://foreverdb.net/')?r.url:null,build:text(raw.build)};
+ return {name:text(r.name),spellId:r.spellId,makes:item(r.makes),reagents:list(r.reagents).map(item).filter(Boolean).slice(0,40),skill:{orange:integer(skills.orange),yellow:integer(skills.yellow),green:integer(skills.green),grey:integer(skills.grey),orangeSource:text(skills.orangeSource)},newInForever:r.newInForever===true,changedFromClassic:r.changedFromClassic===true||Array.isArray(r.changedFromClassic)&&r.changedFromClassic.length>0,sources:[...unique.values()].sort((a,b)=>Number(b.seenInForever)-Number(a.seenInForever)).slice(0,80),scrolls:[...scrolls.values()],sourceCount:unique.size,speculation:r.speculation===true,url:typeof r.url==='string'&&r.url.startsWith('https://foreverdb.net/')?r.url:null,build:text(raw.build)};
 }
 export function createArchivedRecipeService({rpc,now=Date.now}){
  const resolve=createRecipeAtlasService({rpc});
