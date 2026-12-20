@@ -6,6 +6,7 @@ import {createGatheringService} from './gathering-atlas.mjs';
 import {createAcquisitionService} from './collection-acquisition.mjs';
 import {createCollectionService} from './collection-source.mjs';
 import {createMountMediaService} from './mount-media.mjs';
+import {createRecipeAtlasService} from './recipe-atlas-service.mjs';
 import {createArchivedRecipeService} from './recipe-archive-service.mjs';
 import {createProfessionSkillsService} from './foreverdb-live.mjs';
 import {createAuctionExplorerService} from './auction-explorer.mjs';
@@ -29,7 +30,7 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
  const cumulative=cumulativeRoutes({env,fetchImpl,npcs,quests,vendor,trainers:world.trainers,quest:details.quest,gathering});
  const catalogue=createCatalogueServices({rpc:createQuestArchive({env}).rpc});
  return new Map([
-  ['spell-catalogue',catalogue.spells],['profession-recipe-catalogue',catalogue.professions],
+  ['recipe-atlas-sources',createRecipeAtlasService({rpc:createQuestArchive({env}).rpc})],['spell-catalogue',catalogue.spells],['profession-recipe-catalogue',catalogue.professions],
   ['archive-search',createArchiveSearch({env})],
   ['sync-progress',createSyncProgressService({env})],
   ['workshop-class',createWorkshopClassService({...options,preferArchive:true})],
