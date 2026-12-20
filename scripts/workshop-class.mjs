@@ -55,9 +55,9 @@ export function createWorkshopClassService({env=process.env,fetchImpl=foreverFet
   switch(kind){
    case 'meta':return get('meta');
    case 'classes':return get('classes');
-   case 'class':{const name=validClass(className),saved=await savedRecord('class',name);if(saved&&!saved.archiveStale)return attachAbilityIcons(saved,name);let raw;try{raw=await get('classes/'+name);if(!Array.isArray(raw.data?.abilities)||!raw.data.abilities.length||raw.data?.talentTrees?.length!==3||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete class source');}catch(e){if(!saved)throw e;raw=saved;}return attachAbilityIcons(raw,name);}
+   case 'class':{const name=validClass(className),saved=await savedRecord('class',name);if(preferArchive)return saved?attachAbilityIcons(saved,name):{data:null,dataSource:'supabase-class-snapshot',build:null};if(saved&&!saved.archiveStale)return attachAbilityIcons(saved,name);let raw;try{raw=await get('classes/'+name);if(!Array.isArray(raw.data?.abilities)||!raw.data.abilities.length||raw.data?.talentTrees?.length!==3||raw.pagination?.hasMore||raw.pagination?.next||raw.pagination?.nextOffset!=null)throw Error('Incomplete class source');}catch(e){if(!saved)throw e;raw=saved;}return attachAbilityIcons(raw,name);}
    case 'spells':return get('spells',{...page(body),q:query(body.q??'')});
-   case 'spell':{const spellId=id(body.id),saved=await savedRecord('spell',spellId);if(saved&&!saved.archiveStale)return saved;try{return await get('spells/'+spellId)}catch(e){if(saved)return saved;throw e}}
+   case 'spell':{const spellId=id(body.id),saved=await savedRecord('spell',spellId);if(preferArchive)return saved??{data:null,dataSource:'supabase-snapshot',build:null};if(saved&&!saved.archiveStale)return saved;try{return await get('spells/'+spellId)}catch(e){if(saved)return saved;throw e}}
    case 'builds':return get('builds',page(body));
    case 'build':{const type=body.type??'ability';if(!['ability','talent','spell'].includes(type))throw Error('Invalid change type');return get('builds/'+build(body.build),{...page(body),class:validClass(className),type})}
    case 'changes':return get('buffs-nerfs',{...page(body),class:validClass(className),...(body.build?{build:build(body.build)}:{})});

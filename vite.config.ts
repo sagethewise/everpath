@@ -10,6 +10,8 @@ import {auctionExplorerPlugin} from './scripts/auction-explorer.mjs';
 import {foreverDbPlugin} from './scripts/foreverdb-live.mjs';
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
+import {createCatalogueServices} from './scripts/catalogue-service.mjs';
+import {createQuestArchive} from './scripts/quest-archive.mjs';
 import {createQuoteService} from './scripts/ah-live-quote.mjs';
 
 /** Dev-only server endpoint. Never exposed by the production Vite build. */
@@ -36,4 +38,17 @@ function localAuctionPrices(mode:string):Plugin{
   });
  }};
 }
-export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode)],define:{'import.meta.env.VITE_ENABLE_CLASS_WORKSHOP':JSON.stringify(process.env.VERCEL_ENV==='preview'&&['feature/everpath-class-workshop','feature/everpath-data-integration'].includes(process.env.VERCEL_GIT_COMMIT_REF??'')||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'true':'false'),'import.meta.env.VITE_ENABLE_DRUID_LAB':JSON.stringify(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='feature/warcraft-wiki-pilot'||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_DRUID_LAB==='true'?'true':'false')},build:{target:'es2022'}}));
+function localCatalogues(mode:string):Plugin {
+ const env=loadEnv(mode,process.cwd(),'');
+ const services=createCatalogueServices({rpc:createQuestArchive({env}).rpc});
+ return {name:'everpath-local-catalogues',apply:'serve',configureServer(server){
+  for(const [path,read] of [['spell-catalogue',services.spells],['profession-recipe-catalogue',services.professions]] as const)server.middlewares.use('/__everpath/'+path,async(req,res)=>{
+   res.setHeader('Cache-Control','private, no-store');res.setHeader('Content-Type','application/json');
+   if(req.method!=='POST'){res.statusCode=405;res.end('{}');return}
+   if(!/^127\.0\.0\.1(?::\d+)?$/.test(req.headers.host||'')||req.headers.origin!=='http://'+req.headers.host){res.statusCode=403;res.end('{}');return}
+   if(!String(req.headers['content-type']||'').startsWith('application/json')){res.statusCode=415;res.end('{}');return}
+   try{let buffer='';for await(const chunk of req){buffer+=chunk.toString();if(buffer.length>4096)throw Error('Request too large')}res.end(JSON.stringify(await read(JSON.parse(buffer))))}catch{res.statusCode=502;res.end(JSON.stringify({error:'Catalogue unavailable'}))}
+  })
+ }}
+}
+export default defineConfig(({mode})=>({plugins:[react(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode),localCatalogues(mode)],define:{'import.meta.env.VITE_ENABLE_CLASS_WORKSHOP':JSON.stringify(process.env.VERCEL_ENV==='preview'&&['feature/everpath-class-workshop','feature/everpath-data-integration','feature/db-first-provider-budget'].includes(process.env.VERCEL_GIT_COMMIT_REF??'')||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'true':'false'),'import.meta.env.VITE_ENABLE_DRUID_LAB':JSON.stringify(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='feature/warcraft-wiki-pilot'||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_DRUID_LAB==='true'?'true':'false')},build:{target:'es2022'}}));

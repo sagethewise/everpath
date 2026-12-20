@@ -1,3 +1,4 @@
+import {readCatalogue,type RecipeRow} from './catalogue';
 import {useEffect,useState} from 'react';
 import type {LiveRecipe} from '../data/recipes-imported';
 import {liveRecipeData} from '../data/recipes-imported';
@@ -9,8 +10,8 @@ export type SkillRecord={required:number|null;thresholds:Thresholds|null;source:
 export const slugFor=(name:string)=>name.toLowerCase().replace(/ /g,'-');
 export function useProfessionSkills(name:string){
  const [state,setState]=useState<{name:string;records:RecordSkill[];status:string}>({name:'',records:[],status:'loading'});
- useEffect(()=>{const controller=new AbortController();let stopped=false;setState({name,records:[],status:'loading'});if(!['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing'].includes(slugFor(name))){setState({name,records:[],status:'unavailable'});return}
- void(async()=>{let offset:number|null=0;const records:RecordSkill[]=[];try{while(offset!==null&&!stopped){const r=await fetch('/__everpath/profession-skills',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:slugFor(name),offset}),signal:controller.signal});if(!r.ok)throw Error('Unavailable');const j=await r.json() as {records:RecordSkill[];nextOffset:number|null};records.push(...j.records);if(!stopped)setState({name,records:[...records],status:j.nextOffset===null?'ready':'loading'});offset=j.nextOffset}}catch{if(!stopped)setState({name,records:[...records],status:'partial'})}})();return()=>{stopped=true;controller.abort()}},[name]);
+ useEffect(()=>{const controller=new AbortController();let stopped=false;setState({name,records:[],status:'loading'});if(!['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing','lockpicking'].includes(slugFor(name))){setState({name,records:[],status:'unavailable'});return}
+ void(async()=>{let after=0;const records:RecordSkill[]=[];try{while(!stopped){const j=await readCatalogue<RecipeRow>('profession-recipe-catalogue',{profession:slugFor(name),after,limit:100},controller.signal);for(const row of j.rows){const raw=row.skill_thresholds as Partial<Thresholds>|null;const valid=(x:unknown)=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=0?x:null;records.push({id:row.recipe_id,name:row.recipe_name,required:valid(row.learn_at_skill),skill:{orange:valid(raw?.orange),yellow:valid(raw?.yellow),green:valid(raw?.green),grey:valid(raw?.grey),orangeSource:typeof raw?.orangeSource==='string'?raw.orangeSource:null},speculation:false})}const done=j.rows.length<100||j.nextAfter===null||j.nextAfter<=after;if(!stopped)setState({name,records:[...records],status:done?'ready':'loading'});if(done)break;after=j.nextAfter!}}catch{if(!stopped)setState({name,records:[...records],status:'partial'})}})();return()=>{stopped=true;controller.abort()}},[name]);
  return {records:state.name===name?state.records:[],status:state.name===name?state.status:'loading'};
 }
 const normalized=(s:string)=>s.trim().toLowerCase();
