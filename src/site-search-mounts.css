@@ -46,3 +46,7 @@
 
 .ep-mount-page .ep-mount-image-fallback--error{display:none}
 .ep-mount-page .ep-mount-image-error .ep-mount-image-fallback--error{display:grid}
+
+.ep-global-search__categories{display:flex;gap:6px;padding:8px 20px;border-bottom:1px solid var(--f-hairline,#345)}
+.ep-global-search__categories button{background:transparent;color:inherit;border:1px solid var(--f-hairline,#345);border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12px}
+.ep-global-search__categories button[aria-pressed="true"]{background:var(--f-hairline,#345);font-weight:600}

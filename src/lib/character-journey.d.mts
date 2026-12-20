@@ -1,0 +1,16 @@
+import type {Progress} from './eligibility-model.mjs';
+export const CLASSES:readonly string[];
+export const PROFESSIONS:Readonly<Record<string,number|null>>;
+export type Task={kind:'quest'|'spell'|'recipe';id:number;name:string;reviewed:boolean;profession?:string};
+export type Plan={version:1;level:number|null;classSlug:string;faction:string;profession:string;tasks:Task[]};
+export type Lead={id:number;name:string;level:number|null;state:string;kind:string;zone:string|null;skill:number|null};
+export function taskKey(task:Task):string;
+export function validatePlan(profile:string,v:unknown):Plan;
+export function readPlan(storage:Storage,p:string):Plan;
+export function writePlan(storage:Storage,p:string,plan:Plan):Plan;
+export function pinnedIdentity(p:string):{classSlug:string;faction:string};
+export function addTask(plan:Plan,task:Omit<Task,'reviewed'>):Plan;
+export function questLeads(rows:unknown[],plan:Plan,progress:Record<number,Progress>,kind:string,skill?:number):Lead[];
+export function graphLeads(graph:any,plan:Plan,progress:Record<number,Progress>):Lead[];
+export function spellLeads(rows:any[],plan:Plan):{id:number;name:string;level:number|null;rank:string|null;state:string}[];
+export function recipeLeads(rows:any[],profession:string,skill:number|undefined):{id:number;name:string;skill:number|null;source:string|null;state:string}[];

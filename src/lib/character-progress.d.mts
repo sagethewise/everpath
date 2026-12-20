@@ -1,0 +1,13 @@
+import type {Progress} from './eligibility-model.mjs';
+export type CharacterSnapshot={version:1;profile:string;quests:Record<number,Progress>;skills:Record<number,number>;abilities:string[]};
+export type MergeReport={profile:string;label:string;additions:number;conflicts:number;exists:boolean};
+export function readSkills(storage:Storage,p:string):Record<number,number>;
+export function readLegacySkills(storage:Storage):Record<number,number>;
+export function writeSkill(storage:Storage,p:string,id:number,n:number):Record<number,number>;
+export function readAbilities(storage:Storage,p:string):string[];
+export function snapshot(storage:Storage,p:string):CharacterSnapshot;
+export function validateSnapshot(v:unknown):CharacterSnapshot;
+export function parseSnapshot(raw:string):CharacterSnapshot;
+export function previewMerge(storage:Storage,raw:unknown):MergeReport;
+export function mergeSnapshot(storage:Storage,raw:unknown):MergeReport;
+export function replaceSnapshot(storage:Storage,raw:unknown):CharacterSnapshot;

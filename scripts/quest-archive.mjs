@@ -12,7 +12,24 @@ export function createQuestArchive({env=process.env,fetchImpl=fetch}={}){
   if(!res.ok)throw Error('Quest archive HTTP '+res.status);
   const raw=await res.text();return raw.trim()?JSON.parse(raw):null;
  }
- return {configured,rpc,async readQuest(questId){if(!configured||!id(questId))return null;try{const r=await rpc('everpath_read_quest',{p_id:questId});return r?.quest?.id===questId&&r.savedAt?{quest:r.quest,savedAt:r.savedAt,build:r.build,sourceStatus:{foreverdb:'saved-snapshot',supabase:'available'}}:null}catch{return null}},async readZone(zone){if(!configured||!zone)return [];try{const r=await rpc('everpath_read_zone_quests',{p_zone:zone,p_limit:1000});return Array.isArray(r)?r.filter(q=>id(q.id)&&name(q)):[]}catch{return []}}};
+ const readQuest=async questId=>{if(!configured||!id(questId))return null;try{const r=await rpc('everpath_read_quest',{p_id:questId});return r?.quest?.id===questId&&r.savedAt?{quest:r.quest,savedAt:r.savedAt,build:r.build,sourceStatus:{foreverdb:'saved-snapshot',supabase:'available'}}:null}catch{return null}};
+ // The canonical chain is enriched independently of raw quest detail imports.
+ async function readCanonicalQuest(questId){
+  if(!configured||!id(questId))return null;
+  try{
+   const r=await rpc('everpath_quest_catalogue_detail',{p_id:questId}),q=r?.quest;
+   if(r?.source!=='supabase-archive'||q?.id!==questId||!name(q)||!['indexed','detailed'].includes(q.status)||!Array.isArray(q.chain?.previous)||!Array.isArray(q.chain?.next))return null;
+   const links=rows=>rows.flatMap(v=>id(v?.id)&&v.id!==questId&&typeof v.relation==='string'&&v.relation.trim()?[{id:v.id,name:name(v)||'Quest #'+v.id,relation:v.relation,source:typeof v.source==='string'?v.source:''}]:[]);
+   const full=q.status==='detailed'?await readQuest(questId):null;
+   const saved=full?.quest?.name===q.name?full:null;
+   return {...saved,quest:{starts:[],ends:[],objectives:[],rewards:[],requiredFactions:[],description:"",knownInForever:null,source:"Supabase quest catalogue",...(saved?.quest??{}),...q,side:typeof q.side==="string"?q.side:"",zone:typeof q.zone==="string"?q.zone:"",chain:{...saved?.quest?.chain,previous:links(q.chain.previous),next:links(q.chain.next)},detailAvailable:Boolean(saved),sourceUrl:'https://foreverdb.net/quest/'+questId},sourceStatus:{foreverdb:'saved-snapshot',supabase:'available'},dataSource:'supabase-archive'};
+  }catch{return null}
+ }
+ async function readInstanceQuests(slug){
+  if(!configured||typeof slug!=='string'||!/^[a-z0-9-]{1,80}$/.test(slug))return null;
+  try{const r=await rpc('everpath_instance_quests',{p_slug:slug});if(r?.source!=='supabase-archive'||r.slug!==slug||!Array.isArray(r.rows)||r.rows.some(q=>!id(q?.id)||!name(q)||!['indexed','detailed'].includes(q.status)))return null;return r.rows}catch{return null}
+ }
+ return {configured,rpc,readQuest,readCanonicalQuest,readInstanceQuests,async readZone(zone){if(!configured||!zone)return [];try{const r=await rpc('everpath_read_zone_quests',{p_zone:zone,p_limit:1000});return Array.isArray(r)?r.filter(q=>id(q.id)&&name(q)):[]}catch{return []}}};
 }
 export function createQuestSource({env=process.env,fetchImpl=foreverFetch}={}){
  async function get(path,params={}){

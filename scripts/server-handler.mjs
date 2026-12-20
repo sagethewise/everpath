@@ -4,7 +4,7 @@ import {sharedRecipeCatalog} from './shared-recipe-catalog.mjs';
 import {createServerRoutes} from './server-routes.mjs';
 import {createQuestArchive} from './quest-archive.mjs';
 const VERSION='2.12.0';
-const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','instance-guide','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','profession-skills','item-media','ah-explorer','ah-quote','travel','hunter-pets','coverage','observed-trainer','workshop-class','archive-search','sync-progress','spell-catalogue','profession-recipe-catalogue','recipe-atlas-sources','recipe-item-sources']);
+const KNOWN=new Set(['zone-npcs','zone-quests','vendor','quest-detail','trainer-details','world-updates','item-details','merchants-favor','trainers','instances','instance-guide','instance-access','gathering','acquisition','collection-catalog','collection-source','mount-media','foreverdb-recipe','profession-skills','item-media','ah-explorer','ah-quote','travel','hunter-pets','coverage','observed-trainer','workshop-class','archive-search','sync-progress','spell-catalogue','profession-recipe-catalogue','recipe-atlas-sources','recipe-item-sources','npc-catalogue','npc-catalogue-detail','item-catalogue','item-catalogue-detail','quest-catalogue','quest-catalogue-detail','journey-quests','class-journal','quest-reputation','reputation-catalogue','reputation-detail']);
 const json=(body,status=200,extra={})=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff',...extra}});
 export function requestRoute(request){const u=new URL(request.url);return u.searchParams.get('route')??u.pathname.replace(/^\/__everpath\//,'')}
 export function trustedOrigin(request){try{const target=new URL(request.url),origin=new URL(request.headers.get('origin')||'');return origin.origin===target.origin&&(target.protocol==='https:'||target.protocol==='http:'&&['localhost','127.0.0.1'].includes(target.hostname))}catch{return false}}
@@ -53,7 +53,7 @@ export function createServerHandler({env=process.env,createRoutes=()=>createServ
     const results=[];
     for(const instance of chosen){
      try{
-      const d=await handle({id:instance.id,loot:'full'}),j=d.journal;
+      const d=await handle({id:instance.id,loot:'full',...(instance.wingSlug?{wingSlug:instance.wingSlug}:{})}),j=d.journal;
       const bossLoot=j.bosses.flatMap(b=>b.loot),all=[...new Map([...bossLoot,...j.trash,...(j.notable??[])].map(i=>[i.itemId,i])).values()];
       const sample=all.find(i=>i.slot&&/rare|epic|uncommon|[234]/i.test(String(i.quality)))??all[0];let item=null;
       if(sample){try{const q=await itemDetails({id:sample.itemId});item={id:q.id,name:q.name,stats:q.stats.length,effects:q.effects.length,armor:q.armor,damage:q.damage,hiddenInClient:q.hiddenInClient,statsConfirmed:q.statsConfirmed}}catch{item={id:sample.itemId,status:'unavailable'}}}

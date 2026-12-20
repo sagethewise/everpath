@@ -1,0 +1,13 @@
+# Class and profession journey leads — 2026-12-21 (TR)
+
+Shared Supabase migrations 20261220211339 and 20261220211413 applied. Service-role-only SECURITY INVOKER RPC everpath_journey_quests(text,text). Required SELECT privileges on five candidate columns granted only to service_role; table RLS remains enabled, anon/authenticated denied. Raw canonical tables unchanged. No provider calls.
+
+Sources are kept distinct: QuestieDB 1.1.15 (Forever) candidate exact single-class numeric mask or profession skill-line/threshold; existing editorial class quest references; ForeverDB saved profession record learnedFrom.sources.quests validated by profession, recipe ID and name, non-conflicting owner and exact canonical quest ID/name. Candidate data has no name field, so class/skill candidates are joins by exact ID and game flavor, not independently confirmed restrictions. Multi-class masks are not included in this pilot; no requiredSpell interpreted as a spell reward. Quest-level candidate thresholds and recipe learnAtSkill differ; neither alone establishes eligibility. inForeverClient is presence in the provider record, not evidence of actual learning or turn-in.
+
+Audit: 962 matched single-class candidate rows across 9 classes (103 Warrior,155 Paladin,83 Hunter,99 Rogue,109 Priest,112 Shaman,82 Mage,131 Warlock,88 Druid). Existing eight Druid curated references overlap. 266 profession-quest associations across 13 selectable professions (including 0 Lockpicking); 92 profession-quest associations with recipe sources, 98 recipe-quest references. Counts across professions are associations, not unique quest IDs. Per scope cap 250, per quest recipe cap 30. Class exact direct ability reward mappings still not present. No transfer into canonical quest constraints.
+
+Real RPC service_role check: Druid 88, Blacksmithing 57; quest 5307 Corruption candidate skill 250, recipe 16978 Blazing Rapier learns at 255. Full returned Druid and Blacksmithing JSON parsed successfully. 13 profession selections queried. No new security advisor finding concerning the RPC. Existing unrelated project advisories remain.
+
+Lazy TR/EN/DE panels in Everpath Class Journey and Professions, Dungeon Diaries Class Journal and selected profession Recipe Finder. Candidate, curated and recipe evidence shown separately; filter by faction and reported level/skill thresholds, unknown remains distinct; click exact quest or recipe spell ID. No level/skill filter implies eligibility, and no direct quest-to-ability reward inferred. Wing/instance records unchanged.
+
+Tests: Everpath 339, Dungeon Diaries 41. No build, push, preview, production or visual browser validation.

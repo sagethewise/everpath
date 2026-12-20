@@ -6,3 +6,10 @@ test('missing API does not assert a complete quest list',async()=>{const p=await
 test('uses provider chain relations and rejects unimplemented quests',()=>{const q=normalizeQuestCandidate({id:3525,name:'Extinguishing the Idol',chain:{previous:[{questId:3523,name:'Scourge of the Downs',relation:'Complete first',source:'Classic data'}],next:[],questLine:{name:'The line',part:2,of:3}}},'Razorfen Downs',{explicit:true});assert.equal(q.chain.previous[0].relation,'Complete first');assert.equal(q.chain.questLine.part,2);assert.equal(normalizeQuestCandidate({id:5,name:'NYI',notImplemented:true},'Razorfen Downs',{explicit:true}),null)});
 
 test('hydrates a non-RFD linked quest using the same detail endpoint',async()=>{const calls=[];const p=await createQuestPlan({dungeon:'Example Dungeon',dungeonId:1,get:async(path)=>{calls.push(path);if(path==='dungeons/1')return {data:{quests:[{id:100,name:'Quest'}]}};if(path==='quests')return {data:[]};if(path==='quests/100')return {data:{id:100,name:'Quest',chain:{previous:[{questId:99,name:'Earlier',relation:'Complete first'}]}}};throw Error('unknown')}});assert.ok(calls.includes('quests/100'));assert.equal(p.chainLinked,1);assert.equal(p.quests[0].chain.previous[0].id,99)});
+test('shared canonical instance relationship survives a missing zone response and keeps exact chain evidence',async()=>{
+ const p=await createQuestPlan({dungeon:'Example Dungeon',dungeonId:1,canonicalRows:[{id:112,name:'Outside quest',status:'indexed',evidence:'editorial-reference',zone:'Other Zone'}],get:async path=>{
+ if(path==='quests/112')return {data:{id:112,name:'Outside quest',status:'indexed',chain:{previous:[{id:110,name:'Previous',relation:'One of these first'}],next:[]}}};
+ throw Error('Missing archive');
+ }});
+ assert.equal(p.canonicalInstanceLinks,1);assert.equal(p.quests[0].linkEvidence,'editorial-reference');assert.equal(p.quests[0].chain.previous[0].relation,'One of these first');assert.equal(p.partial,true);
+});

@@ -1,3 +1,4 @@
+import {projectWingCatalogue} from './dungeon-wings.mjs';
 /** Current playable Forever raid policy. Public catalog rows never fabricate API IDs. */
 const norm=s=>String(s??'').normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^the(?=barrow|hall|drowned|shaper)/,'');
 const raidNames=new Set(['barrowdeeps','hyjalsummit','onyxiaslair']);
@@ -11,5 +12,5 @@ export function scopeForeverJournal(live,refs){
  const safe=knownRaid?{...row,name:ref?.name??row.name,kind:'raid',capacity:ref?.capacity??row.capacity,minLevel:60,maxLevel:60}:knownDungeon?{...row,kind:'dungeon'}:row;
  const uid=knownRaid?k:row.id??k;if(seen.has(uid))continue;seen.add(uid);rows.push(safe)}
  const missing=refs.filter(r=>!rows.some(v=>covered(r,v)));
- return {instances:[...rows,...missing].sort((a,b)=>(a.minLevel??999)-(b.minLevel??999)||a.name.localeCompare(b.name)),referenceCount:missing.length};
+ return {instances:projectWingCatalogue([...rows,...missing]),referenceCount:missing.length};
 }

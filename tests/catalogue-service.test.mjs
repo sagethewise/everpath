@@ -15,3 +15,11 @@ test('profession catalogue uses archive only and retains null skill',async()=>{
  assert.deepEqual(calls,[['everpath_profession_recipe_page',{p_profession:'alchemy',p_after:0,p_limit:50}]]);
  await assert.rejects(services.professions({profession:'unknown'}),/Invalid/);
 });
+test('class journal verifies identity and only uses DB RPC',async()=>{
+ const calls=[];const svc=createCatalogueServices({rpc:async(...args)=>{calls.push(args);return {source:'supabase-archive',class:'druid',rows:[],trainers:[],quests:[]}}});
+ await svc.classJournal({class:'druid'});assert.deepEqual(calls,[['everpath_class_journal',{p_class:'druid'}]]);await assert.rejects(svc.classJournal({class:'rogue'}));await assert.rejects(svc.classJournal({class:'invalid'}));
+});
+test('reputation preserves absent rewards and rejects mismatched quest',async()=>{
+ const svc=createCatalogueServices({rpc:async()=>({source:'supabase-archive',id:5507,requirements:[{id:529,standing:7}],rewards:[]})});
+ assert.deepEqual((await svc.questReputation({id:5507})).rewards,[]);await assert.rejects(svc.questReputation({id:5508}));
+});

@@ -1,7 +1,6 @@
 import {readCatalogue,type RecipeRow} from './catalogue';
 import {useEffect,useState} from 'react';
 import type {LiveRecipe} from '../data/recipes-imported';
-import {liveRecipeData} from '../data/recipes-imported';
 import trainers from '../data/eg-link-trainers.json';
 import acquisition from '../data/recipe-acquisition.json';
 export type Thresholds={orange:number|null;yellow:number|null;green:number|null;grey:number|null;orangeSource:string|null};
@@ -17,15 +16,14 @@ export function useProfessionSkills(name:string){
 const normalized=(s:string)=>s.trim().toLowerCase();
 const trainerByName=new Map<string,{id:number;skill:number}[]>();
 for(const trainer of trainers.records)for(const l of trainer.lessons){if(typeof l.skill!=='number'||!Number.isSafeInteger(l.skill)||l.skill<1)continue;const k=normalized(l.name);const rows=trainerByName.get(k)??[];rows.push({id:l.id,skill:l.skill});trainerByName.set(k,rows)}
-const nameCount=new Map<string,number>();for(const r of liveRecipeData.recipes){const k=normalized(r.name);nameCount.set(k,(nameCount.get(k)??0)+1)}
-function trainerRequirement(r:LiveRecipe){const k=normalized(r.name),rows=trainerByName.get(k)??[];const exact=rows.filter(x=>x.id===r.id);if(exact.length)return new Set(exact.map(x=>x.skill)).size===1?exact[0].skill:null;if(nameCount.get(k)!==1||new Set(rows.map(x=>x.id)).size!==1||new Set(rows.map(x=>x.skill)).size!==1)return null;return rows[0]?.skill??null}
+function trainerRequirement(r:LiveRecipe){const rows=trainerByName.get(normalized(r.name))??[];const exact=rows.filter(x=>x.id===r.id);return exact.length&&new Set(exact.map(x=>x.skill)).size===1?exact[0].skill:null}
 export function recipeSkill(r:LiveRecipe,records:RecordSkill[]):SkillRecord{
- const candidates=records.filter(x=>normalized(x.name)===normalized(r.name)&&!x.speculation);const exact=candidates.filter(x=>x.id===r.id);const match=exact.length===1?exact[0]:candidates.length===1&&nameCount.get(normalized(r.name))===1?candidates[0]:undefined;const trainer=trainerRequirement(r);
+ const candidates=records.filter(x=>normalized(x.name)===normalized(r.name)&&!x.speculation);const exact=candidates.filter(x=>x.id===r.id);const match=exact.length===1?exact[0]:undefined;const trainer=trainerRequirement(r);
  if(match?.skillSource==='conflict')return {required:null,thresholds:null,source:'conflict'};
  const local=acquisition.records.filter(x=>x.recipeId===r.id&&Number.isSafeInteger(x.skill));const reference=local.length&&local.every(x=>x.skill===local[0].skill)?local[0].skill:null;
  const values=[r.skillRequirement,match?.required,reference,trainer].filter((v):v is number=>typeof v==='number');if(new Set(values).size>1)return {required:null,thresholds:null,source:'conflict'};
  const explicit=values[0]??null;
- return {required:explicit,thresholds:match&&match.skill.orangeSource!=='classic'?match.skill:null,source:r.skillRequirement!==null?'Blizzard':match?.required!=null?(match.skillSource==='trainer_exact_id'?'Efficient Games · CC BY 4.0 (saved trainer record)':'ForeverDB.net · '+(match.id===r.id?'ID match':'name match')):reference!==null?'Community recipe reference':trainer!==null?'Efficient Games · unique name match (CC BY 4.0)':'unknown'};
+ return {required:explicit,thresholds:match&&match.skill.orangeSource!=='classic'?match.skill:null,source:r.skillRequirement!==null?'Blizzard':match?.required!=null?(match.skillSource==='trainer_exact_id'?'Efficient Games · CC BY 4.0 (saved trainer record)':'ForeverDB.net · ID match'):reference!==null?'Community recipe reference':trainer!==null?'Efficient Games · exact ID match (CC BY 4.0)':'unknown'};
 }
 export function skillColor(info:SkillRecord,skill:number):'orange'|'yellow'|'green'|'grey'|'locked'|'unknown'{
  if(info.required===null)return 'unknown';if(skill<info.required)return 'locked';const v=info.thresholds;if(!v||v.orange===null||v.yellow===null||v.green===null||v.grey===null||!(v.orange<=v.yellow&&v.yellow<=v.green&&v.green<=v.grey)||skill<v.orange)return 'unknown';return skill>=v.grey?'grey':skill>=v.green?'green':skill>=v.yellow?'yellow':'orange';

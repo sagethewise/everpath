@@ -4,17 +4,18 @@ import {useLanguage,useTranslation,type Language} from '../lib/language';
 // Everpath v1.7 unified
 import '../data-sources-footer.css';
 import {lazy,Suspense,useCallback,useEffect,useState,type ReactNode} from 'react';
-import {Search,Menu,X,House,Hammer,Mountain,Shield,Flame,BookOpen,Store,Leaf,MapPinned,Globe,ChevronRight,Swords} from 'lucide-react';
+import {Search,Menu,X,House,Hammer,Mountain,Shield,Flame,BookOpen,Store,Leaf,MapPinned,Globe,ChevronRight,Swords,Package} from 'lucide-react';
 import {DataSourceBand} from './DataSourceBand';
 import {GriffinMark} from './GriffinMark';
 const SiteSearch=lazy(()=>import('./SiteSearch').then(m=>({default:m.SiteSearch})));
-export type Page='home'|'professions'|'pets'|'mounts'|'gathering'|'auction'|'story'|'atlas'|'coverage'|'workshop'|'dungeons'|'spell-catalogue';
+export type Page='home'|'professions'|'pets'|'mounts'|'gathering'|'auction'|'story'|'atlas'|'coverage'|'workshop'|'dungeons'|'spell-catalogue'|'item-catalogue'|'quest-catalogue'|'character-progress';
 export function Layout({page,navigate,children,faction,setFaction}:{page:Page;navigate:(p:Page)=>void;children:ReactNode;faction:'alliance'|'horde';setFaction:(f:'alliance'|'horde')=>void}){
  const {language,setLanguage}=useLanguage();const t=useTranslation();
  const[menu,setMenu]=useState(false);const[searchOpen,setSearchOpen]=useState(false);const closeSearch=useCallback(()=>setSearchOpen(false),[]);
  useEffect(()=>{const key=(e:KeyboardEvent)=>{const typing=e.target instanceof HTMLElement&&Boolean(e.target.closest('input,textarea,select,[contenteditable=true]'));if((e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();setSearchOpen(true)}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[]);
- const links:[Page,string,typeof House | typeof GriffinMark][]=[['home',t('Home','Ana sayfa','Startseite'),House],['professions',t('Professions','Meslekler','Berufe'),Hammer],['mounts',t('Mounts','Binekler','Reittiere'),GriffinMark],['auction',t('Auction House','Müzayede','Auktionshaus'),Store],['dungeons',t('Dungeons','Zindanlar','Dungeons'),Swords],['atlas',t('Living Atlas','Yaşayan Atlas','Lebender Atlas'),MapPinned],['spell-catalogue',t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),BookOpen],['story',t('Our Story','Hikâyemiz','Unsere Geschichte'),BookOpen]];
+ const links:[Page,string,typeof House | typeof GriffinMark][]=[['home',t('Home','Ana sayfa','Startseite'),House],['professions',t('Professions','Meslekler','Berufe'),Hammer],['mounts',t('Mounts','Binekler','Reittiere'),GriffinMark],['auction',t('Auction House','Müzayede','Auktionshaus'),Store],['dungeons',t('Dungeons','Zindanlar','Dungeons'),Swords],['atlas',t('Living Atlas','Yaşayan Atlas','Lebender Atlas'),MapPinned],['quest-catalogue',t('Quest Catalogue','Görev Kataloğu','Questkatalog'),BookOpen],['item-catalogue',t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog'),Package],['spell-catalogue',t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),BookOpen],['story',t('Our Story','Hikâyemiz','Unsere Geschichte'),BookOpen]];
  if(import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true')links.splice(6,0,['workshop',t('Class Workshop','Sınıf Atölyesi','Klassenwerkstatt'),Shield]);
+ links.push(['character-progress',t('Character','Karakterim','Charakter'),Shield]);
  const nav=(p:Page)=>{navigate(p);setMenu(false)};
  const openSearch=()=>{setMenu(false);setSearchOpen(true)};
  useEffect(()=>{const media=window.matchMedia('(min-width:1551px)');const close=()=>{if(media.matches)setMenu(false)};media.addEventListener('change',close);return()=>media.removeEventListener('change',close)},[]);

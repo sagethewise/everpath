@@ -14,3 +14,9 @@ test('invalid IDs/names never trigger remote lookup',async()=>{
 test('absent archive is not a live fallback',async()=>{
  const read=createRecipeItemService({rpc:async()=>null});await assert.rejects(()=>read({id:785}),/archive unavailable/);
 });
+test('noncanonical numeric aliases cannot match items or source IDs',async()=>{
+ const raw={source:'supabase-archive',item:{id:'0785',name:'Mageroyal'},sources:[]};
+ const read=createRecipeItemService({rpc:async()=>raw});assert.equal((await read({id:785})).item,null);
+ raw.item.id='785';raw.sources=[{kind:'vendor',name:'Seller',zone:'Zone',evidence:'vendor_listing',source_id:'0x10'},{kind:'vendor',name:'Other',zone:'Zone',evidence:'vendor_listing',source_id:true}];
+ assert.deepEqual((await read({id:785})).sources.map(s=>s.sourceId),[null,null]);
+});

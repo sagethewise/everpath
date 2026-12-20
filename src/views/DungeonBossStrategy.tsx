@@ -4,7 +4,7 @@ import {useTranslation} from '../lib/language';
 import {type RaidGuide,type RaidMechanic} from './raid-guide-data';
 import {RaidPosition} from './RaidPosition';
 type Ability={id:number|null;name:string;description:string;source:string;interruptible:boolean|null;dispellable:boolean|null};
-export type StrategyBoss={id:number|null;name:string;abilities?:Ability[];source?:string};
+export type StrategyBoss={id:number|null;encounterId?:number|null;name:string;abilities?:Ability[];source?:string};
 type LocalText=string[];
 type RoleTip={role:string;tip:LocalText};
 type Mechanic={name:string;value?:string;tip?:LocalText};
@@ -12,10 +12,10 @@ type EditorialBoss={name:string;positionMode?:string|null;notice?:LocalText;wing
 type Guide={slug:string;name:string;source_commit:string;updated_at:string;payload:{bosses?:EditorialBoss[];note?:LocalText;notice?:LocalText;prep?:LocalText[];sources?:string[][];classic?:boolean;raidGuide?:RaidGuide}};
 type GuideResult={status:string;guides:Guide[]};
 const norm=(s:string)=>s.toLowerCase().replace(/\s*\(rare\)\s*$/i,'').replace(/[^a-z0-9]/g,'');
-export function DungeonBossStrategy({instance,bosses,loading,raidGuide}:{instance:{name:string;kind:string;sourceUrl:string};bosses:StrategyBoss[];loading:boolean;raidGuide?:{data:RaidGuide|null;status:string;retry:()=>void}}){
+export function DungeonBossStrategy({instance,bosses,loading,raidGuide}:{instance:{name:string;kind:string;sourceUrl:string;wingSlug?:string};bosses:StrategyBoss[];loading:boolean;raidGuide?:{data:RaidGuide|null;status:string;retry:()=>void}}){
  const t=useTranslation(),[role,setRole]=useState('all'),[dungeonData,setData]=useState<GuideResult|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
  const local=(v?:LocalText|null)=>v?.length?t(v[1]??v[0]??'',v[0]??v[1]??'',v[2]??v[1]??v[0]??''):'';
- useEffect(()=>{if(instance.kind==='raid')return;const ctrl=new AbortController();setData(null);setError(false);fetch('/__everpath/instance-guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:instance.name}),signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{if(!ctrl.signal.aborted)setData(d)}).catch(()=>{if(!ctrl.signal.aborted)setError(true)});return()=>ctrl.abort()},[instance.name,instance.kind,retry]);
+ useEffect(()=>{if(instance.kind==='raid')return;const ctrl=new AbortController();setData(null);setError(false);fetch('/__everpath/instance-guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:instance.name,...(instance.wingSlug?{wingSlug:instance.wingSlug}:{})}),signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(d=>{if(!ctrl.signal.aborted)setData(d)}).catch(()=>{if(!ctrl.signal.aborted)setError(true)});return()=>ctrl.abort()},[instance.name,instance.kind,instance.wingSlug,retry]);
  const data=useMemo<GuideResult|null>(()=>instance.kind!=='raid'?dungeonData:raidGuide?.data?{status:'published',guides:[{slug:instance.name,name:instance.name,source_commit:raidGuide.data.sourceCommit,updated_at:raidGuide.data.contentDate,payload:{raidGuide:raidGuide.data}}]}:raidGuide?.status==='unavailable'?{status:'unavailable',guides:[]}:null,[instance.kind,instance.name,dungeonData,raidGuide?.data,raidGuide?.status]);
  const merged=useMemo(()=>{const editorial=(data?.guides??[]).flatMap(g=>(g.payload.raidGuide?.encounters??g.payload.bosses??[]).map(e=>({e:({...g.payload.bosses?.find(b=>norm(b.name)===norm(e.name)),...e}) as EditorialBoss,guide:g})));const used=new Set<string>();const result=bosses.map(b=>{const match=editorial.find(x=>norm(x.e.name)===norm(b.name));if(match)used.add(norm(match.e.name));return {boss:b,editorial:match?.e,guide:match?.guide}});for(const x of editorial){const k=norm(x.e.name);if(!used.has(k)){used.add(k);result.push({boss:{id:null,name:x.e.name,abilities:[]},editorial:x.e,guide:x.guide})}}return result},[data,bosses]);
  const roles=[{key:'tank',label:'Tank',icon:Shield},{key:'heal',label:t('Healer','Healer','Heiler'),icon:Heart},{key:'dps',label:'DPS',icon:Crosshair}] as const;

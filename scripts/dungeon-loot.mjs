@@ -24,7 +24,7 @@ const abilityRows=b=>list(b?.abilities??b?.spells??b?.mechanics??b?.creature?.ab
 });
 export function normalizeFullLoot(raw){
  const d=raw?.data??raw??{};
- const bosses=list(d.bosses).map(b=>({id:id(b?.id??b?.creatureId??b?.creature?.id),name:name(b?.name??b?.creature??b),abilities:abilityRows(b),source:text(b?.source??b?.source?.label),loot:items(b?.loot??b?.items),lootProvided:Array.isArray(b?.loot??b?.items)})).filter(b=>b.name);
+ const bosses=list(d.bosses).map(b=>({id:id(b?.id??b?.creatureId??b?.creature?.id),encounterId:id(b?.encounterId),name:name(b?.name??b?.creature??b),abilities:abilityRows(b),source:text(b?.source??b?.source?.label),loot:items(b?.loot??b?.items),lootProvided:Array.isArray(b?.loot??b?.items)})).filter(b=>b.name);
  const trash=list(d.trashLoot).flatMap(row=>{
   if(Array.isArray(row?.loot??row?.items))return items(row.loot??row.items).map(item=>({...item,creature:name(row.creature??row.name)}));
   const item=normalizeDungeonItem(row);return item?[{...item,creature:name(row.creature??row.creatureName??row.mobName)}]:[];

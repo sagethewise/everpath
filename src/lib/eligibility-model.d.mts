@@ -1,0 +1,10 @@
+export const classBits:Readonly<Record<string,number>>;
+export const raceBits:Readonly<Record<string,number>>;
+export const skillNames:Readonly<Record<string,string>>;
+export type Progress='unknown'|'completed'|'active'|'not-completed';
+export type Character={level?:number;faction?:string;classSlug?:string;race?:string;skill?:number;progress?:Record<number,Progress>};
+export type Link={id:number;name:string;relation:string;source:string|null;catalogued:boolean};
+export type Eligibility={source:'supabase-archive';questId:number;quest:{id:number;name:string;status:'indexed'|'detailed';faction:string|null;requiredLevel:number|null}|null;candidate:{version:string;minLevel:number|null;maxLevel:number|null;classMask:string|null;raceMask:string|null;skill:{id:number;minimum:number}|null;fields:string[]}|null;previous:Link[];previousCount:number;reputationCount:number};
+export type Check={key:string;status:'met'|'mismatch'|'unknown'|'review';source:'catalogue'|'candidate'|'chain';expected:string;refs:Link[];detail:string};
+export function parseEligibility(raw:unknown,id:number):Eligibility;
+export function evaluateEligibility(data:Eligibility,character?:Character):Check[];
