@@ -1,3 +1,5 @@
+import {createArchivedRecipeService} from './recipe-archive-service.mjs';
+import {createQuestArchive} from './quest-archive.mjs';
 import {withProviderArchive} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Server-only ForeverDB adapter. Does not expose the key or raw responses. */
@@ -50,7 +52,7 @@ export function foreverDbPlugin(){
   return {name:'everpath-local-foreverdb',apply:'serve',configureServer(server){
     // Read local secrets at development-server start; Vite does not populate process.env from .env by default.
     if(typeof process.loadEnvFile==='function'){try{process.loadEnvFile('.env')}catch{}}
-    const lookup=createForeverDbService({env:{...process.env}});
+    const lookup=createArchivedRecipeService({rpc:createQuestArchive({env:{...process.env}}).rpc});
     server.middlewares.use('/__everpath/foreverdb-recipe',async(req,res)=>{
       res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');
       if(req.method!=='POST'){res.statusCode=405;res.end(JSON.stringify({error:'Method not allowed'}));return}

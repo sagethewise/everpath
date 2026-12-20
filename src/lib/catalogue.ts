@@ -1,5 +1,5 @@
 export type SpellRow={spell_id:number;name:string|null;detail_status:string;rank:string|null;school:string|null;icon:string|null;class_required_level:number|null;spell_required_level:number|null;relation_kinds:string[]|null;detail_build:string|null;addon_observations:number|null};
-export type RecipeRow={recipe_id:number;recipe_name:string;profession:string;learn_at_skill:number|null;skill_thresholds:unknown;identity_status:string;addon_observations:number;spell_detail_status:string;skill_source:string};
+export type RecipeRow={recipe_id:number;recipe_name:string;profession:string;learn_at_skill:number|null;skill_thresholds:unknown;identity_status:string;addon_observations:number;spell_detail_status:string;skill_source:string;trainer_observations?:number};
 export type CataloguePage<T>={source:string;rows:T[];nextAfter:number|null;attribution:string};
 export async function readCatalogue<T>(route:'spell-catalogue'|'profession-recipe-catalogue',body:Record<string,unknown>,signal?:AbortSignal):Promise<CataloguePage<T>>{
  const r=await fetch('/__everpath/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});

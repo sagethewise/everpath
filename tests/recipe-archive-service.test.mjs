@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createArchivedRecipeService} from '../scripts/recipe-archive-service.mjs';
+test('saved nested acquisition sources are parsed without marking inferred trainers confirmed',async()=>{
+ const calls=[];const rpc=async(fn,args)=>{calls.push([fn,args]);return {source:'supabase-archive',build:'1.60.1.71346',recipe:{spellId:1,name:'Test',learnedFrom:{sources:{trainers:{alliance:[{npcId:2,name:'Trainer',zone:'City',seenInForever:true,inferred:true}]},drops:[{npcId:3,from:'Mob'}],recipeItem:{itemId:4,name:'Recipe'}}}}}};
+ const r=await createArchivedRecipeService({rpc})({slug:'alchemy',spellId:1,name:'Test'});assert.equal(r.found,true);assert.equal(r.recipe.sources.length,2);assert.equal(r.recipe.sources[0].seenInForever,false);assert.equal(r.recipe.scrolls[0].id,4);assert.equal(calls[0][0],'everpath_read_recipe_record');
+});
+test('missing or mismatched record never triggers a provider fallback',async()=>{for(const raw of [null,{source:'supabase-archive',recipe:{spellId:2,name:'Test'}},{source:'supabase-archive',recipe:{spellId:1,name:'Wrong'}}]){const r=await createArchivedRecipeService({rpc:async()=>raw})({slug:'alchemy',spellId:1,name:'Test'});assert.equal(r.found,false);assert.equal(r.recipe,null)}});

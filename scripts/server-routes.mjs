@@ -6,7 +6,8 @@ import {createGatheringService} from './gathering-atlas.mjs';
 import {createAcquisitionService} from './collection-acquisition.mjs';
 import {createCollectionService} from './collection-source.mjs';
 import {createMountMediaService} from './mount-media.mjs';
-import {createForeverDbService,createProfessionSkillsService} from './foreverdb-live.mjs';
+import {createArchivedRecipeService} from './recipe-archive-service.mjs';
+import {createProfessionSkillsService} from './foreverdb-live.mjs';
 import {createAuctionExplorerService} from './auction-explorer.mjs';
 import {createQuoteService} from './ah-live-quote.mjs';
 import {cumulativeRoutes} from './data-completeness.mjs';
@@ -36,6 +37,6 @@ export function createServerRoutes({env=process.env,fetchImpl=foreverFetch,proje
   ['quest-detail',cumulative.quest],['trainer-details',details.trainer],['world-updates',details.changes],['item-details',details.item],['merchants-favor',details.favor],
   ['trainers',cumulative.trainers],['instance-guide',createSharedGuideService(options)],['instances',world.instances],['gathering',cumulative.gathering],['travel',cumulative.travel],['hunter-pets',cumulative.hunterPets],['coverage',cumulative.coverage],['observed-trainer',cumulative.observedTrainer],
   ['acquisition',acquisition],['collection-catalog',collections.catalog],['collection-source',collections.source],['mount-media',media],
-  ['foreverdb-recipe',createForeverDbService(options)],['profession-skills',createProfessionSkillsService(options)],['item-media',createItemMediaService(options)],['ah-explorer',auction.handle],['ah-quote',quotes.quote]
+  ['foreverdb-recipe',createArchivedRecipeService({rpc:createQuestArchive({env}).rpc})],['profession-skills',createProfessionSkillsService(options)],['item-media',createItemMediaService(options)],['ah-explorer',auction.handle],['ah-quote',quotes.quote]
  ]);
 }
