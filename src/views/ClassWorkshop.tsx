@@ -308,7 +308,7 @@ function JourneyQuestDetails({id,name,onClose,initial,legacyKey}:{id:number;name
  {(['previous','next'] as const).map(k=><div key={k}><strong>{k==='previous'?t('Earlier quests','Önceki görevler','Vorherige Quests'):t('Following quests','Sonraki görevler','Folgende Quests')}</strong>{q.chain[k].length?<ul className="cj-list">{q.chain[k].map((v,i)=><li key={i}><button type="button" onClick={()=>setSelected({id:v.id,name:v.name})}>{v.name}</button><small>{v.relation||'—'}</small></li>)}</ul>:<p>{t('No link reported','Bağlantı bildirilmedi','Keine Verknüpfung gemeldet')}</p>}</div>)}
  <p className="cw-pending">{t('Earlier links may be alternatives, not mandatory prerequisites.','Önceki görev bağlantıları alternatif olabilir; hepsi zorunlu değildir.','Frühere Verknüpfungen können Alternativen sein, nicht zwingende Voraussetzungen.')}</p>
  {q.objectives?.length? <><h4>{t('Objectives','Görev hedefleri','Questziele')}</h4><ul>{q.objectives.map((v,i)=><li key={i}>{v.text||v.type}{v.required!=null?' · ×'+v.required:''}</li>)}</ul></>:null}
- <ArchiveRelationshipPanel key={selected.id} id={selected.id} kind="quest"/><a href={q.sourceUrl} target="_blank" rel="noreferrer">ForeverDB ↗</a></>}
+ <ArchiveRelationshipPanel key={selected.id} id={selected.id} kind="quest"/></>}
  </section>
 }
 

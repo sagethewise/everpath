@@ -31,7 +31,7 @@ export function WorldAtlas({scope,zones,onScope,onExplore}:Props){
   </aside>
   <div className="ep-world-main">
    <header className="ep-atlas-map-heading"><span><Compass size={18}/>{scope}</span><div className="ep-explore-actions">{Object.keys(crops).map(name=><button key={name} aria-pressed={scope===name} onClick={()=>onScope(name)}>{name}</button>)}</div></header>
-   <div className="ep-world-level-key"><strong>Suggested character levels</strong><span>Numbers = level range · ? = unknown · City = capital</span><a href={zoneLevelReference.url} target="_blank" rel="noreferrer">ForeverDB.net · {zoneLevelReference.checkedAt} ↗</a></div>
+   <div className="ep-world-level-key"><strong>Suggested character levels</strong><span>Numbers = level range · ? = unknown · City = capital</span></div>
    {islands.length>0&&<div className="ep-world-islands" aria-label="Island regions"><span>Island regions</span>{islands.map(z=><button key={z.name} onClick={()=>onExplore(z.name)}><strong>{z.name}</strong><small>{zoneLevelLabel(z.name)}</small><ArrowRight size={14}/></button>)}</div>}
    <div className="ep-world-art-shell" role="region" aria-label={`${scope} level overview; scroll horizontally on small screens`} tabIndex={0}>
     <div className="ep-world-art" data-scope={scope} style={{aspectRatio:aspect,'--world-aspect':aspect} as CSSProperties}>

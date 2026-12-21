@@ -18,7 +18,7 @@ export function ItemCatalogue(){
  {status==='loading'&&<p role="status">{t('Reading saved items…','Kayıtlı eşyalar okunuyor…','Gespeicherte Gegenstände werden geladen…')}</p>}{status==='error'&&<p role="alert">{t('Catalogue unavailable.','Kataloğa erişilemiyor.','Katalog nicht verfügbar.')} <button className="ep-cat-button" onClick={()=>setRetry(n=>n+1)}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></p>}
  {status==='ready'&&!rows.length&&<p>{t('No matching items.','Eşleşen eşya bulunamadı.','Keine passenden Gegenstände.')}</p>}
  <div className="ep-cat-list">{rows.map(r=><article className="ep-cat-row" key={r.id}><span className="ep-cat-icon"><Package size={20}/></span><div className="ep-cat-row-info"><strong>{r.name}</strong><small>{['#'+r.id,r.category,r.quality].filter(Boolean).join(' · ')}</small></div>{r.detailed?<a className="ep-cat-link" href={'#/items/'+r.id} aria-label={t('View item','Eşyayı gör','Gegenstand ansehen')+' '+r.name}><ArrowRight size={18}/></a>:<small className="ep-cat-pending">{t('Details pending','Detay bekliyor','Details ausstehend')}</small>}</article>)}</div>
- {status==='ready'&&next!==null&&<button className="ep-cat-button" onClick={()=>setAfter(next)}>{t('Load more','Daha fazla yükle','Mehr laden')}</button>}<small className="ep-cat-credit">Data from ForeverDB.net · Supabase archive</small></section></main>
+ {status==='ready'&&next!==null&&<button className="ep-cat-button" onClick={()=>setAfter(next)}>{t('Load more','Daha fazla yükle','Mehr laden')}</button>}</section></main>
 }
 const slug=(s:string)=>s.toLowerCase().replace(/\s+/g,'-');
 export function ItemDetail({id}:{id:number}){
@@ -35,6 +35,6 @@ export function ItemDetail({id}:{id:number}){
  {!!result.quests.length&&<section className="panel ep-cat-panel"><h2>{t('Quest reward references','Görev ödülü referansları','Questbelohnungsreferenzen')}</h2>{result.quests.map((q,i)=><article className="ep-cat-row" key={q.id+'-'+i}><div className="ep-cat-row-info"><strong>{q.name}</strong><small>#{q.id} · {t('Saved reward reference','Kayıtlı ödül referansı','Gespeicherte Belohnungsreferenz')}</small></div><a className="ep-cat-link" href={'#/quests/'+q.id} aria-label={q.name}><ArrowRight size={18}/></a></article>)}</section>}
  {!!result.creatures.length&&<section className="panel ep-cat-panel"><h2>{t('Creature drop references','Yaratık ganimet referansları','Kreaturen-Beutereferenzen')}</h2><p>{t('Saved reference, not a guarantee of drops.','Kayıtlı referans; düşme garantisi değildir.','Gespeicherte Referenz, keine Beutegarantie.')}</p>{result.creatures.map(c=><article key={c.id} className="ep-cat-row"><strong>{c.name}</strong><small>#{c.id}</small><a className="ep-cat-link" href={'#/dungeons?'+new URLSearchParams({npc:c.id,name:c.name})} aria-label={c.name}><ArrowRight size={18}/></a></article>)}</section>}
  {!result.recipes.length&&!result.spells.length&&!result.quests.length&&!result.creatures.length&&<p>{t('No additional matching relationships in the archive.','Arşivde başka eşleşen ilişki yok.','Keine weiteren passenden Beziehungen im Archiv.')}</p>}
- <small className="ep-cat-credit">Data from ForeverDB.net · {item.build||'Supabase archive'}</small></>}
+ </>}
  </main>
 }
