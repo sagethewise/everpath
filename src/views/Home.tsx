@@ -1,5 +1,5 @@
 import {useTranslation} from '../lib/language';
-import {ArrowRight,Hammer,BookOpen,MapPinned,ScrollText,Users,GraduationCap,Route,Swords,Leaf,Store,Mountain} from 'lucide-react';
+import {ArrowRight,Hammer,BookOpen,MapPinned,ScrollText,Users,GraduationCap,Route,Swords,Leaf,Store,Mountain,Shield,Package} from 'lucide-react';
 import type {Page} from '../components/Layout';
 import '../ux2-home.css';
 
@@ -15,10 +15,17 @@ export function Home({navigate}:{navigate:(p:Page)=>void}){
    {href:'#/dungeons',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Browse bosses, loot and entrance locations.','Bossları, ganimetleri ve giriş noktalarını incele.','Entdecke Bosse, Beute und Eingänge.')}
   ]},
   {title:t('Develop your character','Karakterini geliştir','Entwickle deinen Charakter'),id:'character',tasks:[
+   {href:'#/character-progress',Icon:Shield,title:t('My character','Karakterim','Mein Charakter'),description:t('Track quests and plan your character journey.','Görevlerini takip et ve karakter yolculuğunu planla.','Verfolge Quests und plane deine Charakterreise.')},
+   ...(import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?[{href:'#/workshop',Icon:GraduationCap,title:t('Class Workshop','Sınıf Atölyesi','Klassenwerkstatt'),description:t('Explore class abilities and progression.','Sınıf yeteneklerini ve ilerlemeyi keşfet.','Entdecke Klassenfähigkeiten und Fortschritt.')}]:[]),
    {href:'#/atlas?mode=gathering',Icon:Leaf,title:t('Gathering','Toplama','Sammeln'),description:t('Find resources by zone and profession.','Bölge ve mesleğe göre kaynakları bul.','Finde Ressourcen nach Gebiet und Beruf.')},
    {href:'#/professions',Icon:Hammer,title:t('Professions & crafting','Meslekler ve üretim','Berufe und Handwerk'),description:t('Explore recipes and plan your crafts.','Tarifleri keşfet ve üretimini planla.','Entdecke Rezepte und plane dein Handwerk.')},
    {href:'#/auction',Icon:Store,title:t('Auction House','Müzayede','Auktionshaus'),description:t('Explore available listings and prices.','Mevcut ilanları ve fiyatları incele.','Erkunde verfügbare Angebote und Preise.')},
    {href:'#/mounts',Icon:Mountain,title:t('Mounts','Binekler','Reittiere'),description:t('Find mounts and acquisition requirements.','Binekleri ve edinme gereksinimlerini bul.','Finde Reittiere und ihre Voraussetzungen.')}
+  ]},
+  {title:t('Catalogues','Kataloglar','Kataloge'),id:'catalogues',tasks:[
+   {href:'#/quest-catalogue',Icon:ScrollText,title:t('Quest catalogue','Görev kataloğu','Questkatalog'),description:t('Find quest records and chains by name or ID.','Görev kayıtlarını ve zincirlerini isim veya ID ile bul.','Finde Quests und Questketten nach Name oder ID.')},
+   {href:'#/spell-catalogue',Icon:BookOpen,title:t('Spell catalogue','Yetenek kataloğu','Zauberkatalog'),description:t('Browse abilities by class.','Yetenekleri sınıfa göre incele.','Durchsuche Fähigkeiten nach Klasse.')},
+   {href:'#/item-catalogue',Icon:Package,title:t('Item catalogue','Eşya kataloğu','Gegenstandskatalog'),description:t('Find item details and acquisition sources.','Eşya detaylarını ve edinme kaynaklarını bul.','Finde Gegenstandsdetails und Bezugsquellen.')}
   ]}
  ];
  return <main className="ep-home ep-ux2-home">
