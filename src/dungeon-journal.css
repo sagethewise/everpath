@@ -54,3 +54,5 @@
 .dj-interior-map{border:1px solid var(--ep-border, #345565);border-radius:12px;padding:.8rem;margin:0 0 1rem}
 .dj-interior-map summary{cursor:pointer;font-weight:600}
 .dj-interior-map img{display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;margin:1rem auto 0}
+
+.dj-record-inline{position:relative;width:100%;max-height:none;overflow:visible;box-shadow:none;margin:12px 0 18px;scroll-margin-top:100px}.dj-record-inline .dj-record-body{padding:16px}.dj-record-inline:focus{outline:2px solid var(--f-primary)}.dj-record-inline .dj-record-body header button{cursor:pointer;color:inherit}

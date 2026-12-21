@@ -33,3 +33,27 @@ test('old Atlas instance links redirect to the single Dungeon Journal location U
  const journal=readFileSync(new URL('../src/views/DungeonJournal.tsx',import.meta.url),'utf8');assert.match(journal,/tab==='location'\?<InstanceMaps/);
  assert.doesNotMatch(journal,/#\/atlas\?mode=instances/);
 });
+test('quest details stay inline and changing journal tabs clears the active record',()=>{
+ const journal=readFileSync(new URL('../src/views/DungeonJournal.tsx',import.meta.url),'utf8');
+ const modal=readFileSync(new URL('../src/views/DungeonRecordDetail.tsx',import.meta.url),'utf8');
+ assert.doesNotMatch(modal,/\.showModal\(|<dialog\b/);
+ assert.match(modal,/dj-record-inline/);
+ assert.match(journal,/onClick=\{\(\)=>\{setRecord\(null\);setHoverItem\(null\);setTab\(v\)\}\}/);
+});
+test('archive chains use direction buttons without character status controls by default',()=>{
+ const graph=readFileSync(new URL('../src/components/QuestGraphPanel.tsx',import.meta.url),'utf8');
+ const planner=readFileSync(new URL('../src/views/DungeonQuestPlanner.tsx',import.meta.url),'utf8');
+ assert.match(graph,/showProgress=false/);
+ assert.match(graph,/quest-chain-directions/);
+ assert.doesNotMatch(graph,/<select\b/);
+ assert.doesNotMatch(planner,/QuestProgressSelect|QuestProfileControls/);
+});
+test('compact entrance and interior maps both open in a dismissible lightbox',()=>{
+ const maps=readFileSync(new URL('../src/components/InstanceMaps.tsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/instance-maps.css',import.meta.url),'utf8');
+ assert.equal((maps.match(/<MapPreview\b/g)||[]).length,2);
+ assert.match(maps,/onCancel=/);
+ assert.match(css,/height:224px/);
+ assert.match(maps,/Novice Spelunker/);
+ assert.match(maps,/Hall of Thanes or Ragefire Chasm/);
+});
