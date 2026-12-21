@@ -34,3 +34,8 @@ test('catalogue reader requests only Forever scope and rejects non-Forever paylo
  const reader=createInstanceCatalogueReader({env,fetchImpl:async url=>{assert.equal(url.searchParams.get('game_scope'),'eq.forever');return Response.json([{slug:'s',payload:{slug:'s',name:'Unpublished',kind:'raid',gameScope:'classic'}}])}});
  assert.equal(await reader(),null);
 });
+test('every canonical entrance has a first-party map asset and reviewed Hall location wins over raw provider location',()=>{
+ assert.ok(rows.every(r=>r.entrances.every(e=>existsSync(new URL('../public'+e.mapPath,import.meta.url)))));
+ const hall=scopeForeverJournal([{id:3065,name:'The Hall of Thanes',kind:'dungeon',zone:'Ironforge',coordinates:{x:77.1,y:51.3},entrances:[{zone:'Ironforge',x:77.1,y:51.3}]}],rows).instances.find(r=>r.slug==='hall-of-thanes');
+ assert.deepEqual(hall.coordinates,{x:43.5,y:52});assert.equal(hall.entrances[0].scope,'approximate');
+});

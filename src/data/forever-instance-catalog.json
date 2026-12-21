@@ -10,17 +10,21 @@
       "maxLevel": 20,
       "capacity": 5,
       "coordinates": {
-        "x": 77.1,
-        "y": 51.3
+        "x": 43.5,
+        "y": 52
       },
       "entrances": [
         {
-          "x": 77.1,
-          "y": 51.3,
           "zone": "Ironforge",
-          "source": "Forever client",
-          "uiMapId": 1455,
-          "scope": "entrance"
+          "x": 43.5,
+          "y": 52,
+          "scope": "approximate",
+          "mapPath": "/maps/ironforge.webp",
+          "source": "Editorially reviewed throne room approach; community guides, conflicting client coordinate retained separately",
+          "sourceUrls": [
+            "https://www.warcrafttavern.com/forever/news/how-to-find-the-hall-of-thanes-dungeon-quests/",
+            "https://www.icy-veins.com/wow-forever/hall-of-thanes-guide/"
+          ]
         }
       ],
       "bosses": [],
@@ -30,7 +34,30 @@
       "gameScope": "forever",
       "providerStatus": "forever",
       "aliases": [],
-      "interiorMap": "/maps/the-hall-of-thanes.webp"
+      "interiorMap": "/maps/the-hall-of-thanes.webp",
+      "previousEntrances": [
+        {
+          "x": 77.1,
+          "y": 51.3,
+          "zone": "Ironforge",
+          "source": "Forever client",
+          "uiMapId": 1455,
+          "scope": "entrance",
+          "mapPath": "/maps/ironforge.webp"
+        }
+      ],
+      "locationNote": [
+        "Great Forge’dan High Seat’e git; taht odasının solundaki geçitten Old Ironforge’a in. İşaret yaklaşık konumu gösterir.",
+        "From the Great Forge, enter the High Seat and descend through the passage on the left into Old Ironforge. The marker is approximate.",
+        "Von der Großen Schmiede zum Hohen Sitz; links durch den Gang nach Alt-Eisenschmiede hinab. Die Markierung ist ungefähr."
+      ],
+      "interiorMaps": [
+        {
+          "path": "/maps/the-hall-of-thanes.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
     },
     {
       "slug": "ragefire-chasm",
@@ -52,7 +79,8 @@
           "zone": "Orgrimmar",
           "source": "Forever client",
           "uiMapId": 1454,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/orgrimmar.webp"
         }
       ],
       "bosses": [],
@@ -61,7 +89,12 @@
       "newInForever": false,
       "gameScope": "forever",
       "providerStatus": "classic",
-      "aliases": []
+      "aliases": [],
+      "locationNote": [
+        "Orgrimmar, Cleft of Shadow’un alt katındaki portal. Doğrulanmış başka fiziksel giriş yok.",
+        "Portal at the lower level of Cleft of Shadow, Orgrimmar. No other physical entrance has been verified.",
+        "Portal auf der unteren Ebene der Kluft der Schatten in Orgrimmar. Kein weiterer physischer Eingang bestätigt."
+      ]
     },
     {
       "slug": "ruins-of-lordaeron",
@@ -83,7 +116,8 @@
           "zone": "Tirisfal Glades",
           "source": "Forever client",
           "uiMapId": 1420,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/tirisfal-glades.webp"
         }
       ],
       "bosses": [],
@@ -93,7 +127,14 @@
       "gameScope": "forever",
       "providerStatus": "forever",
       "aliases": [],
-      "interiorMap": "/maps/ruins-of-lordaeron.webp"
+      "interiorMap": "/maps/ruins-of-lordaeron.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/ruins-of-lordaeron.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
     },
     {
       "slug": "deadmines",
@@ -115,7 +156,8 @@
           "zone": "Westfall",
           "source": "Forever client",
           "uiMapId": 1436,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/westfall.webp"
         }
       ],
       "bosses": [],
@@ -146,7 +188,8 @@
           "zone": "The Barrens",
           "source": "Forever client",
           "uiMapId": 1413,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
         }
       ],
       "bosses": [],
@@ -177,7 +220,8 @@
           "zone": "Silverpine Forest",
           "source": "Forever client",
           "uiMapId": 1421,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/silverpine-forest.webp"
         }
       ],
       "bosses": [],
@@ -208,7 +252,8 @@
           "zone": "Ashenvale",
           "source": "Forever client",
           "uiMapId": 1440,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/ashenvale.webp"
         }
       ],
       "bosses": [],
@@ -239,7 +284,8 @@
           "zone": "Elwynn Forest",
           "source": "Forever client",
           "uiMapId": 1429,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/elwynn-forest.webp"
         },
         {
           "x": 50.35,
@@ -247,7 +293,8 @@
           "zone": "Stormwind City",
           "source": "Forever client",
           "uiMapId": 1453,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/stormwind-city.webp"
         }
       ],
       "bosses": [],
@@ -278,7 +325,8 @@
           "zone": "Wetlands",
           "source": "Forever client",
           "uiMapId": 1437,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/wetlands.webp"
         }
       ],
       "bosses": [],
@@ -288,7 +336,14 @@
       "gameScope": "forever",
       "providerStatus": "forever",
       "aliases": [],
-      "interiorMap": "/maps/excavation-site-wetlands.webp"
+      "interiorMap": "/maps/excavation-site-wetlands.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/excavation-site-wetlands.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
     },
     {
       "slug": "city-of-dalaran",
@@ -310,7 +365,8 @@
           "zone": "Silverpine Forest",
           "source": "Forever client",
           "uiMapId": 1421,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/silverpine-forest.webp"
         }
       ],
       "bosses": [],
@@ -320,7 +376,14 @@
       "gameScope": "forever",
       "providerStatus": "forever",
       "aliases": [],
-      "interiorMap": "/maps/city-of-dalaran.webp"
+      "interiorMap": "/maps/city-of-dalaran.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/city-of-dalaran.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
     },
     {
       "slug": "sm-graveyard",
@@ -339,7 +402,8 @@
           "zone": "Tirisfal Glades",
           "source": "Forever client",
           "uiMapId": 1420,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
         }
       ],
       "bosses": [],
@@ -376,7 +440,8 @@
           "zone": "Dun Morogh",
           "source": "Forever client",
           "uiMapId": 1426,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/dun-morogh.webp"
         }
       ],
       "bosses": [],
@@ -407,7 +472,8 @@
           "zone": "The Barrens",
           "source": "Forever client",
           "uiMapId": 1413,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
         }
       ],
       "bosses": [],
@@ -435,7 +501,8 @@
           "zone": "Tirisfal Glades",
           "source": "Forever client",
           "uiMapId": 1420,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
         }
       ],
       "bosses": [],
@@ -469,7 +536,8 @@
           "zone": "Tirisfal Glades",
           "source": "Forever client",
           "uiMapId": 1420,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
         }
       ],
       "bosses": [],
@@ -503,7 +571,8 @@
           "zone": "Tirisfal Glades",
           "source": "Forever client",
           "uiMapId": 1420,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
         }
       ],
       "bosses": [],
@@ -542,7 +611,8 @@
           "scope": "approximate",
           "sourceUrls": [
             "https://mobalytics.gg/wow-forever/dungeons/drowned-city-complete-dungeon-guide-uncas"
-          ]
+          ],
+          "mapPath": "/maps/stranglethorn-vale.webp"
         }
       ],
       "bosses": [],
@@ -573,7 +643,8 @@
           "zone": "The Barrens",
           "source": "Forever client",
           "uiMapId": 1413,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
         }
       ],
       "bosses": [],
@@ -606,7 +677,8 @@
           "scope": "approximate",
           "sourceUrls": [
             "https://mobalytics.gg/wow-forever/dungeons/krol-dok-stronghold-complete-dungeon-guide-uncas"
-          ]
+          ],
+          "mapPath": "/maps/riverglades.webp"
         }
       ],
       "bosses": [],
@@ -637,7 +709,8 @@
           "zone": "Badlands",
           "source": "Forever client",
           "uiMapId": 1418,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/badlands.webp"
         }
       ],
       "bosses": [],
@@ -668,7 +741,8 @@
           "zone": "Tanaris",
           "source": "Forever client",
           "uiMapId": 1446,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/tanaris.webp"
         }
       ],
       "bosses": [],
@@ -696,7 +770,8 @@
           "zone": "Desolace",
           "source": "Forever client",
           "uiMapId": 1443,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
         }
       ],
       "bosses": [],
@@ -730,7 +805,8 @@
           "zone": "Desolace",
           "source": "Forever client",
           "uiMapId": 1443,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
         }
       ],
       "bosses": [],
@@ -769,7 +845,8 @@
           "scope": "approximate",
           "sourceUrls": [
             "https://mobalytics.gg/wow-forever/dungeons/alcaz-prison-complete-dungeon-guide-uncas"
-          ]
+          ],
+          "mapPath": "/maps/dustwallow-marsh.webp"
         }
       ],
       "bosses": [],
@@ -797,7 +874,8 @@
           "zone": "Desolace",
           "source": "Forever client",
           "uiMapId": 1443,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
         }
       ],
       "bosses": [],
@@ -834,7 +912,8 @@
           "zone": "Swamp of Sorrows",
           "source": "Forever client",
           "uiMapId": 1435,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/swamp-of-sorrows.webp"
         }
       ],
       "bosses": [],
@@ -867,7 +946,8 @@
           "zone": "Searing Gorge",
           "source": "Forever client",
           "uiMapId": 1427,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/searing-gorge.webp"
         }
       ],
       "bosses": [],
@@ -895,7 +975,8 @@
           "zone": "Feralas",
           "source": "Forever client",
           "uiMapId": 1444,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
         }
       ],
       "bosses": [],
@@ -929,7 +1010,8 @@
           "zone": "Feralas",
           "source": "Forever client",
           "uiMapId": 1444,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
         }
       ],
       "bosses": [],
@@ -963,7 +1045,8 @@
           "zone": "Feralas",
           "source": "Forever client",
           "uiMapId": 1444,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
         }
       ],
       "bosses": [],
@@ -1002,7 +1085,8 @@
           "scope": "approximate",
           "sourceUrls": [
             "https://mobalytics.gg/wow-forever/dungeons/blackmaw-hold-complete-dungeon-guide-uncas"
-          ]
+          ],
+          "mapPath": "/maps/azshara.webp"
         }
       ],
       "bosses": [],
@@ -1030,7 +1114,8 @@
           "zone": "Burning Steppes",
           "source": "Forever client",
           "uiMapId": 1428,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/burning-steppes.webp"
         }
       ],
       "bosses": [],
@@ -1067,7 +1152,8 @@
           "zone": "Western Plaguelands",
           "source": "Forever client",
           "uiMapId": 1422,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/western-plaguelands.webp"
         }
       ],
       "bosses": [],
@@ -1100,7 +1186,8 @@
           "scope": "approximate",
           "sourceUrls": [
             "https://mobalytics.gg/wow-forever/dungeons/the-shaper-s-terrace-complete-dungeon-guide-uncas"
-          ]
+          ],
+          "mapPath": "/maps/ungoro-crater.webp"
         }
       ],
       "bosses": [],
@@ -1128,7 +1215,8 @@
           "zone": "Eastern Plaguelands",
           "source": "Forever client",
           "uiMapId": 1423,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/eastern-plaguelands.webp"
         }
       ],
       "bosses": [],
@@ -1162,7 +1250,8 @@
           "zone": "Eastern Plaguelands",
           "source": "Forever client",
           "uiMapId": 1423,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/eastern-plaguelands.webp"
         }
       ],
       "bosses": [],
@@ -1196,7 +1285,8 @@
           "zone": "Burning Steppes",
           "source": "Forever client",
           "uiMapId": 1428,
-          "scope": "shared-approach"
+          "scope": "shared-approach",
+          "mapPath": "/maps/burning-steppes.webp"
         }
       ],
       "bosses": [],
@@ -1241,7 +1331,8 @@
             "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
             "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
             "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
-          ]
+          ],
+          "mapPath": "/maps/mount-hyjal.webp"
         },
         {
           "zone": "Winterspring",
@@ -1253,7 +1344,8 @@
             "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
             "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
             "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
-          ]
+          ],
+          "mapPath": "/maps/winterspring.webp"
         }
       ],
       "gameScope": "forever",
@@ -1291,7 +1383,8 @@
             "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
             "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
             "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
-          ]
+          ],
+          "mapPath": "/maps/mount-hyjal.webp"
         }
       ],
       "gameScope": "forever",
@@ -1322,7 +1415,8 @@
           "zone": "Dustwallow Marsh",
           "source": "Forever client",
           "uiMapId": 1445,
-          "scope": "entrance"
+          "scope": "entrance",
+          "mapPath": "/maps/dustwallow-marsh.webp"
         }
       ],
       "gameScope": "forever",

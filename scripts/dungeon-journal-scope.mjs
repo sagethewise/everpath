@@ -11,8 +11,8 @@ export function scopeForeverJournal(live,refs){
   const parent=ref.parentName&&live.find(r=>instanceKey(r.name)===instanceKey(ref.parentName)&&r.providerStatus!=='other');
   const row=same??parent;
   if(!row){referenceCount++;return ref}
-  const entrances=(row.entrances??[]).length?row.entrances.map(e=>({...e,scope:parent&&!same?'shared-approach':e.scope??'entrance'})):ref.entrances??[];
-  return {...row,...ref,id:row.id??ref.id,providerStatus:row.providerStatus??ref.providerStatus,entrances,zone:row.zone||ref.zone,coordinates:parent&&!same?null:row.coordinates??ref.coordinates,wingScope:ref.wingSlug?(same?'provider':'parent'):ref.wingScope,bosses:ref.wingSlug&&!same?[]:row.bosses??ref.bosses};
+  const entrances=(ref.entrances??[]).length?ref.entrances:(row.entrances??[]).map(e=>({...e,scope:parent&&!same?'shared-approach':e.scope??'entrance'}));
+  return {...row,...ref,id:row.id??ref.id,providerStatus:row.providerStatus??ref.providerStatus,entrances,zone:ref.zone||row.zone,coordinates:parent&&!same?null:ref.coordinates??row.coordinates,wingScope:ref.wingSlug?(same?'provider':'parent'):ref.wingScope,bosses:ref.wingSlug&&!same?[]:row.bosses??ref.bosses};
  });
  return {instances:instances.sort(sort),referenceCount};
 }
