@@ -22,7 +22,8 @@ test('public coverage navigation removed without deleting diagnostics',()=>{
  const app=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
  assert.doesNotMatch(layout,/#\/coverage/);
  assert.match(app,/p==='pets'\|\|p==='coverage'/);
- assert.match(layout,/<DataSourceBand\/>/);
+ assert.doesNotMatch(layout,/<DataSourceBand\/>/);
+ assert.match(layout,/Data provenance and limitations/);
 });
 test('old Atlas instance links redirect to the single Dungeon Journal location UI',async()=>{
  const {normalizeAtlasHash}=await import('../src/lib/atlas-route.mjs');
@@ -56,4 +57,17 @@ test('compact entrance and interior maps both open in a dismissible lightbox',()
  assert.match(css,/height:224px/);
  assert.match(maps,/Novice Spelunker/);
  assert.match(maps,/Hall of Thanes or Ragefire Chasm/);
+});
+
+test('navigation panel identity prevents stale quest content and distinguishes shared-id wings',async()=>{
+ const {journalPanelKey,instanceIdentity}=await import('../src/lib/journal-tabs.mjs');
+ const rfc={slug:'ragefire-chasm',id:389,name:'Ragefire Chasm'},ruins={slug:'ruins-of-lordaeron',id:2999,name:'Ruins of Lordaeron'};
+ assert.notEqual(journalPanelKey(rfc,'quests'),journalPanelKey(rfc,'strategy'));
+ assert.notEqual(journalPanelKey(rfc,'quests'),journalPanelKey(ruins,'quests'));
+ assert.notEqual(instanceIdentity({id:1,name:'Scarlet Monastery',wingSlug:'library'}),instanceIdentity({id:1,name:'Scarlet Monastery',wingSlug:'armory'}));
+ const journal=readFileSync(new URL('../src/views/DungeonJournal.tsx',import.meta.url),'utf8');
+ assert.match(journal,/<div key=\{panelKey\} className="dj-tab-content"/);
+ assert.match(journal,/<DungeonQuestPlanner key=\{'content:'\+current.name\}/);
+ assert.match(journal,/<InstanceAccessPanel key=\{'access:'\+instanceIdentity/);
+ assert.doesNotMatch(journal,/<InstanceAccessPanel key=\{\(selected\?\?current\).name\}/);
 });
