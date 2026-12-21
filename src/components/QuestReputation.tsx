@@ -3,8 +3,9 @@ import {useAtlasLookup} from '../lib/use-atlas-lookup';
 import {useTranslation} from '../lib/language';
 const standing=['','Hated','Hostile','Unfriendly','Neutral','Friendly','Honored','Revered','Exalted'];
 const de=['','Hasserfüllt','Feindselig','Unfreundlich','Neutral','Freundlich','Wohlwollend','Respektvoll','Ehrfürchtig'];
-export function QuestReputation({id}:{id:number}){
+export function QuestReputation({id,compact=false}:{id:number;compact?:boolean}){
  const t=useTranslation(),q=useAtlasLookup<{source:string;id:number;requirements:{id:number;name:string;standing:number|null}[];rewards:{id:number;name:string;amount:number|null}[]}>('quest-reputation',{id});const r=q.data?.source==='supabase-archive'&&q.data.id===id?q.data:null;
+ if(compact&&r&&!r.requirements.length&&!r.rewards.length)return null;
  const unknown=t('Not recorded','Kayıtlı değil','Nicht erfasst');
  return <section className="panel ep-cat-panel"><h2>{t('Reputation','Reputation','Ruf')}</h2>{q.loading?<p role="status">{t('Reading archive…','Arşiv okunuyor…','Archiv wird geladen…')}</p>:!r?<p>{t('Archive unavailable','Arşive erişilemiyor','Archiv nicht verfügbar')} <button onClick={q.retry}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></p>:<><h3>{t('Requirements','Gereksinimler','Voraussetzungen')}</h3>{r.requirements.length?<ul>{r.requirements.map(v=><li key={v.id+':'+v.standing}>{v.name} · {v.standing!=null?t(standing[v.standing]??unknown,standing[v.standing]??unknown,de[v.standing]??unknown):unknown}</li>)}</ul>:<p>{unknown}</p>}<p>{t('Reward points','Ödül puanları','Belohnungspunkte')}: {r.rewards.length?r.rewards.map(v=>v.name+' '+(v.amount??unknown)).join(' · '):unknown}</p></>}</section>
 }

@@ -21,3 +21,11 @@ test('preserves canonical links and distinguishes missing record',async()=>{
  const missing=createQuestCatalogueService({rpc:async()=>({source:'supabase-archive',quest:null})});
  assert.equal((await missing.detail({id:8922})).quest,null);
 });
+test('faction archive is paginated server-side, with invalid factions rejected',async()=>{
+ const calls=[];const page={source:'supabase-archive',rows:[{id:50,side:'Both'}],nextAfter:50};
+ const s=createQuestCatalogueService({rpc:async(...args)=>(calls.push(args),page)});
+ await s.page({after:10,limit:1,search:'  test  ',faction:'horde'});
+ assert.deepEqual(calls,[['everpath_quest_catalogue_faction_page',{p_after:10,p_limit:1,p_search:'test',p_faction:'horde'}]]);
+ await assert.rejects(s.page({faction:'unknown'}),/Invalid faction/);
+ assert.equal(calls.length,1);
+});

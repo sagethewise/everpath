@@ -6,9 +6,10 @@ const validId=v=>Number.isSafeInteger(v)&&v>0&&v<=999999999;
 export function createQuestCatalogueService({rpc}){
  if(typeof rpc!=='function')throw Error('Invalid archive adapter');
  return {
-  async page({after=0,limit=50,search=null}={}){
+  async page({after=0,limit=50,search=null,faction=null}={}){
    if(!(after===0||validId(after))||!Number.isSafeInteger(limit)||limit<1||limit>100||search!==null&&(typeof search!=='string'||search.length>100))throw Error('Invalid quest catalogue query');
-   const r=await rpc('everpath_quest_catalogue_page',{p_after:after,p_limit:limit,p_search:search?.trim()||null});
+   if(faction!==null&&!['alliance','horde'].includes(faction))throw Error('Invalid faction');
+   const r=await rpc(faction?'everpath_quest_catalogue_faction_page':'everpath_quest_catalogue_page',{p_after:after,p_limit:limit,p_search:search?.trim()||null,...(faction?{p_faction:faction}:{})});
    if(r?.source!=='supabase-archive'||!Array.isArray(r.rows)||r.rows.length>limit||r.nextAfter!==null&&(!validId(r.nextAfter)||r.nextAfter<=after))throw Error('Quest archive unavailable');
    return r;
   },
