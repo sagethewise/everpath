@@ -1,6 +1,7 @@
-import {egWorld,observedNpcs,observedQuests,mergeNpcRecords,mergeQuestRecords,observedVendor,observedGathering,travelData,hunterPetData} from './world-data.mjs';
+import {egWorld,observedNpcs,observedQuests,mergeNpcRecords,mergeQuestRecords,observedVendor,observedGathering,hunterPetData} from './world-data.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 import {createQuestArchive} from './quest-archive.mjs';
+import {createTravelArchive} from './travel-archive.mjs';
 import {localEndpoint} from './zone-npcs.mjs';
 import report from '../src/data/data-coverage.json' with {type:'json'};
 const matches=(a,b)=>String(a??'').toLowerCase().replace(/[^a-z0-9]/g,'')===String(b??'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -8,7 +9,7 @@ const validZone=z=>{if(typeof z!=='string'||z.length>90||/[^\w\s'’\-]/.test(z)
 const errorState=e=>/402|429|budget|limit/i.test(e.message)?'limited':/KEY|configured|missing/i.test(e.message)?'not-configured':'unavailable';
 export function safeSourceDiagnostic(error){const status=errorState(error),providerStatus=Number(/HTTP (\d{3})/.exec(error.message??'')?.[1])||null;const code=String(error?.cause?.code??'');return {status,providerStatus,...(error.providerCode?{providerCode:error.providerCode}:{}),...(error.responseKind?{responseKind:error.responseKind}:{}),reason:providerStatus?'upstream-http':error?.name==='TimeoutError'?'timeout':['ENOTFOUND','ECONNREFUSED','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(code)?code:error?.name==='SyntaxError'?'invalid-json':'source-unavailable'}}
 export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,quest,gathering,fetchImpl=foreverFetch}){
- const archive=createQuestArchive({env});
+ const archive=createQuestArchive({env}),travelArchive=createTravelArchive({env});
  const withSource=async(remote,local,merge,key)=>{let response=null,reason=null;try{response=await remote()}catch(e){reason=errorState(e)}const records=merge(response?.[key]??[],local);if(!response&&!local.length&&reason==='not-configured')throw Error('FOREVERDB_API_KEY is missing');return {...response,[key]:records,partial:true,snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:response?(response.sourceStatus==='supabase-snapshot'?'saved-snapshot':response.status??'available'):reason,egLink:'saved-observations'},coverage:{...response?.coverage,foreverdbReturned:response?.[key]?.length??0,egLinkReturned:local.length,merged:records.length,upstreamComplete:response?.partial===false},attributionUrl:'https://foreverdb.net',sourceUrl:egWorld.source}};
  return {
   npcs:async b=>{validZone(b.zone);return {...await withSource(()=>npcs(b.zone),observedNpcs(b.scope==='all'?'':b.zone),mergeNpcRecords,'records'),zone:b.zone}},
@@ -18,7 +19,7 @@ export function cumulativeRoutes({env=process.env,npcs,quests,vendor,trainers,qu
   quest:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid quest ID');const saved=egWorld.quests.find(q=>q.id===b.id);const archived=await archive.readCanonicalQuest(b.id)??await archive.readQuest(b.id);if(archived)return saved?{...archived,quest:mergeQuestRecords([archived.quest],[saved])[0]}:archived;let live;try{live=await quest(b)}catch(e){if(!saved)throw e;return {quest:{...saved,zone:saved.starts[0]?.zone??saved.ends[0]?.zone??saved.catalogZone??'',knownInForever:saved.observed===false?null:true,source:saved.observed===false?'EG Link · client definition; availability unconfirmed':'EG Link · observed quest interaction',sourceUrl:egWorld.source},sourceStatus:{foreverdb:errorState(e),egLink:'saved-observations'}}}return saved?{...live,quest:mergeQuestRecords([live.quest],[saved])[0]}:live},
   gathering:async b=>{const value=await gathering(b.profession,b.zone??'',b.mapId??null),extra=observedGathering(b.profession,b.zone??'');return {...value,resources:[...(value.resources??[]),...extra.map(r=>({...r,name:`${r.name} · EG observation`}))],snapshotAt:egWorld.generatedAt,sourceStatus:{foreverdb:value.sourceStatus==='supabase-snapshot'?'saved-snapshot':value.liveAvailable?'available':value.fallbackReason??value.status,egLink:'saved-observations'},partial:true}},
   observedTrainer:async b=>{if(!Number.isSafeInteger(b.id)||b.id<1)throw Error('Invalid trainer ID');return {record:egWorld.trainers.find(t=>t.id===b.id)??null}},
-  travel:async b=>travelData(b),hunterPets:async b=>hunterPetData(b),
+  travel:async b=>travelArchive.read(b),hunterPets:async b=>hunterPetData(b),
   coverage:async b=>{
    if(b.live!==undefined&&typeof b.live!=='boolean')throw Error('Invalid live audit');
    let sourceCheck=null;
