@@ -1,0 +1,1 @@
+export function filterRecipeCatalogue<T extends {name:string;category:string;tierName:string;reagents:readonly {name:string}[]}>(recipes:readonly T[],filters:{query:string;filter:'all'|'available'|'locked'|'unknown';currentSkill:number;minRequired:number|null;maxRequired:number|null;sort:'skill'|'name'},requirement:(r:T)=>number|null):T[];

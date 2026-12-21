@@ -49,10 +49,55 @@
 .dj-raid-overview-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 12px}.dj-raid-overview-title h3{font-size:21px;margin:6px 0}.dj-raid-overview-title>small{color:var(--f-muted);font-size:11px}.dj-raid-chain-progress{display:grid;gap:6px;margin:12px 0}.dj-raid-chain-progress strong{font-size:13px}.dj-raid-quest-section{margin:20px 0}
 .dj-access-section{margin:16px 0;padding:16px;border:1px solid var(--f-hairline);border-radius:12px;background:var(--f-base2);display:grid;gap:12px}
 .dj-access-section h3,.dj-access-section h4{margin:0}.dj-access-group{display:grid;gap:6px}.dj-access-group h4{color:var(--f-muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.dj-access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--f-hairline);flex-wrap:wrap}.dj-access-row:last-child{border-bottom:0}.dj-access-row>div:first-child{flex:1;min-width:180px}.dj-access-row p{font-size:13px;margin-top:4px;color:var(--f-muted)}.dj-access-row small{color:var(--f-muted)}.dj-access-actions{display:flex;gap:8px;flex-wrap:wrap}.dj-access-actions button,.ep-quest-graph-toggle{color:var(--f-text);background:var(--f-base);border:1px solid var(--f-hairline);border-radius:8px;padding:8px 12px;text-align:left;cursor:pointer}.ep-quest-graph-toggle{width:100%;display:block}
+.dj-access-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--f-hairline);flex-wrap:wrap}.dj-access-row:last-child{border-bottom:0}.dj-access-row>div:first-child{flex:1;min-width:180px}.dj-access-row p{font-size:13px;margin-top:4px;color:var(--f-muted)}.dj-access-row small{color:var(--f-muted)}.dj-access-actions{display:flex;gap:8px;flex-wrap:wrap}.dj-access-actions button{color:var(--f-text);background:var(--f-base);border:1px solid var(--f-hairline);border-radius:8px;padding:8px 12px;text-align:left;cursor:pointer}
 .dj-entrance-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
 .dj-interior-map{border:1px solid var(--ep-border, #345565);border-radius:12px;padding:.8rem;margin:0 0 1rem}
 .dj-interior-map summary{cursor:pointer;font-weight:600}
 .dj-interior-map img{display:block;max-width:100%;max-height:65vh;width:auto;height:auto;object-fit:contain;margin:1rem auto 0}
 
 .dj-record-inline{position:relative;width:100%;max-height:none;overflow:visible;box-shadow:none;margin:12px 0 18px;scroll-margin-top:100px}.dj-record-inline .dj-record-body{padding:16px}.dj-record-inline:focus{outline:2px solid var(--f-primary)}.dj-record-inline .dj-record-body header button{cursor:pointer;color:inherit}
+
+/* Journal refinement: glass at the workspace level, not around every row. */
+.dj-page .dj-catalog,.dj-page .dj-detail{background:linear-gradient(145deg,color-mix(in srgb,var(--f-text) 3%,transparent),transparent 55%),var(--f-panel);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--f-text) 9%,transparent)}
+.dj-page .dj-instance{min-height:62px;padding:8px;margin:0;border:0}
+.dj-page .dj-instance-icon{flex-basis:34px;height:34px;background:transparent;border:0}
+.dj-page .dj-instance[aria-pressed=true]{background:var(--ds-glass-highlight),color-mix(in srgb,var(--f-highlight) 13%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--f-text) 15%,transparent)}
+.dj-page .dj-tabs{gap:4px;margin:12px 0 16px;padding-bottom:8px}
+.dj-page .dj-tabs button{min-height:40px;border-radius:12px;padding:8px 12px}
+.dj-page .dj-tabs button[aria-pressed=true],.dj-page .dj-segments button[aria-pressed=true]{background:var(--ds-glass-highlight),color-mix(in srgb,var(--f-highlight) 14%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--f-text) 12%,transparent)}
+.dj-page .dj-metrics{gap:0;margin:16px 0}
+.dj-page .dj-metrics>div{border:0;border-radius:0;background:none;padding:8px 16px}
+.dj-page .dj-metrics>div+div{border-inline-start:1px solid var(--f-hairline)}
+.dj-page .dj-metrics>div:first-child{padding-inline-start:0}
+.dj-quest-planner .dj-quest-group{margin-top:24px}
+.dj-quest-planner .dj-quest-group>h4{margin:0;padding:0 0 8px;text-transform:none;letter-spacing:0;font-size:13px}
+.dj-quest-planner .dj-quest-card{border:0;border-top:1px solid var(--f-hairline);border-radius:0;padding:10px 0;margin:0;background:none}
+.dj-quest-planner .dj-quest-head{gap:10px}
+.dj-quest-planner .dj-quest-title{min-height:44px;padding:2px 4px;min-width:0;border-radius:8px}
+.dj-quest-planner .dj-quest-title strong{overflow-wrap:anywhere}
+.dj-quest-planner .dj-quest-title:hover{background:color-mix(in srgb,var(--f-text) 4%,transparent)}
+.dj-quest-planner .dj-quest-meta,.dj-quest-planner .dj-quest-locations{margin:4px 0 0 32px;gap:3px}
+.dj-quest-planner .dj-quest-meta .dj-faction{padding:0;border:0;color:var(--f-primary)}
+.dj-quest-planner .dj-quest-expanded{border:0;margin-top:8px;padding:0 4px 8px 32px}
+.dj-quest-planner .dj-quest-expanded .dj-quest-locations{margin:12px 0 0}
+.dj-quest-planner .dj-quest-expanded h4{margin:12px 0 4px}
+.dj-quest-planner .dj-quest-expanded .ep-chain-heading{margin:0}
+.dj-quest-planner .dj-quest-expanded p{margin:4px 0}
+.dj-quest-planner .dj-inline-chain{margin-inline-start:32px;min-height:32px;padding:4px 0}
+.dj-quest-planner .dj-editorial-quest{border:0;background:none;border-radius:0;padding:0;margin:6px 0 12px}
+.dj-quest-planner .dj-boss{border:0;border-top:1px solid var(--f-hairline);border-radius:0;margin:0}
+.dj-quest-planner .dj-boss summary{background:none;padding:12px 0}
+.dj-page .dj-access-section{padding:16px 0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none;gap:12px}
+.dj-page .dj-access-section .dj-segments{width:fit-content}
+.dj-page .dj-access-actions button{padding:8px 0;border:0;background:none;color:var(--f-primary);min-height:40px}
+.dj-page .dj-record-inline{border:0;border-block:1px solid var(--f-hairline);border-radius:0;background:none}
+.dj-page .dj-record-inline .dj-record-body{padding:16px 0}
+.dj-page .dj-strategy-note{border:0;border-inline-start:2px solid var(--f-primary);background:none;border-radius:0;padding:8px 12px}
+.dj-page .dj-strategy-ability{border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none;padding:10px 0;margin:0}
+.dj-page .dj-raid-checks{gap:0}
+.dj-page .dj-raid-checks label{border:0;border-bottom:1px solid var(--f-hairline);border-radius:0;padding:10px 0}
+@media(max-width:520px){
+ .dj-quest-planner .dj-quest-expanded{padding-inline-start:0}
+ .dj-page .dj-tabs button{min-height:44px}
+ .dj-page .dj-metrics>div{padding:8px}
+}
