@@ -13,7 +13,7 @@
 
 .ep-explore .ep-atlas-pin>span{display:block;transform:rotate(45deg)}
 
-.ep-page-loading{min-height:40vh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
+.ep-page-loading{min-height:100vh;min-height:100svh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
 
 /* Keep the desktop grid bounded: long filter groups must not stretch the map.
    Keep results scrollable independently; the sidebar itself can scroll if the
