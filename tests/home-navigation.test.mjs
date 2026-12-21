@@ -11,12 +11,25 @@ test('navigation only contains primary routes and secondary destinations are on 
  assert.match(home,/Class Journal/);
 });
 
-test('class journal is read-only and uses the existing archive and catalogue',()=>{
+
+test('class journal restores the original workshop presentation without character mutation',()=>{
  const journal=readFileSync(new URL('../src/views/ClassJournal.tsx',import.meta.url),'utf8');
+ const workshop=readFileSync(new URL('../src/views/ClassWorkshop.tsx',import.meta.url),'utf8');
+ const journey=readFileSync(new URL('../src/views/ClassArchiveJourney.tsx',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
  assert.match(app,/page==='class-journal'\?<ClassJournal/);
- assert.match(journal,/useAtlasLookup<Journal>\('class-journal'/);
- assert.match(journal,/readClassSpellDetails\(slug,ac.signal\)/);
- assert.doesNotMatch(journal,/localStorage|QuestProgressSelect|CharacterChoice|type="checkbox"|writeProgress/);
- for(const tab of ['ability','talent','quest','trainer'])assert.ok(journal.includes("['"+tab+"'"));
+ assert.match(journal,/<ClassWorkshop journal initialClass=\{initialClass\}/);
+ assert.match(workshop,/journal\?'#\/class-journal\?class='\+name.toLowerCase/);
+ assert.match(workshop,/if\(journal\)return \{name:''/);
+ assert.equal((workshop.match(/if\(!journal\)saveProfile/g)||[]).length,2);
+ assert.equal((workshop.match(/!journal&&<CharacterName/g)||[]).length,2);
+ assert.equal((workshop.match(/calculator=\{!journal&&tab==='calculator'\}/g)||[]).length,2);
+ assert.equal((workshop.match(/journal\?<ClassArchiveJourney/g)||[]).length,2);
+ assert.match(workshop,/className="tf2-tree"/);
+ assert.match(workshop,/<ClassOverview className=/);
+ assert.match(workshop,/&from=class-journal/);
+ assert.match(journey,/useAtlasLookup<Journal>\('class-journal'/);
+ assert.match(journey,/readClassSpellDetails\(slug,ac.signal\)/);
+ assert.doesNotMatch(journey,/localStorage|QuestProgressSelect|CharacterChoice|type="checkbox"|writeProgress/);
+ for(const tab of ['ability','quest','trainer'])assert.ok(journey.includes("['"+tab+"'"));
 });
