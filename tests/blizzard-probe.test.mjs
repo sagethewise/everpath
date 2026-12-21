@@ -22,8 +22,9 @@ test('summarizer extracts structure without copying full game data',()=>{
 });
 test('mock endpoints: record partial API failure instead of contaminating demo catalog',async()=>{
  const fetched=await probeAll({config,token:'test',fetcher:async(url)=>url.pathname.includes('/pet/')?{ok:false,status:404}:{ok:true,status:200,json:async()=>({professions:[{id:1}]})}});
- assert.deepEqual(fetched.map(x=>x.status),['response-received','unavailable']);
- assert.equal(fetched[1].httpStatus,404);
+ assert.deepEqual(fetched.map(x=>x.key),ENDPOINTS.map(x=>x.key));
+ assert.equal(fetched.find(x=>x.key==='pets').httpStatus,404);
+ assert.ok(fetched.filter(x=>x.key!=='pets').every(x=>x.status==='response-received'));
 });
 test('default probe config uses explicitly selected Forever namespace',()=>{
  assert.equal(probeConfiguration({}).namespace,'static-forever-eu');

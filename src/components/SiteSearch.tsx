@@ -1,6 +1,6 @@
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {Search,X,BookOpen,Hammer,ArrowRight} from 'lucide-react';
+import {Search,X,BookOpen,Hammer,ArrowRight,ScrollText,Swords,Sparkles,Package} from 'lucide-react';
 import {liveRecipeData} from '../data/recipes-imported';
 import mountReference from '../data/mount-acquisition-reference.json';
 import {mountData} from '../data/mounts-imported';
@@ -8,12 +8,16 @@ import {matchesSearch,saveSearchDestination,SEARCH_EVENT,type SearchDestination}
 import {useDialogFocus} from '../lib/dialog-focus';
 import {GriffinMark} from './GriffinMark';
 
-type Result=SearchDestination & {meta:string};
+type Result=SearchDestination & {meta:string;archive?:boolean;detailed?:boolean;coverage?:string};
+type ArchiveResult={kind:'quest'|'npc'|'spell'|'item'|'dungeon'|'raid';id:string;name:string;context:string;detailed:boolean;coverage:string};
 const pages:Result[]=[
  {kind:'page',page:'home',id:1,name:'Home',query:'',meta:'Page'},
  {kind:'page',page:'professions',id:2,name:'Professions',query:'',meta:'Page'},
  {kind:'page',page:'mounts',id:4,name:'Mount Explorer',query:'',meta:'Page'},
  {kind:'page',page:'story',id:5,name:'Our Story',query:'',meta:'Page'},
+ {kind:'page',page:'dungeons',id:7,name:'Dungeons & Raids',query:'',meta:'Bosses · Loot · Zindanlar ve baskınlar'},
+ {kind:'page',page:'item-catalogue',id:8,name:'Item Catalogue',query:'',meta:'Items · Eşyalar · Gegenstände'},
+ {kind:'page',page:'spell-catalogue',id:9,name:'Spell Catalogue',query:'',meta:'Spells · Yetenekler · Zauber'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
 ];
 function makeIndex():Result[]{
@@ -28,24 +32,43 @@ function makeIndex():Result[]{
  ];
 }
 const catalog=makeIndex();
-function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
+function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='quest')return <ScrollText size={18}/>;if(kind==='spell')return <Sparkles size={18}/>;if(kind==='item')return <Package size={18}/>;if(kind==='raid'||kind==='dungeon')return <Swords size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
- const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
+ const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({'item-catalogue':t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog'),'spell-catalogue':t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
  const dialog=useRef<HTMLElement>(null);useDialogFocus(dialog,open,onClose);
  const [query,setQuery]=useState('');const [active,setActive]=useState(0);const input=useRef<HTMLInputElement>(null);
+ const [archive,setArchive]=useState<{query:string;results:ArchiveResult[];status:string}>({query:'',results:[],status:'idle'});
+ const term=query.trim();const [npcMode,setNpcMode]=useState(false);
+ useEffect(()=>{if(!open||term.length<2||term.length>80)return;const ctrl=new AbortController();setArchive({query:term,results:[],status:'loading'});const timer=window.setTimeout(()=>{fetch(npcMode?'/__everpath/npc-catalogue':'/__everpath/archive-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(npcMode?{search:term,limit:24}:{query:term}),signal:ctrl.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(v=>{if(!ctrl.signal.aborted)setArchive({query:term,results:npcMode&&v.source==='supabase-archive'&&Array.isArray(v.rows)?v.rows.map((n:{id:number;name:string;roles:string[]})=>({kind:'npc' as const,id:String(n.id),name:n.name,context:'',detailed:false,coverage:'indexed'})):Array.isArray(v.results)?v.results:[],status:v.status==='available'||npcMode&&v.source==='supabase-archive'?'available':'unavailable'})}).catch(()=>{if(!ctrl.signal.aborted)setArchive({query:term,results:[],status:'unavailable'})})},300);return()=>{window.clearTimeout(timer);ctrl.abort()}},[open,term,npcMode]);
+ const archiveStatus=term.length>=2&&term.length<=80?(archive.query===term?archive.status:'loading'):'idle';
  useEffect(()=>{if(!open)return;setActive(0);input.current?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onClose();}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[open]);
- const results=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
+ const localResults=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
   const startA=matchesSearch(a.name.slice(0,q.length),q)?0:1;const startB=matchesSearch(b.name.slice(0,q.length),q)?0:1;return startA-startB||a.name.localeCompare(b.name);
  }).slice(0,40)},[query,t]);
- const select=(r:Result)=>{saveSearchDestination(r);navigate(r.page);onClose();setQuery('');window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
+ const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.map(r=>{
+  const id=Number(r.id)||0,params=new URLSearchParams(),label=r.kind==='npc'?'NPC':r.kind==='quest'?t('Quest','Görev','Quest'):r.kind==='spell'?t('Spell','Büyü','Zauber'):r.kind==='item'?t('Item','Eşya','Gegenstand'):r.kind==='raid'?t('Raid','Baskın','Schlachtzug'):t('Dungeon','Zindan','Dungeon');
+  let page:SearchDestination['page']='dungeons',href='';
+  if(r.kind==='spell'){page='spell-catalogue';href='#/spells/'+id}
+  else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='#/atlas?'+params}
+  else if(r.kind==='item'){page='item-catalogue';href='#/items/'+id}
+  else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='#/dungeons?'+params}
+  else{params.set('instance',r.name);href='#/dungeons?'+params}
+  const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
+  return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
+ }):[];
+ const results=[...archiveResults,...(npcMode?[]:localResults)].slice(0,40);
+ useEffect(()=>{setActive(i=>Math.min(i,Math.max(0,results.length-1)))},[results.length,archive.query]);
+ const select=(r:Result)=>{onClose();setQuery('');if(r.href){location.hash=r.href;window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
   <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label={t("Search all of Everpath","Everpath genelinde ara","Ganz Everpath durchsuchen")}>
-   <div className="ep-global-search__input"><Search size={22}/><input ref={input} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder={t("Search recipes, materials, mounts…","Tarif, malzeme, binek ara…","Rezepte, Materialien, Reittiere suchen…")} aria-label={t("Search all Everpath content","Tüm Everpath içeriğinde ara","Alle Everpath-Inhalte durchsuchen")}/><button onClick={onClose} aria-label={t("Close site search","Aramayı kapat","Suche schließen")}><X size={20}/></button></div>
+   <div className="ep-global-search__input"><Search size={22}/><input ref={input} maxLength={80} value={query} onChange={e=>{setQuery(e.target.value);setActive(0)}} onKeyDown={e=>{if(e.key==='ArrowDown'){e.preventDefault();setActive(i=>Math.max(0,Math.min(results.length-1,i+1)))}if(e.key==='ArrowUp'){e.preventDefault();setActive(i=>Math.max(0,i-1))}if(e.key==='Enter'&&results[active]){e.preventDefault();select(results[active])}}} placeholder={npcMode?t("Search NPC names…","NPC adı ara…","NPC-Namen suchen…"):t("Search quests, spells, items, dungeons…","Görev, büyü, eşya, zindan ara…","Quests, Zauber, Gegenstände, Dungeons suchen…")} aria-label={t("Search all Everpath content","Tüm Everpath içeriğinde ara","Alle Everpath-Inhalte durchsuchen")}/><button onClick={onClose} aria-label={t("Close site search","Aramayı kapat","Suche schließen")}><X size={20}/></button></div>
+   <div className="ep-global-search__categories" role="group" aria-label={t("Search category","Arama kategorisi","Suchkategorie")}><button aria-pressed={!npcMode} onClick={()=>{if(!npcMode)return;setNpcMode(false);setArchive({query:"",results:[],status:"idle"});setActive(0)}}>{t("All","Tümü","Alle")}</button><button aria-pressed={npcMode} onClick={()=>{if(npcMode)return;setNpcMode(true);setArchive({query:"",results:[],status:"idle"});setActive(0)}}>NPC</button></div>
    <p className="ep-global-search__caption">{query.trim()?t(`${results.length} matching results (up to 40)`,`${results.length} eşleşen sonuç (en fazla 40)`,`${results.length} Treffer (bis zu 40)`):t("Explore Everpath pages","Everpath sayfalarını keşfet","Everpath-Seiten entdecken")} · {t('↑ ↓ Navigate · Enter Open · Esc Close','↑ ↓ Gezin · Enter Aç · Esc Kapat','↑ ↓ Navigieren · Enter Öffnen · Esc Schließen')}</p>
-   <div className="ep-global-search__results" role="listbox" aria-label={t("Search results","Arama sonuçları","Suchergebnisse")}>{results.length?results.map((r,i)=><button type="button" role="option" aria-selected={active===i} key={`${r.kind}:${r.id}`} className={active===i?'is-active':''} onMouseEnter={()=>setActive(i)} onClick={()=>select(r)}><span className="ep-global-search__icon"><ResultIcon kind={r.kind}/></span><span className="ep-global-search__result-text"><strong>{pageLabel(r)}</strong><small>{r.meta}</small></span><ArrowRight size={15}/></button>):<div className="ep-global-search__empty">{t("Nothing found. Try an item name, profession or collection category.","Sonuç bulunamadı. Bir eşya adı, meslek veya koleksiyon kategorisi dene.","Nichts gefunden. Versuche einen Gegenstandsnamen, Beruf oder eine Sammlungskategorie.")}</div>}</div>
-   <div className="ep-global-search__foot">{t("Searches imported Blizzard catalogs and Everpath tools on this device. No personal data is sent to an external search service.","Bu cihazdaki Blizzard katalogları ve Everpath araçlarında arar. Harici arama hizmetine kişisel veri gönderilmez.","Durchsucht importierte Blizzard-Kataloge und Everpath-Werkzeuge auf diesem Gerät. Keine personenbezogenen Daten werden an externe Suchdienste gesendet.")}</div>
+   {archiveStatus==='loading'&&<p className="ep-global-search__caption" role="status">{t('Searching saved game data…','Kayıtlı oyun verileri aranıyor…','Gespeicherte Spieldaten werden durchsucht…')}</p>}{archiveStatus==='unavailable'&&<p className="ep-global-search__caption" role="status">{t('Archive unavailable; local results remain.','Arşiv kullanılamıyor; yerel sonuçlar gösteriliyor.','Archiv nicht verfügbar; lokale Ergebnisse bleiben.')}</p>}
+   <div className="ep-global-search__results" role="listbox" aria-label={t("Search results","Arama sonuçları","Suchergebnisse")}>{results.length?results.map((r,i)=><button type="button" role="option" aria-selected={active===i} key={r.archiveKey??`local:${r.kind}:${r.id}`} className={active===i?'is-active':''} onMouseEnter={()=>setActive(i)} onClick={()=>select(r)}><span className="ep-global-search__icon"><ResultIcon kind={r.kind}/></span><span className="ep-global-search__result-text"><strong>{pageLabel(r)}</strong><small>{r.meta}</small></span><ArrowRight size={15}/></button>):<div className="ep-global-search__empty">{t("Nothing found. Try an item name, profession or collection category.","Sonuç bulunamadı. Bir eşya adı, meslek veya koleksiyon kategorisi dene.","Nichts gefunden. Versuche einen Gegenstandsnamen, Beruf oder eine Sammlungskategorie.")}</div>}</div>
+   <div className="ep-global-search__foot">{t("Searches saved Supabase game records and local catalogs. Search text is sent to Everpath; no live ForeverDB request is made for search.","Supabase’de kayıtlı oyun verilerini ve yerel katalogları arar. Arama metni Everpath’e gönderilir; arama için canlı ForeverDB isteği yapılmaz.","Durchsucht gespeicherte Supabase-Spieldaten und lokale Kataloge. Suchtext wird an Everpath gesendet; keine Live-Anfrage an ForeverDB für die Suche.")}</div>
   </section>
  </div>
 }

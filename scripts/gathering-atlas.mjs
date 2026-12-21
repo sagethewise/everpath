@@ -1,3 +1,4 @@
+import {createProviderArchiveReader} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Everpath Gathering Atlas – local dev only; ForeverDB key never leaves server. */
 const ALLOWED=new Set(['herbalism','mining','skinning','fishing']);
@@ -35,25 +36,27 @@ export function mergeGatheringReference(live,saved){
  for(const z of saved.zones)if(!zones.some(v=>normalizedName(v.name)===normalizedName(z.name)))zones.push(z);
  return {...live,status:'live-with-reference',referenceCoverage:saved.referenceCoverage,referenceRecordedAt:saved.recordedAt,resources,zones,ranges:live.ranges?.length?live.ranges:saved.ranges,diagnostic:{...live.diagnostic,matchedResources:resources.length}};
 }
-export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createGatheringService({env=process.env,fetchImpl=foreverFetch,now=Date.now,archiveReader=createProviderArchiveReader({env})}={}){
  const cache=new Map();
  return async function getGathering(slug,zone='',mapId=null){
   if(!ALLOWED.has(slug))throw Error('Unsupported gathering profession');
   if(typeof zone!=='string'||zone.length>90||/[<>]/.test(zone))throw Error('Invalid zone');
   if(mapId!==null&&(!Number.isSafeInteger(mapId)||mapId<1))throw Error('Invalid map ID');
   const token=env.FOREVERDB_API_KEY;
-  if(!token)return savedGathering(slug,zone,mapId);
   const key=slug+':'+zone.toLowerCase()+':'+(mapId??'');
   const prior=cache.get(key);if(prior&&now()-prior.at<60000)return prior.data;
   try{
-   const url=new URL('https://foreverdb.net/api/v1/gathering/'+slug);
+   const url=new URL('https://api.foreverdb.net/api/v1/gathering/'+slug);
    if(zone)url.searchParams.set('zone',String(mapId??zone));
+   const archived=await archiveReader('gathering/'+slug,zone?{zone:String(mapId??zone)}:{});
+   if(archived){const data={...mergeGatheringReference(normalizeGathering(archived,slug,zone,mapId),savedGathering(slug,zone,mapId,'no-zone-resources')),sourceStatus:'supabase-snapshot',savedAt:archived.savedAt??null};cache.set(key,{at:now(),data});return data;}
+   if(!token)return savedGathering(slug,zone,mapId);
    const r=await fetchImpl(url.href,{headers:{'X-API-Key':token,Accept:'application/json','User-Agent':'Everpath/2.12 (companion)'},signal:AbortSignal.timeout(15000)});
    if(!r.ok)throw Error(r.status===429?'ForeverDB request limit reached':`ForeverDB HTTP ${r.status}`);
    const json=await r.json();
    if(env.FOREVERDB_DEVELOPER_ID&&json?.meta?.client&&json.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer ID mismatch');
    const live=normalizeGathering(json,slug,zone,mapId);
-   const data=mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources'));
+   const data={...mergeGatheringReference(live,savedGathering(slug,zone,mapId,'no-zone-resources')),sourceStatus:json.dataSource==='supabase-provider-archive'?'supabase-snapshot':'live-provider',savedAt:json.savedAt??null};
    cache.set(key,{at:now(),data});return data;
   }catch(error){
    if(error instanceof Error&&error.message==='ForeverDB developer ID mismatch')throw error;

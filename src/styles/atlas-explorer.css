@@ -14,3 +14,17 @@
 .ep-explore .ep-atlas-pin>span{display:block;transform:rotate(45deg)}
 
 .ep-page-loading{min-height:40vh;display:grid;place-items:center;color:var(--f-muted);background:var(--f-base);padding:40px}
+
+/* Keep the desktop grid bounded: long filter groups must not stretch the map.
+   Keep results scrollable independently; the sidebar itself can scroll if the
+   filters require more than the available space. Mobile uses document scrolling. */
+.ep-atlas-app.ep-explore .ep-atlas-layout{align-items:start}
+.ep-atlas-app.ep-explore .ep-atlas-layout > .ep-atlas-sidebar{align-self:start;min-width:0;min-height:0;height:auto;max-height:clamp(520px,calc(100dvh - 112px),820px);overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > :not(.ep-explore-results){flex-shrink:0;min-width:0}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-results{flex:1 1 320px;min-height:160px;max-height:320px;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-gutter:stable}
+.ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-pagination{flex:0 0 auto;position:static;margin-top:0;padding-bottom:2px}
+.ep-atlas-app.ep-explore .ep-atlas-map-area,.ep-atlas-app.ep-explore .ep-atlas-details{min-width:0}
+@media(max-width:700px){
+ .ep-atlas-app.ep-explore .ep-atlas-layout > .ep-atlas-sidebar{max-height:none;overflow:visible}
+ .ep-atlas-app.ep-explore .ep-atlas-sidebar > .ep-explore-results{flex:0 1 auto;min-height:90px;max-height:230px}
+}

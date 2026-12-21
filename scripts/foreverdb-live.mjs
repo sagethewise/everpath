@@ -1,3 +1,6 @@
+import {createArchivedRecipeService} from './recipe-archive-service.mjs';
+import {createQuestArchive} from './quest-archive.mjs';
+import {withProviderArchive,createProviderArchiveReader} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Server-only ForeverDB adapter. Does not expose the key or raw responses. */
 const SLUGS = new Set(['alchemy','blacksmithing','enchanting','engineering','leatherworking','tailoring','herbalism','mining','skinning','cooking','first-aid','fishing']);
@@ -18,7 +21,7 @@ export function sanitizeRecipe(r,meta={}){
   }).filter(Boolean);
   return {spellId:Number(r.spellId),name:onlyText(r.name,150),skill:{orange:Number.isFinite(skill.orange)?skill.orange:null,yellow:Number.isFinite(skill.yellow)?skill.yellow:null,green:Number.isFinite(skill.green)?skill.green:null,grey:Number.isFinite(skill.grey)?skill.grey:null,orangeSource:onlyText(skill.orangeSource,30)},newInForever:r.newInForever===true,changedFromClassic:r.changedFromClassic===true,sources,scrolls,sourceCount:src.length,hasLearningInfo:Boolean(r.learnedFrom),speculation:r.speculation===true,build:onlyText(meta.build,60),url:typeof r.url==='string'&&r.url.startsWith('https://foreverdb.net/')?r.url:null};
 }
-export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){fetchImpl=withProviderArchive(fetchImpl,{env});
   return async function lookup({slug,spellId,name}){
     const apiKey=env.FOREVERDB_API_KEY;
     if(!apiKey)throw new Error('FOREVERDB_API_KEY is missing in the local .env');
@@ -30,7 +33,7 @@ export function createForeverDbService({env=process.env,fetchImpl=foreverFetch,n
     // Name filtering bounds API use; final match MUST be exact spell ID.
     let offset=0,matched=null,meta={},count=0;
     while(offset<200){
-      const u=new URL(`https://foreverdb.net/api/v1/professions/${slug}`);
+      const u=new URL(`https://api.foreverdb.net/api/v1/professions/${slug}`);
       u.searchParams.set('q',name);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
       const response=await fetchImpl(u.toString(),{headers:{'X-API-Key':apiKey,'Accept':'application/json','User-Agent':'Everpath/2.4 (local companion)'},signal:AbortSignal.timeout(12000)});
       if(!response.ok){if(response.status===429)throw new Error('ForeverDB rate limit exceeded; retry later');throw new Error(`ForeverDB API returned HTTP ${response.status}`)}
@@ -49,7 +52,7 @@ export function foreverDbPlugin(){
   return {name:'everpath-local-foreverdb',apply:'serve',configureServer(server){
     // Read local secrets at development-server start; Vite does not populate process.env from .env by default.
     if(typeof process.loadEnvFile==='function'){try{process.loadEnvFile('.env')}catch{}}
-    const lookup=createForeverDbService({env:{...process.env}});
+    const lookup=createArchivedRecipeService({rpc:createQuestArchive({env:{...process.env}}).rpc});
     server.middlewares.use('/__everpath/foreverdb-recipe',async(req,res)=>{
       res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','private, no-store');
       if(req.method!=='POST'){res.statusCode=405;res.end(JSON.stringify({error:'Method not allowed'}));return}
@@ -65,16 +68,15 @@ export function foreverDbPlugin(){
 }
 
 // One paged profession request, not one request per recipe. No guessed requirements.
-export function createProfessionSkillsService({env=process.env,fetchImpl=foreverFetch}={}){
+export function createProfessionSkillsService({env=process.env,fetchImpl=foreverFetch,archiveReader=createProviderArchiveReader({env})}={}){
  return async ({slug,offset=0})=>{
   if(!SLUGS.has(slug)||!Number.isSafeInteger(offset)||offset<0||offset>3000||offset%100!==0)throw Error('Invalid profession page');
-  if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');
-  const u=new URL('https://foreverdb.net/api/v1/professions/'+slug);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
-  const res=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)});
-  if(!res.ok)throw Error('ForeverDB HTTP '+res.status);
-  const raw=await res.json(),rows=raw.data?.recipes;if(!Array.isArray(rows))throw Error('Invalid source response');
+  const u=new URL('https://api.foreverdb.net/api/v1/professions/'+slug);u.searchParams.set('limit','100');u.searchParams.set('offset',String(offset));
+  let raw=await archiveReader('professions/'+slug,{limit:100,offset});
+  if(!raw){if(!env.FOREVERDB_API_KEY)throw Error('FOREVERDB_API_KEY is missing');const res=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json'},signal:AbortSignal.timeout(15000)});if(!res.ok)throw Error('ForeverDB HTTP '+res.status);raw=await res.json();}
+  const rows=raw.data?.recipes;if(!Array.isArray(rows))throw Error('Invalid source response');
   if(env.FOREVERDB_DEVELOPER_ID&&raw.meta?.client&&raw.meta.client!==env.FOREVERDB_DEVELOPER_ID)throw Error('ForeverDB developer identity mismatch');
   const records=rows.map(r=>{const s=sanitizeRecipe(r,raw.meta);if(!s||!Number.isSafeInteger(s.spellId)||s.spellId<1||!s.name)return null;const required=[r.requiredSkill,r.requiredSkillLevel,r.skillRequirement,r.requiresSkill,r.required_skill_level,r.skill?.required,r.skill?.requiredSkill,r.learnedFrom?.requiredSkill,r.learnedFrom?.skillRequirement].find(v=>Number.isSafeInteger(v)&&v>=0&&v<=999)??null;return {id:s.spellId,name:s.name,required,skill:s.skill,speculation:s.speculation}}).filter(Boolean);
-  return {records,nextOffset:rows.length===100&&offset<3000?offset+100:null,build:raw.meta?.build??null,attributionUrl:'https://foreverdb.net'};
+  return {records,sourceStatus:raw.dataSource==='supabase-provider-archive'?'supabase-snapshot':'live-provider',nextOffset:rows.length===100&&offset<3000?offset+100:null,build:raw.meta?.build??null,attributionUrl:'https://foreverdb.net'};
  };
 }

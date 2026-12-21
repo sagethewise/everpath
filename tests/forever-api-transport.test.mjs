@@ -1,0 +1,5 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {foreverApiTransport,createForeverFetch} from '../scripts/forever-budget.mjs';
+test('requests the documented API host without forwarding credentials to redirects',async()=>{let seen;await foreverApiTransport('https://foreverdb.net/api/v1/dungeons?limit=100',{headers:{'X-API-Key':'fixture'}},async(u,init)=>{seen={url:u.href,headers:init.headers,redirect:init.redirect};return Response.json({data:[]})});assert.equal(seen.url,'https://api.foreverdb.net/api/v1/dungeons?limit=100');assert.equal(seen.headers.get('X-API-Key'),'fixture');assert.match(seen.headers.get('User-Agent'),/Everpath/);assert.equal(seen.redirect,'error');});
+test('dedicated API host remains rate limited',async()=>{let n=0;const fetcher=createForeverFetch({minuteLimit:1,fetchImpl:async()=>{n++;return Response.json({data:[]})}});await fetcher('https://api.foreverdb.net/api/v1/dungeons');const second=await fetcher('https://api.foreverdb.net/api/v1/meta');assert.equal(n,1);assert.equal(second.status,429)});

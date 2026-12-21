@@ -1,0 +1,14 @@
+import type {Progress} from './eligibility-model.mjs';
+export const ACTIVE_KEY:string,PROGRESS_EVENT:string,DEFAULT_PROFILE:string;
+export function namedProfile(name:string):string;
+export function journeyProfile(key:string):string;
+export function validProfile(profile:unknown):boolean;
+export function profileLabel(profile:string):string;
+export function activeProfile(storage:Storage):string;
+export function setActiveProfile(storage:Storage,p:string):void;
+export function readProgress(storage:Storage,p:string):Record<number,Progress>;
+export function writeProgress(storage:Storage,p:string,id:number,state:Progress):Record<number,Progress>;
+export function knownProfiles(storage:Storage):string[];
+export type RouteGraph={exists:boolean;truncated:boolean;nodes:{id:number;name:string;status:string;side:string|null;requiredLevel:number|null;previousDepth:number|null;nextDepth:number|null}[];edges:{fromId:number;toId:number;reportedBy:number;direction:string;relation:string;source:string|null}[]};
+export type RouteRow={id:number;state:'active'|'completed'|'lead'|'review'|'blocked'|'reference';reason:string;progress:Progress};
+export function suggestProgress(graph:RouteGraph,progress?:Record<number,Progress>,character?:{level?:number;faction?:string}):RouteRow[];

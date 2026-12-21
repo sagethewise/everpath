@@ -79,3 +79,12 @@ See [VERCEL-KURULUM.md](VERCEL-KURULUM.md) for the intended project/domain, key 
 ## Data Completeness Program
 
 The cumulative live-data development branch adds the Data Coverage Dashboard (`#/coverage`), observed travel and Hunter Pets to Living Atlas, and merges licensed EG Link records with existing Blizzard / ForeverDB flows. See [program scope, reproduction and remaining gaps](docs/data/DATA-COMPLETENESS-PROGRAM.md). Production is not updated by this development branch.
+
+## License and data governance
+
+Everpath is an independent fan project (https://everpath.zindangunlukleri.com). Original software that we have authority to license is MIT-licensed; see [LICENSE](LICENSE). Third-party content, game assets and data are not covered by this blanket software grant. Explicitly licensed original datasets use CC BY 4.0; eligible Warcraft Wiki adaptations use CC BY-SA 4.0. Existing provider rights and notices remain in force.
+
+- [License scope and notices](NOTICE.md)
+- [Contribution policy](CONTRIBUTING.md)
+- [Data sources](docs/DATA_SOURCES.md)
+- [Data governance](docs/DATA_GOVERNANCE.md)

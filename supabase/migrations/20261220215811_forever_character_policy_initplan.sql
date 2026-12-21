@@ -1,0 +1,4 @@
+alter policy character_snapshot_read on public.forever_character_snapshots using ((select auth.uid())=user_id and coalesce((select auth.jwt())->>'is_anonymous','false')='false');
+alter policy character_snapshot_create on public.forever_character_snapshots with check ((select auth.uid())=user_id and coalesce((select auth.jwt())->>'is_anonymous','false')='false');
+alter policy character_snapshot_update on public.forever_character_snapshots using ((select auth.uid())=user_id and coalesce((select auth.jwt())->>'is_anonymous','false')='false') with check ((select auth.uid())=user_id and coalesce((select auth.jwt())->>'is_anonymous','false')='false');
+alter policy character_snapshot_delete on public.forever_character_snapshots using ((select auth.uid())=user_id and coalesce((select auth.jwt())->>'is_anonymous','false')='false');

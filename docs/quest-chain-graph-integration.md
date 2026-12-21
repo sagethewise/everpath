@@ -1,0 +1,11 @@
+# Quest chain graph — 2026-12-20
+
+Shared Supabase migration 20261220185532 applied. Service-role-only SECURITY INVOKER RPC `everpath_quest_chain_graph(bigint)`; anon and authenticated cannot execute. Tested under service_role. No external provider requests. Existing quest catalogue and chain records remain unchanged.
+
+Archive audit: 8,554 direction-specific rows, 4,187 owning quest IDs, 19 distinct referenced IDs absent from the catalogue, no self edges. Explore recorded previous and next directions independently, not invented inverse edges or sibling paths. Preserve exact quest ID, relation, source, reporting ID and direction per edge. Missing or not-implemented nodes are explicit terminal references; indexed nodes are distinct from detailed records. Class references are evidence only, not proof of class restriction. The graph is not a solver for eligibility, OR/AND groups or an optimal route.
+
+Limits: 16 steps in each direction, 160 returned nodes, 600 returned edges. nodeCount is distinct discovered nodes before the node cap; edgeCount is edges between chosen nodes before the edge cap. Reference/indexed counts describe returned nodes. Truncation means a known depth/record boundary; false does not demonstrate that the game data is complete. Alternative evidence is grouped by target, direction and source, not merged into a global mandatory order.
+
+Live samples (root ID, nodes, edges): Onyxia Alliance 6502 (20,20), Horde 6602 (17,18), Dalaran Alliance 92432 (5,4), Horde 93680 (6,5); all below bounds. 8922 (103,175) reached depth boundary. Unknown ID 999999999 returns exists=false, never a fabricated quest. Initial samples passed the service parser. No new graph security advisor findings; unrelated existing project findings remain.
+
+Everpath POST quest catalogue detail accepts graph:true exclusively with links:false. Lazy TR/EN/DE graph panel in quest catalogue, Atlas quest details, dungeon quest/detail/access and Class Journey; selects earlier/following relationship groups, shows raw provenance and links to exact IDs. Wing selection/access associations are unchanged. Dungeon Diaries uses the same DB RPC through its server GET quest API with graph=1. No build, preview deployment or production deployment; browser layout not verified.

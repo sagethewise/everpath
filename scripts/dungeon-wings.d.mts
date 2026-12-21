@@ -1,0 +1,1 @@
+export function projectWingCatalogue<T extends {name:string;kind:string;id:number|null;minLevel:number|null}>(rows:T[]):(T & {wingSlug?:string;parentSlug?:string;parentName?:string;wingScope?:'provider'|'parent'|'reference';levelSource?:string;levelScope?:string})[];

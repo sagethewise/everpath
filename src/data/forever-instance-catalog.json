@@ -1,0 +1,1428 @@
+{
+  "instances": [
+    {
+      "slug": "hall-of-thanes",
+      "id": 3065,
+      "name": "Hall of Thanes",
+      "kind": "dungeon",
+      "zone": "Ironforge",
+      "minLevel": 13,
+      "maxLevel": 20,
+      "capacity": 5,
+      "coordinates": {
+        "x": 43.5,
+        "y": 52
+      },
+      "entrances": [
+        {
+          "zone": "Ironforge",
+          "x": 43.5,
+          "y": 52,
+          "scope": "approximate",
+          "mapPath": "/maps/ironforge.webp",
+          "source": "Editorially reviewed throne room approach; community guides, conflicting client coordinate retained separately",
+          "sourceUrls": [
+            "https://www.warcrafttavern.com/forever/news/how-to-find-the-hall-of-thanes-dungeon-quests/",
+            "https://www.icy-veins.com/wow-forever/hall-of-thanes-guide/"
+          ]
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/3065-the-hall-of-thanes",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": [],
+      "interiorMap": "/maps/the-hall-of-thanes.webp",
+      "previousEntrances": [
+        {
+          "x": 77.1,
+          "y": 51.3,
+          "zone": "Ironforge",
+          "source": "Forever client",
+          "uiMapId": 1455,
+          "scope": "entrance",
+          "mapPath": "/maps/ironforge.webp"
+        }
+      ],
+      "locationNote": [
+        "Great Forge’dan High Seat’e git; taht odasının solundaki geçitten Old Ironforge’a in. İşaret yaklaşık konumu gösterir.",
+        "From the Great Forge, enter the High Seat and descend through the passage on the left into Old Ironforge. The marker is approximate.",
+        "Von der Großen Schmiede zum Hohen Sitz; links durch den Gang nach Alt-Eisenschmiede hinab. Die Markierung ist ungefähr."
+      ],
+      "interiorMaps": [
+        {
+          "path": "/maps/the-hall-of-thanes.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
+    },
+    {
+      "slug": "ragefire-chasm",
+      "id": 389,
+      "name": "Ragefire Chasm",
+      "kind": "dungeon",
+      "zone": "Orgrimmar",
+      "minLevel": 13,
+      "maxLevel": 18,
+      "capacity": 5,
+      "coordinates": {
+        "x": 52.96,
+        "y": 48.87
+      },
+      "entrances": [
+        {
+          "x": 52.96,
+          "y": 48.87,
+          "zone": "Orgrimmar",
+          "source": "Forever client",
+          "uiMapId": 1454,
+          "scope": "entrance",
+          "mapPath": "/maps/orgrimmar.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/389-ragefire-chasm",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "locationNote": [
+        "Orgrimmar, Cleft of Shadow’un alt katındaki portal. Doğrulanmış başka fiziksel giriş yok.",
+        "Portal at the lower level of Cleft of Shadow, Orgrimmar. No other physical entrance has been verified.",
+        "Portal auf der unteren Ebene der Kluft der Schatten in Orgrimmar. Kein weiterer physischer Eingang bestätigt."
+      ]
+    },
+    {
+      "slug": "ruins-of-lordaeron",
+      "id": 2999,
+      "name": "Ruins of Lordaeron",
+      "kind": "dungeon",
+      "zone": "Tirisfal Glades",
+      "minLevel": 15,
+      "maxLevel": 22,
+      "capacity": 5,
+      "coordinates": {
+        "x": 63.3,
+        "y": 67.5
+      },
+      "entrances": [
+        {
+          "x": 63.3,
+          "y": 67.5,
+          "zone": "Tirisfal Glades",
+          "source": "Forever client",
+          "uiMapId": 1420,
+          "scope": "entrance",
+          "mapPath": "/maps/tirisfal-glades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/2999-ruins-of-lordaeron",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": [],
+      "interiorMap": "/maps/ruins-of-lordaeron.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/ruins-of-lordaeron.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
+    },
+    {
+      "slug": "deadmines",
+      "id": 36,
+      "name": "The Deadmines",
+      "kind": "dungeon",
+      "zone": "Westfall",
+      "minLevel": 17,
+      "maxLevel": 26,
+      "capacity": 5,
+      "coordinates": {
+        "x": 38.16,
+        "y": 77.48
+      },
+      "entrances": [
+        {
+          "x": 38.16,
+          "y": 77.48,
+          "zone": "Westfall",
+          "source": "Forever client",
+          "uiMapId": 1436,
+          "scope": "entrance",
+          "mapPath": "/maps/westfall.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/36-deadmines",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "wailing-caverns",
+      "id": 43,
+      "name": "Wailing Caverns",
+      "kind": "dungeon",
+      "zone": "The Barrens",
+      "minLevel": 17,
+      "maxLevel": 24,
+      "capacity": 5,
+      "coordinates": {
+        "x": 47.69,
+        "y": 34.98
+      },
+      "entrances": [
+        {
+          "x": 47.69,
+          "y": 34.98,
+          "zone": "The Barrens",
+          "source": "Forever client",
+          "uiMapId": 1413,
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/43-wailing-caverns",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "shadowfang-keep",
+      "id": 33,
+      "name": "Shadowfang Keep",
+      "kind": "dungeon",
+      "zone": "Silverpine Forest",
+      "minLevel": 20,
+      "maxLevel": 30,
+      "capacity": 5,
+      "coordinates": {
+        "x": 44.72,
+        "y": 67.77
+      },
+      "entrances": [
+        {
+          "x": 44.72,
+          "y": 67.77,
+          "zone": "Silverpine Forest",
+          "source": "Forever client",
+          "uiMapId": 1421,
+          "scope": "entrance",
+          "mapPath": "/maps/silverpine-forest.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/33-shadowfang-keep",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "blackfathom-deeps",
+      "id": 48,
+      "name": "Blackfathom Deeps",
+      "kind": "dungeon",
+      "zone": "Ashenvale",
+      "minLevel": 24,
+      "maxLevel": 32,
+      "capacity": 5,
+      "coordinates": {
+        "x": 16.5,
+        "y": 11.03
+      },
+      "entrances": [
+        {
+          "x": 16.5,
+          "y": 11.03,
+          "zone": "Ashenvale",
+          "source": "Forever client",
+          "uiMapId": 1440,
+          "scope": "entrance",
+          "mapPath": "/maps/ashenvale.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/48-blackfathom-deeps",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "stockade",
+      "id": 34,
+      "name": "The Stockade",
+      "kind": "dungeon",
+      "zone": "Stormwind City",
+      "minLevel": 24,
+      "maxLevel": 32,
+      "capacity": 5,
+      "coordinates": {
+        "x": 50.35,
+        "y": 66.18
+      },
+      "entrances": [
+        {
+          "x": 19.81,
+          "y": 35.55,
+          "zone": "Elwynn Forest",
+          "source": "Forever client",
+          "uiMapId": 1429,
+          "scope": "entrance",
+          "mapPath": "/maps/elwynn-forest.webp"
+        },
+        {
+          "x": 50.35,
+          "y": 66.18,
+          "zone": "Stormwind City",
+          "source": "Forever client",
+          "uiMapId": 1453,
+          "scope": "entrance",
+          "mapPath": "/maps/stormwind-city.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/34-stormwind-stockade",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "excavation-wetlands",
+      "id": 2998,
+      "name": "Excavation Site: Wetlands",
+      "kind": "dungeon",
+      "zone": "Wetlands",
+      "minLevel": 26,
+      "maxLevel": 33,
+      "capacity": 5,
+      "coordinates": {
+        "x": 24.5,
+        "y": 73.4
+      },
+      "entrances": [
+        {
+          "x": 24.5,
+          "y": 73.4,
+          "zone": "Wetlands",
+          "source": "Forever client",
+          "uiMapId": 1437,
+          "scope": "entrance",
+          "mapPath": "/maps/wetlands.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/2998-excavation-site-wetlands",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": [],
+      "interiorMap": "/maps/excavation-site-wetlands.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/excavation-site-wetlands.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
+    },
+    {
+      "slug": "city-of-dalaran",
+      "id": 2959,
+      "name": "City of Dalaran",
+      "kind": "dungeon",
+      "zone": "Silverpine Forest",
+      "minLevel": 28,
+      "maxLevel": 35,
+      "capacity": 5,
+      "coordinates": {
+        "x": 69.6,
+        "y": 46.1
+      },
+      "entrances": [
+        {
+          "x": 69.6,
+          "y": 46.1,
+          "zone": "Silverpine Forest",
+          "source": "Forever client",
+          "uiMapId": 1421,
+          "scope": "entrance",
+          "mapPath": "/maps/silverpine-forest.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/2959-city-of-dalaran",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": [],
+      "interiorMap": "/maps/city-of-dalaran.webp",
+      "interiorMaps": [
+        {
+          "path": "/maps/city-of-dalaran.webp",
+          "scope": "layout",
+          "bosses": []
+        }
+      ]
+    },
+    {
+      "slug": "sm-graveyard",
+      "id": 189,
+      "name": "Scarlet Monastery: Graveyard",
+      "kind": "dungeon",
+      "zone": "Tirisfal Glades",
+      "minLevel": 28,
+      "maxLevel": 38,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 85.08,
+          "y": 31.38,
+          "zone": "Tirisfal Glades",
+          "source": "Forever client",
+          "uiMapId": 1420,
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/189-scarlet-monastery",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "sm-graveyard",
+      "parentSlug": "scarlet-monastery",
+      "parentName": "Scarlet Monastery",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "gnomeregan",
+      "id": 90,
+      "name": "Gnomeregan",
+      "kind": "dungeon",
+      "zone": "Dun Morogh",
+      "minLevel": 29,
+      "maxLevel": 38,
+      "capacity": 5,
+      "coordinates": {
+        "x": 17.67,
+        "y": 39.15
+      },
+      "entrances": [
+        {
+          "x": 17.67,
+          "y": 39.15,
+          "zone": "Dun Morogh",
+          "source": "Forever client",
+          "uiMapId": 1426,
+          "scope": "entrance",
+          "mapPath": "/maps/dun-morogh.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/90-gnomeregan",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "razorfen-kraul",
+      "id": 47,
+      "name": "Razorfen Kraul",
+      "kind": "dungeon",
+      "zone": "The Barrens",
+      "minLevel": 29,
+      "maxLevel": 38,
+      "capacity": 5,
+      "coordinates": {
+        "x": 42.27,
+        "y": 89.87
+      },
+      "entrances": [
+        {
+          "x": 42.27,
+          "y": 89.87,
+          "zone": "The Barrens",
+          "source": "Forever client",
+          "uiMapId": 1413,
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/47-razorfen-kraul",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "sm-library",
+      "id": 189,
+      "name": "Scarlet Monastery: Library",
+      "kind": "dungeon",
+      "zone": "Tirisfal Glades",
+      "minLevel": 29,
+      "maxLevel": 39,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 85.08,
+          "y": 31.38,
+          "zone": "Tirisfal Glades",
+          "source": "Forever client",
+          "uiMapId": 1420,
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/189-scarlet-monastery",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "sm-library",
+      "parentSlug": "scarlet-monastery",
+      "parentName": "Scarlet Monastery",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "sm-armory",
+      "id": 189,
+      "name": "Scarlet Monastery: Armory",
+      "kind": "dungeon",
+      "zone": "Tirisfal Glades",
+      "minLevel": 32,
+      "maxLevel": 42,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 85.08,
+          "y": 31.38,
+          "zone": "Tirisfal Glades",
+          "source": "Forever client",
+          "uiMapId": 1420,
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/189-scarlet-monastery",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "sm-armory",
+      "parentSlug": "scarlet-monastery",
+      "parentName": "Scarlet Monastery",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "sm-cathedral",
+      "id": 189,
+      "name": "Scarlet Monastery: Cathedral",
+      "kind": "dungeon",
+      "zone": "Tirisfal Glades",
+      "minLevel": 35,
+      "maxLevel": 45,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 85.08,
+          "y": 31.38,
+          "zone": "Tirisfal Glades",
+          "source": "Forever client",
+          "uiMapId": 1420,
+          "scope": "shared-approach",
+          "mapPath": "/maps/tirisfal-glades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/189-scarlet-monastery",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "sm-cathedral",
+      "parentSlug": "scarlet-monastery",
+      "parentName": "Scarlet Monastery",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "drowned-city",
+      "id": null,
+      "name": "The Drowned City",
+      "kind": "dungeon",
+      "zone": "Stranglethorn Vale",
+      "minLevel": 35,
+      "maxLevel": 40,
+      "capacity": 5,
+      "coordinates": {
+        "x": 21,
+        "y": 28
+      },
+      "entrances": [
+        {
+          "zone": "Stranglethorn Vale",
+          "x": 21,
+          "y": 28,
+          "source": "Dungeon Diaries editorial entrance reference (approximate)",
+          "scope": "approximate",
+          "sourceUrls": [
+            "https://mobalytics.gg/wow-forever/dungeons/drowned-city-complete-dungeon-guide-uncas"
+          ],
+          "mapPath": "/maps/stranglethorn-vale.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://zindangunlukleri.com",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": null,
+      "aliases": []
+    },
+    {
+      "slug": "razorfen-downs",
+      "id": 129,
+      "name": "Razorfen Downs",
+      "kind": "dungeon",
+      "zone": "The Barrens",
+      "minLevel": 37,
+      "maxLevel": 46,
+      "capacity": 5,
+      "coordinates": {
+        "x": 50.91,
+        "y": 92.88
+      },
+      "entrances": [
+        {
+          "x": 50.91,
+          "y": 92.88,
+          "zone": "The Barrens",
+          "source": "Forever client",
+          "uiMapId": 1413,
+          "scope": "entrance",
+          "mapPath": "/maps/the-barrens.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/129-razorfen-downs",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "kroldok-stronghold",
+      "id": null,
+      "name": "Krol'dok Stronghold",
+      "kind": "dungeon",
+      "zone": "Riverglades",
+      "minLevel": 40,
+      "maxLevel": 45,
+      "capacity": 5,
+      "coordinates": {
+        "x": 37,
+        "y": 37
+      },
+      "entrances": [
+        {
+          "zone": "Riverglades",
+          "x": 37,
+          "y": 37,
+          "source": "Dungeon Diaries editorial entrance reference (approximate)",
+          "scope": "approximate",
+          "sourceUrls": [
+            "https://mobalytics.gg/wow-forever/dungeons/krol-dok-stronghold-complete-dungeon-guide-uncas"
+          ],
+          "mapPath": "/maps/riverglades.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://zindangunlukleri.com",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": null,
+      "aliases": []
+    },
+    {
+      "slug": "uldaman",
+      "id": 70,
+      "name": "Uldaman",
+      "kind": "dungeon",
+      "zone": "Badlands",
+      "minLevel": 41,
+      "maxLevel": 51,
+      "capacity": 5,
+      "coordinates": {
+        "x": 35.21,
+        "y": 10.29
+      },
+      "entrances": [
+        {
+          "x": 35.21,
+          "y": 10.29,
+          "zone": "Badlands",
+          "source": "Forever client",
+          "uiMapId": 1418,
+          "scope": "entrance",
+          "mapPath": "/maps/badlands.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/70-uldaman",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "zulfarrak",
+      "id": 209,
+      "name": "Zul'Farrak",
+      "kind": "dungeon",
+      "zone": "Tanaris",
+      "minLevel": 44,
+      "maxLevel": 54,
+      "capacity": 5,
+      "coordinates": {
+        "x": 38.73,
+        "y": 19.9
+      },
+      "entrances": [
+        {
+          "x": 38.73,
+          "y": 19.9,
+          "zone": "Tanaris",
+          "source": "Forever client",
+          "uiMapId": 1446,
+          "scope": "entrance",
+          "mapPath": "/maps/tanaris.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/209-zulfarrak",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "maraudon-foulspore",
+      "id": 349,
+      "name": "Maraudon: Foulspore Cavern",
+      "kind": "dungeon",
+      "zone": "Desolace",
+      "minLevel": 45,
+      "maxLevel": 53,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 29.1,
+          "y": 62.87,
+          "zone": "Desolace",
+          "source": "Forever client",
+          "uiMapId": 1443,
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/349-maraudon",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "maraudon-foulspore",
+      "parentSlug": "maraudon",
+      "parentName": "Maraudon",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "maraudon-wicked",
+      "id": 349,
+      "name": "Maraudon: Wicked Grotto",
+      "kind": "dungeon",
+      "zone": "Desolace",
+      "minLevel": 45,
+      "maxLevel": 53,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 29.1,
+          "y": 62.87,
+          "zone": "Desolace",
+          "source": "Forever client",
+          "uiMapId": 1443,
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/349-maraudon",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "maraudon-wicked",
+      "parentSlug": "maraudon",
+      "parentName": "Maraudon",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "alcaz-prison",
+      "id": null,
+      "name": "Alcaz Prison",
+      "kind": "dungeon",
+      "zone": "Dustwallow Marsh",
+      "minLevel": 48,
+      "maxLevel": 53,
+      "capacity": 5,
+      "coordinates": {
+        "x": 75,
+        "y": 14
+      },
+      "entrances": [
+        {
+          "zone": "Dustwallow Marsh",
+          "x": 75,
+          "y": 14,
+          "source": "Dungeon Diaries editorial entrance reference (approximate)",
+          "scope": "approximate",
+          "sourceUrls": [
+            "https://mobalytics.gg/wow-forever/dungeons/alcaz-prison-complete-dungeon-guide-uncas"
+          ],
+          "mapPath": "/maps/dustwallow-marsh.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://zindangunlukleri.com",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": null,
+      "aliases": []
+    },
+    {
+      "slug": "maraudon-earth",
+      "id": 349,
+      "name": "Maraudon: Earth Song Falls",
+      "kind": "dungeon",
+      "zone": "Desolace",
+      "minLevel": 48,
+      "maxLevel": 57,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 29.1,
+          "y": 62.87,
+          "zone": "Desolace",
+          "source": "Forever client",
+          "uiMapId": 1443,
+          "scope": "shared-approach",
+          "mapPath": "/maps/desolace.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/349-maraudon",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "maraudon-earth",
+      "parentSlug": "maraudon",
+      "parentName": "Maraudon",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "sunken-temple",
+      "id": 109,
+      "name": "Temple of Atal'Hakkar",
+      "kind": "dungeon",
+      "zone": "Swamp of Sorrows",
+      "minLevel": 50,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": {
+        "x": 77.3,
+        "y": 35.92
+      },
+      "entrances": [
+        {
+          "x": 77.3,
+          "y": 35.92,
+          "zone": "Swamp of Sorrows",
+          "source": "Forever client",
+          "uiMapId": 1435,
+          "scope": "entrance",
+          "mapPath": "/maps/swamp-of-sorrows.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/109-sunken-temple",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [
+        "Sunken Temple"
+      ]
+    },
+    {
+      "slug": "blackrock-depths",
+      "id": 230,
+      "name": "Blackrock Depths",
+      "kind": "dungeon",
+      "zone": "Searing Gorge",
+      "minLevel": 52,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": {
+        "x": 27.15,
+        "y": 72.48
+      },
+      "entrances": [
+        {
+          "x": 27.15,
+          "y": 72.48,
+          "zone": "Searing Gorge",
+          "source": "Forever client",
+          "uiMapId": 1427,
+          "scope": "entrance",
+          "mapPath": "/maps/searing-gorge.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/230-blackrock-depths",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "dire-maul-east",
+      "id": 429,
+      "name": "Dire Maul: East",
+      "kind": "dungeon",
+      "zone": "Feralas",
+      "minLevel": 54,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 62.04,
+          "y": 33.27,
+          "zone": "Feralas",
+          "source": "Forever client",
+          "uiMapId": 1444,
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/429-dire-maul",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "dire-maul-east",
+      "parentSlug": "dire-maul",
+      "parentName": "Dire Maul",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "parent"
+    },
+    {
+      "slug": "dire-maul-north",
+      "id": 429,
+      "name": "Dire Maul: North",
+      "kind": "dungeon",
+      "zone": "Feralas",
+      "minLevel": 54,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 62.04,
+          "y": 33.27,
+          "zone": "Feralas",
+          "source": "Forever client",
+          "uiMapId": 1444,
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/429-dire-maul",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "dire-maul-north",
+      "parentSlug": "dire-maul",
+      "parentName": "Dire Maul",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "parent"
+    },
+    {
+      "slug": "dire-maul-west",
+      "id": 429,
+      "name": "Dire Maul: West",
+      "kind": "dungeon",
+      "zone": "Feralas",
+      "minLevel": 54,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 62.04,
+          "y": 33.27,
+          "zone": "Feralas",
+          "source": "Forever client",
+          "uiMapId": 1444,
+          "scope": "shared-approach",
+          "mapPath": "/maps/feralas.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/429-dire-maul",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "dire-maul-west",
+      "parentSlug": "dire-maul",
+      "parentName": "Dire Maul",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "parent"
+    },
+    {
+      "slug": "blackmaw-hold",
+      "id": null,
+      "name": "Blackmaw Hold",
+      "kind": "dungeon",
+      "zone": "Azshara",
+      "minLevel": 55,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": {
+        "x": 38.5,
+        "y": 33.3
+      },
+      "entrances": [
+        {
+          "zone": "Azshara",
+          "x": 38.5,
+          "y": 33.3,
+          "source": "Dungeon Diaries editorial entrance reference (approximate)",
+          "scope": "approximate",
+          "sourceUrls": [
+            "https://mobalytics.gg/wow-forever/dungeons/blackmaw-hold-complete-dungeon-guide-uncas"
+          ],
+          "mapPath": "/maps/azshara.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://zindangunlukleri.com",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": null,
+      "aliases": []
+    },
+    {
+      "slug": "lower-blackrock",
+      "id": 229,
+      "name": "Lower Blackrock Spire",
+      "kind": "dungeon",
+      "zone": "Burning Steppes",
+      "minLevel": 55,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 32.99,
+          "y": 25.17,
+          "zone": "Burning Steppes",
+          "source": "Forever client",
+          "uiMapId": 1428,
+          "scope": "shared-approach",
+          "mapPath": "/maps/burning-steppes.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/229-blackrock-spire",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "lower-blackrock",
+      "parentSlug": "blackrock-spire",
+      "parentName": "Blackrock Spire",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "slug": "scholomance",
+      "id": 289,
+      "name": "Scholomance",
+      "kind": "dungeon",
+      "zone": "Western Plaguelands",
+      "minLevel": 58,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": {
+        "x": 69.05,
+        "y": 72.97
+      },
+      "entrances": [
+        {
+          "x": 69.05,
+          "y": 72.97,
+          "zone": "Western Plaguelands",
+          "source": "Forever client",
+          "uiMapId": 1422,
+          "scope": "entrance",
+          "mapPath": "/maps/western-plaguelands.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/289-scholomance",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    },
+    {
+      "slug": "shapers-terrace",
+      "id": null,
+      "name": "Shaper's Terrace",
+      "kind": "dungeon",
+      "zone": "Un'Goro Crater",
+      "minLevel": 58,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": {
+        "x": 56,
+        "y": 12
+      },
+      "entrances": [
+        {
+          "zone": "Un'Goro Crater",
+          "x": 56,
+          "y": 12,
+          "source": "Dungeon Diaries editorial entrance reference (approximate)",
+          "scope": "approximate",
+          "sourceUrls": [
+            "https://mobalytics.gg/wow-forever/dungeons/the-shaper-s-terrace-complete-dungeon-guide-uncas"
+          ],
+          "mapPath": "/maps/ungoro-crater.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://zindangunlukleri.com",
+      "newInForever": true,
+      "gameScope": "forever",
+      "providerStatus": null,
+      "aliases": []
+    },
+    {
+      "slug": "stratholme-living",
+      "id": 329,
+      "name": "Stratholme: Living",
+      "kind": "dungeon",
+      "zone": "Eastern Plaguelands",
+      "minLevel": 58,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 26.09,
+          "y": 10.44,
+          "zone": "Eastern Plaguelands",
+          "source": "Forever client",
+          "uiMapId": 1423,
+          "scope": "shared-approach",
+          "mapPath": "/maps/eastern-plaguelands.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/329-stratholme",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "stratholme-living",
+      "parentSlug": "stratholme",
+      "parentName": "Stratholme",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "parent"
+    },
+    {
+      "slug": "stratholme-undead",
+      "id": 329,
+      "name": "Stratholme: Undead",
+      "kind": "dungeon",
+      "zone": "Eastern Plaguelands",
+      "minLevel": 58,
+      "maxLevel": 60,
+      "capacity": 5,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 26.09,
+          "y": 10.44,
+          "zone": "Eastern Plaguelands",
+          "source": "Forever client",
+          "uiMapId": 1423,
+          "scope": "shared-approach",
+          "mapPath": "/maps/eastern-plaguelands.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/329-stratholme",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "stratholme-undead",
+      "parentSlug": "stratholme",
+      "parentName": "Stratholme",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "parent"
+    },
+    {
+      "slug": "upper-blackrock",
+      "id": 229,
+      "name": "Upper Blackrock Spire",
+      "kind": "dungeon",
+      "zone": "Burning Steppes",
+      "minLevel": 58,
+      "maxLevel": 60,
+      "capacity": 10,
+      "coordinates": null,
+      "entrances": [
+        {
+          "x": 32.99,
+          "y": 25.17,
+          "zone": "Burning Steppes",
+          "source": "Forever client",
+          "uiMapId": 1428,
+          "scope": "shared-approach",
+          "mapPath": "/maps/burning-steppes.webp"
+        }
+      ],
+      "bosses": [],
+      "source": "Dungeon Diaries reviewed Forever catalogue",
+      "sourceUrl": "https://foreverdb.net/dungeon/229-blackrock-spire",
+      "newInForever": false,
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": [],
+      "wingSlug": "upper-blackrock",
+      "parentSlug": "blackrock-spire",
+      "parentName": "Blackrock Spire",
+      "wingScope": "parent",
+      "levelSource": "editorial-recommendation",
+      "levelScope": "wing"
+    },
+    {
+      "id": 3052,
+      "name": "Barrow Deeps",
+      "kind": "raid",
+      "zone": "Mount Hyjal",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 10,
+      "coordinates": {
+        "x": 70.1,
+        "y": 62.0
+      },
+      "bosses": [],
+      "source": "Blizzard — raids opened 2026-12-09",
+      "sourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24303009/",
+      "newInForever": true,
+      "slug": "barrow-deeps",
+      "entrances": [
+        {
+          "zone": "Mount Hyjal",
+          "x": 70.1,
+          "y": 62.0,
+          "scope": "approximate",
+          "source": "Published community waypoint (MrGM; PC Games corroboration)",
+          "sourceUrls": [
+            "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
+            "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
+            "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
+          ],
+          "mapPath": "/maps/mount-hyjal.webp"
+        },
+        {
+          "zone": "Winterspring",
+          "x": 49.8,
+          "y": 47.0,
+          "scope": "approximate",
+          "source": "Published community waypoint (MrGM; PC Games corroboration)",
+          "sourceUrls": [
+            "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
+            "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
+            "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
+          ],
+          "mapPath": "/maps/winterspring.webp"
+        }
+      ],
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": [],
+      "additionalAccess": [
+        "Blackmaw Hold (interior route; no world-map pin)"
+      ]
+    },
+    {
+      "id": 2981,
+      "name": "Hyjal Summit",
+      "kind": "raid",
+      "zone": "Mount Hyjal",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 20,
+      "coordinates": {
+        "x": 85.3,
+        "y": 33.1
+      },
+      "bosses": [],
+      "source": "Blizzard — raids opened 2026-12-09",
+      "sourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24303009/",
+      "newInForever": true,
+      "slug": "hyjal-summit",
+      "entrances": [
+        {
+          "zone": "Mount Hyjal",
+          "x": 85.3,
+          "y": 33.1,
+          "scope": "approximate",
+          "source": "Published community waypoint (MrGM; PC Games corroboration)",
+          "sourceUrls": [
+            "https://worldofwarcraft.blizzard.com/en-gb/news/24303009",
+            "https://wowcampfire.com/articles/barrow-deeps-hyjal-summit-onyxias-lair-entrance-waypoints",
+            "https://www.pcgames.de/World-of-Warcraft-Spiel-42971/Tipps/WoW-Forever-Raids-Entrances-Barrow-Deeps-Hyjal-Summit-Onyxias-Lair-1562289/"
+          ],
+          "mapPath": "/maps/mount-hyjal.webp"
+        }
+      ],
+      "gameScope": "forever",
+      "providerStatus": "forever",
+      "aliases": []
+    },
+    {
+      "id": 249,
+      "name": "Onyxia's Lair",
+      "kind": "raid",
+      "zone": "Dustwallow Marsh",
+      "minLevel": 60,
+      "maxLevel": 60,
+      "capacity": 40,
+      "coordinates": {
+        "x": 52.9,
+        "y": 77.71
+      },
+      "bosses": [],
+      "source": "Blizzard — raids opened 2026-12-09",
+      "sourceUrl": "https://worldofwarcraft.blizzard.com/en-us/news/24303009/",
+      "newInForever": false,
+      "slug": "onyxias-lair",
+      "entrances": [
+        {
+          "x": 52.9,
+          "y": 77.71,
+          "zone": "Dustwallow Marsh",
+          "source": "Forever client",
+          "uiMapId": 1445,
+          "scope": "entrance",
+          "mapPath": "/maps/dustwallow-marsh.webp"
+        }
+      ],
+      "gameScope": "forever",
+      "providerStatus": "classic",
+      "aliases": []
+    }
+  ],
+  "checkedAt": "2026-12-21"
+}

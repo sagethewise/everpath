@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createArchivedZoneReader} from '../scripts/provider-archive-reader.mjs';
+const env={SUPABASE_SECRET_KEY:'fixture',NEXT_PUBLIC_SUPABASE_URL:'https://sabqnocmojsvqchufplj.supabase.co'};
+test('completed quest catalog returns exact source data without provider calls',async()=>{const read=createArchivedZoneReader({env,fetchImpl:async(url,init)=>{assert.deepEqual(JSON.parse(init.body),{p_kind:'quests',p_zone:'Teldrassil'});return Response.json({data:[{id:1,name:'Test quest'}],complete:true,source:'supabase-quest-catalog',savedAt:'2026-12-14'})}});const r=await read('quests','Teldrassil');assert.equal(r.data.quests.length,1);assert.equal(r.sourceStatus,'supabase-quest-catalog')});
+test('missing archive remains null, not a falsely complete empty list',async()=>{const read=createArchivedZoneReader({env,fetchImpl:async()=>Response.json(null)});assert.equal(await read('vendors','Teldrassil'),null)});

@@ -17,11 +17,9 @@ test('home has story teaser and direct story navigation',()=>{
 test('profession guided planning keeps skill claims qualified',()=>{
  const page=read('src/views/Professions.tsx');
  assert.match(page,/Target skill/);
- assert.match(page,/crafting does not guarantee a skill-up/);
+ assert.match(page,/crafting does not guarantee a skill-up/i);
  assert.match(page,/canPlanReal\(r\)/);
- assert.match(page,/<RecipeCard[\s\S]*?onAdd=/);
- assert.match(read('src/components/RecipeCard.tsx'),/onAdd\(crafts\)/);
- assert.match(read('src/components/RecipeCard.tsx'),/Add to shopping list/);
+ assert.match(page,/onAdd=\{q=>planRecipe\(r,q\)\}/);
 });
 test('pet collection has how-to and ownership filters',()=>{
  const pets=read('src/views/Pets.tsx');

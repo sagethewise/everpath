@@ -1,7 +1,7 @@
 .ep-world-atlas{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;max-width:1900px;margin:auto;padding:14px}
-.ep-world-atlas .ep-atlas-sidebar{max-height:950px;display:flex;flex-direction:column}
+.ep-world-atlas .ep-world-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0}
 .ep-world-atlas h2{font:22px Georgia,serif}
-.ep-world-zone-list{overflow:auto;display:grid;gap:3px;min-height:100px}
+.ep-world-zone-list{display:flex;flex-direction:column;gap:3px;min-height:0;overflow-y:auto;overflow-x:hidden}
 .ep-world-zone-list button{display:flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 0;text-align:left}
 .ep-world-zone-list button>span{flex:1}.ep-world-zone-list button>svg{flex-shrink:0}
 .ep-world-zone-list strong,.ep-world-zone-list small{display:block}.ep-world-zone-list strong{font-size:12px}.ep-world-zone-list small{font-size:10px;color:var(--mute);margin-top:5px}
@@ -29,4 +29,20 @@
 .ep-world-region-pin:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:5px}
 .ep-world-art-error{position:relative;background:var(--panel);color:var(--ink);padding:25px}
 .ep-world-level-note{font-size:11px;color:var(--mute);line-height:1.6;margin:0}
-@media(max-width:800px){.ep-world-atlas{grid-template-columns:1fr}.ep-world-atlas .ep-atlas-sidebar{max-height:330px}.ep-world-main .ep-atlas-map-heading{flex-wrap:wrap}.ep-world-level-key a{margin-left:0}.ep-world-islands>span{width:100%}.ep-world-islands button{flex:1;min-width:235px}}
+@media(max-width:800px){.ep-world-atlas{grid-template-columns:1fr}.ep-world-atlas .ep-world-sidebar{min-height:0}.ep-world-main .ep-atlas-map-heading{flex-wrap:wrap}.ep-world-level-key a{margin-left:0}.ep-world-islands>span{width:100%}.ep-world-islands button{flex:1;min-width:235px}}
+
+/* World overview is a separate grid from the quest/zone explorer.
+   Bound the sidebar in normal document flow, and scroll only the region list.
+   Prevent overflow from painting over the data source bar and footer. */
+.ep-atlas-app.ep-explore .ep-world-atlas{position:relative;display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto;align-items:start;min-height:0;height:auto;max-height:none;min-width:0;overflow:clip;box-sizing:border-box}
+.ep-atlas-app.ep-explore .ep-world-atlas > .ep-world-sidebar{position:relative;inset:auto;grid-column:1;grid-row:1;align-self:start;display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-width:0;min-height:0;height:clamp(380px,calc(100dvh - 220px),780px);max-height:780px;overflow:hidden;gap:0;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:16px}
+.ep-atlas-app.ep-explore .ep-world-sidebar > :not(.ep-world-zone-list){flex:0 0 auto;min-width:0}
+.ep-atlas-app.ep-explore .ep-world-sidebar > .ep-world-zone-list{position:relative;inset:auto;display:flex;flex-direction:column;flex:1 1 0;min-height:0;min-width:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-gutter:stable;align-content:start}
+.ep-atlas-app.ep-explore .ep-world-zone-list > button{flex:0 0 auto;min-width:0;width:100%;box-sizing:border-box}
+.ep-atlas-app.ep-explore .ep-world-zone-list > button > span{min-width:0;overflow-wrap:anywhere}
+.ep-atlas-app.ep-explore .ep-world-atlas > .ep-world-main{grid-column:2;grid-row:1;position:relative;min-width:0;min-height:0}
+@media(max-width:800px){
+ .ep-atlas-app.ep-explore .ep-world-atlas{grid-template-columns:minmax(0,1fr)}
+ .ep-atlas-app.ep-explore .ep-world-atlas > .ep-world-sidebar{grid-column:1;grid-row:1;height:360px;max-height:360px}
+ .ep-atlas-app.ep-explore .ep-world-atlas > .ep-world-main{grid-column:1;grid-row:2}
+}

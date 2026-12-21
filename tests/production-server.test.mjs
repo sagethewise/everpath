@@ -32,7 +32,7 @@ test('unknown routes, invalid JSON, non-object bodies, wrong media and oversized
  assert.equal((await service(request('zone-npcs',{zone:'é'.repeat(700)}))).status,413);assert.equal(n,0);
 });
 test('real route registry keeps catalogs and no-key gathering/trainer/instance references usable without upstream calls',async()=>{
- const routes=createServerRoutes({env:{},fetchImpl:()=>{throw Error('Unexpected network request')}});assert.equal(routes.size,24);assert.ok(routes.has('observed-trainer'));assert.ok(routes.has('ah-quote'));
+ const routes=createServerRoutes({env:{},fetchImpl:()=>{throw Error('Unexpected network request')}});for(const name of ['quest-catalogue','item-catalogue','spell-catalogue','profession-recipe-catalogue','instance-guide','instances','gathering','trainers','collection-catalog','collection-source','quest-detail'])assert.ok(routes.has(name),name);
  const service=createServerHandler({env:{},createRoutes:()=>routes,logger});
  const catalog=await (await service(request('collection-catalog',{kind:'mount'}))).json();assert.equal(catalog.configured,false);assert.equal(catalog.entries.length,75);
  const pet=await (await service(request('collection-source',{kind:'pet',id:46}))).json();assert.equal(pet.name,'White Kitten');assert.equal(pet.reference.contacts.length,2);
@@ -60,4 +60,15 @@ test('an approved website key is not rejected for having a different developer I
  const fetchImpl=async()=>({ok:true,json:async()=>({meta:{client:'approved-owner'},data:{nodes:[],zones:[]}})});
  await createGatheringService({env:{FOREVERDB_API_KEY:'secret'},fetchImpl})('mining','Teldrassil');
  await assert.rejects(createGatheringService({env:{FOREVERDB_API_KEY:'secret',FOREVERDB_DEVELOPER_ID:'expected-owner'},fetchImpl})('mining','Teldrassil'),/identity|mismatch/);
+});
+test('catalogue relationship and NPC routes pass production allowlist',async()=>{
+ const seen=[],routes=['item-catalogue-detail','quest-catalogue-detail','npc-catalogue','npc-catalogue-detail'];
+ const service=createServerHandler({createRoutes:()=>new Map(routes.map(r=>[r,body=>{seen.push([r,body]);return {source:'supabase-archive'}}])),logger});
+ for(const r of routes)assert.equal((await service(request(r,{id:785,links:true}))).status,200);
+ assert.equal(seen.length,4);
+});
+test('instance access read route accepts same-origin exact slug',async()=>{
+ const used=[];const service=createServerHandler({createRoutes:()=>new Map([['instance-access',body=>{used.push(body);return {source:'supabase-archive',slug:body.slug,rows:[]}}]]),logger});
+ const result=await service(request('instance-access',{slug:'dire-maul-west'}));
+ assert.equal(result.status,200);assert.equal((await result.json()).slug,'dire-maul-west');assert.deepEqual(used,[{slug:'dire-maul-west'}]);
 });

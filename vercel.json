@@ -85,5 +85,10 @@
         }
       ]
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/db-first-provider-budget": false
+    }
+  }
 }

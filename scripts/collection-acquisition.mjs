@@ -1,3 +1,4 @@
+import {createProviderArchiveReader} from './provider-archive-reader.mjs';
 import {foreverFetch} from './forever-budget.mjs';
 /** Documented item + vendor endpoints. No guessed mount/pet API or full-vendor scan. */
 import reference from '../src/data/mount-acquisition-reference.json' with {type:'json'};
@@ -15,22 +16,21 @@ export function acquisitionLeads(data){
 }
 export function normalizeAcquisitionItem(raw){
  const data=raw?.data??raw;if(!data||!positive(data.id)||!text(data.name))return null;
- return {id:data.id,name:text(data.name),requiredLevel:int(data.requiredLevel??data.required_level??data.minLevel),binding:text(data.binding?.name??data.binding??data.bind),newInForever:typeof data.newInForever==='boolean'?data.newInForever:null,quality:text(data.quality?.name??data.quality),status:'live-api',sourceUrl:`https://foreverdb.net/item/${data.id}`,sources:[],leads:acquisitionLeads(data),checkedAt:new Date().toISOString()};
+ return {id:data.id,name:text(data.name),requiredLevel:int(data.requiredLevel??data.required_level??data.minLevel),binding:text(data.binding?.name??data.binding??data.bind),newInForever:typeof data.newInForever==='boolean'?data.newInForever:null,quality:text(data.quality?.name??data.quality),status:raw.dataSource==='supabase-provider-archive'?'saved-archive':'live-api',sourceUrl:`https://foreverdb.net/item/${data.id}`,sources:[],leads:acquisitionLeads(data),checkedAt:raw.savedAt??new Date().toISOString()};
 }
 export function vendorPurchase(raw,itemId){
  const vendor=raw?.data??raw;if(!positive(vendor?.id)||!text(vendor.name))return null;
  const sold=list(vendor.sells).find(i=>i&&(i.itemId??i.item?.id)===itemId);if(!sold)return null;
  const coordinates=vendor.location??vendor;
  const coordinate=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=100?v:null;
- return {vendorId:vendor.id,name:text(vendor.name),zone:text(vendor.zone?.name??vendor.zone??vendor.location?.zone),priceCopper:int(sold.price),stack:int(sold.stack),pricePerItemCopper:int(sold.pricePerItem),seenInForever:typeof sold.seenInForever==='boolean'?sold.seenInForever:typeof vendor.seenInForever==='boolean'?vendor.seenInForever:null,sourceLabel:text(vendor.source)||'ForeverDB vendor inventory',sourceKind:'live-api',x:coordinate(coordinates.x),y:coordinate(coordinates.y),limited:sold.limited===true,costs:Array.isArray(sold.costs)?sold.costs.slice(0,10).map(c=>({name:text(c.name??c.currency?.name??c.item?.name),quantity:int(c.quantity??c.count??c.amount)})):[]};
+ return {vendorId:vendor.id,name:text(vendor.name),zone:text(vendor.zone?.name??vendor.zone??vendor.location?.zone),priceCopper:int(sold.price),stack:int(sold.stack),pricePerItemCopper:int(sold.pricePerItem),seenInForever:typeof sold.seenInForever==='boolean'?sold.seenInForever:typeof vendor.seenInForever==='boolean'?vendor.seenInForever:null,sourceLabel:text(vendor.source)||'ForeverDB vendor inventory',sourceKind:raw.dataSource==='supabase-provider-archive'?'saved-archive':'live-api',x:coordinate(coordinates.x),y:coordinate(coordinates.y),limited:sold.limited===true,costs:Array.isArray(sold.costs)?sold.costs.slice(0,10).map(c=>({name:text(c.name??c.currency?.name??c.item?.name),quantity:int(c.quantity??c.count??c.amount)})):[]};
 }
-export function createAcquisitionService({env=process.env,fetchImpl=foreverFetch,now=Date.now}={}){
+export function createAcquisitionService({env=process.env,fetchImpl=foreverFetch,now=Date.now,archiveReader=createProviderArchiveReader({env})}={}){
  const cache=new Map(),pending=new Map();
  async function get(path,params={}){
-  if(!env.FOREVERDB_API_KEY)throw Error('Local ForeverDB connection is not configured. The saved acquisition reference remains available.');
-  const u=new URL('https://foreverdb.net'+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
+  const u=new URL('https://api.foreverdb.net'+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
   const cacheKey=u.href,old=cache.get(cacheKey);if(old&&now()-old.at<300000)return old.value;if(pending.has(cacheKey))return pending.get(cacheKey);
-  const work=(async()=>{const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.5 (local companion)'},redirect:'error',signal:AbortSignal.timeout(15000)});
+  const work=(async()=>{const archived=await archiveReader(path.replace(/^\/api\/v1\//,''),params);if(archived){if(cache.size>=100)cache.clear();cache.set(cacheKey,{at:now(),value:archived});return archived;}if(!env.FOREVERDB_API_KEY)throw Error('Local ForeverDB connection is not configured. The saved acquisition reference remains available.');const r=await fetchImpl(u,{headers:{'X-API-Key':env.FOREVERDB_API_KEY,Accept:'application/json','User-Agent':'Everpath/2.5 (local companion)'},redirect:'error',signal:AbortSignal.timeout(15000)});
    if(!r.ok)throw Error(r.status===429?'ForeverDB rate limit reached; try again later.':`ForeverDB lookup unavailable (HTTP ${r.status}).`);
    const json=await r.json();if(cache.size>=100)cache.clear();cache.set(cacheKey,{at:now(),value:json});return json;
   })();pending.set(cacheKey,work);try{return await work}finally{pending.delete(cacheKey)}

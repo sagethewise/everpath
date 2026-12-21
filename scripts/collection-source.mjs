@@ -22,7 +22,6 @@ export function createCollectionService({env=process.env,fetchImpl=fetch,now=Dat
   const itemId=fields?.itemId??reference?.itemId??null;
   const result={id:entry.id,name:entry.name,kind:k,namespace,configured,fields,blizzardError,itemId,itemLinkEvidence:fields?.itemId?'forever-api':reference?'reference':null,reference,item:null,partial:false,lookupError:null,candidates:[],attributionUrl:'https://foreverdb.net'};
   if(!checkItem)return result;
-  if(!env.FOREVERDB_API_KEY){result.lookupError='Live item sources are not connected yet. Saved references remain available.';return result}
   try{
    // Unmapped item names are suggestions only; the user explicitly chooses an item to inspect.
    if(!itemId){const searched=await acquisition({action:'search',q:entry.name});result.candidates=searched.items.slice(0,10);if(candidateItemId!==null){if(!positive(candidateItemId)||!result.candidates.some(i=>i.id===candidateItemId))throw Error('Invalid source item selection');const checked=await acquisition({action:'detail',itemId:candidateItemId});result.item=checked.item;result.partial=checked.partial;result.itemLinkEvidence='user-selected-item'}return result}
