@@ -34,3 +34,7 @@ test('item and quest pages never send people to the bare dungeon list',()=>{
 test('search results open the record or its place, not the dungeon list',()=>{
  assert.doesNotMatch(readFileSync(new URL('../src/components/SiteSearch.tsx',import.meta.url),'utf8'),/dungeons\?/);
 });
+test('the Nekrum guide keeps the Sacred Mallet optional and the Gahz\'rilla guide explains the climb',()=>{
+ const guide=readFileSync(new URL('../src/data/quest-preparation.ts',import.meta.url),'utf8'),[mallet,nekrum]=guide.split('quests:[2991]');
+ assert.match(mallet,/north gate/);assert.match(nekrum,/You do not need the Sacred Mallet/);assert.doesNotMatch(nekrum,/itemId:9241/);assert.match(nekrum,/optional:\{questId:2770/);
+});

@@ -13,6 +13,7 @@
 .ep-quest-prep .ep-quest-prep__place{display:flex;align-items:center;gap:8px;color:var(--f-muted);font-size:14px}
 .ep-quest-prep__place strong{color:var(--f-text);font-weight:600}
 .ep-quest-prep__place svg,.ep-quest-prep__warning svg{flex:none;color:var(--f-primary)}
+.ep-quest-prep .ep-quest-prep__optional{color:var(--f-muted)}
 .ep-quest-prep .ep-quest-prep__warning{display:flex;align-items:flex-start;gap:8px;font-weight:600}
 .ep-quest-prep__warning svg{margin-top:4px}
 /* Inside a journal row or a boss entry the headings step down one size. */
