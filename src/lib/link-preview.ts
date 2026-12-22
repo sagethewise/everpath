@@ -1,6 +1,6 @@
 export type PreviewKind='items'|'quests'|'spells';
-export type LinkPreviewData={name:string;icon?:string;requiredLevel?:number;
- quality?:string;slot?:string;type?:string;itemLevel?:number;binding?:string;damage?:{min:number;max:number};speed?:number;armor?:number;stats?:{name:string;value:number}[];effects?:{trigger?:string;text:string}[];unconfirmed?:boolean;
+export type ItemFactsData={icon?:string;quality?:string;slot?:string;type?:string;itemLevel?:number;requiredLevel?:number;binding?:string;unique?:boolean;damage?:{min:number;max:number};speed?:number;armor?:number;stats?:{name:string;value:number}[];effects?:{trigger?:string;text:string}[];classes?:string[];skill?:{profession:string;rank?:number};faction?:{name:string;standing?:string};sellPrice?:number;unconfirmed?:boolean};
+export type LinkPreviewData=ItemFactsData&{name:string;
  level?:number;side?:string;zone?:string;start?:{name:string;zone?:string};objectives?:{name:string;count?:number}[];rewards?:string[];
  rank?:string;school?:string;castTimeMs?:number;cooldownMs?:number;range?:number;cost?:string;description?:string};
 /** The record a link opens, or null for every other link. */

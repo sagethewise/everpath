@@ -1,0 +1,6 @@
+/* Stats on the item page: one glass card, only as wide as its groups. */
+.ep-item-facts{display:flex;flex-wrap:wrap;gap:20px 48px;box-sizing:border-box;width:fit-content;max-width:100%;padding:var(--ds-card-pad,20px);border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-md,12px);background:var(--ds-card-glass);box-shadow:var(--ds-card-shine);color:var(--f-card-text);overflow-wrap:anywhere}
+.ep-item-facts ul{display:grid;align-content:start;gap:6px;max-width:44ch;margin:0;padding:0;list-style:none;font:500 16px/1.45 var(--ds-font-body)}
+.ep-item-facts .is-soft{color:var(--f-card-soft);font-weight:400}
+.ep-item-icon{flex:none;border-radius:12px;object-fit:cover}
+@media(max-width:640px){.ep-item-facts{width:100%;flex-direction:column}}

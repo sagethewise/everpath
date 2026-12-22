@@ -44,3 +44,13 @@ test('the preview address has its own rewrite',()=>{
  const {rewrites}=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
  assert.ok(rewrites.some(r=>r.source.startsWith('/previews/:kind(items|quests|spells)/')&&r.destination==='/api/everpath?page=preview&kind=:kind&id=:id'));
 });
+test('the item page gets every fact: requirements, sell price and unconfirmed data',async()=>{
+ const {itemFacts}=await import('../scripts/link-preview.mjs');
+ const v=itemFacts({...armor,classes:['Druid'],requiredSkill:{skill:200,profession:'engineering',skillLineId:202},requiredFaction:{id:509,name:'The League of Arathor',standing:6,standingName:'Honored'},dataFromBuild:71346});
+ assert.deepEqual(v.classes,['Druid']);assert.deepEqual(v.skill,{profession:'engineering',rank:200});assert.deepEqual(v.faction,{name:'The League of Arathor',standing:'Honored'});assert.equal(v.sellPrice,14696);assert.equal(v.unconfirmed,true);
+ const {createItemCatalogueService}=await import('../scripts/item-catalogue-service.mjs');
+ const rpc=answers({everpath_item_catalogue_detail:{source:'supabase-archive',item:{id:9469,name:armor.name},recipes:[],quests:[],spells:[],creatures:[]},everpath_read_provider_payload:{data:armor}});
+ const r=await createItemCatalogueService({rpc}).detail({id:9469});assert.equal(r.facts.armor,290);
+ const page=await createRecordPages({rpc,template:'<title></title><main></main></body>',logger:{error(){}}})(new Request('https://everpath.test/api/everpath?page=items&id=9469'));
+ assert.match(await page.text(),/<h2>Stats<\/h2><ul><li>290 armor<\/li><li>\+10 Stamina<\/li>/);
+});

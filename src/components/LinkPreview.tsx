@@ -2,6 +2,7 @@ import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useTranslation} from '../lib/language';
 import {loadPreview,placeCard,previewTarget,type LinkPreviewData,type PreviewKind} from '../lib/link-preview';
+import {ItemFacts} from './ItemFacts';
 import '../link-preview.css';
 const ID='ep-link-preview',DELAY=250;
 type Shown={link:HTMLAnchorElement;kind:PreviewKind;data:LinkPreviewData};
@@ -51,20 +52,15 @@ function PreviewCard({kind,data:v}:{kind:PreviewKind;data:LinkPreviewData}){
  const needs=v.requiredLevel?`${t('Requires level','Gereken seviye:','Benötigt Stufe')} ${v.requiredLevel}`:null;
  const meta=kind==='items'?[v.slot,v.type,v.itemLevel&&`${t('Item level','Eşya seviyesi','Gegenstandsstufe')} ${v.itemLevel}`]:kind==='quests'?[v.level&&`${t('Level','Seviye','Stufe')} ${v.level}`,v.zone,v.side]:[v.rank,v.school];
  const facts=kind==='spells'?[v.cost,v.castTimeMs?`${t('Cast','Kullanım','Zauberzeit')} ${seconds(v.castTimeMs)}`:null,v.range?`${v.range} ${t('yd range','yd menzil','yd Reichweite')}`:null,v.cooldownMs?`${t('Cooldown','Bekleme','Abklingzeit')} ${seconds(v.cooldownMs)}`:null]:[];
- const trigger=(name?:string)=>({use:t('Use','Kullanım','Benutzen'),equip:t('Equip','Kuşanınca','Anlegen'),'chance on hit':t('Chance on hit','Vuruşta şansla','Trefferchance')} as Record<string,string>)[name?.toLowerCase()??''];
  const line=(parts:unknown[])=>parts.filter(Boolean).join(' · ');
  return <>
   <div className="ep-link-preview__head">{v.icon&&<img src={v.icon} alt="" width={44} height={44} onError={e=>{e.currentTarget.hidden=true}}/>}<div><strong data-quality={v.quality?.toLowerCase()}>{v.name}</strong>{line(meta)&&<span>{line(meta)}</span>}</div></div>
-  {v.damage&&<p>{v.damage.min}–{v.damage.max} {t('damage','hasar','Schaden')}{v.speed?` · ${t('Speed','Hız','Tempo')} ${v.speed}`:''}</p>}
-  {v.armor&&<p>{v.armor} {t('armor','zırh','Rüstung')}</p>}
-  {v.stats&&<ul>{v.stats.map((s,i)=><li key={i}>{s.value>0?'+':''}{s.value} {s.name}</li>)}</ul>}
-  {v.effects?.map((e,i)=><p key={i} className="is-effect">{trigger(e.trigger)?trigger(e.trigger)+': ':''}{e.text}</p>)}
+  {kind==='items'&&<ItemFacts facts={v}/>}
   {line(facts)&&<p>{line(facts)}</p>}
   {v.description&&<p className="is-effect">{v.description}</p>}
   {v.start&&<p><b>{t('Starts with','Başlatan','Beginnt bei')}</b> {line([v.start.name,v.start.zone])}</p>}
   {v.objectives&&<p><b>{t('Objectives','Hedefler','Ziele')}</b> {v.objectives.map(o=>o.name+(o.count?` ×${o.count}`:'')).join(', ')}</p>}
   {v.rewards&&<p><b>{t('Rewards','Ödüller','Belohnungen')}</b> {v.rewards.join(', ')}</p>}
-  {line([needs,v.binding])&&<p className="is-soft">{line([needs,v.binding])}</p>}
-  {v.unconfirmed&&<p className="is-soft">{t('Not confirmed in the game yet.','Oyunda henüz doğrulanmadı.','Im Spiel noch nicht bestätigt.')}</p>}
+  {kind!=='items'&&needs&&<p className="is-soft">{needs}</p>}
  </>;
 }
