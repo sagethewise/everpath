@@ -1,7 +1,7 @@
 import {useTranslation} from '../lib/language';
 import {professionLabel} from '../lib/atlas-labels';
 import type {ItemFactsData} from '../lib/link-preview';
-import '../item-facts.css';
+import '../facts-card.css';
 /** Name, type and level already stand in the page title; these are the facts beyond them. */
 export const hasItemFacts=(v:ItemFactsData)=>Boolean(v.damage||v.armor||v.stats||v.effects||v.binding||v.classes||v.skill||v.faction||v.sellPrice);
 /** An item's stats, effects and requirements. Used on the item page and in the card over item links. */

@@ -54,3 +54,11 @@ test('the item page gets every fact: requirements, sell price and unconfirmed da
  const page=await createRecordPages({rpc,template:'<title></title><main></main></body>',logger:{error(){}}})(new Request('https://everpath.test/api/everpath?page=items&id=9469'));
  assert.match(await page.text(),/<h2>Stats<\/h2><ul><li>290 armor<\/li><li>\+10 Stamina<\/li>/);
 });
+test('the quest page gets givers, turn-in places and objectives, without inventing names',async()=>{
+ const {questFacts}=await import('../scripts/link-preview.mjs');
+ const quest={id:323,name:'Proving Your Worth'},sven={id:311,type:'npc',name:'Sven Yorgen',zone:'Duskwood',instance:'',coordinates:{x:7.9,y:34.1}};
+ const v=questFacts(quest,{quest:{...quest,starts:[sven],ends:[{id:257750,type:'npc',name:'Npc #257750',zone:'Deadwind Pass',coordinates:{x:1,y:2}}],objectives:[{name:'Skeletal Raider',count:15,countSource:'Classic data (CMaNGOS), not confirmed in Forever'},{name:'Medallion',count:1}]}});
+ assert.deepEqual(v.starts,[{id:311,type:'npc',name:'Sven Yorgen',place:{zone:'Duskwood',instance:null,x:7.9,y:34.1}}]);assert.equal(v.ends[0].name,'');
+ assert.deepEqual(v.objectives,[{name:'Skeletal Raider',count:15,classic:true},{name:'Medallion'}]);
+ assert.equal(questFacts(quest,{quest:{...quest,name:'Another quest',starts:[sven]}}),null);assert.equal(questFacts(quest,null),null);
+});

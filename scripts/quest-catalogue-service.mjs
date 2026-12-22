@@ -1,6 +1,7 @@
 import {parseEligibility} from '../src/lib/eligibility-model.mjs';
 import {createQuestGraphService} from './quest-graph-service.mjs';
 import {createRelationshipService} from './relationship-service.mjs';
+import {questFacts,readQuest} from './link-preview.mjs';
 /** Canonical database-only quest catalogue. No external provider fallback. */
 const validId=v=>Number.isSafeInteger(v)&&v>0&&v<=999999999;
 export function createQuestCatalogueService({rpc}){
@@ -23,8 +24,8 @@ export function createQuestCatalogueService({rpc}){
    const r=await rpc('everpath_quest_catalogue_detail',{p_id:id});
    if(r?.source!=='supabase-archive'||r.quest!==null&&(r.quest?.id!==id||!Array.isArray(r.quest.chain?.previous)||!Array.isArray(r.quest.chain?.next)))throw Error('Quest archive unavailable');
    if(!r.quest)return r;
-   const related=await createRelationshipService({rpc}).quest(id).catch(()=>null);
-   return related?{...r,related}:r;
+   const [related,full]=await Promise.all([createRelationshipService({rpc}).quest(id).catch(()=>null),readQuest(rpc,id)]),facts=questFacts(r.quest,full);
+   return {...r,...(related?{related}:{}),...(facts?{facts}:{})};
   }
  };
 }

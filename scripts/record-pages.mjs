@@ -28,14 +28,14 @@ function itemPage(r){
   indexed:sources.length+r.spells.length+factLines(r.facts).length>0,
   body:facts([['Type',kind],['Item level',i.itemLevel],['Required level',i.requiredLevel||null]])+section('Stats',factLines(r.facts).map(e))+section('Dungeon and raid loot',list(r.loot?.rows).map(x=>[link(dungeonPath(x.wing_slug??x.instance_name),x.instance_name),text(x.boss)??text(x.creature)].filter(Boolean).map((v,n)=>n?e(v):v).join(' · ')))+section('Where to find',list(r.sources).map(x=>x.kind==='vendor'?place({zone:x.zone,...x.place,name:x.name}):e([x.name,x.zone].join(' · '))))+section('Crafted by',crafted.map(recipe))+section('Used in recipes',used.map(recipe))+section('Quest reward references',r.quests.map(q=>`${link('/quests/'+q.id,q.name)}${q.zone?' · '+e(q.zone):''}`))+section('Creature drop references',r.creatures.map(c=>place({...c.place,name:c.name})))+section('Related item spells',r.spells.map(s=>link('/spells/'+s.id,s.name)))};
 }
-function questPage({quest:q,related},full){
- const saved=full?.quest?.id===q.id&&full.quest.name===q.name?full.quest:null,side=text(q.side)&&q.side!=='both'?q.side:null,where=text(q.zone)??text(saved?.starts?.[0]?.instance);
+function questPage({quest:q,related,facts:saved}){
+ const side=text(q.side)&&q.side!=='both'?q.side:null,where=text(q.zone)??text(saved?.starts?.[0]?.place.instance);
  const chain=rows=>rows.map(x=>`${link('/quests/'+x.id,x.name)} · ${e(x.relation)}`);
- const starts=list(saved?.starts),ends=list(saved?.ends);
+ const contact=c=>place({name:c.name||'Unnamed contact',...c.place}),starts=list(saved?.starts),ends=list(saved?.ends);
  return {name:q.name,catalogue:['/quest-catalogue','Quest Catalogue'],summary:`${q.name} is a${q.level?` level ${q.level}`:''}${side?` ${side}`:''} quest in WoW Forever${where?`, ${where}`:''}.${starts[0]?.name?` Starts at ${starts[0].name}.`:''}`,indexed:true,
-  body:facts([['Zone',where],['Level',q.level],['Required level',q.requiredLevel],['Faction',side]])+(text(saved?.description)?`<section class="panel ep-cat-panel"><p>${e(saved.description)}</p></section>`:'')
-   +section('Starts at',starts.map(place))+section('Objectives',list(saved?.objectives).filter(o=>text(o?.name)).map(o=>e(o.name)+(o.count>1?` · ×${e(o.count)}`:'')))+section('Ends at',ends.map(place))
-   +section('Rewards',[...list(saved?.rewards),...list(saved?.rewardChoices)].filter(x=>text(x?.name)).map(x=>Number.isSafeInteger(x.id)&&x.id>0?link('/items/'+x.id,x.name):e(x.name)))
+  body:facts([['Zone',where],['Level',q.level],['Required level',q.requiredLevel],['Faction',side]])
+   +section('Starts at',starts.map(contact))+section('Objectives',list(saved?.objectives).map(o=>e(o.name)+(o.count>1?` · ×${e(o.count)}`:'')))+section('Ends at',ends.map(contact))
+   +section('Rewards',list(related?.rewards).filter(x=>text(x?.name)).map(x=>link('/items/'+x.id,x.name)))
    +section('Dungeons and raids',list(related?.instances).map(x=>link(dungeonPath(x.slug),dungeonName(x.slug)??x.slug)))+section('Earlier in the chain',chain(q.chain.previous))+section('Next in the chain',chain(q.chain.next))+(text(q.zone)?`<p>${link('/atlas?'+new URLSearchParams({mode:'quests',zone:q.zone}),'See '+q.zone+' quests on the map')}</p>`:'')};
 }
 function spellPage(r){
@@ -50,8 +50,7 @@ export function createRecordPages({env=process.env,rpc,template,logger=console}=
  const previews=createLinkPreviews({rpc:read}),recordId=(kind,v)=>{const id=/^[1-9]\d{0,8}$/.test(v??'')?Number(v):null;return id&&Object.hasOwn(loaders,kind)&&(kind==='quests'||id<=100000000)?id:null};
  const loaders={
   items:async id=>{const r=await items.detail({id});return r.item?{record:r,page:itemPage(r)}:null},
-  // The full record adds quest givers and objectives; the page still works without it.
-  quests:async id=>{const [r,full]=await Promise.all([quests.detail({id}),read('everpath_read_quest',{p_id:id}).catch(()=>null)]);return r.quest?{record:r,page:questPage(r,full)}:null},
+  quests:async id=>{const r=await quests.detail({id});return r.quest?{record:r,page:questPage(r)}:null},
   spells:async id=>{const r=await read('everpath_read_workshop_record',{p_kind:'spell',p_key:String(id)});return r?.data&&Number(r.data.id)===id&&text(r.data.name)?{record:r,page:spellPage(r)}:null}
  };
  let html=null;const home=()=>html??=template??readFileSync(new URL('../dist/app.html',import.meta.url),'utf8');
