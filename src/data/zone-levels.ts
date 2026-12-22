@@ -51,11 +51,15 @@ export const zoneLevels:Record<string,ZoneLevel> = {
   silithus: {min:57,max:60,provenance:'derived'},
 };
 export function getZoneLevel(name:string):ZoneLevel|undefined {return zoneLevels[name.toLowerCase().replace(/[^a-z0-9]/g,'')];}
-export function zoneLevelLabel(name:string):string {
+type Translate=(en:string,tr:string,de:string)=>string;
+export const isCapitalCity=(name:string)=>capitalCities.has(name.toLowerCase().replace(/[^a-z0-9]/g,''));
+export function zoneLevelLabel(name:string,t:Translate=en=>en):string {
  const range=getZoneLevel(name);
- return range?`Levels ${range.min}–${range.max}`:capitalCities.has(name.toLowerCase().replace(/[^a-z0-9]/g,''))?'Capital city':'Levels unknown';
+ return range?t(`Levels ${range.min}–${range.max}`,`Seviye ${range.min}–${range.max}`,`Stufe ${range.min}–${range.max}`):isCapitalCity(name)?t('Capital city','Başkent','Hauptstadt'):t('Levels unknown','Seviye bilinmiyor','Stufe unbekannt');
 }
-export function zoneLevelNote(name:string):string {
+export function zoneLevelNote(name:string,t:Translate=en=>en):string {
  const range=getZoneLevel(name);
- return range?`${range.provenance==='blizzard'?'Blizzard-published range':'ForeverDB estimate from quests and creatures'} · suggested character levels, not an entry requirement.`:zoneLevelLabel(name)==='Capital city'?'City services · no adventuring level range assigned.':'No published character-level range in the saved reference.';
+ if(!range)return isCapitalCity(name)?t('City services · no adventuring level range assigned.','Şehir hizmetleri · belirlenmiş bir seviye aralığı yok.','Stadtdienste · kein Stufenbereich festgelegt.'):t('No published character-level range in the saved reference.','Kayıtlarda bu bölge için seviye aralığı yok.','In den Daten ist kein Stufenbereich angegeben.');
+ const note=t('suggested character levels, not an entry requirement.','önerilen karakter seviyesidir, giriş şartı değildir.','empfohlene Charakterstufen, keine Zugangsvoraussetzung.');
+ return `${range.provenance==='blizzard'?t('Blizzard-published range','Blizzard’ın yayımladığı aralık','Von Blizzard veröffentlichter Bereich'):t('ForeverDB estimate from quests and creatures','Görev ve yaratıklardan ForeverDB tahmini','ForeverDB-Schätzung aus Quests und Kreaturen')} · ${note}`;
 }

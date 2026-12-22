@@ -1,0 +1,45 @@
+import {boss,type DungeonTactics} from './types.ts';
+export const gnomeregan:DungeonTactics={
+ slug:'gnomeregan',
+ wings:[{wing:'Gnomeregan',slug:'gnomeregan',
+  pull:['Alarm-a-bomb\'ları görür görmez uzaktan yok et; çalarsa bütün kat gelir. Aşağı atlamadan önce herkes hazır olsun.','Destroy each Alarm-a-bomb from range on sight; if it goes off the whole floor comes. Everyone must be ready before you jump down.','Alarm-a-bombs sofort aus der Ferne zerstören; sonst kommt die ganze Ebene. Vor dem Sprung nach unten müssen alle bereit sein.'],
+  trash:[
+   {name:'Holdout Medic',kind:'healer',tip:['İlk hedef. Heal ve Renew ile grubu ayakta tutar.','First target. Keeps its pack alive with Heal and Renew.','Erstes Ziel. Hält die Gruppe mit Heal und Renew am Leben.']},
+   {name:'Arcane Nullifier X-21',kind:'caster',tip:['Reflection Field 5 saniye büyüyü geri yansıtır, yanındakileri de korur. O sırada büyü atma.','Reflection Field throws spells back for 5 seconds and covers its allies too. Stop casting.','Reflection Field wirft 5 Sekunden Zauber zurück und schützt auch Verbündete. Nicht zaubern.']},
+   {name:'Dark Iron Agent',kind:'melee',tip:['Mayın döşer; her biri 450 hasar verir. Savaşı mayınlardan uzağa taşı.','Plants mines that each deal 450 damage. Move the fight away from them.','Legt Minen mit je 450 Schaden. Den Kampf davon wegziehen.']},
+   {name:'Peacekeeper Security Suit',kind:'melee',tip:['Pacify ile tank\'ı 10 saniye vuramaz hâle getirir; o sırada hasarı kes.','Pacify stops the tank attacking for 10 seconds; hold your damage.','Pacify hindert den Tank 10 Sekunden am Angriff; Schaden zurückhalten.']},
+   {name:'Leprous Technician',kind:'melee',tip:['Uzaktan anahtar fırlatır. Köşe arkasına çek ki tank\'a gelsin.','Throws wrenches from range. Pull it round a corner to the tank.','Wirft Schraubenschlüssel. Um eine Ecke zum Tank ziehen.']}
+  ]}],
+ bosses:[
+  boss('Grubbis',
+   ['Grubbis\'i ve Chomper\'ı tünelden çıkar çıkmaz al.','Take Grubbis and Chomper as they leave the tunnel.','Grubbis und Chomper beim Verlassen des Tunnels übernehmen.'],
+   ['Trogg dalgaları arasında mananı doldur; Emi\'yi de izle.','Refill mana between trogg waves and keep an eye on Emi.','Zwischen den Troggwellen Mana auffüllen und Emi im Auge behalten.'],
+   ['Önce Chomper, sonra Grubbis.','Chomper first, then Grubbis.','Zuerst Chomper, dann Grubbis.'],
+   null),
+  boss('Viscous Fallout',
+   ['Yakındaki ışınlı düşmanları bitir, sonra boş alana çek.','Kill the irradiated enemies nearby, then pull it into the empty space.','Erst die verstrahlten Gegner töten, dann in den freien Bereich ziehen.'],
+   ['Toxic Volley herkesi zehirler; zehri kaldıracak kişi hazır olsun.','Toxic Volley poisons everyone; have your poison cure ready.','Toxic Volley vergiftet alle; Gegengift bereithalten.'],
+   null,
+   null),
+  boss('Electrocutioner 6000',
+   ['Megavolt önüne yayılır; gruptan çevir.','Megavolt covers the front; turn it from the group.','Megavolt trifft die Front; von der Gruppe wegdrehen.'],
+   null,
+   ['Arkasından vur, önüne geçme.','Hit from behind and never cross its front.','Von hinten schlagen, nie vorne vorbei.'],
+   ['Chain Bolt sıçramasın diye dağınık durun.','Stand scattered so Chain Bolt cannot jump.','Verteilt stehen, damit Chain Bolt nicht springt.']),
+  boss('Crowd Pummeler 9-60',
+   ['Duvara yaslan ve yüzünü gruptan çevir; Arcing Smash önü biçer.','Use a wall and face it away; Arcing Smash hits the whole front.','Wand nutzen und wegdrehen; Arcing Smash trifft die ganze Front.'],
+   ['Crowd Pummel yakındaki büyüleri keser; melee\'den uzak dur.','Crowd Pummel interrupts casts nearby; keep out of melee.','Crowd Pummel unterbricht nahe Zauber; vom Nahkampf fernbleiben.'],
+   null,
+   ['Trample yakına gelir; geride kal.','Trample reaches those close; hang back.','Trample trifft Nahe; hinten bleiben.']),
+  boss('Dark Iron Ambassador',
+   ['Çevresini temizleyip çek; her seferinde çıkmaz.','Clear around him first; he does not always appear.','Erst die Umgebung räumen; er erscheint nicht immer.'],
+   null,
+   null,
+   null),
+  boss('Mekgineer Thermaplugg',
+   ['Knock Away\'den sonra onu yeniden ortaya çek.','Drag him back to the middle after Knock Away.','Nach Knock Away wieder in die Mitte ziehen.'],
+   ['Bombalar patlarsa bütün grup hasar alır; mananı buna ayır.','If bombs go off, the whole group is hurt; keep mana for it.','Explodieren Bomben, nimmt die ganze Gruppe Schaden; Mana aufheben.'],
+   null,
+   ['Bir kişi yalnızca düğmelere baksın: açık bomba yuvasının düğmesine bas, yürüyen bombaları uzaktan vur.','One player only minds the buttons: press the one by each open dispenser and shoot walking bombs.','Einer achtet nur auf die Knöpfe: bei jedem offenen Spender drücken und laufende Bomben abschießen.'])
+ ]
+};

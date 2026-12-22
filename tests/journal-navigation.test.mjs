@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {journalTabs,showInstanceAccess} from '../src/lib/journal-tabs.mjs';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 test('raid preparation contains no access panel and no public coverage tab',()=>{
  assert.deepEqual(journalTabs('raid'),['location','overview','strategy','bosses','trash','prep']);
  assert.deepEqual(journalTabs('dungeon'),['location','quests','strategy','bosses','trash']);
@@ -27,7 +27,7 @@ test('public coverage navigation removed without deleting diagnostics',()=>{
 });
 test('old Atlas instance links redirect to the single Dungeon Journal location UI',async()=>{
  const {normalizeAtlasHash}=await import('../src/lib/atlas-route.mjs');
- assert.equal(normalizeAtlasHash('#/atlas?mode=instances&q=Hall+of+Thanes'),'#/dungeons?instance=Hall+of+Thanes');
+ assert.equal(normalizeAtlasHash('#/atlas?mode=instances&q=Hall+of+Thanes'),'#/dungeons/hall-of-thanes');
  assert.equal(normalizeAtlasHash('#/atlas?mode=instances'),'#/dungeons');
  const atlas=readFileSync(new URL('../src/components/LivingAtlas.tsx',import.meta.url),'utf8');
  assert.doesNotMatch(atlas,/\{id:'instances',name:/);
@@ -70,4 +70,14 @@ test('navigation panel identity prevents stale quest content and distinguishes s
  assert.match(journal,/<DungeonQuestPlanner key=\{'content:'\+current.name\}/);
  assert.match(journal,/<InstanceAccessPanel key=\{'access:'\+instanceIdentity/);
  assert.doesNotMatch(journal,/<InstanceAccessPanel key=\{\(selected\?\?current\).name\}/);
+});
+test('every dungeon page has its own interior map',async()=>{
+ const {interiorMap}=await import('../src/data/interior-maps.ts');
+ const {instances}=JSON.parse(readFileSync(new URL('../src/data/forever-instance-catalog.json',import.meta.url)));
+ const dungeons=instances.filter(i=>i.kind==='dungeon');
+ assert.deepEqual(dungeons.filter(i=>!interiorMap(i.slug)).map(i=>i.slug),[]);
+ assert.ok(existsSync(new URL('../public'+interiorMap('blackmaw-hold'),import.meta.url)));
+ const files=dungeons.filter(i=>!i.slug.startsWith('maraudon-')).map(i=>interiorMap(i.slug)).filter(Boolean);
+ assert.equal(new Set(files).size,files.length);
+ assert.equal(interiorMap('hyjal-summit'),null);assert.equal(interiorMap('toString'),null);
 });

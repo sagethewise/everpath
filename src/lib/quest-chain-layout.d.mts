@@ -1,1 +1,2 @@
-export function linearQuestChain<T extends {fromId:number;toId:number;relation:string}>(edges:T[],rootId:number,direction:'previous'|'next'):T[]|null;
+export type QuestChainStage={ids:number[];relations:string[];choice:boolean};
+export function questChainStages(edges:{fromId:number;toId:number;relation:string}[],rootId:number,direction:'previous'|'next'):QuestChainStage[]|null;

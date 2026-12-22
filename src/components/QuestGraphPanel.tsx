@@ -1,7 +1,8 @@
 import QuestRoutePanel from "./QuestRoutePanel";
-import {useEffect,useMemo,useState} from "react";
+import {Fragment,useEffect,useMemo,useState} from "react";
 import {ChevronDown,ChevronRight,ArrowDown,GitBranch} from 'lucide-react';
-import {linearQuestChain} from '../lib/quest-chain-layout.mjs';
+import {questChainStages} from '../lib/quest-chain-layout.mjs';
+import {questStep} from '../data/quest-preparation';
 import './QuestGraphPanel.css';
 import {useTranslation} from '../lib/language';
 type Node={id:number;name:string;status:"indexed"|"detailed"|"reference"|"not-implemented";side:string|null;requiredLevel:number|null;previousDepth:number|null;nextDepth:number|null;classes:string[]};
@@ -31,17 +32,20 @@ export default function QuestGraphPanel({id,onQuest,legacyKey,initialLevel,initi
   return [...grouped.entries()].sort((a,b)=>distance(a[1][0])-distance(b[1][0])||a[0].localeCompare(b[0]));
  },[graph,direction,nodes]);
  const directionEdges=(graph?.edges??[]).filter(e=>e.direction===direction);
- const timeline=linearQuestChain(directionEdges,id,direction);
+ const stages=questChainStages(directionEdges,id,direction);
+ // Both directions share one numbering, so the selected quest keeps its number.
+ const earlier=questChainStages((graph?.edges??[]).filter(e=>e.direction==='previous'),id,'previous')?.length??1,first=direction==='next'?earlier:1;
+ const stageLabel=(ids:number[],choice:boolean)=>{const sides=ids.map(v=>nodes.get(v)?.side?.toLowerCase());return choice?translate('One of these is enough','Bunlardan biri yeterli','Eine davon genügt'):sides.includes('alliance')&&sides.includes('horde')&&sides.every(v=>v==='alliance'||v==='horde')?translate('Depends on your faction','Tarafına göre değişir','Hängt von deiner Fraktion ab'):translate('Several quests at this step','Bu adımda birden fazla görev var','Mehrere Quests in diesem Schritt')};
  const relation=(name:string)=>relations[name]?.[lang]??name;
  const count=(d:"previous"|"next")=>new Set([...(graph?.edges??[]).filter(e=>e.direction===d).map(e=>d==="previous"?e.fromId:e.toId),...(direct?.[d]??[]).map(e=>e.id)]).size;
  const remaining=(direct?.[direction]??[]).filter(l=>!directionEdges.some(e=>(direction==="previous"?e.fromId:e.toId)===l.id&&(direction==="previous"?e.toId:e.fromId)===id&&e.relation===l.relation));
  const node=(qid:number)=>{
   const n=nodes.get(qid);if(!n)return <span>#{qid}</span>;
-  const active=n.status==="detailed"||n.status==="indexed",current=n.id===id;
-  const meta=[n.side,n.requiredLevel!==null?t.level+" "+n.requiredLevel:null,n.status!=="detailed"?(n.status==="indexed"?t.indexed:n.status==="reference"?t.reference:t.notImplemented):null,n.classes.length?t.classRef+": "+n.classes.join(" / "):null].filter(Boolean).join(" · ");
-  return <div className={"ep-chain-node"+(current?" is-current":"")} aria-current={current?"step":undefined}><div className="ep-chain-node-title">{current?<strong>{n.name}</strong>:active?(onQuest?<button type="button" onClick={()=>onQuest(n.id,n.name)}>{n.name}<ChevronRight size={14}/></button>:<a href={"#/quests/"+n.id}>{n.name}<ChevronRight size={14}/></a>):<strong>{n.name}</strong>}<small>#{n.id}</small>{current&&<span className="ep-chain-current">{translate('Current quest','Mevcut görev','Aktuelle Quest')}</span>}</div>{meta&&<small className="ep-chain-meta">{meta}</small>}</div>;
+  const step=questStep(qid),active=n.status==="detailed"||n.status==="indexed",current=n.id===id;
+  const meta=[n.side?.toLowerCase()==='both'?translate('Both factions','İki taraf','Beide Fraktionen'):n.side,n.requiredLevel!==null?t.level+" "+n.requiredLevel:null,n.status!=="detailed"?(n.status==="indexed"?t.indexed:n.status==="reference"?t.reference:t.notImplemented):null,n.classes.length?t.classRef+": "+n.classes.join(" / "):null].filter(Boolean).join(" · ");
+  return <div className={"ep-chain-node"+(current?" is-current":"")} aria-current={current?"step":undefined}><div className="ep-chain-node-title">{current?<strong>{n.name}</strong>:active?(onQuest?<button type="button" onClick={()=>onQuest(n.id,n.name)}>{n.name}<ChevronRight size={14}/></button>:<a href={"/quests/"+n.id}>{n.name}<ChevronRight size={14}/></a>):<strong>{n.name}</strong>}<small>#{n.id}</small>{current&&<span className="ep-chain-current">{translate('Current quest','Mevcut görev','Aktuelle Quest')}</span>}</div>{meta&&<small className="ep-chain-meta">{meta}</small>}{step&&<small className="ep-chain-meta">{[step.npcs?.join(', '),step.place,step.zone,step.coordinates?.join(', ')].filter(Boolean).join(' · ')}</small>}</div>;
  };
- const fallback=remaining.length>0&&<div className="ep-chain-direct"><small>{translate('Direct quest references','Doğrudan görev referansları','Direkte Questreferenzen')}</small>{remaining.map((l,i)=><div className="ep-chain-direct-row" key={l.id+":"+i}>{onQuest?<button type="button" onClick={()=>onQuest(l.id,l.name)}>{l.name}<ChevronRight size={14}/></button>:<a href={"#/quests/"+l.id}>{l.name}<ChevronRight size={14}/></a>}<small>{relation(l.relation)} · #{l.id}</small></div>)}</div>;
+ const fallback=remaining.length>0&&<div className="ep-chain-direct"><small>{translate('Direct quest references','Doğrudan görev referansları','Direkte Questreferenzen')}</small>{remaining.map((l,i)=><div className="ep-chain-direct-row" key={l.id+":"+i}>{onQuest?<button type="button" onClick={()=>onQuest(l.id,l.name)}>{l.name}<ChevronRight size={14}/></button>:<a href={"/quests/"+l.id}>{l.name}<ChevronRight size={14}/></a>}<small>{relation(l.relation)} · #{l.id}</small></div>)}</div>;
  return <section className={"ep-quest-graph"+(inline?" ep-quest-graph-inline":"")} aria-label={t.title}>
  {inline?<h4 className="ep-chain-heading">{t.title}</h4>:<button type="button" className="ep-quest-graph-toggle" aria-expanded={open} onClick={()=>setOpen(v=>!v)}><span>{t.title}</span><ChevronDown size={18}/></button>}
  {open&&<div className="ep-chain-content">
@@ -49,11 +53,11 @@ export default function QuestGraphPanel({id,onQuest,legacyKey,initialLevel,initi
  {graph?.exists&&<div className="ep-chain-overview"><span>{graph.nodes.length} {t.nodes} · {graph.edges.length} {t.edges}</span>{graph.referenceCount>0&&<small>{graph.referenceCount} · {t.ref}</small>}{graph.indexedCount>0&&<small>{graph.indexedCount} · {t.indexed}</small>}</div>}
  {(graph?.exists||direct)&&<div className="quest-chain-directions" role="group" aria-label={t.relation}>{(["previous","next"] as const).map(d=><button type="button" key={d} aria-pressed={direction===d} onClick={()=>{setDirection(d);setLimit(20)}}>{t[d]} <span>{count(d)}</span></button>)}</div>}
  {error?<div className="ep-chain-message" role="alert">{t.error} <button type="button" onClick={()=>setRetry(n=>n+1)}>{t.retry}</button></div>:!graph?<p className="ep-chain-message" role="status">{t.loading}</p>:!graph.exists?<p className="ep-chain-message">{t.missing}</p>:<>
- {timeline?<ol className="ep-chain-timeline"><li>{node(timeline[0].fromId)}</li>{timeline.map((e,i)=><li key={i}><div className="ep-chain-connector"><ArrowDown size={14}/><span>{relation(e.relation)}</span></div>{node(e.toId)}</li>)}</ol>:groups.slice(0,limit).map(([key,rows])=>{const first=rows[0],alt=first.relation==="One of these first";return <div key={key} className="ep-chain-relation-group"><div className="ep-chain-relation-label"><GitBranch size={13}/>{alt?t.alternatives:relation(first.relation)}</div>{alt?<><div className="ep-chain-branch-target"><small>{t.to}</small>{node(first.toId)}</div><ul className="ep-chain-branches">{rows.map((e,i)=><li key={i}>{node(e.fromId)}</li>)}</ul></>:<ul className="ep-chain-links">{rows.map((e,i)=><li key={i}>{node(e.fromId)}<ChevronRight className="ep-chain-arrow" size={16}/>{node(e.toId)}</li>)}</ul>}</div>})}
+ {stages?<ol className="ep-chain-timeline" start={first}>{stages.map((stage,i)=><li key={stage.ids.join('-')} value={first+i}>{i>0&&<div className="ep-chain-connector"><ArrowDown size={14}/><span>{stage.relations.map(relation).join(' / ')}</span></div>}<div className="ep-chain-step"><span className={'ep-chain-number'+(stage.ids.includes(id)?' is-current':'')} aria-hidden="true">{first+i}</span><div>{stage.ids.length>1&&<small className="ep-chain-step-label">{stageLabel(stage.ids,stage.choice)}</small>}{stage.ids.map(v=><Fragment key={v}>{node(v)}</Fragment>)}</div></div></li>)}</ol>:groups.slice(0,limit).map(([key,rows])=>{const first=rows[0],alt=first.relation==="One of these first";return <div key={key} className="ep-chain-relation-group"><div className="ep-chain-relation-label"><GitBranch size={13}/>{alt?t.alternatives:relation(first.relation)}</div>{alt?<><div className="ep-chain-branch-target"><small>{t.to}</small>{node(first.toId)}</div><ul className="ep-chain-branches">{rows.map((e,i)=><li key={i}>{node(e.fromId)}</li>)}</ul></>:<ul className="ep-chain-links">{rows.map((e,i)=><li key={i}>{node(e.fromId)}<ChevronRight className="ep-chain-arrow" size={16}/>{node(e.toId)}</li>)}</ul>}</div>})}
  {!directionEdges.length&&!remaining.length&&<p className="ep-chain-message">{graph.edges.length?t.noFilter:t.empty}</p>}
- {!timeline&&groups.length>limit&&<button className="ep-chain-more" type="button" onClick={()=>setLimit(n=>n+20)}>{t.more} · {limit}/{groups.length}</button>}
+ {!stages&&groups.length>limit&&<button className="ep-chain-more" type="button" onClick={()=>setLimit(n=>n+20)}>{t.more} · {limit}/{groups.length}</button>}
  {graph.truncated&&<p className="ep-chain-message" role="status">{t.partial}</p>}
- {graph.edges.length>0&&<p className="ep-chain-note">{t.notice}</p>}
+ {(!stages&&directionEdges.length>0||stages?.some(v=>v.ids.length>1))&&<p className="ep-chain-note">{t.notice}</p>}
  </>}{fallback}
  </div>}</section>
 }

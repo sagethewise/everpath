@@ -1,0 +1,45 @@
+import {boss,type DungeonTactics} from './types.ts';
+export const razorfenDowns:DungeonTactics={
+ slug:'razorfen-downs',
+ wings:[{wing:'Razorfen Downs',slug:'razorfen-downs',
+  pull:['Gong\'a kimse izinsiz dokunmasın: her vuruş yeni dalga, sonunda Tuten\'kash demek. Çoğu düşman undead; Shackle Undead çok işe yarar.','Nobody touches the gong without agreement: each strike brings a wave and in the end Tuten\'kash. Most enemies are undead, so Shackle Undead is valuable.','Niemand berührt ungefragt den Gong: Jeder Schlag bringt eine Welle und am Ende Tuten\'kash. Die meisten Gegner sind untot; Shackle Undead hilft sehr.'],
+  trash:[
+   {name:'Skeletal Summoner',kind:'caster',tip:['İlk hedef. Yaşadıkça yeni caster iskelet çağırır.','First target. It keeps summoning skeletal casters.','Erstes Ziel. Beschwört ständig neue Skelettzauberer.']},
+   {name:"Death's Head Necromancer",kind:'caster',tip:['Bone Armor vuruşla kesilmesini önler; interrupt kullan, iskeletlere değil ona vur.','Bone Armor keeps hits from delaying its casts; use an interrupt and hit it, not its skeletons.','Bone Armor verhindert Verzögerung durch Treffer; unterbrechen und ihn statt der Skelette angreifen.']},
+   {name:'Frozen Soul',kind:'caster',tip:['Yakındakileri 10 saniye susturur. Healer uzak dursun, susturmayı kes.','Silences those nearby for 10 seconds. Keep the healer away and interrupt it.','Bringt Nahe 10 Sekunden zum Schweigen. Heiler fernhalten und unterbrechen.']},
+   {name:"Death's Head Geomancer",kind:'caster',tip:['Slow ile tank\'ı yavaşlatır; dispel et. Flame Spike için dağılın.','Slows the tank with Slow; dispel it. Spread for Flame Spike.','Verlangsamt den Tank mit Slow; bannen. Für Flame Spike verteilen.']},
+   {name:'Splinterbone Captain',kind:'melee',tip:['Backhand tank\'ı 2 saniye sersemletir. Shackle ile beklet, sona bırak.','Backhand stuns the tank for 2 seconds. Shackle it and leave it for last.','Backhand betäubt den Tank 2 Sekunden. Mit Shackle aufheben und zuletzt töten.']}
+  ]}],
+ bosses:[
+  boss("Tuten'kash",
+   ['Gong dalgalarını topla. Web Spray öne gelir, yüzünü gruptan çevir.','Gather the gong waves. Web Spray hits the front, so face it away.','Die Gongwellen sammeln. Web Spray trifft vorne, also wegdrehen.'],
+   ['Önce kendi üstündeki laneti kaldırt, sonra tank\'ın zehrini temizle.','Have your own curse removed first, then cure the tank\'s poison.','Zuerst euren Fluch entfernen lassen, dann das Gift des Tanks heilen.'],
+   ['Web Spray\'in dışında, arka tarafında dur.','Stand at its back, outside Web Spray.','Hinten außerhalb von Web Spray stehen.'],
+   null),
+  boss('Mordresh Fire Eye',
+   ['Çevresindeki iskeletleri önce sen al.','Take the skeletons around him first.','Zuerst die Skelette um ihn übernehmen.'],
+   null,
+   ['Fireball\'u kes.','Interrupt his Fireball.','Seinen Fireball unterbrechen.'],
+   ['Fire Nova\'dan uzakta, menzilinin sonunda kal.','Stay at the end of your range, away from Fire Nova.','Am Ende eurer Reichweite bleiben, fern von Fire Nova.']),
+  boss('Glutton',
+   ['Canı azalınca Enrage olur; savunmanı bekletip o an kullan.','He enrages at low health; hold your defensive until then.','Bei wenig Leben Enrage; Defensive bis dahin aufheben.'],
+   ['Disease Cloud yakındakilere vurur; uzaktan iyileştir.','Disease Cloud hurts those close; heal from a distance.','Disease Cloud schadet Nahen; aus der Distanz heilen.'],
+   null,
+   null),
+  boss('Ragglesnout',
+   null,
+   null,
+   ['Bir interrupt\'ı hep Heal için elinde tut.','Always hold one interrupt for Heal.','Immer eine Unterbrechung für Heal behalten.'],
+   ['Dominate Mind altındakini durdur ama öldürme.','Hold the player under Dominate Mind without killing them.','Spieler unter Dominate Mind aufhalten, ohne sie zu töten.']),
+  boss('Amnennar the Coldbringer',
+   ['Arkana sağlam bir taş al; Amnennar\'s Wrath seni kuleden atar.','Put solid stone behind you; Amnennar\'s Wrath throws you off the spire.','Festen Stein im Rücken haben; Amnennar\'s Wrath wirft euch vom Turm.'],
+   ['Platformun kenarından uzak dur, düşersen grup healer\'sız kalır.','Keep off the platform\'s edge; if you fall, nobody heals.','Vom Plattformrand fernbleiben; fallt ihr, heilt niemand.'],
+   ['Amnennar\'s Wrath\'ı kes.','Interrupt Amnennar\'s Wrath.','Amnennar\'s Wrath unterbrechen.'],
+   ['Çıkan hayaletleri alan hasarıyla bitir.','Finish the spectres he raises with area damage.','Die erscheinenden Geister mit Flächenschaden töten.']),
+  boss('Plaguemaw the Rotting',
+   ['Belnistrasz\'ı korurken gelen dalgaları topla, Plaguemaw sonda gelir.','Gather the waves while protecting Belnistrasz; Plaguemaw comes at the end.','Beim Schutz von Belnistrasz die Wellen sammeln; Plaguemaw kommt am Ende.'],
+   ['Withered Touch\'ı kaldır; ona mana kazandırır.','Cure Withered Touch, which feeds him mana.','Withered Touch heilen; es gibt ihm Mana.'],
+   null,
+   ['Putrid Stench\'in dışından vur.','Attack from beyond Putrid Stench.','Von außerhalb des Putrid Stench angreifen.'])
+ ]
+};

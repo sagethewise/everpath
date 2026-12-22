@@ -1,3 +1,4 @@
+import {goTo} from './route';
 export type BasketItem={itemId:number;name:string;quantity:number};
 export const BASKET_KEY='everpath:auction-basket:v1';
 export function validateBasket(value:unknown):BasketItem[]{
@@ -10,5 +11,5 @@ export const basketFingerprint=(items:BasketItem[])=>items.map(i=>`${i.itemId}:$
 export function openAuctionBasket(items:BasketItem[]){
  const valid=validateBasket(items);if(valid.length!==items.length||!valid.length)throw Error('The material list is incomplete or exceeds 60 items.');
  sessionStorage.setItem('everpath:auction-basket-request:v1',JSON.stringify(valid));
- location.hash='/auction?view=basket&load=request';
+ goTo('/auction?view=basket&load=request');
 }

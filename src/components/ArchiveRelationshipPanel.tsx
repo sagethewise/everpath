@@ -1,31 +1,34 @@
-import {useEffect,useState} from "react";
+import {useEffect,useState} from 'react';
+import {Package,Swords} from 'lucide-react';
 import wingDefinitions from '../data/instance-wings.json';
+import instanceNames from '../data/instance-names.json';
 import {useTranslation} from '../lib/language';
-type Loot={instance_id:string;instance_name:string;kind:string;scope:"boss"|"trash"|"notable";boss:string|null;encounter_id:string|null;creature:string|null;evidence:string|null;wing_slug:string|null;wing_status:"wing"|"parent-unassigned"|"instance"};
-type SpellRef={spellId:number;spellName:string;spellStatus:"matched"|"pending";trigger:string|null;triggerId:string|null;recipes:{profession:string;name:string}[];classes:string[]};
-type Reward={id:string;name:string;kind:string|null;evidence:string|null;spellRefs?:SpellRef[]};
-type InstanceRef={slug:string;evidence:string};
-type Result={source:string;itemId?:number;questId?:number;rows?:Loot[];total?:number;rewards?:Reward[];rewardCount?:number;directRewardDetailsIncluded?:boolean;instances?:InstanceRef[]};
-const words={
- en:{loot:"Instance loot references",quest:"Rewards and related instances",loading:"Reading archive…",error:"Archive unavailable.",empty:"No saved matching references. Coverage may be incomplete.",boss:"Boss loot",trash:"Trash loot",notable:"Notable item reference — not a drop claim",unassigned:"Parent instance; wing not confirmed",wing:"Wing association from published guide",choice:"Choice reward reference",fixed:"Fixed reward reference",effect:"Recorded item effect (not direct quest learning)",recipe:"Recipe ID match",classRef:"Class catalogue association",pending:"Details pending",direct:"Item-side evidence only; direct spell rewards, XP and money are not included.",reward:"Reward reference",instances:"Related instances (not necessarily entrance requirements)",rewards:"Item reward references",seen:"Observed in Forever",source:"Source reference",partial:"Showing saved references; completeness is not assumed."},
- tr:{loot:"Instance ganimet referansları",quest:"Ödüller ve ilişkili instancelar",loading:"Arşiv okunuyor…",error:"Arşive erişilemedi.",empty:"Kayıtlı eşleşme yok. Veri kapsamı eksik olabilir.",boss:"Boss ganimeti",trash:"Trash ganimeti",notable:"Öne çıkan eşya referansı — düşme iddiası değil",unassigned:"Ana instance; kanat doğrulanmadı",wing:"Yayımlanmış rehberden kanat eşleşmesi",choice:"Seçimli ödül referansı",fixed:"Sabit ödül referansı",effect:"Kayıtlı eşya etkisi (doğrudan görev öğrenimi değil)",recipe:"Tarif ID eşleşmesi",classRef:"Sınıf kataloğu ilişkisi",pending:"Detay bekleniyor",direct:"Yalnızca eşya kaynaklı kanıt; doğrudan yetenek ödülleri, XP ve para dahil değil.",reward:"Ödül referansı",instances:"İlişkili instancelar (giriş gerekliliği olduğu varsayılmaz)",rewards:"Eşya ödülü referansları",seen:"Forever’da gözlemlendi",source:"Kaynak referansı",partial:"Kayıtlı referanslar gösteriliyor; kapsamın eksiksiz olduğu varsayılmaz."},
- de:{loot:"Instanz-Beutereferenzen",quest:"Belohnungen und zugehörige Instanzen",loading:"Archiv wird geladen…",error:"Archiv nicht verfügbar.",empty:"Keine gespeicherten Treffer. Abdeckung kann unvollständig sein.",boss:"Bossbeute",trash:"Trash-Beute",notable:"Bemerkenswerter Gegenstand — keine Drop-Aussage",unassigned:"Hauptinstanz; Flügel nicht bestätigt",wing:"Flügelzuordnung laut veröffentlichtem Guide",choice:"Auswahlbelohnungsreferenz",fixed:"Feste Belohnungsreferenz",effect:"Erfasster Gegenstandseffekt (kein direktes Questlernen)",recipe:"Rezept-ID-Zuordnung",classRef:"Klassenkatalog-Zuordnung",pending:"Details ausstehend",direct:"Nur Gegenstandsnachweise; direkte Zauberbelohnungen, EP und Geld fehlen.",reward:"Belohnungsreferenz",instances:"Zugehörige Instanzen (nicht zwingend Zugangsvoraussetzungen)",rewards:"Gegenstandsbelohnungsreferenzen",seen:"In Forever beobachtet",source:"Quellenreferenz",partial:"Gespeicherte Referenzen; Vollständigkeit nicht vorausgesetzt."}
-};
-export default function ArchiveRelationshipPanel({id,kind}:{id:number;kind:"loot"|"quest"}){
- const translate=useTranslation();const t=words[translate('en','tr','de') as keyof typeof words];
- const [open,setOpen]=useState(false),[result,setResult]=useState<Result|null>(null),[error,setError]=useState(false);
- useEffect(()=>{if(!open)return;const ac=new AbortController();setResult(null);setError(false);
- fetch('/__everpath/'+(kind==='loot'?'item':'quest')+'-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,links:true}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error();return r.json() as Promise<Result>}).then(r=>{if(ac.signal.aborted)return;if(r.source!=="supabase-archive"||(kind==="loot"?r.itemId!==id||!Array.isArray(r.rows):r.questId!==id||!Array.isArray(r.rewards)||!Array.isArray(r.instances)))throw Error();setResult(r)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return()=>ac.abort()
- },[id,kind,open]);
- const journal=(name:string)=>""+"#/dungeons?"+new URLSearchParams({instance:name});
- const spell=(id:number)=>"#/spells/"+id;
- const item=(id:string)=>""+"#/items/"+id;
- const wingLink=journal;
- const rows=result?.rows??[],rewards=result?.rewards??[],instances=result?.instances??[];
- return <details className="panel ep-cat-panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t[kind]}</summary>{open&&(error?<p role="alert">{t.error}</p>:!result?<p role="status">{t.loading}</p>:<div>
- {!rows.length&&!rewards.length&&!instances.length?<><p>{t.empty}</p>{kind==="quest"&&result.directRewardDetailsIncluded===false&&<p><small>{t.direct}</small></p>}</>:<><p><small>{t.partial}</small></p>
- {kind==="loot"&&<ul>{rows.map((r,i)=>{const wing=wingDefinitions.find(w=>w.slug===r.wing_slug),label=wing?.name??r.instance_name,href=r.wing_status==="wing"&&wing?wingLink(wing.slug):r.wing_status==="instance"?journal(r.instance_name):null;return <li key={i}>{href?<a href={href}>{label}</a>:<strong>{label}</strong>} · {t[r.scope]}{r.boss||r.creature?" · "+(r.boss||r.creature):""}{r.encounter_id?" · #"+r.encounter_id:""}<div><small>{r.wing_status==="parent-unassigned"?t.unassigned:r.wing_status==="wing"?t.wing:""}{r.evidence?" · "+(r.evidence==="seen"?t.seen:r.evidence):""}</small></div></li>})}</ul>}
- {kind==="quest"&&<>{result.directRewardDetailsIncluded===false&&<p><small>{t.direct}</small></p>}{rewards.length>0&&<><h5>{t.rewards}</h5><ul>{rewards.map((r,i)=><li key={i}><a href={item(r.id)}>{r.name} · #{r.id}</a> · {r.kind==="choice"?t.choice:r.kind==="fixed"?t.fixed:t.reward}{r.evidence?" · "+r.evidence:""}{(r.spellRefs??[]).length>0&&<ul>{r.spellRefs!.map((s,j)=><li key={j}><small>{t.effect}: </small><a href={spell(s.spellId)}>{s.spellName} · #{s.spellId}</a>{s.trigger?" · "+s.trigger:""}{s.spellStatus==="pending"&&<small> · {t.pending}</small>}{s.recipes.map((recipe,k)=><div key={k}><small>{t.recipe}: </small><a href={spell(s.spellId)+"?"+new URLSearchParams({profession:recipe.profession,recipe:recipe.name})}>{recipe.name} · {recipe.profession}</a></div>)}{s.classes.length>0&&<small> · {t.classRef}: {s.classes.join(", ")}</small>}</li>)}</ul>}<ArchiveRelationshipPanel id={Number(r.id)} kind="loot"/></li>)}</ul></>}{instances.length>0&&<><h5>{t.instances}</h5><ul>{instances.map((r,i)=>{const w=wingDefinitions.find(w=>w.slug===r.slug);const parent=wingDefinitions.some(w=>w.parentSlug===r.slug);return <li key={i}>{parent?<strong>{r.slug}</strong>:<a href={w?wingLink(w.slug):journal(r.slug)}>{w?.name??r.slug}</a>} · {r.evidence}{parent?" · "+t.unassigned:""}</li>})}</ul></>}</>}
- {kind==="loot"&&typeof result.total==="number"&&result.total>rows.length&&<small>{rows.length}/{result.total}</small>}{kind==="quest"&&typeof result.rewardCount==="number"&&result.rewardCount>rewards.length&&<small>{rewards.length}/{result.rewardCount}</small>}
- </>}</div>)}</details>
+import {dungeonPath} from '../lib/dungeon-path.mjs';
+import {RecordCard,RecordCards} from './RecordCard';
+type Loot={instance_id:string;instance_name:string;kind:string;scope:'boss'|'trash'|'notable';boss:string|null;encounter_id:string|null;creature:string|null;evidence:string|null;wing_slug:string|null;wing_status:'wing'|'parent-unassigned'|'instance'};
+export type LootLinks={source:string;itemId:number;rows:Loot[];total:number};
+export type QuestLinks={source:string;questId:number;rewards:{id:string;name:string;kind:string|null;evidence:string|null}[];rewardCount:number;instances:{slug:string;evidence:string}[]};
+type Props={id:number;kind:'loot';saved?:LootLinks}|{id:number;kind:'quest';saved?:QuestLinks};
+const names:Record<string,string>=instanceNames;
+const matches=(r:LootLinks|QuestLinks,id:number,kind:Props['kind'])=>r?.source==='supabase-archive'&&(kind==='loot'?'rows' in r&&r.itemId===id&&Array.isArray(r.rows):'rewards' in r&&r.questId===id&&Array.isArray(r.rewards)&&Array.isArray(r.instances));
+/** Dungeon loot of an item, or rewards and dungeons of a quest. Shown only when the archive has something. */
+export default function ArchiveRelationshipPanel({id,kind,saved}:Props){
+ const t=useTranslation(),[loaded,setLoaded]=useState<LootLinks|QuestLinks|null>(null);
+ useEffect(()=>{if(saved)return;const ac=new AbortController();setLoaded(null);
+  fetch('/__everpath/'+(kind==='loot'?'item':'quest')+'-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,links:true}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}).then(r=>{if(!ac.signal.aborted&&matches(r,id,kind))setLoaded(r)}).catch(()=>{/* An optional section: without an answer it stays hidden. */});
+  return()=>ac.abort();
+ },[id,kind,saved]);
+ const result=saved??loaded;
+ if(!result||!matches(result,id,kind))return null;
+ if('rows' in result){
+  if(!result.rows.length)return null;
+  const scopes={boss:t('Boss loot','Boss ganimeti','Bossbeute'),trash:t('Trash loot','Trash ganimeti','Trash-Beute'),notable:t('Notable item, not a confirmed drop','Öne çıkan eşya, düştüğü doğrulanmadı','Bemerkenswert, kein bestätigter Drop')};
+  return <section className="ep-record-section"><h2>{t('Dungeon and raid loot','Zindan ve baskın ganimeti','Dungeon- und Schlachtzugsbeute')}</h2><RecordCards>{result.rows.map((r,i)=>{const wing=wingDefinitions.find(w=>w.slug===r.wing_slug);return <RecordCard key={i} href={dungeonPath(wing?.slug??r.instance_name,r.scope==='trash'?'trash':'bosses')} icon={<Swords size={22}/>} name={r.boss||r.creature||wing?.name||r.instance_name} meta={[(r.boss||r.creature)&&(wing?.name??r.instance_name),scopes[r.scope]]} tags={[r.evidence==='seen'&&t('Seen in Forever','Forever’da görüldü','In Forever gesehen'),r.wing_status==='parent-unassigned'&&t('Wing not confirmed','Kanat doğrulanmadı','Flügel nicht bestätigt')]}/>})}</RecordCards>
+   {result.total>result.rows.length&&<p>{result.rows.length} / {result.total}</p>}</section>;
+ }
+ return <>
+  {result.rewards.length>0&&<section className="ep-record-section"><h2>{t('Rewards','Ödüller','Belohnungen')}</h2><RecordCards>{result.rewards.map((r,i)=><RecordCard key={r.id+'-'+i} href={'/items/'+r.id} icon={<Package size={22}/>} name={r.name} meta={[r.kind==='choice'?t('One of the choices','Seçeneklerden biri','Zur Auswahl'):r.kind==='fixed'?t('Always given','Her zaman verilir','Immer enthalten'):null]}/>)}</RecordCards>
+   {result.rewardCount>result.rewards.length&&<p>{result.rewards.length} / {result.rewardCount}</p>}</section>}
+  {result.instances.length>0&&<section className="ep-record-section"><h2>{t('Dungeons and raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge')}</h2><RecordCards>{result.instances.map((r,i)=><RecordCard key={r.slug+i} href={dungeonPath(r.slug,'quests')} icon={<Swords size={22}/>} name={names[r.slug]??r.slug} meta={[t('Open in the dungeon journal','Zindan günlüğünde aç','Im Dungeon-Journal öffnen')]}/>)}</RecordCards></section>}
+ </>;
 }

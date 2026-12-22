@@ -15,7 +15,7 @@ export function projectWingCatalogue(rows){
 export function scopeWingGuide(result,definition){
  if(!definition)return result;
  const guides=(result?.guides??[]).filter(g=>g.slug===definition.guideSlug).map(g=>{
-  const p=g.payload??{},bosses=(Array.isArray(p.bosses)?p.bosses:[]).filter(b=>!definition.wing||b.wing===definition.wing);
+  const p=g.payload??{},bosses=(Array.isArray(p.bosses)?p.bosses:[]).filter(b=>!definition.wing||b.wing===definition.wing||b.wing==='Shared');
   // Quest links require independent exact wing evidence; parent prose/prep is not inherited.
   return {...g,payload:{bosses,sources:Array.isArray(p.sources)?p.sources:[],classic:p.classic===true,quests:[],prep:[],note:null,notice:null}};
  });

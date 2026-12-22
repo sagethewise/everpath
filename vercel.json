@@ -9,7 +9,7 @@
   "functions": {
     "api/everpath.mjs": {
       "maxDuration": 180,
-      "includeFiles": "src/data/**"
+      "includeFiles": "{src/data/**,dist/app.html}"
     }
   },
   "rewrites": [
@@ -18,32 +18,160 @@
       "destination": "/api/everpath?route=:path"
     },
     {
+      "source": "/sitemap-quests.xml",
+      "destination": "/api/everpath?page=quest-sitemap"
+    },
+    {
       "source": "/tr/atlas",
       "destination": "/tr/atlas.html"
-    },
-    {
-      "source": "/en/atlas",
-      "destination": "/en/atlas.html"
-    },
-    {
-      "source": "/de/atlas",
-      "destination": "/de/atlas.html"
     },
     {
       "source": "/tr/professions",
       "destination": "/tr/professions.html"
     },
     {
+      "source": "/tr/mounts",
+      "destination": "/tr/mounts.html"
+    },
+    {
+      "source": "/tr/auction",
+      "destination": "/tr/auction.html"
+    },
+    {
+      "source": "/tr/story",
+      "destination": "/tr/story.html"
+    },
+    {
+      "source": "/en/atlas",
+      "destination": "/en/atlas.html"
+    },
+    {
       "source": "/en/professions",
       "destination": "/en/professions.html"
+    },
+    {
+      "source": "/en/mounts",
+      "destination": "/en/mounts.html"
+    },
+    {
+      "source": "/en/auction",
+      "destination": "/en/auction.html"
+    },
+    {
+      "source": "/en/story",
+      "destination": "/en/story.html"
+    },
+    {
+      "source": "/de/atlas",
+      "destination": "/de/atlas.html"
     },
     {
       "source": "/de/professions",
       "destination": "/de/professions.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/de/mounts",
+      "destination": "/de/mounts.html"
+    },
+    {
+      "source": "/de/auction",
+      "destination": "/de/auction.html"
+    },
+    {
+      "source": "/de/story",
+      "destination": "/de/story.html"
+    },
+    {
+      "source": "/atlas",
+      "destination": "/atlas.html"
+    },
+    {
+      "source": "/professions",
+      "destination": "/professions.html"
+    },
+    {
+      "source": "/dungeons",
+      "destination": "/dungeons.html"
+    },
+    {
+      "source": "/dungeons/:slug([a-z0-9-]+)",
+      "destination": "/dungeons/:slug.html"
+    },
+    {
+      "source": "/auction",
+      "destination": "/auction.html"
+    },
+    {
+      "source": "/mounts",
+      "destination": "/mounts.html"
+    },
+    {
+      "source": "/story",
+      "destination": "/story.html"
+    },
+    {
+      "source": "/quest-catalogue",
+      "destination": "/quest-catalogue.html"
+    },
+    {
+      "source": "/item-catalogue",
+      "destination": "/item-catalogue.html"
+    },
+    {
+      "source": "/spell-catalogue",
+      "destination": "/spell-catalogue.html"
+    },
+    {
+      "source": "/class-journal",
+      "destination": "/class-journal.html"
+    },
+    {
+      "source": "/classes/:name([a-z]+)",
+      "destination": "/classes/:name.html"
+    },
+    {
+      "source": "/classes/:name([a-z]+)/:spec([a-z-]+)",
+      "destination": "/classes/:name/:spec.html"
+    },
+    {
+      "source": "/character-progress",
+      "destination": "/character-progress.html"
+    },
+    {
+      "source": "/previews/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
+      "destination": "/api/everpath?page=preview&kind=:kind&id=:id"
+    },
+    {
+      "source": "/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
+      "destination": "/api/everpath?page=:kind&id=:id"
+    },
+    {
+      "source": "/legal/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/gathering",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pets",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/coverage",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/workshop",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/workshop/druid",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/lab/druid",
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -84,11 +212,21 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/assets/:file([A-Za-z0-9_-]+-[A-Za-z0-9_-]{8}\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "git": {
     "deploymentEnabled": {
       "feature/db-first-provider-budget": false
     }
-  }
+  },
+  "trailingSlash": false
 }

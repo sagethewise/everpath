@@ -1,6 +1,7 @@
 import {useEffect,useMemo,useState} from 'react';
 import {MapPin,ScrollText,ChevronRight,RefreshCw} from 'lucide-react';
 import {useTranslation} from '../lib/language';
+import {QuestPreparation} from '../components/QuestPreparation';
 import {DungeonQuestChain,type QuestChainData} from './DungeonQuestChain';
 type Contact={name:string;zone:string;instance:string;coordinates:{x:number;y:number}|null;source:string};
 type Link={id:number;name:string;relation:string;source:string};
@@ -19,6 +20,7 @@ function QuestRow({quest:q,onQuest,checked,toggle,editorial}:{quest:Quest;onQues
  return <article className="dj-quest-card"><div className="dj-quest-head"><label className="dj-quest-check"><input type="checkbox" checked={checked} onChange={toggle} aria-label={t('Mark prepared: ','Hazır olarak işaretle: ','Als vorbereitet markieren: ')+q.name}/></label><button type="button" className="dj-quest-title" aria-expanded={expanded} onClick={()=>setExpanded(v=>!v)}><span><strong>{q.name}</strong><small>{[q.requiredLevel!==null?t('Min. level ','Min. seviye ','Mindeststufe ')+q.requiredLevel:q.level!==null?t('Quest level ','Görev seviyesi ','Queststufe ')+q.level:'',side].filter(Boolean).join(' · ')}</small></span><ChevronRight size={17}/></button></div>
  {q.attunement&&<div className="dj-quest-meta"><span className="dj-faction">Attunement</span></div>}
  {q.starts?.length>0&&<div className="dj-quest-locations"><strong><MapPin size={15}/> {t('Pick up','Görevi al','Annehmen')}</strong>{q.starts.map((c,i)=><small key={i}>{location(c)}</small>)}</div>}
+ <QuestPreparation questId={q.id}/>
  {liveChain&&(previous.length>0||next.length>0)&&!expanded&&<button type="button" className="dj-chain-detail dj-inline-chain" onClick={()=>setExpanded(true)}>{t('Quest chain','Görev zinciri','Questkette')} · {previous.length} {t('earlier','önceki','frühere')} / {next.length} {t('next','sonraki','folgende')} <ChevronRight size={14}/></button>}
  {expanded&&<div className="dj-quest-expanded">{editorial&&<EditorialQuestBody q={editorial}/>}{!details&&!failed&&<p role="status">{t('Loading quest details…','Görev detayları yükleniyor…','Questdetails werden geladen…')}</p>}{failed&&<div className="dj-notice">{t('Live details unavailable.','Canlı detay alınamadı.','Live-Details nicht verfügbar.')}<button onClick={()=>setRetry(v=>v+1)}><RefreshCw size={14}/></button></div>}
  {details?.notImplemented&&<p className="dj-notice">{t('Not implemented in the current client.','Mevcut istemcide oynanabilir değil.','Im aktuellen Client nicht implementiert.')}</p>}

@@ -1,9 +1,9 @@
+import {npcPlace} from '../lib/npc-place.mjs';
+import {dungeonPath} from '../lib/dungeon-path.mjs';
+import {goTo} from '../lib/route';
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Search,X,BookOpen,Hammer,ArrowRight,ScrollText,Swords,Sparkles,Package} from 'lucide-react';
-import {liveRecipeData} from '../data/recipes-imported';
-import mountReference from '../data/mount-acquisition-reference.json';
-import {mountData} from '../data/mounts-imported';
 import {matchesSearch,saveSearchDestination,SEARCH_EVENT,type SearchDestination} from '../lib/site-search';
 import {useDialogFocus} from '../lib/dialog-focus';
 import {GriffinMark} from './GriffinMark';
@@ -20,19 +20,22 @@ const pages:Result[]=[
  {kind:'page',page:'spell-catalogue',id:9,name:'Spell Catalogue',query:'',meta:'Spells · Yetenekler · Zauber'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
 ];
-function makeIndex():Result[]{
- const professions=new Map(liveRecipeData.professions.map(p=>[p.id,p.name]));
- return [
-  ...pages,
-  {kind:'page' as const,page:'mounts' as const,id:269671,name:mountReference.name,query:mountReference.name,meta:'Mount acquisition guide · requirements / vendor / price'},
-  ...Array.from(new Map(liveRecipeData.recipes.flatMap(r=>r.reagents.map(m=>[m.itemId,{kind:'material' as const,page:'professions' as const,id:m.itemId,name:m.name,query:m.name,professionId:r.professionId,meta:'Material · recipes that use it'}] as const))).values()),
-  ...liveRecipeData.professions.map(p=>({kind:'profession' as const,page:'professions' as const,id:p.id,name:p.name,query:p.name,professionId:p.id,meta:'Profession'})),
-  ...liveRecipeData.recipes.map(r=>({kind:'recipe' as const,page:'professions' as const,id:r.id,name:r.name,query:r.name,professionId:r.professionId,meta:`Recipe · ${professions.get(r.professionId)||'Profession'}`})),
-  ...mountData.mounts.map(m=>({kind:'mount' as const,page:'mounts' as const,id:m.id,name:m.name,query:m.name,meta:'Mount'}))
- ];
+let catalogPromise:Promise<Result[]>|undefined;
+/** The recipe, material and mount names are only downloaded once somebody types a search. */
+function loadCatalog(){
+ if(!catalogPromise)catalogPromise=import('../lib/search-catalog').then(m=>[...pages,...m.catalog]).catch(error=>{catalogPromise=undefined;throw error});
+ return catalogPromise;
 }
-const catalog=makeIndex();
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='quest')return <ScrollText size={18}/>;if(kind==='spell')return <Sparkles size={18}/>;if(kind==='item')return <Package size={18}/>;if(kind==='raid'||kind==='dungeon')return <Swords size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
+/** Opens the zone or dungeon where the NPC is; without a saved place, the Atlas searches every zone. */
+async function openNpc(id:number,name:string,fallback:string){
+ let href=fallback;
+ try{
+  const [reply,{placeLink}]=await Promise.all([fetch('/__everpath/npc-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:AbortSignal.timeout(4000)}),import('./ItemSources')]);
+  if(reply.ok){const {npc}=await reply.json();if(npc?.id===id)href=placeLink(npcPlace(npc),name)??fallback}
+ }catch{/* The search across every zone still works. */}
+ goTo(href);window.scrollTo(0,0);
+}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
  const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({'item-catalogue':t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog'),'spell-catalogue':t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
@@ -43,23 +46,26 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
  useEffect(()=>{if(!open||term.length<2||term.length>80)return;const ctrl=new AbortController();setArchive({query:term,results:[],status:'loading'});const timer=window.setTimeout(()=>{fetch(npcMode?'/__everpath/npc-catalogue':'/__everpath/archive-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(npcMode?{search:term,limit:24}:{query:term}),signal:ctrl.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(v=>{if(!ctrl.signal.aborted)setArchive({query:term,results:npcMode&&v.source==='supabase-archive'&&Array.isArray(v.rows)?v.rows.map((n:{id:number;name:string;roles:string[]})=>({kind:'npc' as const,id:String(n.id),name:n.name,context:'',detailed:false,coverage:'indexed'})):Array.isArray(v.results)?v.results:[],status:v.status==='available'||npcMode&&v.source==='supabase-archive'?'available':'unavailable'})}).catch(()=>{if(!ctrl.signal.aborted)setArchive({query:term,results:[],status:'unavailable'})})},300);return()=>{window.clearTimeout(timer);ctrl.abort()}},[open,term,npcMode]);
  const archiveStatus=term.length>=2&&term.length<=80?(archive.query===term?archive.status:'loading'):'idle';
  useEffect(()=>{if(!open)return;setActive(0);input.current?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onClose();}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[open]);
+ const [catalog,setCatalog]=useState<Result[]>(pages),hasTerm=open&&term.length>0;
+ useEffect(()=>{if(!hasTerm)return;let cancelled=false;loadCatalog().then(rows=>{if(!cancelled)setCatalog(rows)},()=>{});return()=>{cancelled=true}},[hasTerm,term]);
  const localResults=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
   const startA=matchesSearch(a.name.slice(0,q.length),q)?0:1;const startB=matchesSearch(b.name.slice(0,q.length),q)?0:1;return startA-startB||a.name.localeCompare(b.name);
- }).slice(0,40)},[query,t]);
+ }).slice(0,40)},[query,t,catalog]);
  const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.map(r=>{
   const id=Number(r.id)||0,params=new URLSearchParams(),label=r.kind==='npc'?'NPC':r.kind==='quest'?t('Quest','Görev','Quest'):r.kind==='spell'?t('Spell','Büyü','Zauber'):r.kind==='item'?t('Item','Eşya','Gegenstand'):r.kind==='raid'?t('Raid','Baskın','Schlachtzug'):t('Dungeon','Zindan','Dungeon');
   let page:SearchDestination['page']='dungeons',href='';
-  if(r.kind==='spell'){page='spell-catalogue';href='#/spells/'+id}
-  else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='#/atlas?'+params}
-  else if(r.kind==='item'){page='item-catalogue';href='#/items/'+id}
-  else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='#/dungeons?'+params}
-  else{params.set('instance',r.name);href='#/dungeons?'+params}
+  if(r.kind==='spell'){page='spell-catalogue';href='/spells/'+id}
+  else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='/atlas?'+params}
+  else if(r.kind==='item'){page='item-catalogue';href='/items/'+id}
+  else if(r.kind==='quest'){page='quest-catalogue';href='/quests/'+id}
+  else if(r.kind==='npc'){page='atlas';href='/atlas?'+new URLSearchParams({mode:'npcs',scope:'all',q:r.name})}
+  else{href=dungeonPath(r.name)}
   const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
   return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
  }):[];
  const results=[...archiveResults,...(npcMode?[]:localResults)].slice(0,40);
  useEffect(()=>{setActive(i=>Math.min(i,Math.max(0,results.length-1)))},[results.length,archive.query]);
- const select=(r:Result)=>{onClose();setQuery('');if(r.href){location.hash=r.href;window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
+ const select=(r:Result)=>{onClose();setQuery('');if(r.kind==='npc'&&r.href){void openNpc(r.id,r.name,r.href);return}if(r.href){goTo(r.href);window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
   <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label={t("Search all of Everpath","Everpath genelinde ara","Ganz Everpath durchsuchen")}>

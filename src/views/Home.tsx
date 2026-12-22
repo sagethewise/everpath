@@ -7,24 +7,24 @@ export function Home({navigate}:{navigate:(p:Page)=>void}){
  const t=useTranslation();
  const groups=[
   {title:t('Explore the world','Dünyayı keşfet','Entdecke die Welt'),id:'explore',tasks:[
-   {href:'#/atlas',Icon:MapPinned,title:t('World atlas','Dünya haritası','Weltatlas'),description:t('Explore Azeroth and its zones.','Azeroth ve bölgelerini keşfet.','Erkunde Azeroth und seine Gebiete.')},
-   {href:'#/atlas?mode=quests',Icon:ScrollText,title:t('Quests','Görevler','Quests'),description:t('Find quests and where they begin.','Görevleri ve başlangıç noktalarını bul.','Finde Quests und ihre Startpunkte.')},
-   {href:'#/atlas?mode=npcs',Icon:Users,title:t('NPCs & vendors','NPC ve satıcılar','NPCs und Händler'),description:t('Find vendors, innkeepers and other services.','Satıcıları, hancıları ve diğer hizmetleri bul.','Finde Händler, Gastwirte und weitere Dienste.')},
-   {href:'#/atlas?mode=trainers',Icon:GraduationCap,title:t('Trainers','Eğitmenler','Lehrer'),description:t('Find class, weapon and profession trainers.','Sınıf, silah ve meslek eğitmenlerini bul.','Finde Klassen-, Waffen- und Berufslehrer.')},
-   {href:'#/atlas?mode=travel',Icon:Route,title:t('Travel','Ulaşım','Reisen'),description:t('Find flight masters and transport connections.','Uçuş noktalarını ve ulaşım bağlantılarını bul.','Finde Flugmeister und Verkehrsverbindungen.')},
-   {href:'#/dungeons',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Browse bosses, loot and entrance locations.','Bossları, ganimetleri ve giriş noktalarını incele.','Entdecke Bosse, Beute und Eingänge.')}
+   {href:'/atlas',Icon:MapPinned,title:t('World atlas','Dünya haritası','Weltatlas'),description:t('Explore Azeroth and its zones.','Azeroth ve bölgelerini keşfet.','Erkunde Azeroth und seine Gebiete.')},
+   {href:'/atlas?mode=quests',Icon:ScrollText,title:t('Quests','Görevler','Quests'),description:t('Find quests and where they begin.','Görevleri ve başlangıç noktalarını bul.','Finde Quests und ihre Startpunkte.')},
+   {href:'/atlas?mode=npcs',Icon:Users,title:t('NPCs & vendors','NPC ve satıcılar','NPCs und Händler'),description:t('Find vendors, innkeepers and other services.','Satıcıları, hancıları ve diğer hizmetleri bul.','Finde Händler, Gastwirte und weitere Dienste.')},
+   {href:'/atlas?mode=trainers',Icon:GraduationCap,title:t('Trainers','Eğitmenler','Lehrer'),description:t('Find class, weapon and profession trainers.','Sınıf, silah ve meslek eğitmenlerini bul.','Finde Klassen-, Waffen- und Berufslehrer.')},
+   {href:'/atlas?mode=travel',Icon:Route,title:t('Travel','Ulaşım','Reisen'),description:t('Find flight masters and transport connections.','Uçuş noktalarını ve ulaşım bağlantılarını bul.','Finde Flugmeister und Verkehrsverbindungen.')},
+   {href:'/dungeons',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Boss tactics by role, trash kill order and loot.','Role göre boss taktikleri, trash sırası ve ganimetler.','Entdecke Bosse, Beute und Eingänge.')}
   ]},
   {title:t('Classes & professions','Sınıflar ve meslekler','Klassen & Berufe'),id:'character',tasks:[
-   {href:'#/class-journal',Icon:Shield,title:t('Class Journal','Sınıf Günlüğü','Klassenjournal'),description:t('Explore abilities, talents, class quests and trainers.','Yetenekleri, talentları, sınıf görevlerini ve eğitmenleri incele.','Entdecke Fähigkeiten, Talente, Klassenquests und Lehrer.')},
-   {href:'#/atlas?mode=gathering',Icon:Leaf,title:t('Gathering','Toplama','Sammeln'),description:t('Find resources by zone and profession.','Bölge ve mesleğe göre kaynakları bul.','Finde Ressourcen nach Gebiet und Beruf.')},
-   {href:'#/professions',Icon:Hammer,title:t('Professions & crafting','Meslekler ve üretim','Berufe und Handwerk'),description:t('Explore recipes and plan your crafts.','Tarifleri keşfet ve üretimini planla.','Entdecke Rezepte und plane dein Handwerk.')},
-   {href:'#/auction',Icon:Store,title:t('Auction House','Müzayede','Auktionshaus'),description:t('Explore available listings and prices.','Mevcut ilanları ve fiyatları incele.','Erkunde verfügbare Angebote und Preise.')},
-   {href:'#/mounts',Icon:Mountain,title:t('Mounts','Binekler','Reittiere'),description:t('Find mounts and acquisition requirements.','Binekleri ve edinme gereksinimlerini bul.','Finde Reittiere und ihre Voraussetzungen.')}
+   {href:'/class-journal',Icon:Shield,title:t('Class Journal','Sınıf Günlüğü','Klassenjournal'),description:t('Rotation, stat priorities, abilities and talents.','Rotation, stat öncelikleri, yetenekler ve talentlar.','Rotation, Attribute, Fähigkeiten und Talente.')},
+   {href:'/atlas?mode=gathering',Icon:Leaf,title:t('Gathering','Toplama','Sammeln'),description:t('Find resources by zone and profession.','Bölge ve mesleğe göre kaynakları bul.','Finde Ressourcen nach Gebiet und Beruf.')},
+   {href:'/professions',Icon:Hammer,title:t('Professions & crafting','Meslekler ve üretim','Berufe und Handwerk'),description:t('Explore recipes and plan your crafts.','Tarifleri keşfet ve üretimini planla.','Entdecke Rezepte und plane dein Handwerk.')},
+   {href:'/auction',Icon:Store,title:t('Auction House','Müzayede','Auktionshaus'),description:t('Explore available listings and prices.','Mevcut ilanları ve fiyatları incele.','Erkunde verfügbare Angebote und Preise.')},
+   {href:'/mounts',Icon:Mountain,title:t('Mounts','Binekler','Reittiere'),description:t('Find mounts and acquisition requirements.','Binekleri ve edinme gereksinimlerini bul.','Finde Reittiere und ihre Voraussetzungen.')}
   ]},
   {title:t('Catalogues','Kataloglar','Kataloge'),id:'catalogues',tasks:[
-   {href:'#/quest-catalogue',Icon:ScrollText,title:t('Quest catalogue','Görev kataloğu','Questkatalog'),description:t('Find quest records and chains by name or ID.','Görev kayıtlarını ve zincirlerini isim veya ID ile bul.','Finde Quests und Questketten nach Name oder ID.')},
-   {href:'#/spell-catalogue',Icon:BookOpen,title:t('Spell catalogue','Yetenek kataloğu','Zauberkatalog'),description:t('Browse abilities by class.','Yetenekleri sınıfa göre incele.','Durchsuche Fähigkeiten nach Klasse.')},
-   {href:'#/item-catalogue',Icon:Package,title:t('Item catalogue','Eşya kataloğu','Gegenstandskatalog'),description:t('Find item details and acquisition sources.','Eşya detaylarını ve edinme kaynaklarını bul.','Finde Gegenstandsdetails und Bezugsquellen.')}
+   {href:'/quest-catalogue',Icon:ScrollText,title:t('Quest catalogue','Görev kataloğu','Questkatalog'),description:t('Find quest records and chains by name or ID.','Görev kayıtlarını ve zincirlerini isim veya ID ile bul.','Finde Quests und Questketten nach Name oder ID.')},
+   {href:'/spell-catalogue',Icon:BookOpen,title:t('Spell catalogue','Yetenek kataloğu','Zauberkatalog'),description:t('Browse abilities by class.','Yetenekleri sınıfa göre incele.','Durchsuche Fähigkeiten nach Klasse.')},
+   {href:'/item-catalogue',Icon:Package,title:t('Item catalogue','Eşya kataloğu','Gegenstandskatalog'),description:t('Find item details and acquisition sources.','Eşya detaylarını ve edinme kaynaklarını bul.','Finde Gegenstandsdetails und Bezugsquellen.')}
   ]}
  ];
  return <main className="ep-home ep-ux2-home">

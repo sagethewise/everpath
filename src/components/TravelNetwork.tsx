@@ -1,3 +1,5 @@
+import {uiMessage} from '../lib/ui-messages';
+import {replaceRoute,routeParams} from '../lib/route';
 import {useEffect,useState} from 'react';
 import {useTranslation} from '../lib/language';
 import {transportOrigins,transportDepartures} from '../lib/transport-departures.mjs';
@@ -5,7 +7,7 @@ import type {TransportService,PortalDestination,FlightNode,RegionalFlightDirecto
 import {RegionalFlights}from'./RegionalFlights';
 import {LookupState}from'./AtlasDetailParts';
 import './travel-network.css';
-const initialTravel=()=>{const p=new URLSearchParams(location.hash.split('?')[1]||'');return {kind:['ship','flight','air','tram','portal'].includes(p.get('travelKind')||'')?p.get('travelKind')!:'flight',side:['alliance','horde'].includes(p.get('travelFaction')||'')?p.get('travelFaction')!:'all',origin:(p.get('departure')||'').slice(0,80)}};
+const initialTravel=()=>{const p=routeParams();return {kind:['ship','flight','air','tram','portal'].includes(p.get('travelKind')||'')?p.get('travelKind')!:'flight',side:['alliance','horde'].includes(p.get('travelFaction')||'')?p.get('travelFaction')!:'all',origin:(p.get('departure')||'').slice(0,80)}};
 export function TravelNetwork({services,portals,nodes,directory,zones,initialZone,loading,error,retry}:{services:TransportService[];portals:PortalDestination[];nodes:FlightNode[];directory:RegionalFlightDirectory|null;zones:{name:string;continent:string}[];initialZone:string;loading:boolean;error:string;retry:()=>void}){
  const t=useTranslation(),[initial]=useState(initialTravel),[kind,setKind]=useState(initial.kind),[side,setSide]=useState(initial.side),[port,setPort]=useState(initial.kind==='flight'?'':initial.origin),[query,setQuery]=useState('');
  const names={ship:t('Ships & ferries','Gemi ve feribot','Schiffe & Fähren'),flight:t('Flight points','Uçuş noktaları','Flugpunkte'),air:t('Zeppelins & airships','Zeplin ve hava gemisi','Zeppeline & Luftschiffe'),tram:t('Tram','Tramvay','Straßenbahn'),portal:t('Mage portals','Büyücü portalları','Magierportale')};
@@ -15,7 +17,7 @@ export function TravelNetwork({services,portals,nodes,directory,zones,initialZon
  const rows=transportDepartures(services,{kind,side,origin,destination:query});
  const current=origins.find(o=>o.id===origin);
  const pier=(key:string)=>key==='north-pier'?t('North pier','Kuzey iskelesi','Nördlicher Anleger'):key==='middle-pier'?t('Middle pier','Orta iskele','Mittlerer Anleger'):key==='south-pier'?t('South pier','Güney iskelesi','Südlicher Anleger'):t('Exact boarding point unconfirmed','Kesin biniş noktası doğrulanmadı','Genauer Einstiegspunkt unbestätigt');
- useEffect(()=>{const p=new URLSearchParams(location.hash.split('?')[1]||'');p.set('travelKind',kind);if(kind!=='flight'){p.set('travelFaction',side);for(const key of ['flightRegion','travelClass','flightTo','flightEvidence','flightRank','flightStanding'])p.delete(key);if(origin)p.set('departure',origin);else p.delete('departure')}history.replaceState(null,'',`#/atlas?${p}`)},[kind,side,origin]);
+ useEffect(()=>{const p=routeParams();p.set('travelKind',kind);if(kind!=='flight'){p.set('travelFaction',side);for(const key of ['flightRegion','travelClass','flightTo','flightEvidence','flightRank','flightStanding'])p.delete(key);if(origin)p.set('departure',origin);else p.delete('departure')}replaceRoute(`/atlas?${p}`)},[kind,side,origin]);
  useEffect(()=>{if(loading||kind==='flight')return;try{const count=kind==='portal'?portals.length:rows.length;sessionStorage.setItem('everpath:coverage:last-view',JSON.stringify({zone:current?.zone??initialZone,mode:'travel',candidates:kind==='portal'?portals.length:transportDepartures(services,{kind,side,origin}).length,filtered:count,visible:count,pins:0,filtersActive:Boolean(side!=='all'||query||origin&&origin!=='all'),at:new Date().toISOString()}))}catch{}},[loading,kind,side,origin,query,services,portals.length,rows.length,current?.zone,initialZone]);
  return <section className="ep-travel-network" aria-labelledby="transport-heading">
  <h2 id="transport-heading">{kind==='flight'?t('Flight masters','Uçuş görevlileri','Flugmeister'):t('Departure guide','Kalkış rehberi','Abfahrtsübersicht')}</h2>
@@ -26,7 +28,7 @@ export function TravelNetwork({services,portals,nodes,directory,zones,initialZon
  {kind!=='flight'&&kind!=='portal'&&<label>{t('Destination filter (optional)','Varış filtresi (isteğe bağlı)','Zielfilter (optional)')}<input type="search" aria-label={t('Filter destinations','Varış noktalarını filtrele','Ziele filtern')} value={query} maxLength={120} onChange={e=>setQuery(e.target.value)} placeholder={t('Show every destination','Tüm varışları göster','Alle Ziele anzeigen')}/></label>}
  </div>}
  {kind==='ship'&&<div className="ep-travel-quick" aria-label={t('Popular departure ports','Sık kullanılan kalkış limanları','Häufige Abfahrtshäfen')}>{origins.filter(o=>['menethil','auberdine','stormwind'].includes(o.id)).map(o=><button key={o.id} aria-pressed={origin===o.id} onClick={()=>{setPort(o.id);setQuery('')}}>{o.name}</button>)}</div>}
- <LookupState loading={loading} error={error} retry={retry}/>
+ <LookupState loading={loading} error={uiMessage(error,t)} retry={retry}/>
  {!loading&&!error&&kind==='flight'&&<RegionalFlights nodes={nodes} directory={directory} zones={zones} initialZone={initialZone} side={side==='horde'?'horde':'alliance'} onSide={setSide}/>}
  {!loading&&!error&&!['flight','portal'].includes(kind)&&<>
  <div className="ep-travel-results-title"><h3>{current?`${current.name} ${t('departures','kalkışları','Abfahrten')}`:origin==='all'?t('All departures','Tüm kalkışlar','Alle Abfahrten'):t('Where are you boarding?','Nereden bineceksin?','Wo steigst du ein?')}</h3>{origin&&<p role="status">{rows.length} {t('departure options','kalkış seçeneği','Abfahrtsmöglichkeiten')}</p>}</div>

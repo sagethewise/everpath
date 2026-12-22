@@ -9,7 +9,7 @@ export const legalDocuments = {
         ],
         [
           "İşlenen veriler ve amaçlar",
-          "Barındırma ve güvenlik için IP adresi, istek ve hata bilgileri işlenebilir. Dungeon Diaries ziyaret ve performans ölçümlerinde Vercel Analytics ve Speed Insights kullanır. İletişim sırasında gönderdiğiniz ad, e-posta ve mesaj destek ve yanıt amacıyla işlenir. Everpath dil, faction, üretim planları ve oyun notlarını tarayıcıda saklayabilir. Kullanıcı üyeliği veya Battle.net hesap bağlama bu projelerin planlanan kullanımının parçası değildir."
+          "Barındırma ve güvenlik için IP adresi, istek ve hata bilgileri işlenebilir. Dungeon Diaries ve Everpath ziyaret ve performans ölçümlerinde Vercel Analytics ve Speed Insights kullanır. İletişim sırasında gönderdiğiniz ad, e-posta ve mesaj destek ve yanıt amacıyla işlenir. Everpath dil, faction, üretim planları ve oyun notlarını tarayıcıda saklayabilir. Kullanıcı üyeliği veya Battle.net hesap bağlama bu projelerin planlanan kullanımının parçası değildir."
         ],
         [
           "Sağlayıcılar ve aktarım",
@@ -140,7 +140,7 @@ export const legalDocuments = {
         ],
         [
           "Data and purposes",
-          "IP addresses, request and error information may be processed for hosting and security. Dungeon Diaries uses Vercel Analytics and Speed Insights for visitor and performance measurements. Names, email addresses and messages supplied when contacting us are processed to respond and provide support. Everpath may store language, faction, crafting plans and game notes in the browser. Membership and Battle.net account linking are not planned for these services."
+          "IP addresses, request and error information may be processed for hosting and security. Dungeon Diaries and Everpath use Vercel Analytics and Speed Insights for visitor and performance measurements. Names, email addresses and messages supplied when contacting us are processed to respond and provide support. Everpath may store language, faction, crafting plans and game notes in the browser. Membership and Battle.net account linking are not planned for these services."
         ],
         [
           "Providers and transfers",
@@ -271,7 +271,7 @@ export const legalDocuments = {
         ],
         [
           "Daten und Zwecke",
-          "IP-Adressen, Anfrage- und Fehlerinformationen können für Hosting und Sicherheit verarbeitet werden. Dungeon Diaries nutzt Vercel Analytics und Speed Insights für Besuchs- und Leistungsmessungen. Bei Kontaktaufnahme übermittelte Namen, E-Mail-Adressen und Nachrichten dienen der Bearbeitung von Anfragen. Everpath kann Sprache, Fraktion, Handwerkspläne und Spielnotizen im Browser speichern. Mitgliedschaft und Battle.net-Kontoverknüpfung sind nicht geplant."
+          "IP-Adressen, Anfrage- und Fehlerinformationen können für Hosting und Sicherheit verarbeitet werden. Dungeon Diaries und Everpath nutzen Vercel Analytics und Speed Insights für Besuchs- und Leistungsmessungen. Bei Kontaktaufnahme übermittelte Namen, E-Mail-Adressen und Nachrichten dienen der Bearbeitung von Anfragen. Everpath kann Sprache, Fraktion, Handwerkspläne und Spielnotizen im Browser speichern. Mitgliedschaft und Battle.net-Kontoverknüpfung sind nicht geplant."
         ],
         [
           "Dienstleister und Übermittlungen",

@@ -12,17 +12,17 @@
 .everpath-shell .topbar{z-index:20;background:linear-gradient(105deg,var(--f-base) 0%,var(--f-base2) 60%,var(--f-base) 100%);border-bottom:1px solid color-mix(in srgb,var(--ui-gold) 55%,transparent)}
 .everpath-shell .ep-header-inner{width:min(1720px,calc(100% - 64px));max-width:none;height:110px;gap:clamp(12px,1.3vw,26px);display:flex;align-items:center;justify-content:space-between}
 .everpath-shell .topbar .brand-button{min-width:410px;flex-shrink:0;display:block;position:relative;padding:0;border:0;outline-offset:5px;background:none;line-height:1}
-.everpath-shell .topbar .brand{display:flex;align-items:center;gap:17px;white-space:nowrap;font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:0}
+.everpath-shell .topbar .brand{display:flex;align-items:center;gap:17px;white-space:nowrap;font-family:var(--ds-font-heading);font-weight:700;letter-spacing:0}
 .everpath-shell .topbar .logo-mark{width:143px;height:94px;display:block;flex:none;position:relative;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
 .everpath-shell .topbar .logo-mark:before{content:none!important;display:none!important}
 .everpath-shell .topbar .logo-mark:after{content:'';position:absolute;width:1px;right:-9px;top:12px;height:70px;background:linear-gradient(180deg,transparent,var(--ui-gold) 16%,var(--ui-gold) 85%,transparent);opacity:.95;pointer-events:none}
 .everpath-shell .topbar .logo-mark .ep-monogram{display:block;object-fit:contain;object-position:center;width:143px;height:94px;filter:none;max-width:none}
-.everpath-shell .topbar .brand-word{display:inline-flex;gap:0;align-items:baseline;font-family:Georgia,'Times New Roman',serif;font-size:clamp(29px,2.55vw,51px);line-height:1.1;text-shadow:0 2px 3px #000,0 0 17px #071621}
+.everpath-shell .topbar .brand-word{display:inline-flex;gap:0;align-items:baseline;font-family:var(--ds-font-heading);font-size:clamp(29px,2.55vw,51px);line-height:1.1;text-shadow:0 2px 3px #000,0 0 17px #071621}
 .everpath-shell .topbar .brand-ever{color:#5ad3e7}.everpath-shell .topbar .brand-path{color:#f7be60}
 [data-faction="horde"] .everpath-shell .topbar .brand-ever{color:#e6a6a1}
-.everpath-shell .topbar .brand-subline{position:absolute;left:163px;top:76px;font-size:9px;letter-spacing:4.3px;color:#e3eaf0;font-weight:800;white-space:nowrap;line-height:1}
+.everpath-shell .topbar .brand-subline{position:absolute;left:163px;top:76px;font-size:14px;letter-spacing:4.3px;color:#e3eaf0;font-weight:800;white-space:nowrap;line-height:1}
 .everpath-shell .desktop-nav{display:flex;flex:1;min-width:0;justify-content:center;gap:clamp(5px,.65vw,14px);margin:0}
-.everpath-shell .desktop-nav .nav-link{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px clamp(10px,1.1vw,19px);font-size:clamp(13px,.97vw,18px);font-weight:650;color:#e4eaf0;border:1.5px solid transparent;border-radius:10px;background:transparent;box-shadow:none;transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
+.everpath-shell .desktop-nav .nav-link{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px clamp(10px,1.1vw,19px);font-size:clamp(14px,.97vw,18px);font-weight:650;color:#e4eaf0;border:1.5px solid transparent;border-radius:10px;background:transparent;box-shadow:none;transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s ease}
 .everpath-shell .desktop-nav .nav-link::after{display:none!important}
 .everpath-shell .desktop-nav .nav-link:hover,
 .everpath-shell .desktop-nav .nav-link.active{color:#ffe6b8;border-color:var(--ui-gold);background:linear-gradient(180deg,rgba(181,126,48,.45) 0%,rgba(99,69,32,.38) 47%,rgba(32,31,28,.78) 100%);box-shadow:inset 0 1px 0 #ffde9a80,inset 0 0 15px #dcb2642e,0 0 14px #e6ad5340;text-shadow:0 0 7px #f6cc7e77}
@@ -37,13 +37,13 @@
 .everpath-shell .cinematic-hero{min-height:425px;background-image:linear-gradient(90deg,var(--f-base) 0%,color-mix(in srgb,var(--f-base) 94%,transparent) 16%,color-mix(in srgb,var(--f-base) 63%,transparent) 37%,transparent 69%),linear-gradient(0deg,var(--f-base) 0%,transparent 24%),var(--f-page-image);background-size:cover;background-position:center,center,center 46%}
 .everpath-shell .cinematic-hero__inner{width:min(1600px,calc(100% - 110px));padding:54px 0 54px;margin:0 auto}
 .everpath-shell .cinematic-copy{max-width:735px}
-.everpath-shell .cinematic-eyebrow{font-size:12px;letter-spacing:5px;margin-bottom:14px;color:var(--ui-gold-bright)}
-.everpath-shell .cinematic-copy h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(45px,4.1vw,71px);line-height:1.035;letter-spacing:-2px;margin:0 0 14px;color:#fff0d1;text-shadow:0 3px 9px #001321aa}
+.everpath-shell .cinematic-eyebrow{font-size:14px;letter-spacing:5px;margin-bottom:14px;color:var(--ui-gold-bright)}
+.everpath-shell .cinematic-copy h1{font-family:var(--ds-font-heading);font-size:clamp(45px,4.1vw,71px);line-height:1.035;letter-spacing:-2px;margin:0 0 14px;color:#fff0d1;text-shadow:0 3px 9px #001321aa}
 .everpath-shell .cinematic-copy h1 span{color:#f7c675}
 [data-faction="horde"] .everpath-shell .cinematic-copy h1 span{color:#ffbb88}
 .everpath-shell .cinematic-copy p{font-size:clamp(17px,1.34vw,23px);line-height:1.36;margin:0 0 24px;max-width:540px;color:#e2eaf0}
 .everpath-shell .cinematic-actions{gap:18px}
-.everpath-shell .cinematic-btn{border-radius:11px;min-height:66px;display:inline-flex;justify-content:center;gap:13px;font-size:clamp(15px,1.05vw,19px);padding:14px 25px;box-shadow:inset 0 1px 0 #ffffff75,0 5px 15px #0008;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+.everpath-shell .cinematic-btn{border-radius:11px;min-height:66px;display:inline-flex;justify-content:center;gap:13px;font-size:clamp(16px,1.05vw,19px);padding:14px 25px;box-shadow:inset 0 1px 0 #ffffff75,0 5px 15px #0008;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
 .everpath-shell .cinematic-btn svg:first-child{width:29px;height:29px;stroke-width:2.5}
 .everpath-shell .cinematic-btn--gold{border:2px solid #eeb347;background:linear-gradient(180deg,#9b742f,#5c3f1d 55%,#241c16 100%);box-shadow:inset 0 2px 0 #fff5b263,0 0 13px #dea44c55,0 5px 16px #0008}
 .everpath-shell .cinematic-btn--aqua{border:2px solid var(--f-highlight);background:linear-gradient(180deg,#105b6a,#0b3c50 55%,#072334);box-shadow:inset 0 2px 0 #b4fcff40,0 0 12px #2dc8dd55,0 5px 16px #0008}
@@ -63,8 +63,8 @@
 .everpath-shell .cinematic-feature__icon svg{position:relative;z-index:1;width:32px;height:32px;color:#a1ecfa;stroke-width:2.1}
 .everpath-shell .cinematic-feature--pets .cinematic-feature__icon svg{color:#ffd57d}
 .everpath-shell .cinematic-feature__copy{flex:1;min-width:0;margin-left:21px;position:relative;z-index:2;padding:18px 0}
-.everpath-shell .cinematic-feature__copy strong{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,1.7vw,32px);line-height:1.18;letter-spacing:-.5px;color:#fff2dc;margin-bottom:12px}
-.everpath-shell .cinematic-feature__copy small{font-size:clamp(12px,1vw,17px);line-height:1.48;color:#e3edf3}
+.everpath-shell .cinematic-feature__copy strong{font-family:var(--ds-font-heading);font-size:clamp(22px,1.7vw,32px);line-height:1.18;letter-spacing:-.5px;color:#fff2dc;margin-bottom:12px}
+.everpath-shell .cinematic-feature__copy small{font-size:clamp(14px,1vw,17px);line-height:1.48;color:#e3edf3}
 .everpath-shell .cinematic-feature__arrow{flex:none;display:grid;place-items:center;width:46px;height:46px;margin-left:10px;padding:0;border:1.5px solid var(--ui-gold);border-radius:9px;background:linear-gradient(145deg,#403021,#1b2024);box-shadow:inset 0 1px 0 #f4bf7b40;color:#ffd17e}
 .everpath-shell .cinematic-feature:hover .cinematic-feature__arrow{background:linear-gradient(145deg,#805b28,#30271c)}
 .everpath-shell .cinematic-benefits{margin:27px auto 0}
@@ -77,14 +77,14 @@
  .everpath-shell .topbar .logo-mark:after{height:58px;top:10px;right:-7px}
  .everpath-shell .topbar .brand{gap:13px}
  .everpath-shell .topbar .brand-word{font-size:clamp(27px,2.45vw,41px)}
- .everpath-shell .topbar .brand-subline{left:122px;top:72px;font-size:8px;letter-spacing:2.6px}
- .everpath-shell .desktop-nav .nav-link{padding:10px 11px;font-size:14px}
+ .everpath-shell .topbar .brand-subline{left:122px;top:72px;font-size:14px;letter-spacing:2.6px}
+ .everpath-shell .desktop-nav .nav-link{padding:10px 11px;font-size:15px}
  .everpath-shell .head-actions{gap:4px}
 }
 @media(max-width:1220px){
  .everpath-shell .topbar .brand-button{min-width:285px}
  .everpath-shell .topbar .brand-word{font-size:29px}
- .everpath-shell .desktop-nav .nav-link{font-size:12px;gap:6px;padding:10px 7px}
+ .everpath-shell .desktop-nav .nav-link{font-size:14px;gap:6px;padding:10px 7px}
  .everpath-shell .desktop-nav .nav-link svg{width:18px;height:18px}
  .everpath-shell .head-actions .header-action{display:none}
  .everpath-shell .faction-option span{display:none}
@@ -109,16 +109,16 @@
  .everpath-shell .topbar .logo-mark:after{height:42px;top:9px;right:-5px}
  .everpath-shell .topbar .brand{gap:10px}
  .everpath-shell .topbar .brand-word{font-size:clamp(21px,5.6vw,30px)}
- .everpath-shell .topbar .brand-subline{left:82px;top:56px;letter-spacing:1.4px;font-size:6px;display:block}
+ .everpath-shell .topbar .brand-subline{left:82px;top:56px;letter-spacing:1.4px;font-size:14px;display:block}
  .everpath-shell .faction-switch{padding:2px;gap:1px}
  .everpath-shell .faction-option{padding:7px}
  .everpath-shell .cinematic-hero{min-height:435px;background-position:center,center,61% center}
  .everpath-shell .cinematic-hero__inner{width:calc(100% - 34px);padding:49px 0 32px}
  .everpath-shell .cinematic-copy h1{font-size:clamp(37px,8.4vw,51px);letter-spacing:-1.6px}
  .everpath-shell .cinematic-copy p{font-size:16px}
- .everpath-shell .cinematic-eyebrow{font-size:9px;letter-spacing:2.8px}
+ .everpath-shell .cinematic-eyebrow{font-size:14px;letter-spacing:2.8px}
  .everpath-shell .cinematic-actions{flex-direction:column;align-items:stretch;gap:12px}
- .everpath-shell .cinematic-btn{font-size:14px;min-height:53px;padding:10px 14px}
+ .everpath-shell .cinematic-btn{font-size:15px;min-height:53px;padding:10px 14px}
  .everpath-shell .cinematic-btn svg:first-child{width:23px;height:23px}
  .everpath-shell .cinematic-features{width:calc(100% - 24px);gap:13px}
  .everpath-shell .cinematic-feature{min-height:148px;padding-right:11px;border-radius:13px}
@@ -128,7 +128,7 @@
  .everpath-shell .cinematic-feature__icon svg{width:20px;height:20px}
  .everpath-shell .cinematic-feature__copy{margin-left:8px;padding:10px 0}
  .everpath-shell .cinematic-feature__copy strong{font-size:19px;margin-bottom:6px}
- .everpath-shell .cinematic-feature__copy small{font-size:11px;line-height:1.35}
+ .everpath-shell .cinematic-feature__copy small{font-size:14px;line-height:1.35}
  .everpath-shell .cinematic-feature__copy small br{display:none}
  .everpath-shell .cinematic-feature__arrow{width:29px;height:33px;margin-left:4px;border-radius:7px}
  .everpath-shell .cinematic-feature__arrow svg{width:16px;height:16px}

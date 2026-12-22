@@ -1,0 +1,27 @@
+/* Reads as text with numbered steps, not as another box. */
+.ep-quest-prep{display:grid;gap:12px;min-width:0;max-width:760px}
+.ep-quest-prep :is(h2,h3,p,ol){margin:0}
+.ep-quest-prep>h2{font:600 clamp(20px,2vw,24px)/1.25 var(--ds-font-heading);color:var(--f-text)}
+.ep-quest-prep p{font-size:16px;line-height:1.55}
+.ep-quest-prep a{color:var(--f-primary);text-underline-offset:3px}
+.ep-quest-prep ol{display:grid;gap:20px;margin-block:8px;padding:0;list-style:none;counter-reset:prep}
+.ep-quest-prep li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;counter-increment:prep}
+.ep-quest-prep li::before{content:counter(prep);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--f-primary);color:var(--f-base);font:600 14px/1 var(--ds-font-heading)}
+.ep-quest-prep li>div{display:grid;gap:4px;justify-items:start}
+.ep-quest-prep h3 a{color:inherit}
+.ep-quest-prep h3{font:600 17px/1.75 var(--ds-font-heading);color:var(--f-text)}
+.ep-quest-prep .ep-quest-prep__place{display:flex;align-items:center;gap:8px;color:var(--f-muted);font-size:14px}
+.ep-quest-prep__place strong{color:var(--f-text);font-weight:600}
+.ep-quest-prep__place svg,.ep-quest-prep__warning svg{flex:none;color:var(--f-primary)}
+.ep-quest-prep .ep-quest-prep__optional{color:var(--f-muted)}
+.ep-quest-prep .ep-quest-prep__warning{display:flex;align-items:flex-start;gap:8px;font-weight:600}
+.ep-quest-prep__warning svg{margin-top:4px}
+/* Inside a journal row or a boss entry the headings step down one size. */
+:is(.dj-quest-card,.dj-strategy-body) .ep-quest-prep{margin-block:16px 8px}
+.dj-quest-card>.ep-quest-prep{margin-inline-start:32px}
+:is(.dj-quest-card,.dj-strategy-body) .ep-quest-prep>h2{font-size:17px}
+:is(.dj-quest-card,.dj-strategy-body) .ep-quest-prep h3 a{color:inherit}
+.ep-quest-prep h3{font-size:16px;line-height:1.85}
+:is(.dj-quest-card,.dj-strategy-body) .ep-quest-prep p{font-size:15px}
+@media(max-width:520px){.dj-quest-card>.ep-quest-prep{margin-inline-start:0}}
+.ep-quest-prep__map{max-width:640px;margin-top:20px}.ep-quest-prep__map .instance-map-preview{height:auto;min-height:0;padding:0}.ep-quest-prep__map .instance-map-preview .instance-map-figure img{max-height:none;width:100%}.ep-quest-prep__map>p{margin-top:12px}

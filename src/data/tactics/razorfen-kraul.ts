@@ -1,0 +1,46 @@
+import {boss,type DungeonTactics} from './types.ts';
+export const razorfenKraul:DungeonTactics={
+ slug:'razorfen-kraul',
+ wings:[{wing:'Razorfen Kraul',slug:'razorfen-kraul',
+  pull:['Yol dar ve kıvrımlıdır, grupların arkası görünmez. Totem gören hemen kırsın.','The path is narrow and winding, so you cannot see the next pack. Whoever sees a totem breaks it.','Der Weg ist eng und kurvig, die nächste Gruppe unsichtbar. Wer ein Totem sieht, zerstört es.'],
+  trash:[
+   {name:'Razorfen Totemic',kind:'healer',tip:['Healing Ward ve Earthgrab Totem diker. Önce totemler, hemen ardından kendisi.','Drops a Healing Ward and Earthgrab Totem. Totems first, then the caster.','Stellt Healing Ward und Earthgrab Totem auf. Erst die Totems, dann ihn.']},
+   {name:"Death's Head Seer",kind:'healer',tip:['Healing Ward ve Lava Spout Totem kullanır. Lavdan çık, onu erkenden öldür.','Uses a Healing Ward and Lava Spout Totem. Leave the lava and kill it early.','Nutzt Healing Ward und Lava Spout Totem. Lava verlassen und früh töten.']},
+   {name:"Death's Head Acolyte",kind:'caster',tip:['Mana Burn healer\'ı kurutur; kes. Renew\'unu dispel et.','Mana Burn dries up your healer; interrupt it and dispel its Renew.','Mana Burn leert den Heiler; unterbrechen und Renew bannen.']},
+   {name:'Razorfen Geomancer',kind:'caster',tip:['Earth Rumbler çağırır; tank onu healer\'a gitmeden alsın.','Summons an Earth Rumbler; the tank takes it before it finds the healer.','Beschwört einen Earth Rumbler; der Tank übernimmt ihn vor dem Heiler.']},
+   {name:'Razorfen Groundshaker',kind:'melee',tip:['Ground Tremor sersemletir, Earth Shock büyü keser. Healer\'dan uzak tut.','Ground Tremor stuns and Earth Shock stops casts. Keep it off the healer.','Ground Tremor betäubt, Earth Shock stoppt Zauber. Vom Heiler fernhalten.']},
+   {name:'Greater Kraul Bat',kind:'melee',tip:['Sonic Burst caster\'ları susturur. Tek tek çek, uzakta durun.','Sonic Burst silences casters. Pull one at a time and keep away.','Sonic Burst bringt Zauberer zum Schweigen. Einzeln ziehen, Abstand halten.']}
+  ]}],
+ bosses:[
+  boss('Roogug',
+   ['Çağırdığı Earth Rumbler\'ı da tut.','Hold the Earth Rumbler he summons.','Den beschworenen Earth Rumbler mit halten.'],
+   null,
+   ['Lightning Bolt\'larını kes.','Interrupt his Lightning Bolts.','Seine Lightning Bolts unterbrechen.'],
+   null),
+  boss('Aggem Thorncurse',
+   null,
+   null,
+   ['Chain Heal\'i kes ve çıkan Boar Spirit\'i hemen öldür.','Interrupt Chain Heal and kill each Boar Spirit at once.','Chain Heal unterbrechen und jeden Boar Spirit sofort töten.'],
+   null),
+  boss('Death Speaker Jargba',
+   null,
+   ['Dominate Mind\'ı arkadaşından dispel et.','Dispel Dominate Mind from your ally.','Dominate Mind vom Verbündeten bannen.'],
+   ['Dominate Mind\'ı başlarken kes.','Stop Dominate Mind as it is cast.','Dominate Mind beim Wirken stoppen.'],
+   null),
+  boss('Overlord Ramtusk',
+   ['Muhafızlarını da al; Battle Shout hepsini güçlendirir.','Take his guards too; Battle Shout strengthens them all.','Auch seine Wachen übernehmen; Battle Shout stärkt alle.'],
+   null,
+   ['Muhafızlar önce, Ramtusk sonra.','Guards first, Ramtusk after.','Erst die Wachen, dann Ramtusk.'],
+   null),
+  boss('Agathelos the Raging',
+   ['Hep yanında kal; uzaklaşırsan Rushing Charge ile atılır.','Stay right next to it; at a distance it uses Rushing Charge.','Direkt dranbleiben; auf Abstand nutzt es Rushing Charge.'],
+   ['Rampage yakındakilere vurur, uzakta dur.','Rampage hits those close, so keep away.','Rampage trifft Nahe, also Abstand halten.'],
+   null,
+   null),
+  boss('Charlga Razorflank',
+   null,
+   ['Chain Bolt birkaç kişiye birden gelir; canı düşük olanı önce doldur.','Chain Bolt strikes several players; heal the lowest first.','Chain Bolt trifft mehrere; zuerst den Schwächsten heilen.'],
+   ['Interrupt\'ların hepsi Chain Bolt\'a.','All interrupts go to Chain Bolt.','Alle Unterbrechungen für Chain Bolt.'],
+   ['Renew\'u dispel et. Purity açıkken cooldown harcama.','Dispel Renew. Spend no cooldowns into Purity.','Renew bannen. Keine Cooldowns in Purity verbrauchen.'])
+ ]
+};

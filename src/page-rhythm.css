@@ -1,0 +1,92 @@
+/* Spacing from the Dungeon Diaries design rules: 40px between sections (28px on phones), 20px under a heading,
+   16px between cards, 20px inside a card. One surface at a time: content inside a panel is divided by space or a line. */
+:root{--ds-section-gap:40px;--ds-heading-gap:20px;--ds-card-gap:16px;--ds-card-pad:20px;
+ --ds-card-glass:linear-gradient(135deg,color-mix(in srgb,var(--f-highlight) 12%,var(--f-panel)),color-mix(in srgb,var(--f-panel) 82%,var(--f-base)) 64%,var(--f-base2));
+ --ds-card-border:color-mix(in srgb,var(--f-muted) 31%,transparent);--ds-card-inset:color-mix(in srgb,var(--f-base) 62%,transparent);--ds-card-hover:color-mix(in srgb,var(--f-highlight) 8%,transparent);
+ --ds-selected:linear-gradient(145deg,color-mix(in srgb,var(--f-highlight) 24%,transparent),color-mix(in srgb,var(--f-highlight) 10%,transparent));
+ --ds-card-shine:inset 0 1px 0 rgba(255,255,255,.24),0 6px 18px rgba(0,0,0,.2);
+ --f-card-text:#8ae0f7;--f-card-soft:#bfe0ee}
+[data-faction='horde']{--f-card-text:#ffa99c;--f-card-soft:#f3cdc7}
+@media(max-width:640px){:root{--ds-section-gap:28px;--ds-heading-gap:16px;--ds-card-gap:12px;--ds-card-pad:16px}}
+
+/* A figure on artwork and the selected choice of a group, in the colours of the faction like the home page. */
+.everpath-shell .dj-hero .dj-hero-stat{padding:16px 20px;border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg);background:linear-gradient(135deg,color-mix(in srgb,var(--f-highlight) 16%,transparent),transparent 65%),color-mix(in srgb,var(--f-panel) 72%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.everpath-shell .dj-hero-stat strong{color:var(--f-primary)}.everpath-shell .dj-hero-stat :is(span,small){color:var(--f-text)}
+.everpath-shell :is(.dj-page .dj-tabs,.dj-page .dj-segments,.qa-factions,.quest-chain-directions) button[aria-pressed=true]{border-color:transparent;background:var(--ds-selected);color:var(--f-primary);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){.everpath-shell .dj-hero .dj-hero-stat{background:var(--f-panel);backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Ability Book entries share the look of the catalogue cards. Glass without blur, since a page can hold hundreds. */
+.everpath-shell .cw-shell .cw-book :is(button,.cw-embed-node){border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-md,12px);background:var(--ds-card-glass);box-shadow:var(--ds-card-shine);color:var(--f-card-text)}
+.everpath-shell .cw-shell .cw-book :is(button,.cw-embed-node):hover{border-color:var(--f-card-text)}
+.everpath-shell .cw-shell .cw-book{gap:var(--ds-card-gap)}
+.everpath-shell .cw-shell .cw-book .cw-slot{border-color:transparent;background:var(--ds-card-inset);color:var(--f-card-text)}
+.everpath-shell .cw-shell .cw-book small{color:var(--f-card-soft);opacity:1}
+.everpath-shell .cw-shell .cw-book b{padding:2px 8px;border-radius:6px;background:linear-gradient(180deg,#f0c04f,#d09a24);color:#2a1a02;font-weight:700}
+
+/* The market note is as wide as the page content. */
+.everpath-shell .ep-ux2-market-info{box-sizing:border-box;width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));margin-top:var(--ds-section-gap)}
+.everpath-shell .ep-ux2-market-info .ep-sources-footer__notice{padding:16px 0 0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none}
+.everpath-shell .ep-ux2-footer{margin-top:var(--ds-section-gap)}
+
+/* Page sections */
+.everpath-shell .page-body--wide>.page-hero~*{margin-block:var(--ds-section-gap) 0}
+.everpath-shell .page-body--wide>.page-hero+*{margin-top:16px}
+.everpath-shell .page-body--wide>.page-hero~.ep-live-disclaimer,.everpath-shell .page-body--wide>.mode-wrap+*,.everpath-shell .page-body--wide>.profession-picker+*{margin-top:var(--ds-heading-gap)}
+.everpath-shell .ep-record-browser,.everpath-shell .ep-record-section{gap:var(--ds-heading-gap)}
+.everpath-shell :is(.ep-record-cards,.ep-explorer-grid,.cw-class-grid,.cw-dashgrid,.cw-stat-list,.ep-collection-stats){gap:var(--ds-card-gap)}
+.everpath-shell .ep-record-card{padding:16px var(--ds-card-pad)}
+.everpath-shell .ep-record-section>h2,.everpath-shell .page-body--wide>.ep-quest-graph .ep-chain-heading{margin:0;font:600 clamp(20px,2vw,24px)/1.25 var(--ds-font-heading);color:var(--f-text)}
+.everpath-shell .page-body--wide>.ep-quest-graph{padding:0;border:0}
+.everpath-shell .page-body--wide>.ep-quest-graph .ep-chain-content{gap:var(--ds-heading-gap)}
+.everpath-shell .page-body--wide>.ep-cat-panel{padding:var(--ds-card-pad)}
+.everpath-shell :is(.dj-record-inline,.ep-atlas-detail-block,.cj-action) .ep-record-section{gap:12px;margin-top:20px}
+.everpath-shell :is(.dj-record-inline,.ep-atlas-detail-block,.cj-action) .ep-record-section>h2{font-size:17px}
+.everpath-shell :is(.dj-record-inline,.ep-atlas-detail-block,.cj-action) .ep-record-cards{gap:12px}
+
+/* Professions and mounts */
+.everpath-shell .ep-howto{padding:0;border:0;background:none}
+.everpath-shell .page-body--wide .ep-level{gap:var(--ds-card-gap)}
+.everpath-shell .ep-mount-index{padding-top:0;border-top:0}
+.everpath-shell .ep-mount-index>.ep-howto{margin-block:var(--ds-heading-gap) var(--ds-section-gap)}
+
+/* Auction house */
+.everpath-shell .ep-auction-tools{padding:0;border:0;background:none}
+.everpath-shell .ep-auction-page :is(.ep-auction-tools,.ep-ah-warning,.ep-ah-empty){margin-block:var(--ds-heading-gap) 0}
+.everpath-shell .ep-auction-page .ep-ah-disclaimer{margin-top:var(--ds-heading-gap)}
+
+/* Class pages */
+.everpath-shell .cw-shell>:is(.cw-hero~*){margin-block:var(--ds-heading-gap) 0}
+.everpath-shell .cw-shell>.cw-hero+*{margin-top:0}
+.everpath-shell .cw-shell>:is(.cw-tabs,.cw-subtabs)~:is(section,div){margin-top:var(--ds-section-gap)}
+.everpath-shell .cw-shell>.cw-level+section{margin-top:var(--ds-heading-gap)}
+.everpath-shell .cw-shell>section,.everpath-shell .cw-shell .cw-overview-section{padding-block:0}
+.everpath-shell .cw-shell>.cw-hero+section{margin-top:16px}
+.everpath-shell .cw-shell>section+section{margin-top:var(--ds-section-gap)}
+.everpath-shell .cw-shell h2{margin-bottom:var(--ds-heading-gap)}
+.everpath-shell .cw-shell .cw-overview-section{margin-top:var(--ds-section-gap);border-top:0}
+.everpath-shell .cw-shell .cw-dashboard :is(*)+h2{margin-top:var(--ds-section-gap)}
+.everpath-shell .cw-shell .cw-dashboard :is(.cw-dashgrid,.cw-stat-list,.cw-subtabs,.cw-pending){margin-block:0}
+.everpath-shell .cw-shell .cw-dashboard :is(.cw-subtabs,.cw-stat-list)+*{margin-top:var(--ds-card-gap)}
+.everpath-shell .cw-shell .cw-dashboard>.cw-overview-section+*{margin-top:var(--ds-section-gap)}
+.everpath-shell .cw-character-summary,.everpath-shell .cw-shell .cw-pending{padding:0;border:0;background:none}
+.everpath-shell .cw-shell :is(.cw-dashgrid,.cw-stat-list) article{padding:var(--ds-card-pad)}
+.everpath-shell .ep-spell-facts{gap:20px}
+.everpath-shell .ep-spell-facts>div{padding:0;border:0;background:none}
+
+/* Dungeon journal: the workspace is the only surface, its records are rows. */
+.everpath-shell .dj-page .dj-toolbar{margin-block:16px var(--ds-heading-gap)}
+.everpath-shell .dj-workspace{gap:var(--ds-card-gap)}
+.everpath-shell .dj-page .dj-tabs{margin-block:var(--ds-heading-gap)}
+.everpath-shell .dj-page :is(.dj-strategy,.dj-quest-planner,.dj-raid-extra){padding:0;margin:0}
+.everpath-shell .dj-page .dj-boss{margin:0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;overflow:visible}
+.everpath-shell .dj-page .dj-boss summary{padding:16px 0;background:none}
+.everpath-shell .dj-page .dj-boss .dj-strategy-body{padding:0 0 24px}
+.everpath-shell .dj-page .dj-boss .dj-loot-row{padding-inline:0}
+.everpath-shell .dj-page .dj-boss .dj-loot-row:hover{background:color-mix(in srgb,var(--f-text) 4%,transparent)}
+.everpath-shell .dj-page .dj-strategy-note{margin:var(--ds-heading-gap) 0 24px}
+.everpath-shell .dj-strategy .dj-strategy-roles{gap:20px;margin-block:16px}
+.everpath-shell .dj-strategy .dj-strategy-roles>.dj-role-card{padding:0 0 0 14px;border:0;border-inline-start:2px solid rgba(var(--dj-role-rgb),.85);border-radius:0;background:none}
+.everpath-shell .dj-page .dj-quest-card{padding-block:16px}
+.everpath-shell .dj-page :is(.dj-access-section,.dj-raid-quest-section){margin-block:var(--ds-section-gap) 0;padding-top:24px}
+.everpath-shell .instance-map-grid{gap:24px;max-width:880px;margin-block:0}
+.everpath-shell .instance-map-panel{padding:0;border:0;border-radius:0;background:none}

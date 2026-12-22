@@ -27,7 +27,7 @@ try{
    const metrics=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,header:document.querySelector('.ep-header-inner')?.scrollWidth,headerClient:document.querySelector('.ep-header-inner')?.clientWidth}));
    if(metrics.document>metrics.viewport+2||metrics.header>metrics.headerClient+2)errors.push({width,language,faction,overflow:metrics});
    if(width===375||width===1440){
-    await page.goto(base+'/#/atlas?mode=gathering&zone=Ashenvale&profession=fishing&skill=425',{waitUntil:'domcontentloaded'});
+    await page.goto(base+'/atlas?mode=gathering&zone=Ashenvale&profession=fishing&skill=425',{waitUntil:'domcontentloaded'});
     const profession=page.locator('select[aria-label="Atlas gathering profession"]');
     await profession.waitFor({timeout:15000});
     const skill=page.locator('input[aria-label="Your gathering skill"]');
@@ -56,7 +56,7 @@ try{
     await page.waitForFunction(()=>document.documentElement.dataset.faction==='horde');
     await page.reload({waitUntil:'domcontentloaded'});await select.waitFor();assert.equal(await page.locator('html').getAttribute('data-faction'),'horde');
     for(const route of ['professions','mounts','auction','story']){
-     await page.goto(base+'/#/'+route,{waitUntil:'domcontentloaded'});
+     await page.goto(base+'/'+route,{waitUntil:'domcontentloaded'});
      await page.locator('main h1').waitFor({timeout:15000});
     }
    }

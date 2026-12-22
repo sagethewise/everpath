@@ -1,3 +1,4 @@
+import {replaceRoute,routeParams} from '../lib/route';
 import {useEffect,useState}from'react';
 import {Info}from'lucide-react';
 import {useTranslation}from'../lib/language';
@@ -6,7 +7,7 @@ import './regional-flights.css';
 type Zone={name:string;continent:string};
 export function RegionalFlights({nodes,directory,zones,initialZone,side,onSide}:{nodes:FlightNode[];directory:RegionalFlightDirectory|null;zones:Zone[];initialZone:string;side:'alliance'|'horde';onSide:(side:'alliance'|'horde')=>void}){
  const t=useTranslation();
- const [initial]=useState(()=>{const p=new URLSearchParams(location.hash.split('?')[1]||'');return {region:p.get('flightRegion')||'',master:p.get('departure')||(/^flight:(\d+)$/.exec(p.get('id')||'')?.[1]??'')}});
+ const [initial]=useState(()=>{const p=routeParams();return {region:p.get('flightRegion')||'',master:p.get('departure')||(/^flight:(\d+)$/.exec(p.get('id')||'')?.[1]??'')}});
  const [chosenRegion,setChosenRegion]=useState(initial.region),[chosenMaster,setChosenMaster]=useState(initial.master);
  const catalog=new Map(nodes.map(n=>[n.id,n])),allZones=[...new Map(zones.map(z=>[z.name,z])).values()];
  const legacy=catalog.get(Number(initial.master)),requested=chosenRegion||legacy?.zone||initialZone;
@@ -18,7 +19,7 @@ export function RegionalFlights({nodes,directory,zones,initialZone,side,onSide}:
  const continents=['Kalimdor','Eastern Kingdoms','Other regions'];
  const continentName=(name:string)=>name==='Eastern Kingdoms'?t('Eastern Kingdoms','Doğu Krallıkları','Östliche Königreiche'):name==='Other regions'?t('Other regions','Diğer bölgeler','Andere Gebiete'):name;
  const masterName=(n:FlightNode)=>n.npcId?n.name:n.hub||n.name;
- useEffect(()=>{const p=new URLSearchParams(location.hash.split('?')[1]||'');p.set('travelKind','flight');p.set('travelFaction',side);p.set('flightRegion',region);if(selected)p.set('departure',String(selected.id));else p.delete('departure');for(const key of ['id','travelClass','flightTo','flightEvidence','flightRank','flightStanding'])p.delete(key);history.replaceState(null,'',`#/atlas?${p}`)},[side,region,selected?.id]);
+ useEffect(()=>{const p=routeParams();p.set('travelKind','flight');p.set('travelFaction',side);p.set('flightRegion',region);if(selected)p.set('departure',String(selected.id));else p.delete('departure');for(const key of ['id','travelClass','flightTo','flightEvidence','flightRank','flightStanding'])p.delete(key);replaceRoute(`/atlas?${p}`)},[side,region,selected?.id]);
  useEffect(()=>{try{sessionStorage.setItem('everpath:coverage:last-view',JSON.stringify({zone:region,mode:'travel',candidates:destinations.length,filtered:destinations.length,visible:destinations.length,mastersVisible:masters.length,pins:0,filtersActive:true,at:new Date().toISOString()}))}catch{}},[region,side,selected?.id,destinations.length,masters.length]);
  return <div className="ep-regional-flights">
  <div className="ep-regional-controls"><label>{t('Faction','Taraf','Fraktion')}<select aria-label={t('Flight faction','Uçuş tarafı','Flugfraktion')} value={side} onChange={e=>onSide(e.target.value as 'alliance'|'horde')}><option value="alliance">Alliance</option><option value="horde">Horde</option></select></label><label>{t('Region','Bölge','Gebiet')}<select aria-label={t('Flight region','Uçuş bölgesi','Fluggebiet')} value={region} onChange={e=>{setChosenRegion(e.target.value);setChosenMaster('')}}>{continents.map(continent=><optgroup key={continent} label={continentName(continent)}>{allZones.filter(z=>z.continent===continent).sort((a,b)=>a.name.localeCompare(b.name)).map(z=><option key={z.name} value={z.name}>{z.name}</option>)}</optgroup>)}</select></label></div>
