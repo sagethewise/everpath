@@ -9,13 +9,17 @@
   "functions": {
     "api/everpath.mjs": {
       "maxDuration": 180,
-      "includeFiles": "src/data/**"
+      "includeFiles": "{src/data/**,dist/app.html}"
     }
   },
   "rewrites": [
     {
       "source": "/__everpath/:path",
       "destination": "/api/everpath?route=:path"
+    },
+    {
+      "source": "/sitemap-quests.xml",
+      "destination": "/api/everpath?page=quest-sitemap"
     },
     {
       "source": "/tr/atlas",
@@ -123,7 +127,7 @@
     },
     {
       "source": "/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
-      "destination": "/app.html"
+      "destination": "/api/everpath?page=:kind&id=:id"
     },
     {
       "source": "/legal/:slug",
@@ -190,6 +194,15 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:file([A-Za-z0-9_-]+-[A-Za-z0-9_-]{8}\\.(?:js|css))",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }

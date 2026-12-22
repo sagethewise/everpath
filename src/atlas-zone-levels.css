@@ -3,7 +3,7 @@
   position:absolute; left:50%; top:15px; transform:translateX(-50%);
   padding:2px 5px; border-radius:5px; background:rgba(6,22,31,.88);
   border:1px solid rgba(243,209,147,.55); color:#f5dfad;
-  font:700 10px/1.1 system-ui,sans-serif; white-space:nowrap; pointer-events:none;
+  font:700 14px/1.1 var(--ds-font-body); white-space:nowrap; pointer-events:none;
   text-shadow:0 1px 1px #000;
 }
 .ep-ga-realmap--authentic .ep-ga-realmap__pin:hover .ep-ga-realmap__pin-level,
@@ -21,6 +21,6 @@
 .ep-ga-zone-level-note small {color:#b7cdd5}
 .ep-ga-zone-level-note a {color:#e7c68a;text-decoration:underline}
 @media (max-width:720px) {
-  .ep-ga-realmap--authentic .ep-ga-realmap__pin-level {font-size:8px;padding:1px 3px;top:12px}
-  .ep-ga-zone-level-note {font-size:12px}
+  .ep-ga-realmap--authentic .ep-ga-realmap__pin-level {font-size:14px;padding:1px 3px;top:12px}
+  .ep-ga-zone-level-note {font-size:14px}
 }

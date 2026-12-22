@@ -17,4 +17,6 @@ export const pageMeta={
 };
 /** Saved on the visitor's own device, so there is nothing for a search engine to list. */
 export const privatePages=['/character-progress'];
+const recordKinds={items:'WoW Forever item',quests:'WoW Forever quest',spells:'WoW Forever spell'};
+export const recordTitle=(kind,name)=>`${name} · ${recordKinds[kind]} · Everpath`;
 export const fullTitle=title=>title.includes('Everpath')?title:title+' · Everpath';

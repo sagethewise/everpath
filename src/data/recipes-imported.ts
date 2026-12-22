@@ -1,4 +1,4 @@
-import snapshot from './blizzard-recipes.json';
+import snapshot from 'virtual:everpath-recipes';
 export interface LiveReagent {itemId:number;name:string;quantity:number}
 export interface LiveRecipe {id:number;name:string;professionId:number;tierId:number;tierName:string;category:string;status:string;materialsStatus:string;reagents:LiveReagent[];skillRequirement:number|null;craftedItemId:number|null}
 export interface LiveTier {id:number;professionId:number;name:string;minimumSkill:number|null;maximumSkill:number|null}

@@ -4,3 +4,4 @@ Disallow: /api/
 Disallow: /__everpath/
 
 Sitemap: https://everpath.zindangunlukleri.com/sitemap.xml
+Sitemap: https://everpath.zindangunlukleri.com/sitemap-quests.xml

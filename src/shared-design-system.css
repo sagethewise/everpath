@@ -22,7 +22,7 @@
  .everpath-shell .topbar .ep-header-inner .head-actions :is(.ep-language-select,.faction-switch){display:none!important}
  .everpath-shell .topbar .ep-header-inner .head-actions .menu-btn{display:grid!important;place-items:center;margin:0;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:var(--ds-radius-md)}
  .everpath-shell .topbar .ep-mobile-menu{display:flex!important;flex-direction:column;gap:var(--ds-space-4);width:min(480px,calc(100% - 2 * var(--ds-gutter)));margin:var(--ds-space-2) var(--ds-gutter) 0 auto;padding:var(--ds-space-4);max-height:calc(100dvh - var(--ds-header-height) - 32px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;border-radius:var(--ds-radius-lg);background:var(--ds-glass-highlight),var(--f-panel);box-shadow:var(--ds-glass-shadow);border:1px solid var(--ep-glass-rim)}
- .ep-mobile-label{display:block;font-size:12px;font-weight:600;color:var(--f-muted);margin:0 0 var(--ds-space-2)}
+ .ep-mobile-label{display:block;font-size:14px;font-weight:600;color:var(--f-muted);margin:0 0 var(--ds-space-2)}
  .everpath-shell .ep-mobile-menu .ep-mobile-faction-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-2)}
  .everpath-shell .ep-mobile-menu .ep-mobile-faction-tabs button{justify-content:center;min-height:44px;border-radius:var(--ds-radius-sm);padding:var(--ds-space-2);gap:var(--ds-space-2);border:1px solid var(--ep-glass-rim);background:#0002;font-weight:600}
  .everpath-shell .ep-mobile-menu .ep-mobile-faction-tabs button[aria-pressed=true][data-theme=alliance]{background:#294b70;color:#e4f1ff;border-color:#7aa9d6}
@@ -33,13 +33,13 @@
  .everpath-shell .ep-mobile-menu .ep-mobile-links a{display:flex;align-items:center;width:100%;min-height:44px;gap:var(--ds-space-3);padding:var(--ds-space-2);border-radius:var(--ds-radius-sm);background:transparent;border:1px solid transparent}
  .everpath-shell .ep-mobile-menu .ep-mobile-links a[aria-current=page]{background:var(--f-base2);border-color:var(--ep-glass-rim);color:var(--f-primary)}
  .ep-mobile-language{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-2);flex-wrap:wrap}
- .ep-mobile-language>span{display:flex;align-items:center;gap:var(--ds-space-2);font-size:13px;color:var(--f-text)}
+ .ep-mobile-language>span{display:flex;align-items:center;gap:var(--ds-space-2);font-size:14px;color:var(--f-text)}
  .ep-mobile-language-tabs{display:flex;gap:var(--ds-space-1)}
  .everpath-shell .ep-mobile-menu .ep-mobile-language-tabs button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:var(--ds-space-2);border-radius:var(--ds-radius-sm);border:1px solid transparent;background:transparent}
  .everpath-shell .ep-mobile-menu .ep-mobile-language-tabs button[aria-pressed=true]{background:var(--f-base2);border-color:var(--ep-glass-rim);color:var(--f-primary);font-weight:700}
 }
 @media(min-width:1100px){.everpath-shell .topbar .ep-mobile-menu{display:none!important}}
-@media(max-width:640px){.everpath-shell .topbar .ep-header-inner{padding-inline:var(--ds-space-3)}.everpath-shell .topbar .ep-header-inner .ep-parent-link{font-size:10px}.everpath-shell .topbar .ep-mobile-menu{margin-inline:auto;width:calc(100% - 2 * var(--ds-gutter))}}
+@media(max-width:640px){.everpath-shell .topbar .ep-header-inner{padding-inline:var(--ds-space-3)}.everpath-shell .topbar .ep-header-inner .ep-parent-link{font-size:14px}.everpath-shell .topbar .ep-mobile-menu{margin-inline:auto;width:calc(100% - 2 * var(--ds-gutter))}}
 
 /* Shared controls: reserve space for the chevron, including localized labels. */
 .everpath-shell select:not([multiple]):not([size]),.everpath-shell select[size="1"]{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-height:var(--ds-control-height);padding-inline-end:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23b7bfc8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 12px center!important;background-repeat:no-repeat!important;background-size:16px 16px!important;border-radius:var(--ds-radius-sm)}
@@ -68,11 +68,11 @@
 @media(max-width:640px){.everpath-shell .page-body{padding-inline:0;min-width:0}.everpath-shell .ep-ux2-home :is(.ep-ux2-tools,.ep-ux2-secondary){box-sizing:border-box;padding-inline:0;min-width:0}}
 
 /* Main routes and search stay visible from 1100px; search also stays beside the menu on phones. */
-.everpath-shell .topbar .ep-header-inner .head-actions .ep-header-search{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;font-size:14px;white-space:nowrap}
+.everpath-shell .topbar .ep-header-inner .head-actions .ep-header-search{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;font-size:15px;white-space:nowrap}
 .everpath-shell .topbar .ep-header-search__label{display:none}
 @media(min-width:1100px){
  .everpath-shell .topbar .ep-header-inner .desktop-nav{flex:1 1 auto;justify-content:center}
- .everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link{font-size:14px;padding:7px 10px}
+ .everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link{font-size:15px;padding:7px 10px}
  .everpath-shell .topbar .ep-header-inner .desktop-nav .nav-link svg{width:17px;height:17px}
  .everpath-shell .topbar .ep-header-inner .head-actions .faction-option span{display:none}
 }
@@ -83,3 +83,7 @@
 }
 
 .everpath-shell .topbar :is(.nav-link,.brand-button,.ep-mobile-links a){text-decoration:none}
+
+/* Smallest text on the site is 14px. Browser defaults are 13.3px for controls and smaller for <small>. */
+:where(button,input,select,textarea){font-size:14px}
+:where(small){font-size:max(14px,.8333em)}

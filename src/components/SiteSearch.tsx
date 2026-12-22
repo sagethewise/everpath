@@ -2,9 +2,6 @@ import {goTo} from '../lib/route';
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Search,X,BookOpen,Hammer,ArrowRight,ScrollText,Swords,Sparkles,Package} from 'lucide-react';
-import {liveRecipeData} from '../data/recipes-imported';
-import mountReference from '../data/mount-acquisition-reference.json';
-import {mountData} from '../data/mounts-imported';
 import {matchesSearch,saveSearchDestination,SEARCH_EVENT,type SearchDestination} from '../lib/site-search';
 import {useDialogFocus} from '../lib/dialog-focus';
 import {GriffinMark} from './GriffinMark';
@@ -21,18 +18,12 @@ const pages:Result[]=[
  {kind:'page',page:'spell-catalogue',id:9,name:'Spell Catalogue',query:'',meta:'Spells · Yetenekler · Zauber'},
  {kind:'page',page:'atlas',id:6,name:'Living Atlas',query:'',meta:'Quests · NPCs · Gathering · Field journal'}
 ];
-function makeIndex():Result[]{
- const professions=new Map(liveRecipeData.professions.map(p=>[p.id,p.name]));
- return [
-  ...pages,
-  {kind:'page' as const,page:'mounts' as const,id:269671,name:mountReference.name,query:mountReference.name,meta:'Mount acquisition guide · requirements / vendor / price'},
-  ...Array.from(new Map(liveRecipeData.recipes.flatMap(r=>r.reagents.map(m=>[m.itemId,{kind:'material' as const,page:'professions' as const,id:m.itemId,name:m.name,query:m.name,professionId:r.professionId,meta:'Material · recipes that use it'}] as const))).values()),
-  ...liveRecipeData.professions.map(p=>({kind:'profession' as const,page:'professions' as const,id:p.id,name:p.name,query:p.name,professionId:p.id,meta:'Profession'})),
-  ...liveRecipeData.recipes.map(r=>({kind:'recipe' as const,page:'professions' as const,id:r.id,name:r.name,query:r.name,professionId:r.professionId,meta:`Recipe · ${professions.get(r.professionId)||'Profession'}`})),
-  ...mountData.mounts.map(m=>({kind:'mount' as const,page:'mounts' as const,id:m.id,name:m.name,query:m.name,meta:'Mount'}))
- ];
+let catalogPromise:Promise<Result[]>|undefined;
+/** The recipe, material and mount names are only downloaded once somebody types a search. */
+function loadCatalog(){
+ if(!catalogPromise)catalogPromise=import('../lib/search-catalog').then(m=>[...pages,...m.catalog]).catch(error=>{catalogPromise=undefined;throw error});
+ return catalogPromise;
 }
-const catalog=makeIndex();
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='quest')return <ScrollText size={18}/>;if(kind==='spell')return <Sparkles size={18}/>;if(kind==='item')return <Package size={18}/>;if(kind==='raid'||kind==='dungeon')return <Swords size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
@@ -44,9 +35,11 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
  useEffect(()=>{if(!open||term.length<2||term.length>80)return;const ctrl=new AbortController();setArchive({query:term,results:[],status:'loading'});const timer=window.setTimeout(()=>{fetch(npcMode?'/__everpath/npc-catalogue':'/__everpath/archive-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(npcMode?{search:term,limit:24}:{query:term}),signal:ctrl.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(v=>{if(!ctrl.signal.aborted)setArchive({query:term,results:npcMode&&v.source==='supabase-archive'&&Array.isArray(v.rows)?v.rows.map((n:{id:number;name:string;roles:string[]})=>({kind:'npc' as const,id:String(n.id),name:n.name,context:'',detailed:false,coverage:'indexed'})):Array.isArray(v.results)?v.results:[],status:v.status==='available'||npcMode&&v.source==='supabase-archive'?'available':'unavailable'})}).catch(()=>{if(!ctrl.signal.aborted)setArchive({query:term,results:[],status:'unavailable'})})},300);return()=>{window.clearTimeout(timer);ctrl.abort()}},[open,term,npcMode]);
  const archiveStatus=term.length>=2&&term.length<=80?(archive.query===term?archive.status:'loading'):'idle';
  useEffect(()=>{if(!open)return;setActive(0);input.current?.focus();const handler=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onClose();}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[open]);
+ const [catalog,setCatalog]=useState<Result[]>(pages),hasTerm=open&&term.length>0;
+ useEffect(()=>{if(!hasTerm)return;let cancelled=false;loadCatalog().then(rows=>{if(!cancelled)setCatalog(rows)},()=>{});return()=>{cancelled=true}},[hasTerm,term]);
  const localResults=useMemo(()=>{const q=query.trim();if(!q)return pages;return catalog.filter(r=>matchesSearch(r.name,q)||matchesSearch(r.meta,q)||matchesSearch(pageLabel(r),q)).sort((a,b)=>{
   const startA=matchesSearch(a.name.slice(0,q.length),q)?0:1;const startB=matchesSearch(b.name.slice(0,q.length),q)?0:1;return startA-startB||a.name.localeCompare(b.name);
- }).slice(0,40)},[query,t]);
+ }).slice(0,40)},[query,t,catalog]);
  const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.map(r=>{
   const id=Number(r.id)||0,params=new URLSearchParams(),label=r.kind==='npc'?'NPC':r.kind==='quest'?t('Quest','Görev','Quest'):r.kind==='spell'?t('Spell','Büyü','Zauber'):r.kind==='item'?t('Item','Eşya','Gegenstand'):r.kind==='raid'?t('Raid','Baskın','Schlachtzug'):t('Dungeon','Zindan','Dungeon');
   let page:SearchDestination['page']='dungeons',href='';

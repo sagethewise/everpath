@@ -1,10 +1,12 @@
 import {useEffect} from 'react';
 import {useLanguage,type Language} from './language';
-import {SITE,fullTitle,pageMeta,privatePages} from './page-meta.mjs';
+import {serverRecord} from './server-record';
+import {SITE,fullTitle,pageMeta,privatePages,recordTitle} from './page-meta.mjs';
 const setMeta=(selector:string,value:string)=>document.head.querySelector(selector)?.setAttribute('content',value);
 function setTitle(title:string){document.title=title;setMeta('meta[property="og:title"]',title);setMeta('meta[name="twitter:title"]',title)}
-/** Pages without an entry (items, quests, spells, legal) stay out of search until they are rendered on the server. */
+/** Item, quest and spell pages are described by the server when opened directly; after a click only the title matters. */
 export function applyPageMeta(path:string,language:Language){
+ if(serverRecord(path))return; // The server already described this page.
  const meta=pageMeta[path]?.[language],url=SITE+path;
  setTitle(meta?fullTitle(meta[0]):'Everpath');
  const description=(meta??pageMeta['/'][language])[1];
@@ -16,4 +18,4 @@ export function applyPageMeta(path:string,language:Language){
  canonical.href=url;
 }
 /** Names the browser tab after the loaded item, quest or spell. */
-export function useRecordTitle(name:string|null|undefined){const {language}=useLanguage();useEffect(()=>{if(name)setTitle(fullTitle(name))},[name,language])}
+export function useRecordTitle(name:string|null|undefined,kind?:'items'|'quests'|'spells'){const {language}=useLanguage();useEffect(()=>{if(name)setTitle(kind?recordTitle(kind,name):fullTitle(name))},[name,kind,language])}

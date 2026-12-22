@@ -12,6 +12,8 @@ import {zoneNpcsPlugin} from './scripts/zone-npcs.mjs';
 import {gatheringAtlasPlugin} from './scripts/gathering-atlas.mjs';
 import {auctionExplorerPlugin} from './scripts/auction-explorer.mjs';
 import {foreverDbPlugin} from './scripts/foreverdb-live.mjs';
+import {recipeCatalogPlugin} from './scripts/recipe-catalog-plugin.mjs';
+import {trainerSkillIndexPlugin} from './scripts/trainer-skill-index-plugin.mjs';
 import {pageDocumentsPlugin} from './scripts/page-documents-plugin.mjs';
 import {defineConfig,loadEnv,type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
@@ -62,4 +64,4 @@ function localCatalogues(mode:string):Plugin {
   })
  }}
 }
-export default defineConfig(({mode})=>({plugins:[react(),pageDocumentsPlugin(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode),localCatalogues(mode)],define:{'import.meta.env.VITE_ENABLE_CLASS_WORKSHOP':JSON.stringify(process.env.VERCEL_ENV==='preview'&&['feature/everpath-class-workshop','feature/everpath-data-integration','feature/db-first-provider-budget'].includes(process.env.VERCEL_GIT_COMMIT_REF??'')||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'true':'false'),'import.meta.env.VITE_ENABLE_DRUID_LAB':JSON.stringify(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='feature/warcraft-wiki-pilot'||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_DRUID_LAB==='true'?'true':'false')},build:{target:'es2022'}}));
+export default defineConfig(({mode})=>({plugins:[react(),pageDocumentsPlugin(),recipeCatalogPlugin(),trainerSkillIndexPlugin(),completenessPlugin(),collectionSourcePlugin(),atlasDetailsPlugin(),mountMediaPlugin(),worldAtlasPlugin(),collectionAcquisitionPlugin(),foreverDbPlugin(),auctionExplorerPlugin(),gatheringAtlasPlugin(),zoneNpcsPlugin(),localAuctionPrices(mode),localCatalogues(mode)],define:{'import.meta.env.VITE_ENABLE_CLASS_WORKSHOP':JSON.stringify(process.env.VERCEL_ENV==='preview'&&['feature/everpath-class-workshop','feature/everpath-data-integration','feature/db-first-provider-budget'].includes(process.env.VERCEL_GIT_COMMIT_REF??'')||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'true':'false'),'import.meta.env.VITE_ENABLE_DRUID_LAB':JSON.stringify(process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='feature/warcraft-wiki-pilot'||process.env.VERCEL_ENV===undefined&&mode==='development'&&process.env.VITE_ENABLE_DRUID_LAB==='true'?'true':'false')},build:{target:'es2022'}}));

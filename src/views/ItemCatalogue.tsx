@@ -1,3 +1,4 @@
+import {serverRecord} from '../lib/server-record';
 import {useRecordTitle} from '../lib/page-meta-client';
 import ArchiveRelationshipPanel from '../components/ArchiveRelationshipPanel';
 import {useEffect,useState} from 'react';
@@ -23,10 +24,10 @@ export function ItemCatalogue(){
 }
 const slug=(s:string)=>s.toLowerCase().replace(/\s+/g,'-');
 export function ItemDetail({id}:{id:number}){
- const t=useTranslation(),[result,setResult]=useState<Detail|null>(null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
- useEffect(()=>{const ac=new AbortController();setResult(null);setError(false);fetch('/__everpath/item-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json() as Promise<Detail>}).then(r=>{if(ac.signal.aborted)return;if(r.source!=='supabase-archive'||r.item!==null&&r.item.id!==id)throw Error('Invalid item');setResult(r)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return()=>ac.abort()},[id,retry]);
+ const t=useTranslation(),[result,setResult]=useState<Detail|null>(()=>serverRecord('/items/'+id) as Detail|null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
+ useEffect(()=>{if(!retry&&serverRecord('/items/'+id))return;const ac=new AbortController();setResult(null);setError(false);fetch('/__everpath/item-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json() as Promise<Detail>}).then(r=>{if(ac.signal.aborted)return;if(r.source!=='supabase-archive'||r.item!==null&&r.item.id!==id)throw Error('Invalid item');setResult(r)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return()=>ac.abort()},[id,retry]);
  const item=result?.item;
- useRecordTitle(item?.name);
+ useRecordTitle(item?.name,'items');
  return <main className="page-body page-body--wide ep-catalogue"><div className="bread"><a href="/item-catalogue">{t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog')}</a> › #{id}</div>
  {error?<section className="panel"><p role="alert">{t('Saved item details unavailable.','Kayıtlı eşya detaylarına erişilemiyor.','Gespeicherte Gegenstandsdetails nicht verfügbar.')}</p><button className="ep-cat-button" onClick={()=>setRetry(n=>n+1)}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></section>:!result?<p role="status">{t('Reading archive…','Arşiv okunuyor…','Archiv wird geladen…')}</p>:!item?<p>{t('No exact saved item detail.','Arşivde kesin eşya detayı yok.','Keine exakten gespeicherten Gegenstandsdetails.')}</p>:<>
  <section className="page-hero"><div><h1>{item.name}</h1><p>{['#'+item.id,item.quality,item.category,item.subclass].filter(Boolean).join(' · ')}</p></div><Package size={48}/></section>

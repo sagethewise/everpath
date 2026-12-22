@@ -1,3 +1,4 @@
+import {safeProviderUrl} from '../lib/safe-url.mjs';
 import {useState} from 'react';
 import type {AtlasEntry,AtlasZone} from '../data/atlas';
 import type {ChangePage,FavorGuideData} from '../data/atlas-details';
@@ -17,6 +18,6 @@ export function MerchantFavorGuide({zones,onVendor}:{zones:AtlasZone[];onVendor:
  return <details className="ep-atlas-detail-block ep-detail-tool" onToggle={e=>{if(e.currentTarget.open)setOpen(true)}}><summary>Merchant's Favor · gathering & crafting</summary><LookupState loading={lookup.loading} error={lookup.error} retry={lookup.retry}/>{data&&<><h4>{data.currency}</h4>{data.note&&<p>{data.note}</p>}{!data.supported&&<p>The source did not provide crate or vendor details in a supported format. See the provider guide for the remaining information.</p>}
   {!!data.crates.length&&<><h4>Waylaid crates</h4><ul className="ep-detail-list">{data.crates.slice(0,count).map((c,i)=><li key={`${c.id}:${i}`}><strong>{c.name||`Crate #${c.id}`}</strong><small>{c.requiredLevel!==null?`Requires level ${c.requiredLevel}`:'Level not reported'}{c.favor!==null?` · ${c.favor} Favor`:''}</small>{!!c.bundles.length&&<ItemList items={c.bundles}/>}<small>{c.source}</small></li>)}</ul>{data.crates.length>count&&<button onClick={()=>setCount(v=>v+8)}>Show more crates</button>}</>}
   {data.vendors.map((v,i)=><section key={i}><h4>{v.contact?.name||'Reported vendor'}</h4>{v.contact?.zone&&<p>{v.contact.zone}</p>}{v.contact?.zone&&zones.some(z=>z.name===v.contact?.zone)&&<button onClick={()=>onVendor(v.contact!.zone,v.contact!.name)}>Find this vendor in Atlas</button>}<ul className="ep-detail-list">{v.items.map((item,j)=><li key={`${item.id}:${j}`}><strong>{item.name||`Item #${item.id}`}</strong>{item.favor!==null&&<small>{item.favor} Favor</small>}{item.reputation&&<small>Reputation: {item.reputation}</small>}<CostList costs={item.costs}/></li>)}</ul></section>)}
-  <a href={data.sourceUrl} target="_blank" rel="noreferrer">Provider Favor guide ↗</a>
+  <a href={safeProviderUrl(data.sourceUrl)} target="_blank" rel="noreferrer">Provider Favor guide ↗</a>
  </>}</details>;
 }

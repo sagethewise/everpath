@@ -1,3 +1,4 @@
+import {serverRecord} from '../lib/server-record';
 import {useRecordTitle} from '../lib/page-meta-client';
 import {routeParams} from '../lib/route';
 import {ForeverDbRecipe} from '../components/ForeverDbRecipe';
@@ -23,9 +24,9 @@ export function SpellDetail({id}:{id:number}){
  const t=useTranslation(),[spell,setSpell]=useState<RecordData|null>(null),[build,setBuild]=useState<string|null>(null),[status,setStatus]=useState('loading'),[retry,setRetry]=useState(0),[failedIcon,setFailedIcon]=useState<string|null>(null),[failedSource,setFailedSource]=useState(false),[cdn,setCdn]=useState<string|null>(null),[savedAt,setSavedAt]=useState<string|null>(null),[stale,setStale]=useState(false);
  useEffect(()=>{const ac=new AbortController();setStatus('loading');setSpell(null);setBuild(null);setFailedIcon(null);setFailedSource(false);setCdn(null);setSavedAt(null);setStale(false);window.scrollTo(0,0);
   if(!Number.isSafeInteger(id)||id<1||id>100000000){setStatus('missing');return()=>ac.abort()}
-  void (async()=>{try{const r=await fetch('/__everpath/workshop-class',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'spell',id}),signal:ac.signal});if(!r.ok)throw Error(String(r.status));const raw=await r.json();if(ac.signal.aborted)return;const record=getSpell(raw.data,id);if(!record){setStatus('missing');return}setSpell(record);setCdn(safeCdn(raw.cdnIcon));setSavedAt(raw.dataSource==='supabase-snapshot'?scalar(raw.savedAt):null);setBuild(scalar(raw.build));setStale(raw.archiveStale===true);setStatus('ready')}catch{if(!ac.signal.aborted)setStatus('error')}})();return()=>ac.abort()
+  void (async()=>{try{let raw=(retry?null:serverRecord('/spells/'+id)) as RecordData|null;if(!raw){const r=await fetch('/__everpath/workshop-class',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'spell',id}),signal:ac.signal});if(!r.ok)throw Error(String(r.status));raw=await r.json() as RecordData}if(ac.signal.aborted)return;const record=getSpell(raw.data,id);if(!record){setStatus('missing');return}setSpell(record);setCdn(safeCdn(raw.cdnIcon));setSavedAt(raw.dataSource==='supabase-snapshot'?scalar(raw.savedAt):null);setBuild(scalar(raw.build));setStale(raw.archiveStale===true);setStatus('ready')}catch{if(!ac.signal.aborted)setStatus('error')}})();return()=>ac.abort()
  },[id,retry]);
- useRecordTitle(scalar(spell?.name));
+ useRecordTitle(scalar(spell?.name),'spells');
  const params=routeParams();
  const requestedClass=params.get('class')??'';
  const recipeProfession=params.get('profession'),recipeName=params.get('recipe');

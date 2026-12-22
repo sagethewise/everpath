@@ -1,7 +1,7 @@
 import {readCatalogue,type RecipeRow} from './catalogue';
 import {useEffect,useState} from 'react';
 import type {LiveRecipe} from '../data/recipes-imported';
-import trainers from '../data/eg-link-trainers.json';
+import trainerSkills from 'virtual:everpath-trainer-skills';
 import acquisition from '../data/recipe-acquisition.json';
 export type Thresholds={orange:number|null;yellow:number|null;green:number|null;grey:number|null;orangeSource:string|null};
 type RecordSkill={id:number;name:string;required:number|null;skill:Thresholds;speculation:boolean;skillSource:string;addonObservations:number;trainerObservations:number};
@@ -14,9 +14,8 @@ export function useProfessionSkills(name:string){
  return {records:state.name===name?state.records:[],status:state.name===name?state.status:'loading'};
 }
 const normalized=(s:string)=>s.trim().toLowerCase();
-const trainerByName=new Map<string,{id:number;skill:number}[]>();
-for(const trainer of trainers.records)for(const l of trainer.lessons){if(typeof l.skill!=='number'||!Number.isSafeInteger(l.skill)||l.skill<1)continue;const k=normalized(l.name);const rows=trainerByName.get(k)??[];rows.push({id:l.id,skill:l.skill});trainerByName.set(k,rows)}
-function trainerRequirement(r:LiveRecipe){const rows=trainerByName.get(normalized(r.name))??[];const exact=rows.filter(x=>x.id===r.id);return exact.length&&new Set(exact.map(x=>x.skill)).size===1?exact[0].skill:null}
+const trainerByLesson=new Map<string,number>(trainerSkills);
+function trainerRequirement(r:LiveRecipe){return trainerByLesson.get(r.id+':'+normalized(r.name))??null}
 export function recipeSkill(r:LiveRecipe,records:RecordSkill[]):SkillRecord{
  const candidates=records.filter(x=>normalized(x.name)===normalized(r.name)&&!x.speculation);const exact=candidates.filter(x=>x.id===r.id);const match=exact.length===1?exact[0]:undefined;const trainer=trainerRequirement(r);
  if(match?.skillSource==='conflict')return {required:null,thresholds:null,source:'conflict'};

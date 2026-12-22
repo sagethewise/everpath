@@ -99,9 +99,10 @@ test('every main page has its own address, document, title and canonical',()=>{
  }
  assert.equal(titles.size,Object.keys(pageMeta).length-1);
 });
-test('detail pages open directly and stay out of search until they are rendered on the server',()=>{
+test('detail pages are rendered by the server from a document that is noindex by default',()=>{
  const html=pageDocument(read('index.html'),null);
- assert.ok(config.rewrites.some(r=>r.source.startsWith('/:kind(items|quests|spells)/')&&r.destination==='/app.html'));
+ assert.ok(config.rewrites.some(r=>r.source.startsWith('/:kind(items|quests|spells)/')&&r.destination==='/api/everpath?page=:kind&id=:id'));
+ assert.ok(config.functions['api/everpath.mjs'].includeFiles.includes('dist/app.html'));
  assert.ok(metas(html).some(a=>a.name==='robots'&&/noindex/.test(a.content)));
  assert.ok(!links(html).some(a=>a.rel==='canonical'));
 });
