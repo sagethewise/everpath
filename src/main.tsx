@@ -65,5 +65,6 @@ import './faction-new-modules.css';
 import './ux2-glass-shell.css';
 import './shared-design-system.css';
 import './page-banner.css';
+import './page-rhythm.css';
 
 import './legal.css';

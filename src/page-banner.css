@@ -1,7 +1,6 @@
 /* One banner for every page below the home page: low, borderless, as wide as the screen, fading out at its edges. */
 .everpath-shell{--ds-page-max:1440px;overflow-x:clip}
 .everpath-shell :is(.page-body--wide,.cw-shell){box-sizing:border-box;width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));max-width:none;padding-inline:0}
-.everpath-shell .qa-detail-page{width:min(960px,calc(100% - 2 * var(--ds-gutter)))}
 .everpath-shell :is(.page-hero,.dj-hero,.cw-hero){position:relative;isolation:isolate;overflow:visible;display:flex;align-items:center;min-height:clamp(150px,15vw,216px)!important;margin:0;padding:24px 0 32px!important;border:0!important;border-radius:0;background:none!important;box-shadow:none!important}
 .everpath-shell :is(.page-hero,.dj-hero,.cw-hero)::before{content:"";position:absolute;z-index:-1;inset-block:-104px 0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
  background:linear-gradient(90deg,var(--f-base) 0%,color-mix(in srgb,var(--f-base) 82%,transparent) 34%,color-mix(in srgb,var(--f-base) 12%,transparent) 68%),var(--f-page-image) center 46%/cover no-repeat;
@@ -12,5 +11,4 @@
 .everpath-shell :is(.page-hero,.dj-hero,.cw-hero) p{max-width:640px;margin:0;color:var(--f-text);font-size:16px!important;line-height:1.55;text-shadow:0 1px 8px var(--f-base)}
 .everpath-shell :is(.page-hero-art,.page-hero>svg){display:none}
 .everpath-shell .dj-hero{justify-content:space-between}
-.everpath-shell .dj-hero-stat{padding:14px 18px;border:0;border-radius:var(--ds-radius-md,12px);background:color-mix(in srgb,var(--f-base) 72%,transparent)}
 @media(max-width:850px){.everpath-shell .dj-hero{align-items:flex-start;justify-content:center}.everpath-shell .dj-hero-stat{width:auto}}

@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {SITE,recordTitle} from '../src/lib/page-meta.mjs';
 import {createItemCatalogueService} from './item-catalogue-service.mjs';
 import {createQuestCatalogueService} from './quest-catalogue-service.mjs';
+import instanceNames from '../src/data/instance-names.json' with {type:'json'};
 import {createQuestArchive} from './quest-archive.mjs';
 const DAY=86400;
 export const escapeHtml=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -19,13 +20,13 @@ function itemPage(r){
  const i=r.item,recipe=x=>`${link(`/spells/${x.recipe_id}?`+new URLSearchParams({from:'catalogue',profession:x.profession,recipe:x.recipe_name}),x.recipe_name)} · ${e(x.profession)}${x.quantity?` · ×${e(x.quantity)}`:''}`;
  const crafted=r.recipes.filter(x=>x.role==='output'),used=r.recipes.filter(x=>x.role==='reagent');
  const kind=[i.quality,i.subclass,i.category].filter(Boolean).join(' · ');
- const sources=[crafted.length&&'crafting recipe',used.length&&`${used.length} recipes that use it`,r.quests.length&&'quest rewards',r.creatures.length&&'creature drops'].filter(Boolean);
+ const sources=[crafted.length&&'crafting recipe',used.length&&`${used.length} recipes that use it`,r.quests.length&&'quest rewards',r.creatures.length&&'creature drops',r.loot?.rows.length&&'dungeon and raid loot',r.sources?.length&&'vendor and gathering sources'].filter(Boolean);
  return {name:i.name,catalogue:['/item-catalogue','Item Catalogue'],summary:`${i.name} in WoW Forever: ${[i.quality?.toLowerCase(),i.subclass??i.category].filter(Boolean).join(' ')||'item'}${i.itemLevel?`, item level ${i.itemLevel}`:''}.${sources.length?` See ${sources.join(', ')}.`:''}`,
   // Without a source or a use the page has nothing beyond the name.
   indexed:sources.length+r.spells.length>0,
-  body:facts([['Type',kind],['Item level',i.itemLevel],['Required level',i.requiredLevel||null]])+section('Crafted by',crafted.map(recipe))+section('Used in recipes',used.map(recipe))+section('Quest reward references',r.quests.map(q=>`${link('/quests/'+q.id,q.name)}${q.zone?' · '+e(q.zone):''}`))+section('Creature drop references',r.creatures.map(c=>link('/dungeons?'+new URLSearchParams({npc:String(c.id),name:c.name}),c.name)))+section('Related item spells',r.spells.map(s=>link('/spells/'+s.id,s.name)))};
+  body:facts([['Type',kind],['Item level',i.itemLevel],['Required level',i.requiredLevel||null]])+section('Dungeon and raid loot',list(r.loot?.rows).map(x=>[link('/dungeons?'+new URLSearchParams({instance:x.wing_slug??x.instance_name}),x.instance_name),text(x.boss)??text(x.creature)].filter(Boolean).map((v,n)=>n?e(v):v).join(' · ')))+section('Where to find',list(r.sources).map(x=>e([x.name,x.zone].join(' · '))))+section('Crafted by',crafted.map(recipe))+section('Used in recipes',used.map(recipe))+section('Quest reward references',r.quests.map(q=>`${link('/quests/'+q.id,q.name)}${q.zone?' · '+e(q.zone):''}`))+section('Creature drop references',r.creatures.map(c=>link('/dungeons?'+new URLSearchParams({npc:String(c.id),name:c.name}),c.name)))+section('Related item spells',r.spells.map(s=>link('/spells/'+s.id,s.name)))};
 }
-function questPage({quest:q},full){
+function questPage({quest:q,related},full){
  const saved=full?.quest?.id===q.id&&full.quest.name===q.name?full.quest:null,side=text(q.side)&&q.side!=='both'?q.side:null,where=text(q.zone)??text(saved?.starts?.[0]?.instance);
  const chain=rows=>rows.map(x=>`${link('/quests/'+x.id,x.name)} · ${e(x.relation)}`);
  const starts=list(saved?.starts),ends=list(saved?.ends);
@@ -33,7 +34,7 @@ function questPage({quest:q},full){
   body:facts([['Zone',where],['Level',q.level],['Required level',q.requiredLevel],['Faction',side]])+(text(saved?.description)?`<section class="panel ep-cat-panel"><p>${e(saved.description)}</p></section>`:'')
    +section('Starts at',starts.map(place))+section('Objectives',list(saved?.objectives).filter(o=>text(o?.name)).map(o=>e(o.name)+(o.count>1?` · ×${e(o.count)}`:'')))+section('Ends at',ends.map(place))
    +section('Rewards',[...list(saved?.rewards),...list(saved?.rewardChoices)].filter(x=>text(x?.name)).map(x=>Number.isSafeInteger(x.id)&&x.id>0?link('/items/'+x.id,x.name):e(x.name)))
-   +section('Earlier in the chain',chain(q.chain.previous))+section('Next in the chain',chain(q.chain.next))+(text(q.zone)?`<p>${link('/atlas?'+new URLSearchParams({mode:'quests',zone:q.zone}),'See '+q.zone+' quests on the map')}</p>`:'')};
+   +section('Dungeons and raids',list(related?.instances).map(x=>link('/dungeons?'+new URLSearchParams({instance:x.slug}),instanceNames[x.slug]??x.slug)))+section('Earlier in the chain',chain(q.chain.previous))+section('Next in the chain',chain(q.chain.next))+(text(q.zone)?`<p>${link('/atlas?'+new URLSearchParams({mode:'quests',zone:q.zone}),'See '+q.zone+' quests on the map')}</p>`:'')};
 }
 function spellPage(r){
  const s=r.data,description=text(s.description),seconds=v=>v>0?v/1000+' sec':null;

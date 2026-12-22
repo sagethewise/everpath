@@ -22,7 +22,9 @@ export function createQuestCatalogueService({rpc}){
    if(links!==false)throw Error('Invalid links flag');
    const r=await rpc('everpath_quest_catalogue_detail',{p_id:id});
    if(r?.source!=='supabase-archive'||r.quest!==null&&(r.quest?.id!==id||!Array.isArray(r.quest.chain?.previous)||!Array.isArray(r.quest.chain?.next)))throw Error('Quest archive unavailable');
-   return r;
+   if(!r.quest)return r;
+   const related=await createRelationshipService({rpc}).quest(id).catch(()=>null);
+   return related?{...r,related}:r;
   }
  };
 }

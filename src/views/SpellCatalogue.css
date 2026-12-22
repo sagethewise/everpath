@@ -3,5 +3,4 @@
 .qa-factions button{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid transparent;background:transparent;color:var(--f-muted);border-radius:8px;font:inherit;cursor:pointer}
 .qa-factions button[aria-pressed=true]{background:var(--f-base);color:var(--f-text);border-color:var(--f-hairline)}
 .qa-factions .alliance[aria-pressed=true]{border-color:#648fc7;color:#9bc6ff}.qa-factions .horde[aria-pressed=true]{border-color:#bd6868;color:#ffadad}
-.qa-detail{padding:16px!important}.qa-detail .ep-quest-graph{margin:0;padding:0;border:0}
-.qa-detail-page{max-width:960px!important;margin-inline:auto}.qa-detail-page .ep-cat-panel{padding:14px 16px!important;gap:8px}
+

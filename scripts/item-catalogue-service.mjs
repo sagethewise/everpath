@@ -1,4 +1,5 @@
 import {createRelationshipService} from './relationship-service.mjs';
+import {createRecipeItemService} from './recipe-item-service.mjs';
 /** Only saved data; never call the game provider from catalogue requests. */
 const id=v=>Number.isSafeInteger(v)&&v>0&&v<=100000000;
 export function createItemCatalogueService({rpc}){
@@ -16,7 +17,10 @@ export function createItemCatalogueService({rpc}){
    if(links!==false)throw Error('Invalid links flag');
    const r=await rpc('everpath_item_catalogue_detail',{p_id:itemId});
    if(r?.source!=='supabase-archive'||r.item!==null&&r.item?.id!==itemId||!['recipes','quests','spells','creatures'].every(k=>Array.isArray(r[k])))throw Error('Item archive unavailable');
-   return r;
+   if(!r.item)return r;
+   // Extra sections come along so the page needs no further requests; without them the item still opens.
+   const [loot,sources]=await Promise.all([createRelationshipService({rpc}).loot(itemId),createRecipeItemService({rpc})({id:itemId}).then(x=>x.sources)].map(p=>p.catch(()=>null)));
+   return {...r,...(loot?{loot}:{}),...(sources?{sources}:{})};
   }
  };
 }
