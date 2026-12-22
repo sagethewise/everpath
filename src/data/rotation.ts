@@ -3,6 +3,11 @@ import {druidRotations} from './guides/druid.ts';
 import {mageRotations} from './guides/mage.ts';
 import {rogueRotations} from './guides/rogue.ts';
 import {warriorRotations} from './guides/warrior.ts';
+import {hunterRotations} from './guides/hunter.ts';
+import {shamanRotations} from './guides/shaman.ts';
+import {paladinRotations} from './guides/paladin.ts';
+import {priestRotations} from './guides/priest.ts';
+import {warlockRotations} from './guides/warlock.ts';
 import {step as s,type RotationGuide} from './guides/types.ts';
 export type {LocalText} from './guides/types.ts';
 export const rotations:Record<string,RotationGuide>={
@@ -66,5 +71,10 @@ export const rotations:Record<string,RotationGuide>={
  ...druidRotations,
  ...mageRotations,
  ...rogueRotations,
- ...warriorRotations
+ ...warriorRotations,
+ ...hunterRotations,
+ ...shamanRotations,
+ ...paladinRotations,
+ ...priestRotations,
+ ...warlockRotations
 };

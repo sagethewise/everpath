@@ -3,6 +3,11 @@ import {druidStats} from './guides/druid.ts';
 import {mageStats} from './guides/mage.ts';
 import {rogueStats} from './guides/rogue.ts';
 import {warriorStats} from './guides/warrior.ts';
+import {hunterStats} from './guides/hunter.ts';
+import {shamanStats} from './guides/shaman.ts';
+import {paladinStats} from './guides/paladin.ts';
+import {priestStats} from './guides/priest.ts';
+import {warlockStats} from './guides/warlock.ts';
 import type {StatGuide} from './guides/types.ts';
 export type {LocalText} from './guides/types.ts';
 export const statPriority:Record<string,StatGuide>={
@@ -52,5 +57,10 @@ export const statPriority:Record<string,StatGuide>={
  ...druidStats,
  ...mageStats,
  ...rogueStats,
- ...warriorStats
+ ...warriorStats,
+ ...hunterStats,
+ ...shamanStats,
+ ...paladinStats,
+ ...priestStats,
+ ...warlockStats
 };
