@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Maximize2,X} from 'lucide-react';
-import {interiorMap,sharedInteriorMap} from '../data/interior-maps';
+import {interiorMap,isDrawnMap,sharedInteriorMap} from '../data/interior-maps';
 import {dungeonSlug} from '../lib/dungeon-path.mjs';
 export type MapEntrance={zone:string;x:number;y:number;scope?:string;mapPath?:string};
 export type InteriorFloor={path:string;scope?:string;title?:string;bosses?:{name:string;x:number;y:number}[]};
@@ -45,6 +45,7 @@ export function InstanceMaps({record,locale,assetBase='',section='both'}:{record
  {floors.length>1&&<div className="instance-map-tabs" role="group" aria-label={t('Floors','Katlar','Ebenen')}>{floors.map((f,i)=><button key={i} type="button" aria-pressed={floorIndex===i} onClick={()=>setFloorIndex(i)}>{f.title??t('Part','Bölüm','Teil')+' '+(i+1)}</button>)}</div>}
  <MapPreview detailed={labelled} src={labelled?floor.path:assetBase+floor.path} alt={record.name+' · '+t('interior map','iç harita','Innenkarte')} onError={()=>failed(floor.path)} locale={locale}>{(floor.bosses??[]).filter(validPoint).map((b,i)=><span key={i} className="instance-map-boss" style={{left:b.x+'%',top:b.y+'%'}} title={b.name} aria-label={b.name}>{i+1}</span>)}</MapPreview>
  {!!floor.bosses?.length&&<ol className="instance-map-legend">{floor.bosses.filter(validPoint).map((b,i)=><li key={i}>{b.name}</li>)}</ol>}
+ {labelled&&isDrawnMap(pageSlug)&&<p className="instance-map-caption">{t('Our own drawing of the route; rooms and distances are not to scale.','Yolu gösteren kendi çizimimiz; odalar ve mesafeler ölçekli değildir.','Unsere eigene Zeichnung des Weges; Räume und Entfernungen sind nicht maßstabsgetreu.')}</p>}
  {labelled&&sharedInteriorMap(pageSlug)&&<p className="instance-map-caption">{t('One map shows all three wings of Maraudon.','Bu harita Maraudon’un üç kanadını birlikte gösterir.','Diese Karte zeigt alle drei Flügel von Maraudon.')}</p>}
  {floor.scope==='layout'&&<p className="instance-map-caption">{t('Area layout; boss positions have not been verified.','Alan yerleşimi; boss konumları henüz doğrulanmadı.','Gebietsübersicht; Bosspositionen noch nicht bestätigt.')}</p>}</section>}
  </div></>;

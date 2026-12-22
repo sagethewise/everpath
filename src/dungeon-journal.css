@@ -102,3 +102,4 @@
 }
 .dj-loot-link{margin-inline-end:8px;color:var(--f-card-text,var(--f-primary));font-weight:600}.dj-loot-rare{display:inline-block;color:#e5c07b;font-size:14px}
 .dj-raid-table--narrow table{min-width:0}
+.dj-new-badge{display:inline-block;width:22px;height:22px;vertical-align:-5px}.dj-instance-copy .dj-new-badge{margin-inline-start:8px}.dj-meta .dj-new-note{color:var(--f-text);font-weight:600}

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {journalTabs,showInstanceAccess} from '../src/lib/journal-tabs.mjs';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 test('raid preparation contains no access panel and no public coverage tab',()=>{
  assert.deepEqual(journalTabs('raid'),['location','overview','strategy','bosses','trash','prep']);
  assert.deepEqual(journalTabs('dungeon'),['location','quests','strategy','bosses','trash']);
@@ -75,7 +75,8 @@ test('every dungeon page has its own interior map, except where none exists yet'
  const {interiorMap}=await import('../src/data/interior-maps.ts');
  const {instances}=JSON.parse(readFileSync(new URL('../src/data/forever-instance-catalog.json',import.meta.url)));
  const dungeons=instances.filter(i=>i.kind==='dungeon');
- assert.deepEqual(dungeons.filter(i=>!interiorMap(i.slug)).map(i=>i.slug),['hall-of-thanes','blackmaw-hold']);
+ assert.deepEqual(dungeons.filter(i=>!interiorMap(i.slug)).map(i=>i.slug),['hall-of-thanes']);
+ assert.ok(existsSync(new URL('../public'+interiorMap('blackmaw-hold'),import.meta.url)));
  const files=dungeons.filter(i=>!i.slug.startsWith('maraudon-')).map(i=>interiorMap(i.slug)).filter(Boolean);
  assert.equal(new Set(files).size,files.length);
  assert.equal(interiorMap('hyjal-summit'),null);assert.equal(interiorMap('toString'),null);

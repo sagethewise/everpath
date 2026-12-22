@@ -11,7 +11,10 @@ const files:Record<string,string>={
  'shadowfang-keep':'shadowfang-keep-map','shapers-terrace':'shapers-terrace-map','stockade':'stockade-map','sunken-temple':'sunken-temple-map',
  'uldaman':'uldaman-map','wailing-caverns':'wailing-caverns-map','zulfarrak':'zul-farrak-map'
 };
+/** Drawn by us (scripts/maps), because no map of the dungeon could be used. Not to scale. */
+const drawn:Record<string,string>={'blackmaw-hold':'/maps/blackmaw-hold-interior.webp'};
+export const isDrawnMap=(slug:string|null|undefined)=>Boolean(slug&&Object.hasOwn(drawn,slug));
 /** Address of the interior map, or null. `slug` is the page's slug, a wing's own one where there are wings. */
-export const interiorMap=(slug:string|null|undefined)=>slug&&Object.hasOwn(files,slug)?mapBucket+files[slug]+'.webp':null;
+export const interiorMap=(slug:string|null|undefined)=>slug&&isDrawnMap(slug)?drawn[slug]:slug&&Object.hasOwn(files,slug)?mapBucket+files[slug]+'.webp':null;
 /** One drawing covers all three wings of Maraudon. */
 export const sharedInteriorMap=(slug:string|null|undefined)=>Boolean(slug?.startsWith('maraudon-'));
