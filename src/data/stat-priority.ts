@@ -1,6 +1,8 @@
 /** Which stats a specialization wants, overall and per gear slot. Written from Forever guides and the stats that saved items really carry. [Turkish, English, German] */
 import {druidStats} from './guides/druid.ts';
 import {mageStats} from './guides/mage.ts';
+import {rogueStats} from './guides/rogue.ts';
+import {warriorStats} from './guides/warrior.ts';
 import type {StatGuide} from './guides/types.ts';
 export type {LocalText} from './guides/types.ts';
 export const statPriority:Record<string,StatGuide>={
@@ -48,5 +50,7 @@ export const statPriority:Record<string,StatGuide>={
   caveat:['Bu bir öneri. Forever\'daki boss hasarları netleştikçe Defense ve Armor dengesi değişebilir.','This is a recommendation. The balance of Defense and Armor may change as boss damage in Forever becomes clear.','Dies ist eine Empfehlung. Das Verhältnis von Verteidigung und Rüstung kann sich ändern, sobald der Bossschaden in Forever feststeht.']
  },
  ...druidStats,
- ...mageStats
+ ...mageStats,
+ ...rogueStats,
+ ...warriorStats
 };

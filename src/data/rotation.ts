@@ -1,6 +1,8 @@
 /** What to press and in which order, per role. Checked against several Forever guides and the saved spell records. [Turkish, English, German] */
 import {druidRotations} from './guides/druid.ts';
 import {mageRotations} from './guides/mage.ts';
+import {rogueRotations} from './guides/rogue.ts';
+import {warriorRotations} from './guides/warrior.ts';
 import {step as s,type RotationGuide} from './guides/types.ts';
 export type {LocalText} from './guides/types.ts';
 export const rotations:Record<string,RotationGuide>={
@@ -62,5 +64,7 @@ export const rotations:Record<string,RotationGuide>={
   caveat:['60. seviye içindir; açılmamış yeteneği atla. Primal Bite ve Lacerate talent\'tır; yoksa Swipe ve Maul kullan. Sayılar sınıf ayarlarıyla değişebilir.','Written for level 60; skip what you have not unlocked. Primal Bite and Lacerate are talents; without them use Swipe and Maul. The numbers may change with class tuning.','Für Stufe 60; nicht freigeschaltete Fähigkeiten überspringen. Primal Bite und Lacerate sind Talente; ohne sie Swipe und Maul nutzen. Die Zahlen können sich ändern.']
  },
  ...druidRotations,
- ...mageRotations
+ ...mageRotations,
+ ...rogueRotations,
+ ...warriorRotations
 };
