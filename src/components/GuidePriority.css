@@ -20,3 +20,10 @@
 .ep-priority dd strong{font-size:15px;color:var(--f-primary)}
 @media(max-width:640px){.ep-priority dl>div{grid-template-columns:minmax(0,1fr)}}
 .dj-strategy>.ep-priority{margin-block:var(--ds-heading-gap) var(--ds-section-gap)}
+/* A rotation is read top to bottom, so it stays in one column. */
+.ep-priority ol.is-sequence{grid-template-columns:minmax(0,1fr);gap:14px;max-width:860px}
+.ep-priority__list{display:grid;gap:14px}
+.ep-priority__list+.ep-priority__list{margin-top:12px}
+.ep-priority__list>h3{font:600 clamp(18px,2vw,21px)/1.3 var(--ds-font-heading);color:var(--f-text)}
+.ep-priority__name a{color:inherit;text-decoration-color:var(--f-primary);text-underline-offset:4px}
+.cw-shell .cw-overview-section>.cw-ability-heading{margin-top:var(--ds-section-gap)}

@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {dungeonTactics,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {rotations} from '../src/data/rotation.ts';
 import {statPriority} from '../src/data/stat-priority.ts';
 const wings=JSON.parse(readFileSync(new URL('../src/data/instance-wings.json',import.meta.url)));
 const complete=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim());
@@ -28,4 +29,9 @@ test('stat guides rank stats and cover every gear slot in three languages',()=>{
  for(const [key,g] of Object.entries(statPriority)){assert.ok(complete(g.summary)&&complete(g.caveat),key);for(const r of g.ranks)assert.ok(complete(r.stat)&&complete(r.why)&&(!r.target||complete(r.target)));for(const s of g.slots)assert.ok(complete(s.slot)&&complete(s.want)&&complete(s.why))}
  assert.equal(statPriority['druid:cat'].ranks[0].stat[1],'Weapon DPS');
  assert.equal(statPriority['druid:bear'].ranks[0].stat[1],'Armor');
+});
+test('rotations are complete in three languages and levels match the saved druid abilities',()=>{
+ const druid=JSON.parse(readFileSync(new URL('../src/data/class-workshop-druid.json',import.meta.url))),level=new Map(druid.abilities.map(a=>[a.name,a.level]));
+ for(const [key,g] of Object.entries(rotations)){assert.ok(complete(g.summary)&&complete(g.caveat)&&g.tips.every(complete),key);
+  for(const list of g.lists){assert.ok(complete(list.title)&&list.steps.length);for(const x of list.steps){assert.ok(complete(x.title)&&complete(x.when),key);if(x.level&&level.has(x.spell))assert.equal(x.level,level.get(x.spell),x.spell)}}}
 });
