@@ -1,11 +1,10 @@
 /** What to press and in which order, per role. Checked against several Forever guides and the saved spell records. [Turkish, English, German] */
-export type LocalText=[string,string,string];
-export type RotationStep={title:LocalText;spell?:string;level?:number;when:LocalText};
-export type RotationList={title:LocalText;steps:RotationStep[]};
-export type RotationGuide={summary:LocalText;lists:RotationList[];tips:LocalText[];caveat:LocalText};
-const s=(spell:string,when:LocalText,level?:number):RotationStep=>({title:[spell,spell,spell],spell,when,level});
+import {druidRotations} from './guides/druid.ts';
+import {mageRotations} from './guides/mage.ts';
+import {step as s,type RotationGuide} from './guides/types.ts';
+export type {LocalText} from './guides/types.ts';
 export const rotations:Record<string,RotationGuide>={
- cat:{
+ 'druid:cat':{
   summary:['Rake ve Rip hedefin üstünde kalsın, artan Energy\'yi Shred\'e harca. Listeyi yukarıdan aşağı oku: şartı tutan ilk yeteneğe bas.','Keep Rake and Rip on the target and spend spare Energy on Shred. Read from the top and press the first ability whose condition is met.','Rake und Rip auf dem Ziel halten und übrige Energie für Shred nutzen. Von oben lesen und die erste Fähigkeit drücken, deren Bedingung passt.'],
   lists:[
    {title:['Savaşa giriş','Opening','Einstieg'],steps:[
@@ -33,7 +32,7 @@ export const rotations:Record<string,RotationGuide>={
   ],
   caveat:['60. seviye içindir; açılmamış yeteneği atla. Sayılar rehberlerin önerisidir, sınıf ayarlarıyla değişebilir.','Written for level 60; skip what you have not unlocked. The numbers are guide recommendations and may change with class tuning.','Für Stufe 60; nicht freigeschaltete Fähigkeiten überspringen. Die Zahlen sind Empfehlungen und können sich mit Klassenanpassungen ändern.']
  },
- bear:{
+ 'druid:bear':{
   summary:['Primal Bite\'ı bekletme, arasını Lacerate ile doldur. Rage taşarsa Maul\'a bas. Listeyi yukarıdan aşağı oku.','Never hold Primal Bite, fill the gaps with Lacerate and press Maul when Rage overflows. Read from the top.','Primal Bite nie zurückhalten, dazwischen Lacerate nutzen und bei zu viel Wut Maul drücken. Von oben lesen.'],
   lists:[
    {title:['Pull','Pull','Pull'],steps:[
@@ -61,5 +60,7 @@ export const rotations:Record<string,RotationGuide>={
   ],
   tips:[],
   caveat:['60. seviye içindir; açılmamış yeteneği atla. Primal Bite ve Lacerate talent\'tır; yoksa Swipe ve Maul kullan. Sayılar sınıf ayarlarıyla değişebilir.','Written for level 60; skip what you have not unlocked. Primal Bite and Lacerate are talents; without them use Swipe and Maul. The numbers may change with class tuning.','Für Stufe 60; nicht freigeschaltete Fähigkeiten überspringen. Primal Bite und Lacerate sind Talente; ohne sie Swipe und Maul nutzen. Die Zahlen können sich ändern.']
- }
+ },
+ ...druidRotations,
+ ...mageRotations
 };

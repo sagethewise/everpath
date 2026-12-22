@@ -35,3 +35,11 @@ test('rotations are complete in three languages and levels match the saved druid
  for(const [key,g] of Object.entries(rotations)){assert.ok(complete(g.summary)&&complete(g.caveat)&&g.tips.every(complete),key);
   for(const list of g.lists){assert.ok(complete(list.title)&&list.steps.length);for(const x of list.steps){assert.ok(complete(x.title)&&complete(x.when),key);if(x.level&&level.has(x.spell))assert.equal(x.level,level.get(x.spell),x.spell)}}}
 });
+test('every specialization with a stat guide has a rotation, and the reverse',()=>{
+ assert.deepEqual(Object.keys(rotations).sort(),Object.keys(statPriority).sort());
+ for(const key of ['druid:balance','druid:restoration','mage:arcane','mage:fire','mage:frost'])assert.ok(rotations[key],key);
+});
+test('druid guides only name spells a druid has',()=>{
+ const druid=JSON.parse(readFileSync(new URL('../src/data/class-workshop-druid.json',import.meta.url))),known=new Set([...druid.abilities,...druid.talents].map(x=>x.name));
+ for(const key of ['druid:balance','druid:restoration'])for(const l of rotations[key].lists)for(const x of l.steps)if(x.spell)assert.ok(known.has(x.spell),x.spell);
+});

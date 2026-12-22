@@ -1,8 +1,8 @@
 /** Which stats a specialization wants, overall and per gear slot. Written from Forever guides and the stats that saved items really carry. [Turkish, English, German] */
-export type LocalText=[string,string,string];
-export type StatRank={stat:LocalText;target?:LocalText;why:LocalText};
-export type SlotAdvice={slot:LocalText;want:LocalText;why:LocalText};
-export type StatGuide={summary:LocalText;ranks:StatRank[];slots:SlotAdvice[];caveat:LocalText};
+import {druidStats} from './guides/druid.ts';
+import {mageStats} from './guides/mage.ts';
+import type {StatGuide} from './guides/types.ts';
+export type {LocalText} from './guides/types.ts';
 export const statPriority:Record<string,StatGuide>={
  'druid:cat':{
   summary:['Önce silahının DPS\'ini yükselt, sonra Hit hedefini tamamla. Kalan her parçada Agility veya Strength\'i yüksek olanı seç.','Raise your weapon\'s DPS first, then reach the Hit target. On every other piece take whichever has more Agility or Strength.','Zuerst die DPS der Waffe erhöhen, dann das Trefferziel erreichen. Bei allen anderen Teilen zählt, was mehr Beweglichkeit oder Stärke hat.'],
@@ -46,5 +46,7 @@ export const statPriority:Record<string,StatGuide>={
    {slot:['Trinket','Trinkets','Schmuckstücke'],want:['Stamina, Defense veya savunma etkisi','Stamina, Defense or a defensive effect','Ausdauer, Verteidigung oder ein Schutzeffekt'],why:['Zor boss\'ta kullanabileceğin bir savunma etkisi, sabit stat\'tan değerli olabilir.','A defensive effect you can use on a hard boss can be worth more than flat stats.','Ein Schutzeffekt für schwere Bosse kann mehr wert sein als feste Werte.']}
   ],
   caveat:['Bu bir öneri. Forever\'daki boss hasarları netleştikçe Defense ve Armor dengesi değişebilir.','This is a recommendation. The balance of Defense and Armor may change as boss damage in Forever becomes clear.','Dies ist eine Empfehlung. Das Verhältnis von Verteidigung und Rüstung kann sich ändern, sobald der Bossschaden in Forever feststeht.']
- }
+ },
+ ...druidStats,
+ ...mageStats
 };
