@@ -4,6 +4,6 @@ export function InstanceDetails({entry}:{entry:AtlasEntry}){
  const t=useTranslation();
  return <section className="ep-atlas-detail-block" aria-label={t('Instance entrance','Zindan girişi','Instanzeingang')}>
  <h3>{t('Entrance','Giriş','Eingang')}</h3><p>{entry.meta}</p><p>{entry.zone} · {entry.x}, {entry.y}</p>
- <a className="ep-explore-save" href={'#/dungeons?instance='+encodeURIComponent(entry.name.split(' · ')[0])}>{t('Open dungeon journal','Zindan günlüğünü aç','Dungeon-Journal öffnen')}</a>
+ <a className="ep-explore-save" href={'/dungeons?instance='+encodeURIComponent(entry.name.split(' · ')[0])}>{t('Open dungeon journal','Zindan günlüğünü aç','Dungeon-Journal öffnen')}</a>
  </section>;
 }

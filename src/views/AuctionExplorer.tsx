@@ -1,3 +1,4 @@
+import {replaceRoute,routeParams} from '../lib/route';
 import {useTranslation} from '../lib/language';
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Search,Store,RefreshCw,X,Coins,Clock,Package,ChevronLeft,ChevronRight,Info,ShoppingBasket} from 'lucide-react';
@@ -22,13 +23,13 @@ function Icon({id,iconUrl}:{id:number;iconUrl?:string|null}){const [broken,setBr
 function craftingBasket(){try{const raw:unknown=JSON.parse(localStorage.getItem('everpath:blizzard-crafting-plan:v1')||'[]');if(!Array.isArray(raw))return [];return validateBasket(aggregateRealMaterials(raw,liveRecipeData.recipes))}catch{return []}}
 export function AuctionExplorer(){
  const t=useTranslation();
- const [mode,setMode]=useState<'market'|'basket'>(()=>new URLSearchParams(location.hash.split('?')[1]||'').get('view')==='basket'?'basket':'market'),[config,setConfig]=useState<Configuration|null>(null),[houses,setHouses]=useState<House[]>([]),[house,setHouse]=useState<number|null>(null);
+ const [mode,setMode]=useState<'market'|'basket'>(()=>routeParams().get('view')==='basket'?'basket':'market'),[config,setConfig]=useState<Configuration|null>(null),[houses,setHouses]=useState<House[]>([]),[house,setHouse]=useState<number|null>(null);
  const [query,setQuery]=useState(()=>{try{const q=sessionStorage.getItem('everpath:auction-search')||'';sessionStorage.removeItem('everpath:auction-search');return q}catch{return ''}}),[search,setSearch]=useState(''),[sort,setSort]=useState('price'),[page,setPage]=useState(1),[submitted,setSubmitted]=useState(false);
  const [result,setResult]=useState<Results|null>(null),[detail,setDetail]=useState<Detail|null>(null),[activeItem,setActiveItem]=useState<Item|null>(null),[detailPage,setDetailPage]=useState(1),[needed,setNeeded]=useState(1);
  const [busy,setBusy]=useState(false),[detailBusy,setDetailBusy]=useState(false),[error,setError]=useState(''),[detailError,setDetailError]=useState(''),[message,setMessage]=useState('');
- const [basket,setBasket]=useState<BasketItem[]>(()=>{try{const params=new URLSearchParams(location.hash.split('?')[1]||'');if(params.get('load')==='crafting')return craftingBasket();if(params.get('load')==='request'){const raw=sessionStorage.getItem('everpath:auction-basket-request:v1')||'[]';sessionStorage.removeItem('everpath:auction-basket-request:v1');return validateBasket(JSON.parse(raw))}return validateBasket(JSON.parse(localStorage.getItem(BASKET_KEY)||'[]'))}catch{return []}});
+ const [basket,setBasket]=useState<BasketItem[]>(()=>{try{const params=routeParams();if(params.get('load')==='crafting')return craftingBasket();if(params.get('load')==='request'){const raw=sessionStorage.getItem('everpath:auction-basket-request:v1')||'[]';sessionStorage.removeItem('everpath:auction-basket-request:v1');return validateBasket(JSON.parse(raw))}return validateBasket(JSON.parse(localStorage.getItem(BASKET_KEY)||'[]'))}catch{return []}});
  const crafting=useMemo(craftingBasket,[]);
- useEffect(()=>{history.replaceState(null,'',`#/auction?view=${mode}`)},[mode]);
+ useEffect(()=>{replaceRoute(`/auction?view=${mode}`)},[mode]);
  const searchRequest=useRef<AbortController|null>(null),detailRequest=useRef<AbortController|null>(null),dialog=useRef<HTMLElement>(null);
  const closeDetail=useCallback(()=>{detailRequest.current?.abort();setActiveItem(null);setDetail(null);setDetailBusy(false);setDetailError('')},[]);
  useDialogFocus(dialog,Boolean(activeItem),closeDetail);

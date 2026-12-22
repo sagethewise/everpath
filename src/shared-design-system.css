@@ -28,10 +28,10 @@
  .everpath-shell .ep-mobile-menu .ep-mobile-faction-tabs button[aria-pressed=true][data-theme=alliance]{background:#294b70;color:#e4f1ff;border-color:#7aa9d6}
  .everpath-shell .ep-mobile-menu .ep-mobile-faction-tabs button[aria-pressed=true][data-theme=horde]{background:#65343a;color:#fff0e7;border-color:#e17c72}
  .everpath-shell .ep-mobile-menu .ep-mobile-search{display:flex;width:100%;align-items:center;min-height:44px;padding:var(--ds-space-3);gap:var(--ds-space-2);border:1px solid var(--ep-glass-rim);border-radius:var(--ds-radius-sm);background:var(--f-base2);text-align:left}
- .ep-mobile-search span,.ep-mobile-links button span{flex:1;text-align:left}
+ .ep-mobile-search span,.ep-mobile-links a span{flex:1;text-align:left}
  .ep-mobile-links{display:grid;gap:var(--ds-space-1);padding-block:var(--ds-space-2);border-block:1px solid var(--ep-glass-rim)}
- .everpath-shell .ep-mobile-menu .ep-mobile-links button{display:flex;align-items:center;width:100%;min-height:44px;gap:var(--ds-space-3);padding:var(--ds-space-2);border-radius:var(--ds-radius-sm);background:transparent;border:1px solid transparent}
- .everpath-shell .ep-mobile-menu .ep-mobile-links button[aria-current=page]{background:var(--f-base2);border-color:var(--ep-glass-rim);color:var(--f-primary)}
+ .everpath-shell .ep-mobile-menu .ep-mobile-links a{display:flex;align-items:center;width:100%;min-height:44px;gap:var(--ds-space-3);padding:var(--ds-space-2);border-radius:var(--ds-radius-sm);background:transparent;border:1px solid transparent}
+ .everpath-shell .ep-mobile-menu .ep-mobile-links a[aria-current=page]{background:var(--f-base2);border-color:var(--ep-glass-rim);color:var(--f-primary)}
  .ep-mobile-language{display:flex;align-items:center;justify-content:space-between;gap:var(--ds-space-2);flex-wrap:wrap}
  .ep-mobile-language>span{display:flex;align-items:center;gap:var(--ds-space-2);font-size:13px;color:var(--f-text)}
  .ep-mobile-language-tabs{display:flex;gap:var(--ds-space-1)}
@@ -81,3 +81,5 @@
  .everpath-shell .topbar .ep-header-inner .head-actions .ep-header-search{justify-content:flex-start;min-width:236px;min-height:40px;padding:0 14px;border:1px solid var(--ep-glass-rim);border-radius:var(--ds-radius-full);background:var(--f-base2);color:var(--f-text)}
  .everpath-shell .topbar .ep-header-search__label{display:inline}
 }
+
+.everpath-shell .topbar :is(.nav-link,.brand-button,.ep-mobile-links a){text-decoration:none}

@@ -21,7 +21,7 @@ export default function QuestArchiveChain({id,locale,base="",name}:{id:number;lo
  const nodes=new Map((graph?.nodes??[]).map(n=>[n.id,n]));
  const before=(graph?.nodes??[]).filter(n=>n.id!==id&&n.previousDepth!==null).sort((a,b)=>b.previousDepth!-a.previousDepth!||a.id-b.id);
  const after=(graph?.nodes??[]).filter(n=>n.id!==id&&n.nextDepth!==null).sort((a,b)=>a.nextDepth!-b.nextDepth!||a.id-b.id);
- const link=(n:Node)=>["indexed","detailed"].includes(n.status)?<a href={base+"#/quests/"+n.id}>{n.name}<ChevronRight size={14} aria-hidden="true"/></a>:<span>{n.name} · {t.pending}</span>;
+ const link=(n:Node)=>["indexed","detailed"].includes(n.status)?<a href={base+"/quests/"+n.id}>{n.name}<ChevronRight size={14} aria-hidden="true"/></a>:<span>{n.name} · {t.pending}</span>;
  const section=(rows:Node[],dir:"previous"|"next")=>{
  const depth=(n:Node)=>dir==="previous"?n.previousDepth!:n.nextDepth!;
  return <div className="qa-side"><h4>{dir==="previous"?t.before:t.after} <span>{rows.length}</span></h4>{!rows.length?<small>{t.empty}</small>:<ol className="qa-steps">{[...new Set(rows.map(depth))].map(d=><li key={d} className="qa-stage"><span className="qa-distance" aria-hidden="true">{dir==="previous"?"−":"+"}{d}</span><div>{rows.filter(n=>depth(n)===d).map(n=>{

@@ -17,9 +17,9 @@ export default function ArchiveRelationshipPanel({id,kind}:{id:number;kind:"loot
  useEffect(()=>{if(!open)return;const ac=new AbortController();setResult(null);setError(false);
  fetch('/__everpath/'+(kind==='loot'?'item':'quest')+'-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,links:true}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error();return r.json() as Promise<Result>}).then(r=>{if(ac.signal.aborted)return;if(r.source!=="supabase-archive"||(kind==="loot"?r.itemId!==id||!Array.isArray(r.rows):r.questId!==id||!Array.isArray(r.rewards)||!Array.isArray(r.instances)))throw Error();setResult(r)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return()=>ac.abort()
  },[id,kind,open]);
- const journal=(name:string)=>""+"#/dungeons?"+new URLSearchParams({instance:name});
- const spell=(id:number)=>"#/spells/"+id;
- const item=(id:string)=>""+"#/items/"+id;
+ const journal=(name:string)=>""+"/dungeons?"+new URLSearchParams({instance:name});
+ const spell=(id:number)=>"/spells/"+id;
+ const item=(id:string)=>""+"/items/"+id;
  const wingLink=journal;
  const rows=result?.rows??[],rewards=result?.rewards??[],instances=result?.instances??[];
  return <details className="panel ep-cat-panel" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{t[kind]}</summary>{open&&(error?<p role="alert">{t.error}</p>:!result?<p role="status">{t.loading}</p>:<div>

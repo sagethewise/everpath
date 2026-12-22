@@ -6,7 +6,7 @@ const home=readFileSync(new URL('../src/views/Home.tsx',import.meta.url),'utf8')
 test('navigation only contains primary routes and secondary destinations are on Home',()=>{
  const links=layout.slice(layout.indexOf(' const links:'),layout.indexOf(' const footerLinks:'));
  assert.deepEqual([...links.matchAll(/\['([^']+)',t\(/g)].map(r=>r[1]),['home','professions','dungeons','atlas','auction']);
- for(const route of ['quest-catalogue','spell-catalogue','item-catalogue','class-journal','mounts'])assert.ok(home.includes("#/"+route),route);
+ for(const route of ['quest-catalogue','spell-catalogue','item-catalogue','class-journal','mounts'])assert.ok(home.includes("/"+route),route);
  assert.doesNotMatch(home,/My character|#\/character-progress|#\/workshop/);
  assert.match(home,/Class Journal/);
 });
@@ -19,7 +19,7 @@ test('class journal restores the original workshop presentation without characte
  const app=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
  assert.match(app,/page==='class-journal'\?<ClassJournal/);
  assert.match(journal,/<ClassWorkshop journal initialClass=\{initialClass\}/);
- assert.match(workshop,/journal\?'#\/class-journal\?class='\+name.toLowerCase/);
+ assert.match(workshop,/journal\?'\/class-journal\?class='\+name.toLowerCase/);
  assert.match(workshop,/if\(journal\)return \{name:''/);
  assert.equal((workshop.match(/if\(!journal\)saveProfile/g)||[]).length,2);
  assert.equal((workshop.match(/!journal&&<CharacterName/g)||[]).length,2);

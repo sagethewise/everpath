@@ -1,3 +1,4 @@
+import {goTo} from '../lib/route';
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {Search,X,BookOpen,Hammer,ArrowRight,ScrollText,Swords,Sparkles,Package} from 'lucide-react';
@@ -49,17 +50,17 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
  const archiveResults:Result[]=archive.query===term&&archive.status==='available'?archive.results.map(r=>{
   const id=Number(r.id)||0,params=new URLSearchParams(),label=r.kind==='npc'?'NPC':r.kind==='quest'?t('Quest','Görev','Quest'):r.kind==='spell'?t('Spell','Büyü','Zauber'):r.kind==='item'?t('Item','Eşya','Gegenstand'):r.kind==='raid'?t('Raid','Baskın','Schlachtzug'):t('Dungeon','Zindan','Dungeon');
   let page:SearchDestination['page']='dungeons',href='';
-  if(r.kind==='spell'){page='spell-catalogue';href='#/spells/'+id}
-  else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='#/atlas?'+params}
-  else if(r.kind==='item'){page='item-catalogue';href='#/items/'+id}
-  else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='#/dungeons?'+params}
-  else{params.set('instance',r.name);href='#/dungeons?'+params}
+  if(r.kind==='spell'){page='spell-catalogue';href='/spells/'+id}
+  else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='/atlas?'+params}
+  else if(r.kind==='item'){page='item-catalogue';href='/items/'+id}
+  else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='/dungeons?'+params}
+  else{params.set('instance',r.name);href='/dungeons?'+params}
   const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
   return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
  }):[];
  const results=[...archiveResults,...(npcMode?[]:localResults)].slice(0,40);
  useEffect(()=>{setActive(i=>Math.min(i,Math.max(0,results.length-1)))},[results.length,archive.query]);
- const select=(r:Result)=>{onClose();setQuery('');if(r.href){location.hash=r.href;window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
+ const select=(r:Result)=>{onClose();setQuery('');if(r.href){goTo(r.href);window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
   <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label={t("Search all of Everpath","Everpath genelinde ara","Ganz Everpath durchsuchen")}>

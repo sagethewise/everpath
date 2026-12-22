@@ -22,28 +22,136 @@
       "destination": "/tr/atlas.html"
     },
     {
-      "source": "/en/atlas",
-      "destination": "/en/atlas.html"
-    },
-    {
-      "source": "/de/atlas",
-      "destination": "/de/atlas.html"
-    },
-    {
       "source": "/tr/professions",
       "destination": "/tr/professions.html"
+    },
+    {
+      "source": "/tr/mounts",
+      "destination": "/tr/mounts.html"
+    },
+    {
+      "source": "/tr/auction",
+      "destination": "/tr/auction.html"
+    },
+    {
+      "source": "/tr/story",
+      "destination": "/tr/story.html"
+    },
+    {
+      "source": "/en/atlas",
+      "destination": "/en/atlas.html"
     },
     {
       "source": "/en/professions",
       "destination": "/en/professions.html"
     },
     {
+      "source": "/en/mounts",
+      "destination": "/en/mounts.html"
+    },
+    {
+      "source": "/en/auction",
+      "destination": "/en/auction.html"
+    },
+    {
+      "source": "/en/story",
+      "destination": "/en/story.html"
+    },
+    {
+      "source": "/de/atlas",
+      "destination": "/de/atlas.html"
+    },
+    {
       "source": "/de/professions",
       "destination": "/de/professions.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/de/mounts",
+      "destination": "/de/mounts.html"
+    },
+    {
+      "source": "/de/auction",
+      "destination": "/de/auction.html"
+    },
+    {
+      "source": "/de/story",
+      "destination": "/de/story.html"
+    },
+    {
+      "source": "/atlas",
+      "destination": "/atlas.html"
+    },
+    {
+      "source": "/professions",
+      "destination": "/professions.html"
+    },
+    {
+      "source": "/dungeons",
+      "destination": "/dungeons.html"
+    },
+    {
+      "source": "/auction",
+      "destination": "/auction.html"
+    },
+    {
+      "source": "/mounts",
+      "destination": "/mounts.html"
+    },
+    {
+      "source": "/story",
+      "destination": "/story.html"
+    },
+    {
+      "source": "/quest-catalogue",
+      "destination": "/quest-catalogue.html"
+    },
+    {
+      "source": "/item-catalogue",
+      "destination": "/item-catalogue.html"
+    },
+    {
+      "source": "/spell-catalogue",
+      "destination": "/spell-catalogue.html"
+    },
+    {
+      "source": "/class-journal",
+      "destination": "/class-journal.html"
+    },
+    {
+      "source": "/character-progress",
+      "destination": "/character-progress.html"
+    },
+    {
+      "source": "/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/legal/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/gathering",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pets",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/coverage",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/workshop",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/workshop/druid",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/lab/druid",
+      "destination": "/app.html"
     }
   ],
   "headers": [
@@ -90,5 +198,6 @@
     "deploymentEnabled": {
       "feature/db-first-provider-budget": false
     }
-  }
+  },
+  "trailingSlash": false
 }

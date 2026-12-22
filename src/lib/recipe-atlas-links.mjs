@@ -4,7 +4,7 @@ export function recipeAtlasHref(target){
  const mode=target.kind==='quest'?'quests':target.kind==='trainer'?'trainers':'npcs';
  const id=target.kind==='quest'?'quest-id:'+target.id:'recipe-source:'+target.kind+':'+target.id;
  const params=new URLSearchParams({mode,zone:target.zone,q:target.name,id});
- return '#/atlas?'+params;
+ return '/atlas?'+params;
 }
 export function readRecipeSourceId(id){
  const match=typeof id==='string'?/^recipe-source:(trainer|vendor|drop|npc):([1-9][0-9]{0,8})$/.exec(id):null;
