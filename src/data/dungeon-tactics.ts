@@ -99,5 +99,5 @@ export const dungeonTactics:DungeonTactics[]=[{
 const bossKey=(s:string)=>s.toLowerCase().replace(/\s*\(rare\)\s*$/,'').replace(/[^a-z0-9]/g,'');
 /** Role advice for one boss, or null when the dungeon has none yet. */
 export const bossTactic=(name:string)=>dungeonTactics.flatMap(d=>d.bosses).find(b=>bossKey(b.boss)===bossKey(name))??null;
-/** One wing's trash, or every wing of the dungeon when its own page is open. */
-export const wingTactics=(slug:string|null|undefined)=>dungeonTactics.flatMap(d=>d.slug===slug?d.wings:d.wings.filter(w=>w.slug===slug));
+/** The trash of one wing. Every wing has its own page, so wings are never listed together. */
+export const wingTactics=(slug:string|null|undefined)=>dungeonTactics.flatMap(d=>d.wings).find(w=>w.slug===slug)??null;

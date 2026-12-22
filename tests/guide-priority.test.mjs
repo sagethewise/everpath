@@ -16,15 +16,16 @@ test('role advice is specific: no sentence is reused between bosses',()=>{
 test('a boss is found with its rare suffix, and unknown bosses and wings give nothing',()=>{
  assert.equal(bossTactic('Azshir the Sleepless (Rare)')?.boss,'Azshir the Sleepless');
  assert.deepEqual(bossTactic('Herod').roles.map(r=>r.role),['Tank','Healer','Melee DPS','Ranged DPS']);
- assert.equal(bossTactic('Edwin VanCleef'),null);assert.deepEqual(wingTactics('deadmines'),[]);assert.deepEqual(wingTactics(null),[]);
+ assert.equal(bossTactic('Edwin VanCleef'),null);assert.equal(wingTactics('deadmines'),null);assert.equal(wingTactics(null),null);
 });
-test('a wing page lists its own trash and the dungeon page lists every wing',()=>{
- assert.deepEqual(wingTactics('sm-library').map(w=>w.wing),['Library']);
- assert.equal(wingTactics('sm-library')[0].trash[0].name,'Scarlet Chaplain');
- assert.equal(wingTactics('sm-armory')[0].trash[0].name,'Scarlet Protector');
- assert.equal(wingTactics('scarlet-monastery').length,4);
+test('a wing page lists only its own trash and no page mixes the wings',()=>{
+ assert.equal(wingTactics('sm-library').wing,'Library');
+ assert.equal(wingTactics('sm-library').trash[0].name,'Scarlet Chaplain');
+ assert.equal(wingTactics('sm-armory').trash[0].name,'Scarlet Protector');
+ assert.equal(wingTactics('scarlet-monastery'),null);
 });
 test('stat guides rank stats and cover every gear slot in three languages',()=>{
  for(const [key,g] of Object.entries(statPriority)){assert.ok(complete(g.summary)&&complete(g.caveat),key);for(const r of g.ranks)assert.ok(complete(r.stat)&&complete(r.why)&&(!r.target||complete(r.target)));for(const s of g.slots)assert.ok(complete(s.slot)&&complete(s.want)&&complete(s.why))}
  assert.equal(statPriority['druid:cat'].ranks[0].stat[1],'Weapon DPS');
+ assert.equal(statPriority['druid:bear'].ranks[0].stat[1],'Armor');
 });
