@@ -1,13 +1,9 @@
-/** Hand-written tactics: what each role does on a boss and which trash enemy to kill first. A role without boss-specific advice is left out. [Turkish, English, German] */
-export type LocalText=[string,string,string];
-export type TacticRole='Tank'|'Healer'|'Melee DPS'|'Ranged DPS';
-export type BossTactic={boss:string;roles:{role:TacticRole;tip:LocalText}[]};
-/** Listed in kill order. `tested`: seen in Forever by Dungeon Diaries; everything else is Classic knowledge. */
-export type TrashTarget={name:string;kind:'healer'|'caster'|'melee';tested?:true;tip:LocalText};
-export type WingTactics={wing:string;slug:string;pull:LocalText;trash:TrashTarget[]};
-export type DungeonTactics={slug:string;wings:WingTactics[];bosses:BossTactic[]};
-const boss=(name:string,tank:LocalText|null,healer:LocalText|null,melee:LocalText|null,ranged:LocalText|null):BossTactic=>({boss:name,roles:([['Tank',tank],['Healer',healer],['Melee DPS',melee],['Ranged DPS',ranged]] as const).flatMap(([role,tip])=>tip?[{role,tip}]:[])});
-export const dungeonTactics:DungeonTactics[]=[{
+import {boss,type DungeonTactics} from './tactics/types.ts';
+import {scholomance} from './tactics/scholomance.ts';
+import {stratholme} from './tactics/stratholme.ts';
+import {zulFarrak} from './tactics/zulfarrak.ts';
+export type {LocalText,TacticRole,BossTactic,TrashTarget,WingTactics,DungeonTactics} from './tactics/types.ts';
+export const dungeonTactics:DungeonTactics[]=[zulFarrak,scholomance,stratholme,{
  slug:'scarlet-monastery',
  wings:[
   {wing:'Graveyard',slug:'sm-graveyard',
@@ -96,8 +92,9 @@ export const dungeonTactics:DungeonTactics[]=[{
    ['Tüm cooldown\'larını burada kullan: önce Whitemane, sonra Mograine.','Use all your cooldowns here: Whitemane first, then Mograine.','Alle Cooldowns hier einsetzen: erst Whitemane, dann Mograine.'])
  ]
 }];
-const bossKey=(s:string)=>s.toLowerCase().replace(/\s*\(rare\)\s*$/,'').replace(/[^a-z0-9]/g,'');
+/** "Kormok (Quest)" and "Skul (Rare)" are the same boss without the note in brackets. */
+const bossKey=(s:string)=>s.toLowerCase().replace(/\s*\((rare|quest|summoned)\)\s*$/,'').replace(/[^a-z0-9]/g,'');
 /** Role advice for one boss, or null when the dungeon has none yet. */
 export const bossTactic=(name:string)=>dungeonTactics.flatMap(d=>d.bosses).find(b=>bossKey(b.boss)===bossKey(name))??null;
-/** The trash of one wing. Every wing has its own page, so wings are never listed together. */
+/** The trash of one wing, or of a whole dungeon that has no wings. Every wing has its own page, so wings are never listed together. */
 export const wingTactics=(slug:string|null|undefined)=>dungeonTactics.flatMap(d=>d.wings).find(w=>w.slug===slug)??null;
