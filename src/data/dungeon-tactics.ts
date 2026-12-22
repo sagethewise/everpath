@@ -1,9 +1,12 @@
 import {boss,type DungeonTactics} from './tactics/types.ts';
+import {blackrockDepths} from './tactics/blackrock-depths.ts';
+import {lowerBlackrock} from './tactics/lower-blackrock.ts';
 import {scholomance} from './tactics/scholomance.ts';
 import {stratholme} from './tactics/stratholme.ts';
+import {sunkenTemple} from './tactics/sunken-temple.ts';
 import {zulFarrak} from './tactics/zulfarrak.ts';
 export type {LocalText,TacticRole,BossTactic,TrashTarget,WingTactics,DungeonTactics} from './tactics/types.ts';
-export const dungeonTactics:DungeonTactics[]=[zulFarrak,scholomance,stratholme,{
+export const dungeonTactics:DungeonTactics[]=[zulFarrak,sunkenTemple,blackrockDepths,lowerBlackrock,scholomance,stratholme,{
  slug:'scarlet-monastery',
  wings:[
   {wing:'Graveyard',slug:'sm-graveyard',

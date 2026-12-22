@@ -7,7 +7,7 @@ const names=JSON.parse(readFileSync(new URL('../src/data/instance-names.json',im
 const complete=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim());
 test('every tactic is written in Turkish, English and German and belongs to a real wing',()=>{
  for(const d of dungeonTactics){
-  for(const w of d.wings){assert.ok(wings.some(x=>x.parentSlug===d.slug)?wings.some(x=>x.slug===w.slug&&x.parentSlug===d.slug&&x.wing===w.wing):w.slug===d.slug&&names[w.slug]===w.wing,w.slug);assert.ok(complete(w.pull));assert.ok(w.trash.length);for(const x of w.trash)assert.ok(complete(x.tip),x.name)}
+  for(const w of d.wings){assert.ok(wings.some(x=>x.parentSlug===d.slug)?wings.some(x=>x.slug===w.slug&&x.parentSlug===d.slug&&(x.wing??x.name)===w.wing):w.slug===d.slug&&names[w.slug]===w.wing,w.slug);assert.ok(complete(w.pull));assert.ok(w.trash.length);for(const x of w.trash)assert.ok(complete(x.tip),x.name)}
   for(const b of d.bosses){assert.ok(b.roles.length,b.boss);for(const r of b.roles)assert.ok(complete(r.tip),b.boss+' '+r.role)}
  }
 });
