@@ -4,6 +4,7 @@ import {raidLoot} from '../src/data/raid-loot.ts';
 import {scopeWingGuide,wingDefinition} from '../scripts/dungeon-wings.mjs';
 import {dungeonSlug} from '../src/lib/dungeon-path.mjs';
 import {rotations} from '../src/data/rotation.ts';
+import {splitLists} from '../src/lib/rotation-layout.ts';
 import {statPriority} from '../src/data/stat-priority.ts';
 const wings=JSON.parse(readFileSync(new URL('../src/data/instance-wings.json',import.meta.url)));
 const names=JSON.parse(readFileSync(new URL('../src/data/instance-names.json',import.meta.url)));
@@ -70,4 +71,10 @@ test('raid loot names an item page wherever the archive has one',()=>{
  for(const x of loot)if(x.id)assert.ok(Number.isInteger(x.id)&&Number(x.itemLevel)>=60,x.name);
  assert.equal(loot.filter(x=>x.rare).length,13);
  const ids=new Map();for(const x of loot)if(x.id){assert.equal(ids.get(x.id)??x.name,x.name);ids.set(x.id,x.name)}
+});
+test('rotations split into two columns: opening and several targets left, the main list right, nothing lost',()=>{
+ for(const [key,g] of Object.entries(rotations)){const {side,main}=splitLists(g.lists);
+  assert.ok(side.length&&main.length,key);assert.deepEqual(new Set([...side,...main]),new Set(g.lists));assert.equal(side.length+main.length,g.lists.length,key);
+  for(const l of main)assert.ok(!['Opening','Several targets'].includes(l.title[1]),key);
+  const single=g.lists.find(l=>l.title[1]==='Single target');if(single)assert.equal(main[0],single,key)}
 });
