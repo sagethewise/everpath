@@ -1,6 +1,6 @@
 /** The written guides as plain English text, so search engines can read them before scripts run. */
 import bossWings from '../src/data/boss-wings.json' with {type:'json'};
-import {bossTactic,dungeonTactics,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {bossTactic,dungeonTactics,raidTactics,wingTactics} from '../src/data/dungeon-tactics.ts';
 import {rotations} from '../src/data/rotation.ts';
 import {statPriority} from '../src/data/stat-priority.ts';
 import {classGuides,classPath} from '../src/lib/class-path.mjs';
@@ -14,8 +14,8 @@ export function wingBosses(slug){
  return dungeon?.bosses??[];
 }
 export function tacticsHtml(slug){
- const wing=wingTactics(slug),bosses=wingBosses(slug);if(!wing)return '';
- return `<h2>Trash: what to kill first</h2>${paragraph(wing.pull)}<ol>${wing.trash.map(x=>`<li><strong>${escape(x.name)}</strong>: ${en(x.tip)}</li>`).join('')}</ol>`
+ const wing=wingTactics(slug),bosses=raidTactics[slug]??wingBosses(slug);if(!bosses.length)return '';
+ return (wing?`<h2>Trash: what to kill first</h2>${paragraph(wing.pull)}<ol>${wing.trash.map(x=>`<li><strong>${escape(x.name)}</strong>: ${en(x.tip)}</li>`).join('')}</ol>`:'')
   +`<h2>Boss tactics by role</h2>${bosses.map(b=>`<h3>${escape(b.boss)}</h3><ul>${b.roles.map(r=>`<li><strong>${r.role}</strong>: ${en(r.tip)}</li>`).join('')}</ul>`).join('')}`;
 }
 export function classHtml({className,spec}){

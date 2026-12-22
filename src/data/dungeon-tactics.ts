@@ -10,6 +10,7 @@ import {cityOfDalaran} from './tactics/city-of-dalaran.ts';
 import {deadmines} from './tactics/deadmines.ts';
 import {direMaul} from './tactics/dire-maul.ts';
 import {excavationWetlands} from './tactics/excavation-wetlands.ts';
+import {hyjalSummit} from './tactics/hyjal-summit.ts';
 import {gnomeregan} from './tactics/gnomeregan.ts';
 import {hallOfThanes} from './tactics/hall-of-thanes.ts';
 import {maraudon} from './tactics/maraudon.ts';
@@ -23,6 +24,7 @@ import {uldaman} from './tactics/uldaman.ts';
 import {upperBlackrock} from './tactics/upper-blackrock.ts';
 import {wailingCaverns} from './tactics/wailing-caverns.ts';
 export type {LocalText,TacticRole,BossTactic,TrashTarget,WingTactics,DungeonTactics} from './tactics/types.ts';
+import type {BossTactic} from './tactics/types.ts';
 export const dungeonTactics:DungeonTactics[]=[blackfathomDeeps,cityOfDalaran,deadmines,direMaul,excavationWetlands,gnomeregan,hallOfThanes,maraudon,ragefireChasm,razorfenDowns,razorfenKraul,ruinsOfLordaeron,shadowfangKeep,stockade,uldaman,upperBlackrock,wailingCaverns,
  zulFarrak,sunkenTemple,blackrockDepths,lowerBlackrock,scholomance,stratholme,{
  slug:'scarlet-monastery',
@@ -119,3 +121,6 @@ const bossKey=(s:string)=>s.toLowerCase().replace('geilhast','gelihast').replace
 export const bossTactic=(name:string)=>dungeonTactics.flatMap(d=>d.bosses).find(b=>bossKey(b.boss)===bossKey(name))??null;
 /** The trash of one wing, or of a whole dungeon that has no wings. Every wing has its own page, so wings are never listed together. */
 export const wingTactics=(slug:string|null|undefined)=>dungeonTactics.flatMap(d=>d.wings).find(w=>w.slug===slug)??null;
+/** Raids whose shared guide has no role advice of its own. */
+export const raidTactics:Record<string,BossTactic[]>={'hyjal-summit':hyjalSummit};
+export const raidBossTactic=(slug:string|null|undefined,name:string)=>raidTactics[slug??'']?.find(b=>bossKey(b.boss)===bossKey(name))??null;

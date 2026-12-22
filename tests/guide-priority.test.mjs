@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {dungeonTactics,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {dungeonTactics,raidTactics,raidBossTactic,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
 import {scopeWingGuide,wingDefinition} from '../scripts/dungeon-wings.mjs';
 import {dungeonSlug} from '../src/lib/dungeon-path.mjs';
 import {rotations} from '../src/data/rotation.ts';
@@ -14,7 +14,7 @@ test('every tactic is written in Turkish, English and German and belongs to a re
  }
 });
 test('role advice is specific: no sentence is reused between bosses',()=>{
- const tips=dungeonTactics.flatMap(d=>d.bosses.flatMap(b=>b.roles.flatMap(r=>r.tip)));
+ const tips=[...dungeonTactics.map(d=>d.bosses),...Object.values(raidTactics)].flatMap(bosses=>bosses.flatMap(b=>b.roles.flatMap(r=>r.tip)));
  assert.equal(new Set(tips).size,tips.length);
 });
 test('a boss is found with its rare suffix, and unknown bosses and wings give nothing',()=>{
@@ -55,4 +55,8 @@ test('a boss shared by the wings is kept on a wing page, and the other wings are
  const guide={status:'published',guides:[{slug:'maraudon',name:'Maraudon',payload:{bosses:[{name:'Noxxion',wing:'Orange'},{name:'Celebras the Cursed',wing:'Shared'},{name:'Landslide',wing:'Earth Song Falls'}]}}]};
  assert.deepEqual(scopeWingGuide(guide,wingDefinition('maraudon-foulspore')).guides[0].payload.bosses.map(b=>b.name),['Noxxion','Celebras the Cursed']);
  assert.equal(dungeonSlug('Stormwind Stockade'),'stockade');
+});
+test('raid role advice exists only where the recorded abilities say something',()=>{
+ for(const b of Object.values(raidTactics).flat())for(const r of b.roles)assert.ok(complete(r.tip),b.boss);
+ assert.ok(raidBossTactic('hyjal-summit','The Wild King'));assert.equal(raidBossTactic('hyjal-summit','Council of Thorns'),null);assert.equal(raidBossTactic('barrow-deeps','The Wild King'),null);
 });
