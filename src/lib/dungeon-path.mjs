@@ -1,6 +1,8 @@
 import names from '../data/instance-names.json' with {type:'json'};
 const key=v=>String(v).toLowerCase().replace(/^the[\s-]+/,'').replace(/[^a-z0-9]/g,'');
 const slugs=new Map(Object.entries(names).flatMap(([slug,name])=>[[key(slug),slug],[key(name),slug]]));
+// The guide archive uses the other common name.
+slugs.set(key('Stormwind Stockade'),'stockade');
 /** Address part of a dungeon, raid or wing, found by its name or slug. */
 export const dungeonSlug=value=>slugs.get(key(value))??null;
 export const dungeonName=slug=>Object.hasOwn(names,slug)?names[slug]:null;

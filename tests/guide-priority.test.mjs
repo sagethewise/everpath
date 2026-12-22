@@ -1,5 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {dungeonTactics,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {scopeWingGuide,wingDefinition} from '../scripts/dungeon-wings.mjs';
+import {dungeonSlug} from '../src/lib/dungeon-path.mjs';
 import {rotations} from '../src/data/rotation.ts';
 import {statPriority} from '../src/data/stat-priority.ts';
 const wings=JSON.parse(readFileSync(new URL('../src/data/instance-wings.json',import.meta.url)));
@@ -19,7 +21,7 @@ test('a boss is found with its rare suffix, and unknown bosses and wings give no
  assert.equal(bossTactic('Azshir the Sleepless (Rare)')?.boss,'Azshir the Sleepless');
  assert.deepEqual(bossTactic('Herod').roles.map(r=>r.role),['Tank','Healer','Melee DPS','Ranged DPS']);
  assert.equal(bossTactic('Kormok (Quest)')?.boss,'Kormok');assert.equal(bossTactic('Postmaster Malown (Summoned)')?.boss,'Postmaster Malown');
- assert.equal(bossTactic('Edwin VanCleef'),null);assert.equal(wingTactics('deadmines'),null);assert.equal(wingTactics(null),null);
+ assert.equal(bossTactic('Hogger'),null);assert.equal(wingTactics('drowned-city'),null);assert.equal(bossTactic('Geilhast')?.boss,'Gelihast');assert.equal(wingTactics(null),null);
 });
 test('a wing page lists only its own trash and no page mixes the wings',()=>{
  assert.equal(wingTactics('sm-library').wing,'Library');
@@ -48,4 +50,9 @@ test('every specialization with a stat guide has a rotation, and the reverse',()
 test('druid guides only name spells a druid has',()=>{
  const druid=JSON.parse(readFileSync(new URL('../src/data/class-workshop-druid.json',import.meta.url))),known=new Set([...druid.abilities,...druid.talents].map(x=>x.name));
  for(const key of ['druid:balance','druid:restoration'])for(const l of rotations[key].lists)for(const x of l.steps)if(x.spell)assert.ok(known.has(x.spell),x.spell);
+});
+test('a boss shared by the wings is kept on a wing page, and the other wings are not',()=>{
+ const guide={status:'published',guides:[{slug:'maraudon',name:'Maraudon',payload:{bosses:[{name:'Noxxion',wing:'Orange'},{name:'Celebras the Cursed',wing:'Shared'},{name:'Landslide',wing:'Earth Song Falls'}]}}]};
+ assert.deepEqual(scopeWingGuide(guide,wingDefinition('maraudon-foulspore')).guides[0].payload.bosses.map(b=>b.name),['Noxxion','Celebras the Cursed']);
+ assert.equal(dungeonSlug('Stormwind Stockade'),'stockade');
 });

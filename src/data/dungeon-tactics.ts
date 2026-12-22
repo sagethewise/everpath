@@ -5,8 +5,26 @@ import {scholomance} from './tactics/scholomance.ts';
 import {stratholme} from './tactics/stratholme.ts';
 import {sunkenTemple} from './tactics/sunken-temple.ts';
 import {zulFarrak} from './tactics/zulfarrak.ts';
+import {blackfathomDeeps} from './tactics/blackfathom-deeps.ts';
+import {cityOfDalaran} from './tactics/city-of-dalaran.ts';
+import {deadmines} from './tactics/deadmines.ts';
+import {direMaul} from './tactics/dire-maul.ts';
+import {excavationWetlands} from './tactics/excavation-wetlands.ts';
+import {gnomeregan} from './tactics/gnomeregan.ts';
+import {hallOfThanes} from './tactics/hall-of-thanes.ts';
+import {maraudon} from './tactics/maraudon.ts';
+import {ragefireChasm} from './tactics/ragefire-chasm.ts';
+import {razorfenDowns} from './tactics/razorfen-downs.ts';
+import {razorfenKraul} from './tactics/razorfen-kraul.ts';
+import {ruinsOfLordaeron} from './tactics/ruins-of-lordaeron.ts';
+import {shadowfangKeep} from './tactics/shadowfang-keep.ts';
+import {stockade} from './tactics/stockade.ts';
+import {uldaman} from './tactics/uldaman.ts';
+import {upperBlackrock} from './tactics/upper-blackrock.ts';
+import {wailingCaverns} from './tactics/wailing-caverns.ts';
 export type {LocalText,TacticRole,BossTactic,TrashTarget,WingTactics,DungeonTactics} from './tactics/types.ts';
-export const dungeonTactics:DungeonTactics[]=[zulFarrak,sunkenTemple,blackrockDepths,lowerBlackrock,scholomance,stratholme,{
+export const dungeonTactics:DungeonTactics[]=[blackfathomDeeps,cityOfDalaran,deadmines,direMaul,excavationWetlands,gnomeregan,hallOfThanes,maraudon,ragefireChasm,razorfenDowns,razorfenKraul,ruinsOfLordaeron,shadowfangKeep,stockade,uldaman,upperBlackrock,wailingCaverns,
+ zulFarrak,sunkenTemple,blackrockDepths,lowerBlackrock,scholomance,stratholme,{
  slug:'scarlet-monastery',
  wings:[
   {wing:'Graveyard',slug:'sm-graveyard',
@@ -95,8 +113,8 @@ export const dungeonTactics:DungeonTactics[]=[zulFarrak,sunkenTemple,blackrockDe
    ['Tüm cooldown\'larını burada kullan: önce Whitemane, sonra Mograine.','Use all your cooldowns here: Whitemane first, then Mograine.','Alle Cooldowns hier einsetzen: erst Whitemane, dann Mograine.'])
  ]
 }];
-/** "Kormok (Quest)" and "Skul (Rare)" are the same boss without the note in brackets. */
-const bossKey=(s:string)=>s.toLowerCase().replace(/\s*\((rare|quest|summoned)\)\s*$/,'').replace(/[^a-z0-9]/g,'');
+/** "Kormok (Quest)" and "Skul (Rare)" are the same boss without the note in brackets; the guide archive misspells Gelihast. */
+const bossKey=(s:string)=>s.toLowerCase().replace('geilhast','gelihast').replace(/\s*\((rare|quest|summoned)\)\s*$/,'').replace(/[^a-z0-9]/g,'');
 /** Role advice for one boss, or null when the dungeon has none yet. */
 export const bossTactic=(name:string)=>dungeonTactics.flatMap(d=>d.bosses).find(b=>bossKey(b.boss)===bossKey(name))??null;
 /** The trash of one wing, or of a whole dungeon that has no wings. Every wing has its own page, so wings are never listed together. */
