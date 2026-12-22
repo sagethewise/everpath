@@ -1,0 +1,18 @@
+/* Summary card over item, quest and spell links. It covers page text, so the glass sits on a solid base like the dialogs. */
+.ep-link-preview{--preview-base:#17465c;position:fixed;left:0;top:0;z-index:2147483001;visibility:hidden;box-sizing:border-box;display:grid;gap:8px;width:max-content;max-width:min(340px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:hidden;padding:16px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 50%,rgba(255,255,255,.07)),var(--preview-base);box-shadow:0 16px 40px rgba(0,0,0,.45);color:#f2f7fa;font:400 14px/1.45 var(--ds-font-body);pointer-events:none;overflow-wrap:anywhere;animation:ep-link-preview .12s ease-out}
+[data-faction='horde'] .ep-link-preview{--preview-base:#26282d}
+.ep-link-preview :is(p,ul){margin:0;padding:0;list-style:none;font-size:14px}
+.ep-link-preview__head{display:flex;align-items:center;gap:12px}
+.ep-link-preview__head img{flex:none;border-radius:8px;object-fit:cover}
+.ep-link-preview__head>div{display:grid;gap:2px;min-width:0}
+.ep-link-preview strong{font:600 16px/1.3 var(--ds-font-body)}
+.ep-link-preview :is(.ep-link-preview__head span,.is-soft){color:#c9d6de}
+.ep-link-preview b{font-weight:600}
+.ep-link-preview .is-effect{color:#9be8ac}
+.ep-link-preview [data-quality='poor']{color:#c3c8cd}
+.ep-link-preview [data-quality='uncommon']{color:#76e58c}
+.ep-link-preview [data-quality='rare']{color:#93c5ff}
+.ep-link-preview [data-quality='epic']{color:#d9b8ff}
+.ep-link-preview [data-quality='legendary']{color:#ffbf73}
+@keyframes ep-link-preview{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ep-link-preview{animation:none}}

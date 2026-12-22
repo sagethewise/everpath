@@ -5,6 +5,7 @@ import {createItemCatalogueService} from './item-catalogue-service.mjs';
 import {createQuestCatalogueService} from './quest-catalogue-service.mjs';
 import {dungeonName,dungeonPath} from '../src/lib/dungeon-path.mjs';
 import {createQuestArchive} from './quest-archive.mjs';
+import {createLinkPreviews} from './link-preview.mjs';
 const DAY=86400;
 export const escapeHtml=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const e=escapeHtml;
@@ -45,6 +46,7 @@ function spellPage(r){
 export function createRecordPages({env=process.env,rpc,template,logger=console}={}){
  const archive=createQuestArchive({env}),read=rpc??archive.rpc;
  const items=createItemCatalogueService({rpc:read}),quests=createQuestCatalogueService({rpc:read});
+ const previews=createLinkPreviews({rpc:read}),recordId=(kind,v)=>{const id=/^[1-9]\d{0,8}$/.test(v??'')?Number(v):null;return id&&Object.hasOwn(loaders,kind)&&(kind==='quests'||id<=100000000)?id:null};
  const loaders={
   items:async id=>{const r=await items.detail({id});return r.item?{record:r,page:itemPage(r)}:null},
   // The full record adds quest givers and objectives; the page still works without it.
@@ -65,8 +67,8 @@ export function createRecordPages({env=process.env,rpc,template,logger=console}=
    .replace(/<main[\s\S]*?<\/main>/,()=>main).replace('</body>',()=>`<script type="application/json" id="ep-record">${data}</script></body>`);
  }
  async function page(kind,idText){
-  const id=/^[1-9]\d{0,8}$/.test(idText??'')?Number(idText):null;
-  if(!id||!Object.hasOwn(loaders,kind)||kind!=='quests'&&id>100000000)return respond(home(),404,'public, max-age=0, s-maxage=3600');
+  const id=recordId(kind,idText);
+  if(!id)return respond(home(),404,'public, max-age=0, s-maxage=3600');
   try{
    const found=await loaders[kind](id);
    return found?respond(render(kind,id,found),200,`public, max-age=0, s-maxage=${7*DAY}, stale-while-revalidate=${30*DAY}`):respond(home(),404,`public, max-age=0, s-maxage=${DAY}`);
@@ -74,6 +76,14 @@ export function createRecordPages({env=process.env,rpc,template,logger=console}=
    // 503 asks search engines to come back later; visitors still get the app, which can retry.
    logger.error('Everpath record page unavailable',{kind});return respond(home(),503,'no-store');
   }
+ }
+ /** The card over a link. A GET address, so the CDN answers repeats without running this function. */
+ async function preview(kind,idText){
+  const json=(value,status,cache)=>{const r=respond(JSON.stringify(value),status,cache,'application/json; charset=utf-8');r.headers.set('X-Robots-Tag','noindex');return r};
+  const id=recordId(kind,idText);
+  if(!id)return json(null,404,'public, max-age=3600, s-maxage=3600');
+  try{const found=await previews(kind,id);return json(found,found?200:404,`public, max-age=3600, s-maxage=${found?7*DAY:DAY}, stale-while-revalidate=${30*DAY}`)}
+  catch{logger.error('Everpath link preview unavailable',{kind});return json(null,503,'no-store')}
  }
  /** Every quest page. The archive returns 100 rows at a time, so the result is cached for a week. */
  const sitemapResponse=xml=>respond(xml,200,`public, max-age=0, s-maxage=${7*DAY}, stale-while-revalidate=${30*DAY}`,'application/xml; charset=utf-8');
@@ -89,6 +99,6 @@ export function createRecordPages({env=process.env,rpc,template,logger=console}=
  }
  return async request=>{
   const query=new URL(request.url).searchParams,kind=query.get('page');
-  return kind==='quest-sitemap'?sitemap():page(kind,query.get('id'));
+  return kind==='quest-sitemap'?sitemap():kind==='preview'?preview(query.get('kind'),query.get('id')):page(kind,query.get('id'));
  };
 }

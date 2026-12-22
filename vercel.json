@@ -130,6 +130,10 @@
       "destination": "/character-progress.html"
     },
     {
+      "source": "/previews/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
+      "destination": "/api/everpath?page=preview&kind=:kind&id=:id"
+    },
+    {
       "source": "/:kind(items|quests|spells)/:id([1-9]\\d{0,8})",
       "destination": "/api/everpath?page=:kind&id=:id"
     },
