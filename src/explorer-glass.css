@@ -2,8 +2,7 @@
    One surface at a time: notes, headings and filters inside a page carry no box of their own. */
 .everpath-shell :is(.ep-market-basket,.ep-auction-page .ep-ah-empty,.ep-auction-results,.ep-level>.panel,.ep-atlas-app.ep-explore .ep-atlas-sidebar,.ep-atlas-app.ep-explore .ep-atlas-details){border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);background:var(--ds-card-glass);box-shadow:var(--ds-card-shine);color:var(--f-text)}
 /* Dialogs cover the page, so the glass lies on a solid base. */
-.everpath-shell :is(.ep-explorer-dialog,.ep-ah-dialog){--dialog-base:#17465c;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 50%,rgba(255,255,255,.07)),var(--dialog-base);border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);box-shadow:var(--ds-card-shine),0 24px 80px rgba(0,0,0,.5);color:var(--f-text)}
-[data-faction='horde'] .everpath-shell :is(.ep-explorer-dialog,.ep-ah-dialog){--dialog-base:#26282d}
+.everpath-shell :is(.ep-explorer-dialog,.ep-ah-dialog){background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 50%,rgba(255,255,255,.07)),#26282d;border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);box-shadow:var(--ds-card-shine),0 24px 80px rgba(0,0,0,.5);color:var(--f-text)}
 .everpath-shell .ep-explorer-dialog .ep-explorer-detail-hero>.ep-mount-media{width:88px;min-width:0;height:88px;min-height:0;border-radius:12px;background:var(--ds-card-inset);color:var(--f-card-text)}
 .everpath-shell .ep-explorer-dialog .ep-explorer-dialog__header button{width:44px;height:44px;margin:-8px -12px -8px 0}
 .everpath-shell .ep-explorer-dialog .ep-collection-source{padding:16px 0 0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none}
