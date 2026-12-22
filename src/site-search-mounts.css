@@ -35,7 +35,6 @@
 .ep-mount-page .ep-explorer-card__body>p{color:var(--f-text,#f3e7d4);opacity:.88;line-height:1.55}
 .ep-mount-page .ep-explorer-card__body>small{color:var(--f-primary,#f0c784)}
 .ep-mount-page .ep-explorer-status button,.ep-mount-page .ep-explorer-card__actions button{color:var(--f-text,#f3e7d4);border-color:var(--f-stroke,#567284)}
-.ep-mount-page .ep-explorer-dialog{background:var(--f-base2,#102c3c);color:var(--f-text,#f3e7d4)}
 .ep-mount-page .ep-explorer-detail-hero img{max-width:60px;max-height:60px;width:auto;height:auto;object-fit:contain}
 .ep-mount-page .ep-explorer-detail-hero p{color:var(--f-text,#f3e7d4);opacity:.9}
 .ep-mount-page .ep-explorer-detail-hero .ep-mount-image-fallback{max-width:70px;max-height:70px}

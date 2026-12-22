@@ -1,0 +1,86 @@
+/* Mounts, Auction House, Professions and the Atlas on the shared glass surface.
+   One surface at a time: notes, headings and filters inside a page carry no box of their own. */
+.everpath-shell :is(.ep-market-basket,.ep-auction-page .ep-ah-empty,.ep-auction-results,.ep-level>.panel,.ep-atlas-app.ep-explore .ep-atlas-sidebar,.ep-atlas-app.ep-explore .ep-atlas-details){border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);background:var(--ds-card-glass);box-shadow:var(--ds-card-shine);color:var(--f-text)}
+/* Dialogs cover the page, so the glass lies on a solid base. */
+.everpath-shell :is(.ep-explorer-dialog,.ep-ah-dialog){--dialog-base:#17465c;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 50%,rgba(255,255,255,.07)),var(--dialog-base);border:1px solid var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);box-shadow:var(--ds-card-shine),0 24px 80px rgba(0,0,0,.5);color:var(--f-text)}
+[data-faction='horde'] .everpath-shell :is(.ep-explorer-dialog,.ep-ah-dialog){--dialog-base:#26282d}
+.everpath-shell .ep-explorer-dialog .ep-explorer-detail-hero>.ep-mount-media{width:88px;min-width:0;height:88px;min-height:0;border-radius:12px;background:var(--ds-card-inset);color:var(--f-card-text)}
+.everpath-shell .ep-explorer-dialog .ep-explorer-dialog__header button{width:44px;height:44px;margin:-8px -12px -8px 0}
+.everpath-shell .ep-explorer-dialog .ep-collection-source{padding:16px 0 0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none}
+.everpath-shell .ep-explorer-dialog .ep-explorer-card__actions button{min-height:44px;border-color:var(--ds-card-border);background:var(--ds-card-inset);color:var(--f-text)}
+.everpath-shell :is(.ep-market-basket,.ep-level>.panel){padding:24px}
+
+/* Filter groups: the choice is neutral glass, the rest is plain text. */
+.everpath-shell :is(.ep-explorer-status,.ep-market-modes,.ep-world-main .ep-explore-actions){display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--f-hairline);border-radius:12px;background:var(--ds-card-inset);width:fit-content;max-width:100%}
+.everpath-shell :is(.ep-explorer-status,.ep-market-modes,.ep-world-main .ep-explore-actions) button{min-height:40px;padding:8px 14px;border:0;border-radius:8px;background:none;color:var(--f-card-soft);font-size:15px}
+.everpath-shell :is(.ep-explorer-status,.ep-market-modes,.ep-world-main .ep-explore-actions) button:hover{background:var(--ds-card-hover);color:var(--f-text)}
+.everpath-shell :is(.ep-explorer-status,.ep-market-modes,.ep-atlas-app .ep-world-main .ep-explore-actions) button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.everpath-shell :is(.ep-explorer-status,.ep-market-modes) button>span{padding:0;background:none;font-size:14px;color:inherit;opacity:.8}
+
+/* Mounts */
+.everpath-shell .ep-mount-list{display:grid;gap:var(--ds-heading-gap)}
+.everpath-shell .ep-mount-list>*{margin:0}
+.everpath-shell .ep-mount-list .ep-record-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.everpath-shell .ep-mount-list .ep-record-card__icon{width:56px;height:56px}
+.everpath-shell .ep-mount-list .ep-mount-media{min-height:0}
+.everpath-shell .ep-mount-more{justify-self:center;min-height:44px}
+button.ep-record-card__link{padding:0;border:0;background:none;text-align:start;cursor:pointer}
+.ep-mount-actions{position:relative;z-index:1;display:flex;gap:4px;margin-inline-end:-8px}
+.ep-mount-actions button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--f-card-soft);cursor:pointer}
+.ep-mount-actions button:hover{background:var(--ds-card-inset)}
+.ep-mount-actions button[aria-pressed=true]{background:var(--ds-card-inset);color:#f0c04f}
+
+/* Auction House */
+.everpath-shell .ep-auction-page .ep-market-modes{margin-block:0 var(--ds-heading-gap)}
+.everpath-shell .ep-auction-page .ep-ah-empty{padding:32px 24px}
+.everpath-shell .ep-auction-page .ep-ah-warning{padding:0;border:0;background:none}
+.everpath-shell :is(.ep-ah-table-head,.ep-ah-result){background:none;color:inherit}
+.everpath-shell .ep-ah-table-head{color:var(--f-card-soft)}
+.everpath-shell .ep-ah-result{border-top-color:var(--f-hairline)}
+.everpath-shell .ep-ah-result:is(:hover,:focus-visible){background:var(--ds-card-hover)}
+
+/* Professions */
+.everpath-shell .page-body--wide .profession-picker{padding:0;border:0;background:none!important;box-shadow:none}
+.everpath-shell .page-body--wide .ep-level>.panel{background:var(--ds-card-glass)!important}
+.everpath-shell .ep-level .skill-value input{color:var(--f-text)}
+.everpath-shell .ep-atlas-crosslink.ep-atlas-professions{padding:0;border:0;background:none}
+.everpath-shell .mode-tabs{padding:4px;border-radius:12px;background:var(--ds-card-inset)}
+.everpath-shell .mode-tabs button{min-height:40px;border-radius:8px}
+.everpath-shell .mode-tabs button.selected{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* Atlas: as wide as the other pages; the side panels are the only surfaces. */
+.everpath-shell .ep-atlas-app.ep-explore{--line:var(--f-hairline);background:none}
+.everpath-shell .ep-atlas-app.ep-explore>:is(.ep-explore-heading,.ep-explore-modes,.ep-atlas-layout,.ep-world-atlas,.ep-travel-network,.ep-explore-notice){box-sizing:border-box;width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));max-width:none;margin-inline:auto;padding-inline:0}
+.everpath-shell .ep-atlas-app.ep-explore>:is(.ep-atlas-layout,.ep-world-atlas){gap:var(--ds-card-gap);padding-block:24px 0}
+.everpath-shell .ep-atlas-app.ep-explore .ep-explore-modes{border-top:0}
+.everpath-shell .ep-atlas-app.ep-explore .ep-explore-modes button{min-height:48px}
+.everpath-shell .ep-atlas-app.ep-explore :is(.ep-atlas-sidebar,.ep-atlas-details){padding:20px}
+.everpath-shell .ep-atlas-app.ep-explore .ep-world-atlas>.ep-world-sidebar{border-color:var(--ds-card-border);border-radius:var(--ds-radius-lg,16px);background:var(--ds-card-glass);padding:20px}
+.everpath-shell .ep-atlas-app.ep-explore :is(.ep-atlas-map-heading,.ep-atlas-map-footer,.ep-zone-level-summary,.ep-explore-data-note,.ep-world-islands,.ep-atlas-legend){padding:0;border:0;background:none}
+.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-map-area{display:flex;flex-direction:column;gap:12px;border:0;background:none}
+.everpath-shell .ep-atlas-app.ep-explore .ep-world-art-shell{padding:0;border-radius:var(--ds-radius-lg,16px)}
+.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-map-shell{border-radius:var(--ds-radius-lg,16px);overflow:hidden}
+.everpath-shell .ep-atlas-app.ep-explore :is(.ep-atlas-sidebar,.ep-atlas-details) :is(select,input:not([type=checkbox],[type=range]),textarea){background:var(--ds-card-inset);color:var(--f-text)}
+.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-sidebar option,.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-sidebar optgroup{background:var(--f-base2);color:var(--f-text)}
+.everpath-shell .ep-atlas-app.ep-explore :is(.ep-atlas-sidebar,.ep-atlas-details) :is(p,small,label,.ep-explore-muted,.ep-explore-count){color:var(--f-card-soft)}
+.everpath-shell .ep-atlas-app.ep-explore :is(.ep-explore-heading>button,.ep-atlas-map-area .ep-explore-actions button,.ep-explore-data-note button,.ep-world-islands button,.ep-explore-save){min-height:40px;border-color:var(--ds-card-border);background:var(--ds-card-inset);color:var(--f-text)}
+.everpath-shell .ep-atlas-app .ep-world-zone-list em{max-width:none;white-space:nowrap;color:var(--f-card-text)}
+.everpath-shell .ep-atlas-app .ep-world-zone-list button>svg:last-child{display:none}
+.everpath-shell .ep-atlas-app.ep-explore .ep-explore-results>button{padding:12px 8px}
+.everpath-shell .ep-atlas-app.ep-explore .ep-explore-results>button:is(:hover,.is-selected),.everpath-shell .ep-atlas-app.ep-explore .ep-explore-quests>div,.everpath-shell .ep-atlas-app.ep-explore .ep-explore-related button,.everpath-shell .ep-atlas-app.ep-explore .ep-explore-coordinate{border-color:transparent;background:var(--ds-card-inset)}
+/* The visible label stays small; the touch target around it is 44px. */
+.everpath-shell .ep-atlas-app .ep-world-region-pin{min-height:28px}
+@media(pointer:coarse),(max-width:700px){.everpath-shell .ep-atlas-app .ep-world-region-pin{min-width:44px;height:36px}.everpath-shell .ep-atlas-app.ep-explore :is(button:not(.ep-world-region-pin),select){min-height:44px}}
+/* Travel: filters sit on the page, results are the cards. */
+.everpath-shell .ep-atlas-app.ep-explore>.ep-travel-network{margin-top:24px;padding-block:0;border:0;border-radius:0;background:none}
+.everpath-shell .ep-atlas-app .ep-travel-network :is(select,input,.ep-travel-tabs button,.ep-travel-quick button){background:var(--ds-card-inset);color:var(--f-text)}
+.everpath-shell .ep-atlas-app .ep-travel-network option{background:var(--f-base2);color:var(--f-text)}
+.everpath-shell .ep-atlas-app .ep-travel-tabs button{min-height:44px}
+.everpath-shell .ep-atlas-app .ep-travel-tabs button[aria-pressed=true]{border-color:transparent;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.everpath-shell .ep-detail-error button{min-height:44px;padding:8px 16px;border:1px solid var(--ds-card-border);border-radius:8px;background:var(--ds-card-inset);color:var(--f-text);font-size:15px}
+/* Detail blocks inside the Atlas panel are sections of it, not boxes. */
+.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-details .ep-atlas-detail-block{margin:0;padding:16px 0 0;border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none}
+.everpath-shell .ep-atlas-app.ep-explore .ep-atlas-details .ep-atlas-detail-block :is(select,button){min-height:40px}
+/* Overlays sit over the whole page and take no section spacing. */
+.everpath-shell .page-body--wide>:is(.ep-explorer-overlay,.ep-ah-overlay){margin:0}
+.everpath-shell .page-body--wide .ep-level>.panel :is(.panel-label,.subtle,small),.everpath-shell .ep-auction-page .ep-ah-empty p{color:var(--f-card-soft)}

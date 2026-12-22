@@ -1,9 +1,11 @@
-import {zoneLevelLabel,zoneLevelNote,zoneLevelReference} from '../data/zone-levels';
+import {useTranslation} from '../lib/language';
+import {zoneLevelLabel,zoneLevelNote} from '../data/zone-levels';
 import './zone-level-summary.css';
 
 export function ZoneLevelSummary({name}:{name:string}) {
- return <div className="ep-zone-level-summary" aria-label={`${name} level guidance`}>
-  <strong>{zoneLevelLabel(name)}</strong>
-  <span>{zoneLevelNote(name)} </span>
+ const t=useTranslation();
+ return <div className="ep-zone-level-summary" aria-label={t(`${name} level guidance`,`${name} seviye önerisi`,`${name}: Stufenempfehlung`)}>
+  <strong>{zoneLevelLabel(name,t)}</strong>
+  <span>{zoneLevelNote(name,t)} </span>
  </div>;
 }

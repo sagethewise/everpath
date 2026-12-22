@@ -7,3 +7,20 @@ const categories:Record<string,[string,string,string]>={
 };
 export function professionLabel(value:string|undefined,t:Translate){const key=value?.toLowerCase().replace(/\s+/g,'-')??'';const names=professions[key];return names?t(...names):value??''}
 export function categoryLabel(id:string,fallback:string,t:Translate){const names=categories[id];return names?t(...names):fallback}
+
+const terms:Record<string,[string,string]>={
+ 'Quest giver':['Görev veren','Questgeber'],QuestGiver:['Görev veren','Questgeber'],'Quest turn-in':['Görev teslimi','Questabgabe'],'Quest object':['Görev nesnesi','Questobjekt'],'Quest item':['Görev eşyası','Questgegenstand'],Quest:['Görev','Quest'],Zone:['Bölge','Gebiet'],
+ 'Dungeon drop':['Zindandan düşer','Dungeonbeute'],'Related class quest':['Sınıf görevi','Klassenquest'],
+ Vendor:['Satıcı','Händler'],Trainer:['Eğitmen','Lehrer'],'Flight master':['Uçuş görevlisi','Flugmeister'],Innkeeper:['Hancı','Gastwirt'],Banker:['Bankacı','Bankier'],Auctioneer:['Müzayede görevlisi','Auktionator'],'Stable master':['Ahır görevlisi','Stallmeister'],
+ 'local snapshot':['kayıtlı veri','gespeicherte Daten'],'Crafting recipe':['Üretim tarifi','Herstellungsrezept'],'Recipe reagent':['Tarif malzemesi','Rezeptmaterial'],'location unavailable':['konum yok','Ort unbekannt'],
+ 'Saved journal entry':['Günlük kaydı','Tagebucheintrag'],'Personal journal':['Kişisel günlük','Persönliches Tagebuch'],Visited:['Ziyaret edildi','Besucht'],Planned:['Planlandı','Geplant'],'your record':['senin kaydın','dein Eintrag'],
+ 'Gathering skill unknown':['Toplama becerisi bilinmiyor','Sammelfertigkeit unbekannt'],'Level unknown':['Seviye bilinmiyor','Stufe unbekannt'],
+ quest:['Görev','Quest'],npc:['NPC','NPC'],resource:['Malzeme','Material'],recipe:['Tarif','Rezept'],zone:['Bölge','Gebiet'],instance:['Zindan','Instanz'],mount:['Binek','Reittier'],pet:['Yoldaş','Haustier']
+};
+const patterns:[RegExp,(v:string)=>[string,string]][]=[
+ [/^Level (\d.*)$/,v=>[`Seviye ${v}`,`Stufe ${v}`]],[/^Requires level (\d+)$/,v=>[`Gerekli seviye ${v}`,`Benötigt Stufe ${v}`]],
+ [/^Requires skill (\d+)$/,v=>[`Gerekli beceri ${v}`,`Benötigte Fertigkeit ${v}`]],[/^Zone skill (\d+)$/,v=>[`Bölge becerisi ${v}`,`Gebietsfertigkeit ${v}`]],[/^(\d+) players$/,v=>[`${v} oyuncu`,`${v} Spieler`]]
+];
+/** Shows a record description such as "Quest giver · Level 12"; the stored English text stays usable as a filter key. */
+export function recordText(value:string|undefined,t:Translate){return [...new Set((value??'').split(' · ').filter(part=>part!=='Gossip').map(part=>{const term=terms[part];if(term)return t(part==='QuestGiver'?'Quest giver':part,...term);for(const [pattern,build] of patterns){const found=pattern.exec(part);if(found)return t(part,...build(found[1]))}return professionLabel(part,t)}))].join(' · ')}
+export function continentLabel(name:string,t:Translate){return name==='World & continents'?t(name,'Dünya ve kıtalar','Welt und Kontinente'):name==='Other regions'?t(name,'Diğer bölgeler','Andere Regionen'):name}
