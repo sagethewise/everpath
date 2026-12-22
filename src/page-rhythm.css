@@ -8,9 +8,10 @@
  --ds-card-shine:inset 0 1px 0 rgba(255,255,255,.24),0 6px 18px rgba(0,0,0,.2);
  --f-card-text:#8ae0f7;--f-card-soft:#bfe0ee}
 [data-faction='horde']{--f-card-text:#ffa99c;--f-card-soft:#f3cdc7}
-/* Alliance cards are frosted ice: light glass, so the text is a deep blue. */
-:root:not([data-faction='horde']){--ds-card-glass:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 52%,rgba(255,255,255,.34)),rgba(196,226,243,.84);
- --ds-card-border:rgba(240,250,255,.85);--ds-card-shine:inset 0 1px 0 #fff,0 6px 18px rgba(0,12,24,.28);--ds-card-inset:rgba(9,74,120,.13);--ds-card-hover:rgba(255,255,255,.3);--f-card-text:#07406b;--f-card-soft:#123a57}
+/* Alliance cards are clear ice: a thin blue tint that lets the page through, with a lit rim. */
+:root:not([data-faction='horde']){--ds-card-glass:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 45%,rgba(255,255,255,.1)),rgba(142,205,238,.2);
+ --ds-card-border:rgba(200,236,252,.42);--ds-card-shine:inset 0 1px 0 rgba(235,250,255,.55),inset 0 -1px 0 rgba(190,230,250,.14),inset 0 0 18px rgba(170,225,250,.08),0 8px 22px rgba(0,10,22,.3);
+ --ds-card-inset:rgba(4,26,44,.38);--ds-card-hover:rgba(255,255,255,.06);--f-card-text:#d3f1ff;--f-card-soft:#c6e3f0}
 @media(max-width:640px){:root{--ds-section-gap:28px;--ds-heading-gap:16px;--ds-card-gap:12px;--ds-card-pad:16px}}
 
 /* Neutral glass: only for a figure on artwork and for the selected choice of a group. */
