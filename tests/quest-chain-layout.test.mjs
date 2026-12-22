@@ -1,17 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {linearQuestChain} from '../src/lib/quest-chain-layout.mjs';
+import {questChainStages} from '../src/lib/quest-chain-layout.mjs';
 const edge=(fromId,toId,relation='Next quest')=>({fromId,toId,relation});
-test('earlier steps display chronologically with current quest at the end',()=>{
- const a=edge(2989,2990),b=edge(2990,2991),c=edge(2988,2989);
- assert.deepEqual(linearQuestChain([b,a,c],2991,'previous'),[c,a,b]);
+const ids=stages=>stages.map(s=>s.ids);
+test('earlier steps run in play order and end at the selected quest',()=>{
+ const stages=questChainStages([edge(2990,2991),edge(2989,2990),edge(2988,2989,'Complete first')],2991,'previous');
+ assert.deepEqual(ids(stages),[[2988],[2989],[2990],[2991]]);
+ assert.deepEqual(stages.map(s=>s.relations),[[],['Complete first'],['Next quest'],['Next quest']]);
 });
-test('later steps begin at the current quest',()=>{
- const a=edge(2991,2992),b=edge(2992,2993);
- assert.deepEqual(linearQuestChain([b,a],2991,'next'),[a,b]);
+test('later steps begin at the selected quest',()=>{
+ assert.deepEqual(ids(questChainStages([edge(2992,2993),edge(2991,2992)],2991,'next')),[[2991],[2992],[2993]]);
 });
-test('alternatives, branches, cycles, duplicate evidence and disconnected edges are not flattened',()=>{
- for(const edges of [[edge(1,2,'One of these first')],[edge(1,2),edge(3,2)],[edge(1,2),edge(2,1)],[edge(1,2),edge(1,2)],[edge(1,2),edge(3,4)],[edge(1,1)]])
-  assert.equal(linearQuestChain(edges,2,'previous'),null);
- assert.equal(linearQuestChain([],2,'previous'),null);
+test('Alliance and Horde versions of a quest share one step (Sunken Temple, Into the Depths)',()=>{
+ const stages=questChainStages([edge(3380,3444),edge(3444,3446,'Complete first'),edge(3445,3444)],3446,'previous');
+ assert.deepEqual(ids(stages),[[3380,3445],[3444],[3446]]);assert.equal(stages[0].choice,false);
+});
+test('alternatives are marked and duplicate evidence keeps one step',()=>{
+ const stages=questChainStages([edge(1,3,'One of these first'),edge(2,3,'One of these first'),edge(1,3,'One of these first')],3,'previous');
+ assert.deepEqual(ids(stages),[[1,2],[3]]);assert.equal(stages[0].choice,true);
+});
+test('a quest reached by a short and a long route stands before everything that needs it',()=>{
+ assert.deepEqual(ids(questChainStages([edge(1,2),edge(2,3),edge(1,3)],3,'previous')),[[1],[2],[3]]);
+});
+test('circular records still finish, and links outside the chain are never dropped',()=>{
+ assert.deepEqual(ids(questChainStages([edge(1,2),edge(2,1)],2,'previous')),[[1],[2]]);
+ assert.equal(questChainStages([edge(1,2),edge(3,4)],2,'previous'),null);
+ assert.equal(questChainStages([],2,'previous'),null);
 });

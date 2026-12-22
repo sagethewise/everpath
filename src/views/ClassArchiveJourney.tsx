@@ -1,5 +1,6 @@
+import {RecordCard,RecordCards} from '../components/RecordCard';
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowRight,BookOpen,GraduationCap,ScrollText} from 'lucide-react';
+import {BookOpen,GraduationCap,ScrollText} from 'lucide-react';
 import {useTranslation} from '../lib/language';
 import {useAtlasLookup} from '../lib/use-atlas-lookup';
 import {readClassSpellDetails,type SpellRow} from '../lib/catalogue';
@@ -38,6 +39,8 @@ export function ClassArchiveJourney({className:slug,faction}:{className:string;f
   }
   return [...merged.values()].sort((a,b)=>levelOrder(a.level)-levelOrder(b.level)||a.name.localeCompare(b.name)||a.id-b.id);
  },[archive,spells]);
+ /** The archive stores where an ability is learned as a short code. */
+ const learnedLabel=(code:string|null)=>code==='trainer'?t('Trainer','Eğitmen','Lehrer'):code==='quest'?t('Quest','Görev','Quest'):code==='sod'?'Season of Discovery':code==='other'?t('Other source','Diğer kaynak','Andere Quelle'):code;
  const search=query.trim().toLowerCase(),filtered=rows.filter(r=>r.kind===tab&&r.name.toLowerCase().includes(search));
  const factionAllowed=(side:string|null)=>{const normalized=side?.trim().toLowerCase();return normalized!=='alliance'&&normalized!=='horde'||normalized===faction};
  const questMap=new Map<number,{id:number;name:string;level:number|null;faction:string|null;candidate:boolean}>();
@@ -51,15 +54,15 @@ export function ClassArchiveJourney({className:slug,faction}:{className:string;f
  const count=tab==='quest'?quests.length:tab==='trainer'?trainers.length:filtered.length;
  return <section className="ep-catalogue cj-read">
  <div className="quest-chain-directions cj-read-tabs" role="group" aria-label={t('Class journal sections','Sınıf günlüğü bölümleri','Klassenjournal-Bereiche')}>{tabs.map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>{setTab(id);setQuery('');setLimit(60)}}>{label}</button>)}</div>
- <section className="panel ep-cat-panel"><label className="ep-cat-field"><span>{t('Search records','Kayıtlarda ara','Einträge suchen')}</span><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(60)}} placeholder={t('Search…','Ara…','Suchen…')}/></label>
+ <section className="ep-record-browser"><label className="ep-cat-field"><span>{t('Search records','Kayıtlarda ara','Einträge suchen')}</span><input value={query} onChange={e=>{setQuery(e.target.value);setLimit(60)}} placeholder={t('Search…','Ara…','Suchen…')}/></label>
  {loading&&<p role="status">{t('Loading saved records…','Kayıtlar yükleniyor…','Gespeicherte Einträge werden geladen…')}</p>}
  {error&&<p role="alert">{t('Class archive unavailable.','Sınıf arşivi alınamadı.','Klassenarchiv nicht verfügbar.')} <button type="button" className="ep-cat-button" onClick={()=>{journal.retry();leads.retry();setSpellState('loading');setRetry(n=>n+1)}}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></p>}
  {tab==='quest'&&leads.error&&!error&&<p role="status">{t('Additional class quest references unavailable.','Ek sınıf görevi kayıtları alınamadı.','Weitere Klassenquest-Referenzen nicht verfügbar.')} <button type="button" onClick={leads.retry}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></p>}
  {!loading&&!error&&!count&&<p>{t('No matching saved records.','Eşleşen kayıt bulunamadı.','Keine passenden Einträge.')}</p>}
- <div className="ep-cat-list">
- {(tab==='ability')&&filtered.slice(0,limit).map(r=><article className="ep-cat-row" key={r.kind+':'+r.id}><span className="ep-cat-icon">{r.icon?<img src={r.icon} alt="" width={36} height={36} loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true}}/>:<BookOpen size={20}/>}</span><div className="ep-cat-row-info"><strong>{r.name}</strong><small>{[r.rank,r.learned].filter(Boolean).join(' · ')}</small></div><span className="ep-cat-level">{r.level!=null?t('Level','Seviye','Stufe')+' '+r.level:'—'}</span>{r.matched&&<a className="ep-cat-link" href={'/spells/'+r.id+'?from=class-journal&class='+slug} aria-label={r.name}><ArrowRight size={17}/></a>}</article>)}
- {tab==='quest'&&quests.slice(0,limit).map(q=><a className="ep-cat-row" key={q.id} href={'/quests/'+q.id}><span className="ep-cat-icon"><ScrollText size={20}/></span><div className="ep-cat-row-info"><strong>{q.name}</strong><small>{[q.faction,q.candidate?t('Class restriction reported; verify in game','Sınıf koşulu kaynakta bildirilmiş; oyunda doğrula','Klassenbedingung gemeldet; im Spiel prüfen'):null].filter(Boolean).join(' · ')}</small></div><span className="ep-cat-level">{q.level!=null?t('Level','Seviye','Stufe')+' '+q.level:'—'}</span><ArrowRight size={17}/></a>)}
- {tab==='trainer'&&trainers.slice(0,limit).map(c=><a className="ep-cat-row" key={c.key} href={'/atlas?'+new URLSearchParams({mode:'npcs',zone:c.zone,q:c.name})}><span className="ep-cat-icon"><GraduationCap size={20}/></span><div className="ep-cat-row-info"><strong>{c.name}</strong><small>{[c.zone,c.side,c.x!=null&&c.y!=null?c.x.toFixed(1)+', '+c.y.toFixed(1):null].filter(Boolean).join(' · ')}</small></div><ArrowRight size={17}/></a>)}
- </div>{count>limit&&<button className="ep-cat-button" type="button" onClick={()=>setLimit(n=>n+60)}>{t('Load more','Daha fazla yükle','Mehr laden')}</button>}
+ {count>0&&<RecordCards>
+ {tab==='ability'&&filtered.slice(0,limit).map(r=><RecordCard key={r.kind+':'+r.id} href={r.matched?'/spells/'+r.id+'?from=class-journal&class='+slug:undefined} icon={r.icon?<img src={r.icon} alt="" width={44} height={44} loading="lazy" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true}}/>:<BookOpen size={22}/>} name={r.name} meta={[r.rank]} level={r.level!=null?t('Level','Seviye','Stufe')+' '+r.level:null} tags={[learnedLabel(r.learned)]} pending={r.matched?undefined:t('Details pending','Detay bekliyor','Details ausstehend')}/>)}
+ {tab==='quest'&&quests.slice(0,limit).map(q=><RecordCard key={q.id} href={'/quests/'+q.id} icon={<ScrollText size={22}/>} name={q.name} meta={[q.candidate&&t('Class restriction reported; verify in game','Sınıf koşulu kaynakta bildirilmiş; oyunda doğrula','Klassenbedingung gemeldet; im Spiel prüfen')]} level={q.level!=null?t('Level','Seviye','Stufe')+' '+q.level:null} tags={[q.faction==='both'?t('Both factions','İki taraf','Beide Fraktionen'):q.faction]}/>)}
+ {tab==='trainer'&&trainers.slice(0,limit).map(c=><RecordCard key={c.key} href={'/atlas?'+new URLSearchParams({mode:'npcs',zone:c.zone,q:c.name})} icon={<GraduationCap size={22}/>} name={c.name} meta={[c.zone,c.x!=null&&c.y!=null&&c.x.toFixed(1)+', '+c.y.toFixed(1)]} tags={[c.side]}/>)}
+ </RecordCards>}{count>limit&&<button className="ep-cat-button" type="button" onClick={()=>setLimit(n=>n+60)}>{t('Load more','Daha fazla yükle','Mehr laden')}</button>}
  </section></section>;
 }

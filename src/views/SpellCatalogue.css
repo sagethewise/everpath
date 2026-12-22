@@ -1,24 +1,7 @@
 .ep-catalogue .page-hero{align-items:center}.ep-cat-panel{display:grid;gap:16px}.ep-cat-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.ep-cat-field{display:grid;gap:6px;flex:1;min-width:160px;color:var(--f-text)}.ep-cat-field input,.ep-cat-field select,.ep-cat-button{font:inherit;color:var(--f-text);background:var(--f-base);border:1px solid var(--f-hairline);border-radius:var(--ds-radius-sm);padding:10px 12px;min-height:40px}.ep-cat-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;width:fit-content}.ep-cat-button:disabled{opacity:.5;cursor:default}.ep-cat-list{display:grid;gap:6px}.ep-cat-row{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--f-hairline);min-width:0}.ep-cat-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;overflow:hidden;flex:none;background:var(--f-base)}.ep-cat-icon img{object-fit:cover}.ep-cat-row-info{flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:3px}.ep-cat-row small,.ep-cat-credit,.ep-cat-pending{color:var(--f-muted)}.ep-cat-link{display:grid;place-items:center;width:40px;height:40px;flex:none;border:1px solid var(--f-hairline);border-radius:8px;color:inherit}.ep-cat-level{white-space:nowrap;font-size:14px}.ep-cat-pending{max-width:100px;text-align:right;font-size:14px}.ep-cat-credit{display:block}.ep-cat-supplement{margin-top:16px}.ep-cat-supplement .ep-cat-row{padding:8px 0}@media(max-width:600px){.ep-cat-controls{align-items:stretch}.ep-cat-field{flex-basis:100%}.ep-cat-row{gap:8px}.ep-cat-level{font-size:14px}.ep-cat-pending{max-width:72px;font-size:14px}}
-.qa-chain{display:grid;gap:12px;min-width:0;font-size:0.9375rem;line-height:1.4}
-.qa-chain h3,.qa-chain h4,.qa-chain p{margin:0!important}
-.qa-chain h3{display:flex;align-items:center;gap:8px;font-size:1rem}
-.qa-chain h4{display:flex;align-items:center;justify-content:space-between;font-size:0.875rem;opacity:.85}
-.qa-chain h4 span{font-variant-numeric:tabular-nums;border:1px solid currentColor;border-radius:6px;padding:0 6px}
-.qa-side{display:grid;gap:6px}
-.qa-steps{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:4px}
-.qa-stage{display:grid!important;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:0!important;padding:0!important}
-.qa-distance{font-variant-numeric:tabular-nums;opacity:.65;font-size:0.875rem;text-align:center;padding:8px 0;border-right:1px solid #a8b8c32e}
-.qa-node{padding:5px 8px;border-bottom:1px solid #a8b8c326;min-width:0}
-.qa-node>a,.qa-node>span{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;color:inherit;text-decoration:none;overflow-wrap:anywhere}
-.qa-node>a:hover{text-decoration:underline}
-.qa-node>a svg{flex:none;opacity:.65}
-.qa-node small,.qa-note,.qa-selected small{display:block;font-size:0.875rem;opacity:.75}
-.qa-relations{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:2px}
-.qa-selected{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid #d1aa64;border-radius:8px;background:#d1aa6412}
-.qa-selected strong{flex:1;min-width:120px;color:inherit}
 .qa-factions{display:flex;gap:6px;border-bottom:1px solid var(--f-hairline);padding-bottom:8px}
 .qa-factions button{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1px solid transparent;background:transparent;color:var(--f-muted);border-radius:8px;font:inherit;cursor:pointer}
 .qa-factions button[aria-pressed=true]{background:var(--f-base);color:var(--f-text);border-color:var(--f-hairline)}
 .qa-factions .alliance[aria-pressed=true]{border-color:#648fc7;color:#9bc6ff}.qa-factions .horde[aria-pressed=true]{border-color:#bd6868;color:#ffadad}
-.qa-catalogue,.qa-detail{padding:16px!important;gap:10px}.qa-catalogue-row{color:inherit;text-decoration:none;padding:9px 6px}.qa-catalogue-row:hover{background:var(--f-base);border-radius:6px}
-.qa-detail-page{max-width:960px!important;margin-inline:auto}.qa-detail-page .page-hero{padding:16px 20px!important;min-height:0!important}.qa-detail-page .page-hero h1{font-size:clamp(1.4rem,3vw,2rem)}.qa-detail-page .ep-cat-panel{padding:14px 16px!important;gap:8px}
+.qa-detail{padding:16px!important}.qa-detail .ep-quest-graph{margin:0;padding:0;border:0}
+.qa-detail-page{max-width:960px!important;margin-inline:auto}.qa-detail-page .ep-cat-panel{padding:14px 16px!important;gap:8px}
