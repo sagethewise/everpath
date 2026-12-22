@@ -71,11 +71,11 @@ test('navigation panel identity prevents stale quest content and distinguishes s
  assert.match(journal,/<InstanceAccessPanel key=\{'access:'\+instanceIdentity/);
  assert.doesNotMatch(journal,/<InstanceAccessPanel key=\{\(selected\?\?current\).name\}/);
 });
-test('every dungeon page has its own interior map, except where none exists yet',async()=>{
+test('every dungeon page has its own interior map',async()=>{
  const {interiorMap}=await import('../src/data/interior-maps.ts');
  const {instances}=JSON.parse(readFileSync(new URL('../src/data/forever-instance-catalog.json',import.meta.url)));
  const dungeons=instances.filter(i=>i.kind==='dungeon');
- assert.deepEqual(dungeons.filter(i=>!interiorMap(i.slug)).map(i=>i.slug),['hall-of-thanes']);
+ assert.deepEqual(dungeons.filter(i=>!interiorMap(i.slug)).map(i=>i.slug),[]);
  assert.ok(existsSync(new URL('../public'+interiorMap('blackmaw-hold'),import.meta.url)));
  const files=dungeons.filter(i=>!i.slug.startsWith('maraudon-')).map(i=>interiorMap(i.slug)).filter(Boolean);
  assert.equal(new Set(files).size,files.length);

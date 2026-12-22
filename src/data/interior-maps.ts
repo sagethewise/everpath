@@ -9,7 +9,7 @@ const files:Record<string,string>={
  'razorfen-downs':'razorfen-downs-map','razorfen-kraul':'razorfen-kraul-map','ruins-of-lordaeron':'ruins-of-lordaeron-map','sm-armory':'scarlet-monastery-armory-map',
  'sm-cathedral':'scarlet-monastery-cathedral-map','sm-graveyard':'scarlet-monastery-graveyard-map','sm-library':'scarlet-monastery-library-map','scholomance':'scholomance-map',
  'shadowfang-keep':'shadowfang-keep-map','shapers-terrace':'shapers-terrace-map','stockade':'stockade-map','sunken-temple':'sunken-temple-map',
- 'uldaman':'uldaman-map','wailing-caverns':'wailing-caverns-map','zulfarrak':'zul-farrak-map'
+ 'hall-of-thanes':'hall-of-thanes-map','uldaman':'uldaman-map','wailing-caverns':'wailing-caverns-map','zulfarrak':'zul-farrak-map'
 };
 /** Drawn by us (scripts/maps), because no map of the dungeon could be used. Not to scale. */
 const drawn:Record<string,string>={'blackmaw-hold':'/maps/blackmaw-hold-interior.webp'};
