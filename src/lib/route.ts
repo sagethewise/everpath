@@ -5,13 +5,14 @@ const normalize=(path:string)=>normalizeAtlasHash('#'+path).slice(1);
 export const currentRoute=()=>location.pathname+location.search;
 export const routeParams=()=>new URLSearchParams(location.search);
 export function replaceRoute(path:string){history.replaceState(null,'',path)}
-export function goTo(path:string){
+/** keepPosition: for a choice inside the page that has its own address, such as a dungeon in the list. */
+export function goTo(path:string,keepPosition=false){
  const next=new URL(normalize(path),location.origin);
  if(next.pathname+next.search===currentRoute())return;
  const newPage=next.pathname!==location.pathname;
  history.pushState(null,'',next.pathname+next.search);
  window.dispatchEvent(new Event(ROUTE_EVENT));
- if(newPage)window.scrollTo(0,0);
+ if(newPage&&!keepPosition)window.scrollTo(0,0);
 }
 export function onRouteChange(listener:()=>void){window.addEventListener(ROUTE_EVENT,listener);return()=>window.removeEventListener(ROUTE_EVENT,listener)}
 

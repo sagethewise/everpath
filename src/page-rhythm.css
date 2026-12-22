@@ -2,7 +2,11 @@
    16px between cards, 20px inside a card. One surface at a time: content inside a panel is divided by space or a line. */
 :root{--ds-section-gap:40px;--ds-heading-gap:20px;--ds-card-gap:16px;--ds-card-pad:20px;
  --ds-glass-neutral:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.13));
- --ds-glass-neutral-base:rgba(34,36,41,.52);--ds-glass-neutral-border:rgba(255,255,255,.26)}
+ --ds-glass-neutral-base:rgba(34,36,41,.52);--ds-glass-neutral-border:rgba(255,255,255,.26);
+ --ds-card-glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09)),rgba(28,30,35,.88);
+ --ds-card-shine:inset 0 1px 0 rgba(255,255,255,.24),0 6px 18px rgba(0,0,0,.2);
+ --f-card-text:#8ae0f7;--f-card-soft:#bfe0ee}
+[data-faction='horde']{--f-card-text:#ffa99c;--f-card-soft:#f3cdc7}
 @media(max-width:640px){:root{--ds-section-gap:28px;--ds-heading-gap:16px;--ds-card-gap:12px;--ds-card-pad:16px}}
 
 /* Neutral glass: only for a figure on artwork and for the selected choice of a group. */
@@ -10,6 +14,13 @@
 .everpath-shell .dj-hero-stat strong{color:#fff}.everpath-shell .dj-hero-stat :is(span,small){color:#f1f1f3}
 .everpath-shell :is(.dj-page .dj-tabs,.dj-page .dj-segments,.qa-factions,.quest-chain-directions) button[aria-pressed=true]{border-color:transparent;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 @media(prefers-reduced-transparency:reduce),(forced-colors:active){.everpath-shell .dj-hero .dj-hero-stat{background:#25272d;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Ability Book entries share the look of the catalogue cards. Glass without blur, since a page can hold hundreds. */
+.everpath-shell .cw-shell .cw-book :is(button,.cw-embed-node){border:1px solid var(--ds-glass-neutral-border);border-radius:var(--ds-radius-md,12px);background:var(--ds-card-glass);box-shadow:var(--ds-card-shine);color:var(--f-card-text)}
+.everpath-shell .cw-shell .cw-book :is(button,.cw-embed-node):hover{border-color:var(--f-card-text)}
+.everpath-shell .cw-shell .cw-book{gap:var(--ds-card-gap)}
+.everpath-shell .cw-shell .cw-book small{color:var(--f-card-soft);opacity:1}
+.everpath-shell .cw-shell .cw-book b{padding:2px 8px;border-radius:6px;background:linear-gradient(180deg,#f0c04f,#d09a24);color:#2a1a02;font-weight:700}
 
 /* The market note is as wide as the page content. */
 .everpath-shell .ep-ux2-market-info{box-sizing:border-box;width:min(var(--ds-page-max),calc(100% - 2 * var(--ds-gutter)));margin-top:var(--ds-section-gap)}

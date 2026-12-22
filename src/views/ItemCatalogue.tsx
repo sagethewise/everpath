@@ -7,14 +7,15 @@ import {Hammer,Package,ScrollText,Search,Sparkles,Swords} from 'lucide-react';
 import {professionLabel} from '../lib/atlas-labels';
 import {useTranslation} from '../lib/language';
 import {readCatalogue} from '../lib/catalogue';
-import {ItemSources,type ItemSource} from '../components/ItemSources';
+import {useNpcPlaces,type NpcPlace} from '../lib/use-npc-places';
+import {ItemSources,placeLink,placeText,type ItemSource} from '../components/ItemSources';
 import {QuestPreparation} from '../components/QuestPreparation';
 import {liveRecipeData} from '../data/recipes-imported';
 import {saveSearchDestination} from '../lib/site-search';
 import './SpellCatalogue.css';
 type ItemRow={id:number;name:string;category:string|null;quality:string|null;detailed:boolean};
 type RecipeLink={recipe_id:string;recipe_name:string;profession:string;role:'output'|'reagent';quantity:number|null};
-type Detail={source:string;item:({id:number;name:string;category:string|null;subclass:string|null;quality:string|null;itemLevel:number|null;requiredLevel:number|null;build:string|null})|null;recipes:RecipeLink[];recipeCount:number;spells:{id:string;name:string;trigger:string|null}[];quests:{id:number;name:string;zone:string|null;evidence:string|null}[];creatures:{id:string;name:string}[];loot?:LootLinks;sources?:ItemSource[]};
+type Detail={source:string;item:({id:number;name:string;category:string|null;subclass:string|null;quality:string|null;itemLevel:number|null;requiredLevel:number|null;build:string|null})|null;recipes:RecipeLink[];recipeCount:number;spells:{id:string;name:string;trigger:string|null}[];quests:{id:number;name:string;zone:string|null;evidence:string|null}[];creatures:{id:string;name:string;place?:NpcPlace|null}[];loot?:LootLinks;sources?:ItemSource[]};
 export function ItemCatalogue(){
  const t=useTranslation(),[input,setInput]=useState(''),[search,setSearch]=useState(''),[after,setAfter]=useState(0),[next,setNext]=useState<number|null>(null),[rows,setRows]=useState<ItemRow[]>([]),[status,setStatus]=useState('loading'),[retry,setRetry]=useState(0);
  useEffect(()=>{const ac=new AbortController();setStatus('loading');readCatalogue<ItemRow>('item-catalogue',{after,limit:50,search:search||null},ac.signal).then(p=>{if(ac.signal.aborted)return;setRows(old=>after===0?p.rows:[...old,...p.rows.filter(r=>!old.some(o=>o.id===r.id))]);setNext(p.nextAfter);setStatus('ready')}).catch(()=>{if(!ac.signal.aborted)setStatus('error')});return()=>ac.abort()},[after,search,retry]);
@@ -29,7 +30,7 @@ const slug=(s:string)=>s.toLowerCase().replace(/\s+/g,'-');
 export function ItemDetail({id}:{id:number}){
  const t=useTranslation(),[result,setResult]=useState<Detail|null>(()=>serverRecord('/items/'+id) as Detail|null),[error,setError]=useState(false),[retry,setRetry]=useState(0);
  useEffect(()=>{if(!retry&&serverRecord('/items/'+id))return;const ac=new AbortController();setResult(null);setError(false);fetch('/__everpath/item-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:ac.signal}).then(async r=>{if(!r.ok)throw Error('Unavailable');return r.json() as Promise<Detail>}).then(r=>{if(ac.signal.aborted)return;if(r.source!=='supabase-archive'||r.item!==null&&r.item.id!==id)throw Error('Invalid item');setResult(r)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return()=>ac.abort()},[id,retry]);
- const item=result?.item;
+ const item=result?.item,places=useNpcPlaces((result?.creatures??[]).filter(c=>c.place===undefined).map(c=>({id:Number(c.id)})));
  useRecordTitle(item?.name,'items');
  return <main className="page-body page-body--wide ep-catalogue"><div className="bread"><a href="/item-catalogue">{t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog')}</a> › #{id}</div>
  {error?<section className="panel"><p role="alert">{t('Saved item details unavailable.','Kayıtlı eşya detaylarına erişilemiyor.','Gespeicherte Gegenstandsdetails nicht verfügbar.')}</p><button className="ep-cat-button" onClick={()=>setRetry(n=>n+1)}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></section>:!result?<p role="status">{t('Reading archive…','Arşiv okunuyor…','Archiv wird geladen…')}</p>:!item?<p>{t('No exact saved item detail.','Arşivde kesin eşya detayı yok.','Keine exakten gespeicherten Gegenstandsdetails.')}</p>:<>
@@ -39,7 +40,7 @@ export function ItemDetail({id}:{id:number}){
  {result.recipeCount>result.recipes.length&&<p>{t('Recipe links shown are limited to the first 100.','Tarif bağlantıları ilk 100 kayıtla sınırlıdır.','Rezeptverknüpfungen sind auf die ersten 100 begrenzt.')}</p>}
  {!!result.spells.length&&<section className="ep-record-section"><h2>{t('Related item spells','İlişkili eşya büyüleri','Verknüpfte Gegenstandszauber')}</h2><RecordCards>{result.spells.map((r,i)=><RecordCard key={r.id+'-'+i} href={'/spells/'+r.id} icon={<Sparkles size={22}/>} name={r.name} meta={['#'+r.id,r.trigger]}/>)}</RecordCards></section>}
  {!!result.quests.length&&<section className="ep-record-section"><h2>{t('Quest reward references','Görev ödülü referansları','Questbelohnungsreferenzen')}</h2><RecordCards>{result.quests.map((q,i)=><RecordCard key={q.id+'-'+i} href={'/quests/'+q.id} icon={<ScrollText size={22}/>} name={q.name} meta={['#'+q.id,q.zone,t('Saved reward reference','Kayıtlı ödül referansı','Gespeicherte Belohnungsreferenz')]}/>)}</RecordCards></section>}
- {!!result.creatures.length&&<section className="ep-record-section"><h2>{t('Creature drop references','Yaratık ganimet referansları','Kreaturen-Beutereferenzen')}</h2><p>{t('Saved reference, not a guarantee of drops.','Kayıtlı referans; düşme garantisi değildir.','Gespeicherte Referenz, keine Beutegarantie.')}</p><RecordCards>{result.creatures.map(c=><RecordCard key={c.id} href={'/dungeons?'+new URLSearchParams({npc:c.id,name:c.name})} icon={<Swords size={22}/>} name={c.name} meta={['#'+c.id]}/>)}</RecordCards></section>}
+ {!!result.creatures.length&&<section className="ep-record-section"><h2>{t('Creature drop references','Yaratık ganimet referansları','Kreaturen-Beutereferenzen')}</h2><p>{t('Saved reference, not a guarantee of drops.','Kayıtlı referans; düşme garantisi değildir.','Gespeicherte Referenz, keine Beutegarantie.')}</p><RecordCards>{result.creatures.map(c=>{const place=c.place??places[Number(c.id)];return <RecordCard key={c.id} href={placeLink(place,c.name)} icon={<Swords size={22}/>} name={c.name} meta={[placeText(place)??'#'+c.id]}/>})}</RecordCards></section>}
  </>}
  </main>
 }

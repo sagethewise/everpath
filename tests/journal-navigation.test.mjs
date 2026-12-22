@@ -27,7 +27,7 @@ test('public coverage navigation removed without deleting diagnostics',()=>{
 });
 test('old Atlas instance links redirect to the single Dungeon Journal location UI',async()=>{
  const {normalizeAtlasHash}=await import('../src/lib/atlas-route.mjs');
- assert.equal(normalizeAtlasHash('#/atlas?mode=instances&q=Hall+of+Thanes'),'#/dungeons?instance=Hall+of+Thanes');
+ assert.equal(normalizeAtlasHash('#/atlas?mode=instances&q=Hall+of+Thanes'),'#/dungeons/hall-of-thanes');
  assert.equal(normalizeAtlasHash('#/atlas?mode=instances'),'#/dungeons');
  const atlas=readFileSync(new URL('../src/components/LivingAtlas.tsx',import.meta.url),'utf8');
  assert.doesNotMatch(atlas,/\{id:'instances',name:/);

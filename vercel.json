@@ -94,6 +94,10 @@
       "destination": "/dungeons.html"
     },
     {
+      "source": "/dungeons/:slug([a-z0-9-]+)",
+      "destination": "/dungeons/:slug.html"
+    },
+    {
       "source": "/auction",
       "destination": "/auction.html"
     },

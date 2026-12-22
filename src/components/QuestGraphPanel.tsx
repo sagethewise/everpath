@@ -2,6 +2,7 @@ import QuestRoutePanel from "./QuestRoutePanel";
 import {Fragment,useEffect,useMemo,useState} from "react";
 import {ChevronDown,ChevronRight,ArrowDown,GitBranch} from 'lucide-react';
 import {questChainStages} from '../lib/quest-chain-layout.mjs';
+import {questStep} from '../data/quest-preparation';
 import './QuestGraphPanel.css';
 import {useTranslation} from '../lib/language';
 type Node={id:number;name:string;status:"indexed"|"detailed"|"reference"|"not-implemented";side:string|null;requiredLevel:number|null;previousDepth:number|null;nextDepth:number|null;classes:string[]};
@@ -40,9 +41,9 @@ export default function QuestGraphPanel({id,onQuest,legacyKey,initialLevel,initi
  const remaining=(direct?.[direction]??[]).filter(l=>!directionEdges.some(e=>(direction==="previous"?e.fromId:e.toId)===l.id&&(direction==="previous"?e.toId:e.fromId)===id&&e.relation===l.relation));
  const node=(qid:number)=>{
   const n=nodes.get(qid);if(!n)return <span>#{qid}</span>;
-  const active=n.status==="detailed"||n.status==="indexed",current=n.id===id;
+  const step=questStep(qid),active=n.status==="detailed"||n.status==="indexed",current=n.id===id;
   const meta=[n.side?.toLowerCase()==='both'?translate('Both factions','İki taraf','Beide Fraktionen'):n.side,n.requiredLevel!==null?t.level+" "+n.requiredLevel:null,n.status!=="detailed"?(n.status==="indexed"?t.indexed:n.status==="reference"?t.reference:t.notImplemented):null,n.classes.length?t.classRef+": "+n.classes.join(" / "):null].filter(Boolean).join(" · ");
-  return <div className={"ep-chain-node"+(current?" is-current":"")} aria-current={current?"step":undefined}><div className="ep-chain-node-title">{current?<strong>{n.name}</strong>:active?(onQuest?<button type="button" onClick={()=>onQuest(n.id,n.name)}>{n.name}<ChevronRight size={14}/></button>:<a href={"/quests/"+n.id}>{n.name}<ChevronRight size={14}/></a>):<strong>{n.name}</strong>}<small>#{n.id}</small>{current&&<span className="ep-chain-current">{translate('Current quest','Mevcut görev','Aktuelle Quest')}</span>}</div>{meta&&<small className="ep-chain-meta">{meta}</small>}</div>;
+  return <div className={"ep-chain-node"+(current?" is-current":"")} aria-current={current?"step":undefined}><div className="ep-chain-node-title">{current?<strong>{n.name}</strong>:active?(onQuest?<button type="button" onClick={()=>onQuest(n.id,n.name)}>{n.name}<ChevronRight size={14}/></button>:<a href={"/quests/"+n.id}>{n.name}<ChevronRight size={14}/></a>):<strong>{n.name}</strong>}<small>#{n.id}</small>{current&&<span className="ep-chain-current">{translate('Current quest','Mevcut görev','Aktuelle Quest')}</span>}</div>{meta&&<small className="ep-chain-meta">{meta}</small>}{step&&<small className="ep-chain-meta">{[step.npcs?.join(', '),step.place,step.zone,step.coordinates?.join(', ')].filter(Boolean).join(' · ')}</small>}</div>;
  };
  const fallback=remaining.length>0&&<div className="ep-chain-direct"><small>{translate('Direct quest references','Doğrudan görev referansları','Direkte Questreferenzen')}</small>{remaining.map((l,i)=><div className="ep-chain-direct-row" key={l.id+":"+i}>{onQuest?<button type="button" onClick={()=>onQuest(l.id,l.name)}>{l.name}<ChevronRight size={14}/></button>:<a href={"/quests/"+l.id}>{l.name}<ChevronRight size={14}/></a>}<small>{relation(l.relation)} · #{l.id}</small></div>)}</div>;
  return <section className={"ep-quest-graph"+(inline?" ep-quest-graph-inline":"")} aria-label={t.title}>

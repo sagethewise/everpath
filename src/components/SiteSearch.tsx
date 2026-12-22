@@ -1,3 +1,4 @@
+import {dungeonPath} from '../lib/dungeon-path.mjs';
 import {goTo} from '../lib/route';
 import {useTranslation} from '../lib/language';
 import {useEffect,useMemo,useRef,useState} from 'react';
@@ -47,7 +48,7 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
   else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='/atlas?'+params}
   else if(r.kind==='item'){page='item-catalogue';href='/items/'+id}
   else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='/dungeons?'+params}
-  else{params.set('instance',r.name);href='/dungeons?'+params}
+  else{href=dungeonPath(r.name)}
   const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
   return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
  }):[];

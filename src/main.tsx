@@ -13,9 +13,10 @@ const Mounts=lazy(()=>import('./views/Mounts').then(m=>({default:m.Mounts})));
 const Story=lazy(()=>import('./views/Story').then(m=>({default:m.Story})));
 const AuctionExplorer=lazy(()=>import('./views/AuctionExplorer').then(m=>({default:m.AuctionExplorer})));
 import {currentRoute,goTo,onRouteChange,replaceRoute,startRouter} from './lib/route';
+import {dungeonRoute} from './lib/dungeon-path.mjs';
 import {startMeasurement} from './lib/measurement';
 import {applyPageMeta} from './lib/page-meta-client';
-function currentPage():Page{const p=location.pathname.slice(1);if(/^quests\/[1-9]\d{0,8}$/.test(p))return 'quest-catalogue';if(/^items\/[1-9]\d{0,8}$/.test(p))return 'item-catalogue';if(/^spells\/[1-9]\d{0,8}$/.test(p))return 'spell-catalogue';if(p==='workshop'||p==='workshop/druid')return import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'workshop':'home';if(p==='pets'||p==='coverage'){replaceRoute('/');return 'home'}return ['class-journal','character-progress','quest-catalogue','item-catalogue','spell-catalogue','professions','mounts','auction','atlas','story','dungeons'].includes(p)?p as Page:'home'}
+function currentPage():Page{const p=location.pathname.slice(1);if(/^quests\/[1-9]\d{0,8}$/.test(p))return 'quest-catalogue';if(/^items\/[1-9]\d{0,8}$/.test(p))return 'item-catalogue';if(/^spells\/[1-9]\d{0,8}$/.test(p))return 'spell-catalogue';if(dungeonRoute(location.pathname))return 'dungeons';if(p==='workshop'||p==='workshop/druid')return import.meta.env.VITE_ENABLE_CLASS_WORKSHOP==='true'?'workshop':'home';if(p==='pets'||p==='coverage'){replaceRoute('/');return 'home'}return ['class-journal','character-progress','quest-catalogue','item-catalogue','spell-catalogue','professions','mounts','auction','atlas','story','dungeons'].includes(p)?p as Page:'home'}
 const ClassJournal=lazy(()=>import('./views/ClassJournal'));
 const CharacterProgress=lazy(()=>import('./views/CharacterProgress'));
 const QuestCatalogue=lazy(()=>import('./views/QuestCatalogue').then(m=>({default:m.QuestCatalogue})));

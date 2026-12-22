@@ -25,7 +25,7 @@ test('quest page adds quest givers and objectives, and still works without them'
  const quest={source:'supabase-archive',quest:{id:12,name:'Militia',zone:'Westfall',side:'Alliance',level:12,requiredLevel:9,chain}};
  const full={quest:{id:12,name:'Militia',starts:[{id:234,name:'Gryan Stoutmantle',zone:'Westfall',coordinates:{x:56.3,y:47.5}}],ends:[],objectives:[{name:'Defias Trapper',count:15}],rewards:[],rewardChoices:[]}};
  const rich=await site(async name=>name==='everpath_read_quest'?full:quest)('page=quests&id=12');
- assert.match(rich.html,/Gryan Stoutmantle<\/a> · Westfall · 56\.3, 47\.5/);assert.match(rich.html,/Defias Trapper · ×15/);assert.match(rich.html,/href="\/quests\/13"/);
+ assert.match(rich.html,/Gryan Stoutmantle · <a href="[^"]+zone=Westfall[^"]+">Westfall<\/a> · 56\.3, 47\.5/);assert.match(rich.html,/Defias Trapper · ×15/);assert.match(rich.html,/href="\/quests\/13"/);
  const plain=await site(async name=>{if(name==='everpath_read_quest')throw Error('down');return quest})('page=quests&id=12');
  assert.equal(plain.status,200);assert.match(plain.html,/<h1>Militia<\/h1>/);
 });

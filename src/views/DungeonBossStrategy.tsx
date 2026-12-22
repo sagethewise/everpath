@@ -40,6 +40,5 @@ export function DungeonBossStrategy({instance,bosses,loading,raidGuide}:{instanc
  {b.abilities?.length?<><h4>{t('API-reported abilities','API yetenekleri','API-Fähigkeiten')}</h4>{b.abilities.map((a,j)=><div className="dj-strategy-ability" key={a.id??j}><strong>{a.name}</strong>{a.description&&<p>{a.description}</p>}<small>{[a.interruptible===true?t('Interruptible','Interrupt edilebilir','Unterbrechbar'):'',a.dispellable===true?t('Dispellable','Dispel edilebilir','Bannbar'):''].filter(Boolean).join(' · ')}</small></div>)}</>:null}
  {!e&&!b.abilities?.length&&<p className="dj-empty">{t('No verified mechanics available.','Doğrulanmış mekanik mevcut değil.','Keine verifizierten Mechaniken verfügbar.')}</p>}
  </div></details>)}
- <details className="dj-strategy-sources"><summary>{t('Guide references','Rehber referansları','Guide-Quellen')}</summary>{[...new Map((data?.guides??[]).flatMap(g=>[...(g.payload.sources??[]),...(g.payload.bosses??[]).flatMap(b=>b.source?[['Strategy reference',b.source]]:[])]).filter(([,url])=>url&&!/^https?:\/\/(?:[^/]+\.)?foreverdb\.(?:net|app)(?:\/|$)/i.test(url)).map(([name,url])=>[url,name])).entries()].map(([url,name])=><p key={url}><a href={url} target="_blank" rel="noreferrer">{name}</a></p>)}</details>
  </section>
 }

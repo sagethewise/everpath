@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {pageMeta,privatePages} from '../src/lib/page-meta.mjs';
-import {pageDocument} from '../scripts/page-documents-plugin.mjs';
+import {dungeonPages,pageDocument} from '../scripts/page-documents-plugin.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const exists=p=>existsSync(new URL('../'+p,import.meta.url));
 const base='https://everpath.zindangunlukleri.com';
@@ -16,7 +16,7 @@ function attrs(tag){return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*
 function links(html){return [...html.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0]))}
 function metas(html){return [...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]))}
 const pages=Object.keys(pageMeta).filter(p=>!privatePages.includes(p));
-const expected=[...pages.map(p=>base+p),...topics.flatMap(t=>languages.map(l=>base+'/'+l+'/'+t))];
+const expected=[...pages.map(p=>base+p),...dungeonPages.map(p=>base+p),...topics.flatMap(t=>languages.map(l=>base+'/'+l+'/'+t))];
 test('sitemap lists exactly the canonical public routes without hashes or duplicates',()=>{
  assert.deepEqual([...locs].sort(),[...expected].sort());
  assert.equal(new Set(locs).size,locs.length);
@@ -105,4 +105,17 @@ test('detail pages are rendered by the server from a document that is noindex by
  assert.ok(config.functions['api/everpath.mjs'].includeFiles.includes('dist/app.html'));
  assert.ok(metas(html).some(a=>a.name==='robots'&&/noindex/.test(a.content)));
  assert.ok(!links(html).some(a=>a.rel==='canonical'));
+});
+test('every dungeon and raid has its own address, title, canonical and text',()=>{
+ const home=read('index.html'),titles=new Set();
+ assert.ok(config.rewrites.some(r=>r.source==='/dungeons/:slug([a-z0-9-]+)'&&r.destination==='/dungeons/:slug.html'));
+ for(const path of dungeonPages){
+  const html=pageDocument(home,path);titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+  assert.match(path,/^\/dungeons\/[a-z0-9-]+$/);
+  assert.deepEqual(links(html).filter(a=>a.rel==='canonical').map(a=>a.href),[base+path]);
+  assert.doesNotMatch(html,/undefined|null|NaN|Infinity/);
+ }
+ assert.equal(titles.size,dungeonPages.length);
+ const deadmines=pageDocument(home,'/dungeons/deadmines');
+ assert.match(deadmines,/<h1>The Deadmines: /);assert.match(deadmines,/<dd>17–26<\/dd>/);
 });
