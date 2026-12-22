@@ -1,3 +1,4 @@
+import {npcPlace} from '../lib/npc-place.mjs';
 import {dungeonPath} from '../lib/dungeon-path.mjs';
 import {goTo} from '../lib/route';
 import {useTranslation} from '../lib/language';
@@ -26,6 +27,15 @@ function loadCatalog(){
  return catalogPromise;
 }
 function ResultIcon({kind}:{kind:Result['kind']}){if(kind==='quest')return <ScrollText size={18}/>;if(kind==='spell')return <Sparkles size={18}/>;if(kind==='item')return <Package size={18}/>;if(kind==='raid'||kind==='dungeon')return <Swords size={18}/>;if(kind==='mount')return <GriffinMark size={22}/>;if(kind==='recipe'||kind==='profession')return <Hammer size={18}/>;return <BookOpen size={18}/>;}
+/** Opens the zone or dungeon where the NPC is; without a saved place, the Atlas searches every zone. */
+async function openNpc(id:number,name:string,fallback:string){
+ let href=fallback;
+ try{
+  const [reply,{placeLink}]=await Promise.all([fetch('/__everpath/npc-catalogue-detail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id}),signal:AbortSignal.timeout(4000)}),import('./ItemSources')]);
+  if(reply.ok){const {npc}=await reply.json();if(npc?.id===id)href=placeLink(npcPlace(npc),name)??fallback}
+ }catch{/* The search across every zone still works. */}
+ goTo(href);window.scrollTo(0,0);
+}
 export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>void;navigate:(p:SearchDestination['page'])=>void}){
  const t=useTranslation();
  const pageLabel=(r:Result)=>r.kind==='page'&&r.id<10?({'item-catalogue':t('Item Catalogue','Eşya Kataloğu','Gegenstandskatalog'),'spell-catalogue':t('Spell Catalogue','Yetenek Kataloğu','Zauberkatalog'),home:t('Home','Ana sayfa','Startseite'),professions:t('Professions','Meslekler','Berufe'),mounts:t('Mount Explorer','Binekler','Reittiere'),story:t('Our Story','Hikâyemiz','Unsere Geschichte'),dungeons:t('Dungeons & Raids','Zindanlar ve baskınlar','Dungeons & Schlachtzüge'),atlas:t('Living Atlas','Yaşayan Atlas','Lebender Atlas')} as Record<string,string>)[r.page]??r.name:r.name;
@@ -47,14 +57,15 @@ export function SiteSearch({open,onClose,navigate}:{open:boolean;onClose:()=>voi
   if(r.kind==='spell'){page='spell-catalogue';href='/spells/'+id}
   else if(r.kind==='quest'&&r.context){page='atlas';params.set('mode','quests');params.set('zone',r.context);params.set('id','quest-id:'+id);href='/atlas?'+params}
   else if(r.kind==='item'){page='item-catalogue';href='/items/'+id}
-  else if(r.kind==='quest'||r.kind==='npc'){params.set(r.kind,String(id));params.set('name',r.name);href='/dungeons?'+params}
+  else if(r.kind==='quest'){page='quest-catalogue';href='/quests/'+id}
+  else if(r.kind==='npc'){page='atlas';href='/atlas?'+new URLSearchParams({mode:'npcs',scope:'all',q:r.name})}
   else{href=dungeonPath(r.name)}
   const status=r.coverage==='not_implemented'?t('Not implemented','Uygulanmamış','Nicht implementiert'):r.coverage==='guide'?t('Guide','Rehber','Guide'):r.detailed?t('Saved details','Kayıtlı detay','Gespeicherte Details'):t('Catalog record','Katalog kaydı','Katalogeintrag');
   return {kind:r.kind,id,name:r.name,query:r.name,page,href,archive:true,archiveKey:r.kind+':'+r.id,detailed:r.detailed,coverage:r.coverage,meta:[label,r.context,id?'#'+id:'',status].filter(Boolean).join(' · ')};
  }):[];
  const results=[...archiveResults,...(npcMode?[]:localResults)].slice(0,40);
  useEffect(()=>{setActive(i=>Math.min(i,Math.max(0,results.length-1)))},[results.length,archive.query]);
- const select=(r:Result)=>{onClose();setQuery('');if(r.href){goTo(r.href);window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
+ const select=(r:Result)=>{onClose();setQuery('');if(r.kind==='npc'&&r.href){void openNpc(r.id,r.name,r.href);return}if(r.href){goTo(r.href);window.scrollTo(0,0);return}saveSearchDestination(r);navigate(r.page);window.dispatchEvent(new CustomEvent(SEARCH_EVENT,{detail:r}));};
  if(!open)return null;
  return <div className="ep-global-search-shade" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
   <section ref={dialog} className="ep-global-search" role="dialog" aria-modal="true" aria-label={t("Search all of Everpath","Everpath genelinde ara","Ganz Everpath durchsuchen")}>

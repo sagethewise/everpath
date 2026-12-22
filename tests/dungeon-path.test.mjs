@@ -31,3 +31,6 @@ test('item detail says where each vendor stands, and opens without it',async()=>
 test('item and quest pages never send people to the bare dungeon list',()=>{
  for(const file of ['src/components/ItemSources.tsx','src/components/ArchiveRelationshipPanel.tsx','src/components/MaterialLeads.tsx','src/views/ItemCatalogue.tsx','scripts/record-pages.mjs'])assert.doesNotMatch(readFileSync(new URL('../'+file,import.meta.url),'utf8'),/dungeons\?/,file);
 });
+test('search results open the record or its place, not the dungeon list',()=>{
+ assert.doesNotMatch(readFileSync(new URL('../src/components/SiteSearch.tsx',import.meta.url),'utf8'),/dungeons\?/);
+});
