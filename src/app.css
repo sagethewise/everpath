@@ -64,7 +64,7 @@ body{background:#031725;color:#f3f0e8}
 .ep-footer{max-width:1650px;margin:0 auto;color:#a9c2ce;display:flex;align-items:center;justify-content:space-between}
 .ep-footer .logo-mark{height:35px;width:40px}.ep-footer .logo-mark:before{font-size:31px}.ep-footer .logo-mark .ep-monogram{height:36px;width:36px}.ep-footer .brand{font-size:19px;gap:6px}.ep-footer .brand-word{font-size:19px;font-family:Georgia,serif}.ep-footer .foot-muted{color:#9cb0b8}
 /* Existing inner modules use their bright content surfaces for high-density information. */
-.everpath-shell .page-body,.everpath-shell .page-wrap,.everpath-shell .pet-content{color:#173140}
+.everpath-shell .page-body,.everpath-shell .page-wrap,.everpath-shell .pet-content{color:var(--f-text,#173140)}
 .everpath-shell .page-body{background:#f5f8f8;border-radius:20px;padding:24px;margin-top:28px;margin-bottom:28px}
 .everpath-shell .page-hero,.everpath-shell .pet-banner{color:#123647}
 .everpath-shell .footer{color:#a8c3cd}
