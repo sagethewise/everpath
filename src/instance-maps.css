@@ -1,4 +1,4 @@
-.instance-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;align-items:stretch;margin-block:12px;max-width:740px}
+.instance-map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;align-items:stretch;margin-block:12px;max-width:740px}
 .instance-map-panel{border:1px solid var(--ep-border,rgba(135,160,180,.25));border-radius:12px;padding:14px;min-width:0;background:rgba(127,154,182,.035)}
 .instance-map-panel h3{font-size:1.05rem;margin:0 0 10px}
 .instance-map-panel p{margin:8px 0;font-size:0.9375rem;line-height:1.45}
@@ -6,22 +6,17 @@
 .instance-map-figure{position:relative;display:inline-block;max-width:100%;margin:0;overflow:hidden;border-radius:6px;line-height:0}
 .instance-map-figure img{display:block;width:auto;height:auto;max-width:100%;max-height:208px;object-fit:contain}
 .instance-map-pin,.instance-map-boss{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:2px solid #fff3bd;border-radius:999px;width:24px;height:24px;background:#ba873a;color:#fff3bd;box-shadow:0 2px 7px #000a;font-size:14px;font-weight:700}
-.instance-map-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.instance-map-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .instance-map-tabs button{border:1px solid rgba(145,170,192,.4);border-radius:7px;background:transparent;color:inherit;padding:6px 10px;cursor:pointer}
 .instance-map-tabs button[aria-pressed=true]{border-color:#c9a15f;color:#c9a15f}
 .instance-map-caption{opacity:.72}
 .instance-map-legend{padding-inline-start:22px;font-size:0.9375rem}
 
-.instance-map-panel{display:flex;flex-direction:column;align-items:stretch}.instance-map-coordinate{margin-top:auto!important}.instance-map-preview{position:relative;display:grid;place-items:center;width:100%;height:224px;min-height:224px;margin-top:auto;padding:8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:8px;background:#111b22;color:#fff;cursor:zoom-in;overflow:hidden}.instance-map-expand{position:absolute;right:7px;bottom:7px;display:flex;align-items:center;gap:4px;background:#111b22e8;border-radius:5px;padding:5px 7px;font-size:14px}.instance-map-lightbox{position:fixed;inset:0;margin:auto;padding:16px;width:min(1100px,calc(100vw - 24px));max-height:94dvh;background:#14232e;color:#f4eee6;border:1px solid #758a9b;border-radius:12px;overflow:auto;box-shadow:0 18px 70px #0009}.instance-map-lightbox::backdrop{background:#080c14d9}.instance-map-lightbox header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.instance-map-lightbox header button{display:grid;place-items:center;padding:6px;background:transparent;color:inherit;cursor:pointer;border:1px solid #758a9b;border-radius:6px}.instance-map-large{display:grid;place-items:center}.instance-map-large .instance-map-figure img{max-height:76dvh;width:auto;height:auto;max-width:100%}.instance-achievement-note{border-inline-start:3px solid #c9a15f;padding:8px 12px;margin-block:12px;background:color-mix(in srgb,#c9a15f 9%,transparent);border-radius:6px;font-size:0.9375rem}.instance-achievement-note p{margin:4px 0 0;line-height:1.45}
-/* Maps with boss names on them need room to be read. */
-.instance-map-panel--detailed{grid-column:1/-1}
-.instance-map-preview--detailed{display:block;height:clamp(300px,52vw,600px);background:#0d151b;padding:12px}
-.instance-map-preview--detailed .instance-map-figure,.instance-map-preview--detailed .instance-map-figure img{height:100%;max-height:100%}
-.instance-map-preview--detailed .instance-map-figure{display:block}
-.instance-map-preview--detailed .instance-map-figure img{width:100%}
-.instance-map-lightbox--detailed{width:min(1500px,calc(100vw - 24px));background:#0d151b}
-.instance-map-lightbox--detailed header{position:sticky;top:-16px;padding-block:12px;margin-top:-12px;background:#0d151b;z-index:1}
+.instance-map-panel{display:flex;flex-direction:column;align-items:stretch}.instance-map-preview{position:relative;display:grid;place-items:center;width:100%;height:224px;min-height:224px;padding:8px;border:1px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:8px;background:var(--f-base);color:var(--f-text);cursor:zoom-in;overflow:hidden}.instance-map-expand{position:absolute;right:7px;bottom:7px;display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--f-base) 91%,transparent);border-radius:5px;padding:5px 7px;font-size:14px}.instance-map-lightbox{position:fixed;inset:0;margin:auto;padding:16px;width:min(1100px,calc(100vw - 24px));max-height:94dvh;background:var(--f-panel);color:var(--f-text);border:1px solid var(--ds-card-border);border-radius:12px;overflow:auto;box-shadow:0 18px 70px #0009}.instance-map-lightbox::backdrop{background:#080c14d9}.instance-map-lightbox header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.instance-map-lightbox header button{display:grid;place-items:center;padding:6px;background:transparent;color:inherit;cursor:pointer;border:1px solid var(--ds-card-border);border-radius:6px}.instance-map-large{display:grid;place-items:center}.instance-map-large .instance-map-figure img{max-height:76dvh;width:auto;height:auto;max-width:100%}.instance-achievement-note{border-inline-start:3px solid #c9a15f;padding:8px 12px;margin-block:12px;background:color-mix(in srgb,#c9a15f 9%,transparent);border-radius:6px;font-size:0.9375rem}.instance-achievement-note p{margin:4px 0 0;line-height:1.45}
+/* Maps with boss names stand beside the entrance map at the same size; the names are read in the enlarged view. */
+.instance-map-lightbox--detailed{width:min(1500px,calc(100vw - 24px));background:var(--f-base)}
+.instance-map-lightbox--detailed header{position:sticky;top:-16px;padding-block:12px;margin-top:-12px;background:var(--f-base);z-index:1}
 .instance-map-lightbox--detailed .instance-map-large{display:block;place-items:start;overflow-x:auto}
 .instance-map-lightbox--detailed .instance-map-large .instance-map-figure{display:block;max-width:none;width:100%;min-width:900px}
 .instance-map-lightbox--detailed .instance-map-large .instance-map-figure img{width:100%;max-height:none}
-.instance-map-panel--detailed+.instance-map-panel,.instance-map-panel+.instance-map-panel--detailed{margin-top:16px}
+.everpath-shell .instance-map-preview+:is(p,ol,div){margin-top:12px}
