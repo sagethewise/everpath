@@ -19,6 +19,8 @@ import {ClassChanges} from './ClassChanges';
 import {useAtlasLookup} from '../lib/use-atlas-lookup';
 import type {QuestDetail} from '../data/atlas-details';
 import journeyNpcs from '../data/eg-link-npcs.json';
+import {statPriority} from '../data/stat-priority';
+import {StatPriority} from '../components/StatPriority';
 import journeyTrainers from '../data/eg-link-trainers.json';
 type LiveRow={name:string;id?:number;rank?:number;description?:string;icon?:string;level?:number;passive?:boolean;column?:number;tree?:string};
 const LiveContext=createContext<Record<string,LiveRow>>({});
@@ -401,6 +403,6 @@ const overviewData:Record<string,{pros:Tri;cons:Tri;stats:Record<string,string[]
 };
 function ClassOverview({className,spec,onSpec,feralTank=false}:{className:string;spec:string;onSpec:(s:string)=>void;feralTank?:boolean}){
  const t=useTranslation(),info=overviewData[className];if(!info)return null;
- const stats=feralTank?['Stamina','Armor','Agility','Threat / Hit']:info.stats[spec]??[];
- return <section className="cw-overview-section"><h2>{t('Class strengths & trade-offs','Sınıfın güçlü ve zayıf yönleri','Stärken und Nachteile')}</h2><div className="cw-dashgrid"><article><h3>{t('Strengths','Güçlü yönler','Stärken')}</h3><p>{t(...info.pros)}</p></article><article><h3>{t('Trade-offs','Zayıf yönler','Nachteile')}</h3><p>{t(...info.cons)}</p></article></div><h2>{t('Stats by specialization','Specialization bazlı statlar','Attribute nach Spezialisierung')}</h2><div className="cw-subtabs">{Object.keys(info.stats).map(s=><button key={s} aria-pressed={s===spec} onClick={()=>onSpec(s)}>{s}</button>)}</div><div className="cw-stat-list">{stats.map(s=><article key={s}><h3>{s}</h3></article>)}</div><p className="cw-pending">{t('General role-based stat considerations, not a ranked Forever build or verified stat weights.','Role göre genel stat değerlendirmeleri; doğrulanmış Forever stat sıralaması veya ağırlığı değildir.','Allgemeine rollenbezogene Attribute, keine verifizierte Forever-Rangfolge oder Gewichtung.')}</p></section>
+ const guide=className+':'+(spec==='Feral Combat'?feralTank?'bear':'cat':spec.toLowerCase().replace(/ /g,'-')),stats=feralTank?['Stamina','Armor','Agility','Threat / Hit']:info.stats[spec]??[];
+ return <section className="cw-overview-section"><h2>{t('Class strengths & trade-offs','Sınıfın güçlü ve zayıf yönleri','Stärken und Nachteile')}</h2><div className="cw-dashgrid"><article><h3>{t('Strengths','Güçlü yönler','Stärken')}</h3><p>{t(...info.pros)}</p></article><article><h3>{t('Trade-offs','Zayıf yönler','Nachteile')}</h3><p>{t(...info.cons)}</p></article></div><h2>{t('Stats by specialization','Specialization bazlı statlar','Attribute nach Spezialisierung')}</h2><div className="cw-subtabs">{Object.keys(info.stats).map(s=><button key={s} aria-pressed={s===spec} onClick={()=>onSpec(s)}>{s}</button>)}</div>{statPriority[guide]?<StatPriority guide={guide}/>:<><div className="cw-stat-list">{stats.map(s=><article key={s}><h3>{s}</h3></article>)}</div><p className="cw-pending">{t('General role-based stat considerations, not a ranked Forever build or verified stat weights.','Role göre genel stat değerlendirmeleri; doğrulanmış Forever stat sıralaması veya ağırlığı değildir.','Allgemeine rollenbezogene Attribute, keine verifizierte Forever-Rangfolge oder Gewichtung.')}</p></>}</section>
 }

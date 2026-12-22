@@ -1,0 +1,30 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {dungeonTactics,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {statPriority} from '../src/data/stat-priority.ts';
+const wings=JSON.parse(readFileSync(new URL('../src/data/instance-wings.json',import.meta.url)));
+const complete=v=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='string'&&x.trim());
+test('every tactic is written in Turkish, English and German and belongs to a real wing',()=>{
+ for(const d of dungeonTactics){
+  for(const w of d.wings){assert.ok(wings.some(x=>x.slug===w.slug&&x.parentSlug===d.slug&&x.wing===w.wing),w.slug);assert.ok(complete(w.pull));assert.ok(w.trash.length);for(const x of w.trash)assert.ok(complete(x.tip),x.name)}
+  for(const b of d.bosses){assert.ok(b.roles.length,b.boss);for(const r of b.roles)assert.ok(complete(r.tip),b.boss+' '+r.role)}
+ }
+});
+test('role advice is specific: no sentence is reused between bosses',()=>{
+ const tips=dungeonTactics.flatMap(d=>d.bosses.flatMap(b=>b.roles.flatMap(r=>r.tip)));
+ assert.equal(new Set(tips).size,tips.length);
+});
+test('a boss is found with its rare suffix, and unknown bosses and wings give nothing',()=>{
+ assert.equal(bossTactic('Azshir the Sleepless (Rare)')?.boss,'Azshir the Sleepless');
+ assert.deepEqual(bossTactic('Herod').roles.map(r=>r.role),['Tank','Healer','Melee DPS','Ranged DPS']);
+ assert.equal(bossTactic('Edwin VanCleef'),null);assert.deepEqual(wingTactics('deadmines'),[]);assert.deepEqual(wingTactics(null),[]);
+});
+test('a wing page lists its own trash and the dungeon page lists every wing',()=>{
+ assert.deepEqual(wingTactics('sm-library').map(w=>w.wing),['Library']);
+ assert.equal(wingTactics('sm-library')[0].trash[0].name,'Scarlet Chaplain');
+ assert.equal(wingTactics('sm-armory')[0].trash[0].name,'Scarlet Protector');
+ assert.equal(wingTactics('scarlet-monastery').length,4);
+});
+test('stat guides rank stats and cover every gear slot in three languages',()=>{
+ for(const [key,g] of Object.entries(statPriority)){assert.ok(complete(g.summary)&&complete(g.caveat),key);for(const r of g.ranks)assert.ok(complete(r.stat)&&complete(r.why)&&(!r.target||complete(r.target)));for(const s of g.slots)assert.ok(complete(s.slot)&&complete(s.want)&&complete(s.why))}
+ assert.equal(statPriority['druid:cat'].ranks[0].stat[1],'Weapon DPS');
+});

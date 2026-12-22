@@ -4,6 +4,9 @@ import {useTranslation} from '../lib/language';
 import {type RaidGuide,type RaidMechanic} from './raid-guide-data';
 import {QuestPreparation} from '../components/QuestPreparation';
 import {RaidPosition} from './RaidPosition';
+import {TrashPriority} from '../components/TrashPriority';
+import {bossTactic} from '../data/dungeon-tactics';
+import {dungeonSlug} from '../lib/dungeon-path.mjs';
 type Ability={id:number|null;name:string;description:string;source:string;interruptible:boolean|null;dispellable:boolean|null};
 export type StrategyBoss={id:number|null;encounterId?:number|null;name:string;abilities?:Ability[];source?:string};
 type LocalText=string[];
@@ -28,17 +31,19 @@ export function DungeonBossStrategy({instance,bosses,loading,raidGuide}:{instanc
  {(!data&&!error)&&<p role="status" className="dj-empty">{t('Loading shared guides…','Ortak rehberler yükleniyor…','Gemeinsame Guides werden geladen…')}</p>}
  {(error||data?.status==='unavailable'||data?.status==='not-configured')&&<p className="dj-notice">{t('Shared guide unavailable. Live abilities remain visible.','Ortak rehber alınamadı. Canlı yetenekler görünür kalır.','Gemeinsamer Guide nicht verfügbar. Live-Fähigkeiten bleiben sichtbar.')} <button onClick={()=>raidGuide?raidGuide.retry():setRetry(v=>v+1)}>{t('Retry','Tekrar dene','Erneut versuchen')}</button></p>}
  {data?.guides.map(g=><aside key={g.slug} className="dj-strategy-note"><Info size={18}/><div><strong>{g.name}</strong>{local(g.payload.notice)&&<p>{local(g.payload.notice)}</p>}{local(g.payload.note)&&<p>{local(g.payload.note)}</p>}{g.payload.prep?.map((p,i)=><p key={i}>{local(p)}</p>)}</div></aside>)}
+ {instance.kind!=='raid'&&<TrashPriority slug={instance.wingSlug??dungeonSlug(instance.name)}/>}
  {!merged.length&&!loading&&data&&<p className="dj-empty">{t('No boss records available yet.','Henüz boss kaydı bulunmuyor.','Noch keine Bossdaten verfügbar.')}</p>}
- {merged.map(({boss:b,editorial:e},i)=><details className="dj-boss dj-strategy-boss" key={(b.id??b.name)+':'+i} open={i===0||undefined}><summary><Swords size={17}/><strong>{b.name}{e?.wing?' · '+e.wing:''}</strong><span>{e?t('Guide','Rehber','Guide'):b.abilities?.length?t('API abilities','API yetenekleri','API-Fähigkeiten'):t('Pending data','Veri bekleniyor','Daten fehlen')}</span></summary><div className="dj-strategy-body"><QuestPreparation boss={b.name}/>
+ {merged.map(({boss:b,editorial:e},i)=>{const own=instance.kind==='raid'?null:bossTactic(b.name);return <details className="dj-boss dj-strategy-boss" key={(b.id??b.name)+':'+i} open={i===0||undefined}><summary><Swords size={17}/><strong>{b.name}{e?.wing?' · '+e.wing:''}</strong><span>{e?t('Guide','Rehber','Guide'):b.abilities?.length?t('API abilities','API yetenekleri','API-Fähigkeiten'):t('Pending data','Veri bekleniyor','Daten fehlen')}</span></summary><div className="dj-strategy-body"><QuestPreparation boss={b.name}/>
  {e&&<><p className="dj-credit">{scope(e.evidence)}{b.id===null?' · '+t('Guide-listed encounter','Rehberde listelenen boss','Im Guide gelisteter Boss'):''}</p>{local(e.notice)&&<p className="dj-credit">{local(e.notice)}</p>}{local(e.summary)&&<p>{local(e.summary)}</p>}{local(e.tip)&&<p>{local(e.tip)}</p>}{e.abilities&&<p><strong>{t('Mechanics','Mekanikler','Mechaniken')}:</strong> {e.abilities}</p>}
  {e.mechanics?.map((m,j)=><div className="dj-strategy-ability" key={j}><strong>{m.name}{m.value&&m.value!=='—'?' · '+m.value:''}</strong>{local(m.tip)&&<p>{local(m.tip)}</p>}</div>)}
- {e.roles?.length?<div className="dj-strategy-roles">{roleCards(e.roles)}</div>:e.roleGuidance?.length?<><h4>{t('Role strategy','Rol bazlı taktikler','Rollentaktik')}</h4><p className="dj-credit">{e.roleGuidanceEvidence==='derived-from-editorial'?t('Role recommendations derived from the guide; not independently verified mechanics.','Rehberdeki taktiklerden türetilen rol önerileri; bağımsız doğrulanmış mekanik değildir.','Aus dem Guide abgeleitete Rollenempfehlungen; keine unabhängig bestätigten Mechaniken.'):t('General role preparation; specific mechanics still need verification.','Genel rol hazırlığı; özel mekanikler henüz doğrulanmadı.','Allgemeine Rollenvorbereitung; spezifische Mechaniken noch unbestätigt.')}</p><div className="dj-strategy-roles">{roleCards(e.roleGuidance)}</div></>:null}
+ {own?null:e.roles?.length?<div className="dj-strategy-roles">{roleCards(e.roles)}</div>:e.roleGuidance?.length?<><h4>{t('Role strategy','Rol bazlı taktikler','Rollentaktik')}</h4><p className="dj-credit">{e.roleGuidanceEvidence==='derived-from-editorial'?t('Role recommendations derived from the guide; not independently verified mechanics.','Rehberdeki taktiklerden türetilen rol önerileri; bağımsız doğrulanmış mekanik değildir.','Aus dem Guide abgeleitete Rollenempfehlungen; keine unabhängig bestätigten Mechaniken.'):t('General role preparation; specific mechanics still need verification.','Genel rol hazırlığı; özel mekanikler henüz doğrulanmadı.','Allgemeine Rollenvorbereitung; spezifische Mechaniken noch unbestätigt.')}</p><div className="dj-strategy-roles">{roleCards(e.roleGuidance)}</div></>:null}
  {e.positionMode&&<RaidPosition mode={e.positionMode}/>}
  {e.phases?.map((p,j)=><div className="dj-strategy-ability" key={j}><strong>{p.name}{p.value?' · '+p.value:''}</strong><p>{local(p.tip)}</p>{p.mechanics?.map((m,k)=><div className="dj-phase-mechanic" key={k}><strong>{m.name}</strong><p>{local(m.tip)}</p></div>)}{p.positionMode&&<RaidPosition mode={p.positionMode}/>} {p.roles?.length?<div className="dj-strategy-roles">{roleCards(p.roles)}</div>:null}</div>)}
  {e.consumable&&<p>{t('Suggested consumable','Önerilen sarf malzemesi','Empfohlenes Verbrauchsgut')}: {e.consumable}</p>}
  </>}
+ {own&&<div className="dj-strategy-roles dj-strategy-roles--wide">{roleCards(own.roles)}</div>}
  {b.abilities?.length?<><h4>{t('API-reported abilities','API yetenekleri','API-Fähigkeiten')}</h4>{b.abilities.map((a,j)=><div className="dj-strategy-ability" key={a.id??j}><strong>{a.name}</strong>{a.description&&<p>{a.description}</p>}<small>{[a.interruptible===true?t('Interruptible','Interrupt edilebilir','Unterbrechbar'):'',a.dispellable===true?t('Dispellable','Dispel edilebilir','Bannbar'):''].filter(Boolean).join(' · ')}</small></div>)}</>:null}
- {!e&&!b.abilities?.length&&<p className="dj-empty">{t('No verified mechanics available.','Doğrulanmış mekanik mevcut değil.','Keine verifizierten Mechaniken verfügbar.')}</p>}
- </div></details>)}
+ {!e&&!own&&!b.abilities?.length&&<p className="dj-empty">{t('No verified mechanics available.','Doğrulanmış mekanik mevcut değil.','Keine verifizierten Mechaniken verfügbar.')}</p>}
+ </div></details>})}
  </section>
 }
