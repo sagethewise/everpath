@@ -1,7 +1,7 @@
 /** What a quest needs before the dungeon run, where the game itself does not say so. [Turkish, English, German] */
 export type LocalText=[string,string,string];
 export type PreparationStep={title:LocalText;questId?:number;npcs?:string[];place:string;zone?:string;coordinates?:[number,number];text:LocalText;itemId?:number;itemName?:string;optional?:{text:LocalText;questId:number;questName:string}};
-export type QuestPreparationGuide={quests:number[];items:number[];bosses:string[];title:LocalText;intro:LocalText;steps:PreparationStep[];warning:LocalText};
+export type QuestPreparationGuide={quests:number[];items:number[];bosses:string[];title:LocalText;intro:LocalText;steps:PreparationStep[];warning:LocalText;map?:{file:string;title:LocalText;note:LocalText}};
 export const questPreparation:QuestPreparationGuide[]=[{
  quests:[2770],items:[9240,9241,8707],bosses:["Gahz'rilla"],
  title:["Gahz'rilla'yı çağırmak için tokmak gerekir","Gahz'rilla only appears if you bring the mallet","Gahz'rilla erscheint nur mit dem Hammer"],
@@ -11,7 +11,8 @@ export const questPreparation:QuestPreparationGuide[]=[{
   {title:["Mallet of Zul'Farrak'a dönüştür","Turn it into the Mallet of Zul'Farrak","In den Mallet of Zul'Farrak verwandeln"],place:"Jintha'Alor",zone:'The Hinterlands',coordinates:[59.6,78],itemId:9240,itemName:"Mallet of Zul'Farrak",text:["Troll şehrinin en üst katındaki sunağa çık ve Sacred Mallet'i orada kullan. Yol boyunca ve sunağın çevresinde elitler var.","Climb to the altar on the top level of the troll city and use the Sacred Mallet there. Elites guard the way up and the altar.","Steige zum Altar auf der obersten Ebene der Trollstadt und benutze dort den Sacred Mallet. Elitegegner bewachen den Weg und den Altar."]},
   {title:["Gong'u çal","Strike the gong","Den Gong schlagen"],place:"Zul'Farrak",text:["Önce Hydromancer Velratha'nın havuzunun çevresini temizle, sonra havuzun yanındaki gong'da tokmağı kullan. Gahz'rilla sudan çıkar.","Clear the area around Hydromancer Velratha's pool first, then use the mallet on the gong beside it. Gahz'rilla rises from the water.","Räumt zuerst die Umgebung des Beckens von Hydromancer Velratha, dann benutzt den Hammer am Gong daneben. Gahz'rilla steigt aus dem Wasser."]}
  ],
- warning:["Hinterlands'deki iki durak da elit bölgesi. Tek başına gitme, zindandan önce bir grupla tamamla.","Both stops in the Hinterlands are elite areas. Bring a group and finish them before the dungeon run.","Beide Orte im Hinterland sind Elitegebiete. Geht als Gruppe hin und erledigt sie vor dem Dungeon."]
+ warning:["Hinterlands'deki iki durak da elit bölgesi. Tek başına gitme, zindandan önce bir grupla tamamla.","Both stops in the Hinterlands are elite areas. Bring a group and finish them before the dungeon run.","Beide Orte im Hinterland sind Elitegebiete. Geht als Gruppe hin und erledigt sie vor dem Dungeon."],
+ map:{file:'mallet-of-zul-farrak-map',title:["Hinterlands'deki iki durak","The two stops in the Hinterlands","Die zwei Orte im Hinterland"],note:["Soldaki işaret 1. adım: Qiaga. Alttaki işaret 2. adım: Jintha'Alor'un tepesindeki sunak.","The mark on the left is step 1, Qiaga. The lower mark is step 2, the altar at the top of Jintha'Alor.","Die linke Markierung ist Schritt 1, Qiaga. Die untere ist Schritt 2, der Altar oben in Jintha'Alor."]}
 },{
  quests:[2991],items:[9471],bosses:['Nekrum Gutchewer'],
  title:["Nekrum's Medallion'dan önce üç görev var","Nekrum's Medallion needs three quests first","Vor Nekrum's Medallion kommen drei Quests"],
