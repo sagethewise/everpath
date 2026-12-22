@@ -161,4 +161,41 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://everpath.zindangunlukleri.com/de/story"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://everpath.zindangunlukleri.com/en/story"/>
   </url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/druid</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/druid/balance</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/druid/feral-cat</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/druid/feral-bear</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/druid/restoration</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/hunter</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/hunter/beast-mastery</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/hunter/marksmanship</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/hunter/survival</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/mage</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/mage/arcane</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/mage/fire</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/mage/frost</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/paladin</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/paladin/holy</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/paladin/protection</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/paladin/retribution</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/priest</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/priest/discipline</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/priest/holy</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/priest/shadow</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/rogue</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/rogue/assassination</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/rogue/combat</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/rogue/subtlety</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/shaman</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/shaman/elemental</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/shaman/enhancement</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/shaman/restoration</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warlock</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warlock/affliction</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warlock/demonology</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warlock/destruction</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warrior</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warrior/arms</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warrior/fury</loc></url>
+  <url><loc>https://everpath.zindangunlukleri.com/classes/warrior/protection</loc></url>
 </urlset>

@@ -126,6 +126,14 @@
       "destination": "/class-journal.html"
     },
     {
+      "source": "/classes/:name([a-z]+)",
+      "destination": "/classes/:name.html"
+    },
+    {
+      "source": "/classes/:name([a-z]+)/:spec([a-z-]+)",
+      "destination": "/classes/:name/:spec.html"
+    },
+    {
       "source": "/character-progress",
       "destination": "/character-progress.html"
     },

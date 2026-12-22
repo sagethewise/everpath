@@ -1,3 +1,4 @@
+import {classPath} from '../lib/class-path.mjs';
 import {serverRecord} from '../lib/server-record';
 import {useRecordTitle} from '../lib/page-meta-client';
 import {routeParams} from '../lib/route';
@@ -34,7 +35,7 @@ export function SpellDetail({id}:{id:number}){
  const backClass=['druid','warrior','paladin','hunter','rogue','priest','shaman','mage','warlock'].includes(requestedClass)?requestedClass:'';
  const journalBack=params.get('from')==='class-journal';
  const catalogueBack=params.get('from')==='catalogue'||import.meta.env.VITE_ENABLE_CLASS_WORKSHOP!=='true';
- const backHref=journalBack?'/class-journal'+(backClass?'?class='+backClass:''):catalogueBack?'/spell-catalogue'+(backClass?'?class='+backClass:''):backClass==='druid'?'/workshop/druid':backClass?'/workshop?class='+backClass:'/workshop';
+ const backHref=journalBack?(backClass?classPath(backClass):'/class-journal'):catalogueBack?'/spell-catalogue'+(backClass?'?class='+backClass:''):backClass==='druid'?'/workshop/druid':backClass?'/workshop?class='+backClass:'/workshop';
  const sourceIcon=safeIcon(spell?.iconUrl??spell?.icon),icon=cdn&&failedIcon!==cdn?cdn:sourceIcon&&!failedSource&&failedIcon!==sourceIcon&&(!cdn||sourceIcon!==cdn)?sourceIcon:null,description=scalar(spell?.description??spell?.tooltip);
  const facts=spell?[[t('Rank','Rank','Rang'),spell.rank],[t('Required level','Gerekli seviye','Benötigte Stufe'),spell.requiredLevel??spell.learnedLevel],[t('School','Büyü okulu','Magieschule'),spell.school],[t('Cast time','Cast süresi','Zauberzeit'),spell.castTime??seconds(spell.castTimeMs)],[t('Range','Menzil','Reichweite'),spell.range??yards(spell.rangeYards)],[t('Cooldown','Bekleme süresi','Abklingzeit'),spell.cooldown??seconds(spell.cooldownMs)],[t('Resource cost','Kaynak maliyeti','Ressourcenkosten'),spell.cost??spell.costs??spell.powerCost],[t('Passive','Pasif','Passiv'),spell.isPassive??spell.passive],[t('Class','Sınıf','Klasse'),spell.className??spell.class],[t('Prerequisite','Ön koşul','Voraussetzung'),spell.prerequisites??spell.prerequisite]].map(([label,v])=>({label:String(label),value:valueText(v)})).filter(x=>x.value!==null):[];
  const ranks=spell&&Array.isArray(spell.ranks)?spell.ranks.map(object).filter((v):v is RecordData=>v!==null):[];

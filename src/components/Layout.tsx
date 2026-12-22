@@ -6,7 +6,7 @@ import {useLanguage,useTranslation,type Language} from '../lib/language';
 import '../data-sources-footer.css';
 import {lazy,Suspense,useCallback,useEffect,useState,type ReactNode} from 'react';
 import {AllianceMark,HordeMark} from './FactionMarks';
-import {Search,Menu,X,House,Hammer,BookOpen,Store,MapPinned,Globe,ChevronRight,Swords} from 'lucide-react';
+import {Search,Menu,X,House,Hammer,BookOpen,Store,MapPinned,Globe,ChevronRight,Swords,Shield} from 'lucide-react';
 import {GriffinMark} from './GriffinMark';
 const SiteSearch=lazy(()=>import('./SiteSearch').then(m=>({default:m.SiteSearch})));
 export type Page='home'|'professions'|'pets'|'mounts'|'gathering'|'auction'|'story'|'atlas'|'workshop'|'dungeons'|'spell-catalogue'|'item-catalogue'|'quest-catalogue'|'character-progress'|'class-journal';
@@ -19,6 +19,7 @@ export function Layout({page,navigate,children,faction,setFaction}:{page:Page;na
   ['home',t('Home','Ana sayfa','Startseite'),House],
   ['professions',t('Professions','Meslekler','Berufe'),Hammer],
   ['dungeons',t('Dungeons','Zindanlar','Dungeons'),Swords],
+  ['class-journal',t('Classes','Sınıflar','Klassen'),Shield],
   ['atlas',t('Living Atlas','Yaşayan Atlas','Lebender Atlas'),MapPinned],
   ['auction',t('Auction House','Müzayede','Auktionshaus'),Store]
  ];

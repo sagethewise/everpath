@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {pageMeta,privatePages} from '../src/lib/page-meta.mjs';
+import {classPages} from '../src/lib/class-path.mjs';
+import {wingBosses} from '../scripts/guide-html.mjs';
+import {dungeonTactics} from '../src/data/dungeon-tactics.ts';
 import {dungeonPages,pageDocument} from '../scripts/page-documents-plugin.mjs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const exists=p=>existsSync(new URL('../'+p,import.meta.url));
@@ -16,7 +19,7 @@ function attrs(tag){return Object.fromEntries([...tag.matchAll(/([\w:-]+)\s*=\s*
 function links(html){return [...html.matchAll(/<link\b[^>]*>/gi)].map(m=>attrs(m[0]))}
 function metas(html){return [...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0]))}
 const pages=Object.keys(pageMeta).filter(p=>!privatePages.includes(p));
-const expected=[...pages.map(p=>base+p),...dungeonPages.map(p=>base+p),...topics.flatMap(t=>languages.map(l=>base+'/'+l+'/'+t))];
+const expected=[...pages.map(p=>base+p),...dungeonPages.map(p=>base+p),...classPages.map(p=>base+p),...topics.flatMap(t=>languages.map(l=>base+'/'+l+'/'+t))];
 test('sitemap lists exactly the canonical public routes without hashes or duplicates',()=>{
  assert.deepEqual([...locs].sort(),[...expected].sort());
  assert.equal(new Set(locs).size,locs.length);
@@ -118,4 +121,23 @@ test('every dungeon and raid has its own address, title, canonical and text',()=
  assert.equal(titles.size,dungeonPages.length);
  const deadmines=pageDocument(home,'/dungeons/deadmines');
  assert.match(deadmines,/<h1>The Deadmines: /);assert.match(deadmines,/<dd>17–26<\/dd>/);
+});
+test('every class and specialization has its own address, and the guides are in the first HTML',()=>{
+ const home=read('index.html'),titles=new Set();
+ assert.equal(classPages.length,37);
+ for(const [source,destination] of [['/classes/:name([a-z]+)','/classes/:name.html'],['/classes/:name([a-z]+)/:spec([a-z-]+)','/classes/:name/:spec.html']])assert.ok(config.rewrites.some(r=>r.source===source&&r.destination===destination));
+ for(const path of classPages){
+  const html=pageDocument(home,path);titles.add(html.match(/<title>([^<]+)<\/title>/)[1]);
+  assert.deepEqual(links(html).filter(a=>a.rel==='canonical').map(a=>a.href),[base+path]);
+  assert.doesNotMatch(html,/undefined|\bnull\b|NaN/);
+  if(path.split('/').length===4){assert.match(html,/<h2>Rotation<\/h2>/);assert.match(html,/<h2>Stat priority<\/h2>/)}
+ }
+ assert.equal(titles.size,classPages.length);
+});
+test('dungeon pages carry their own tactics in the first HTML, and a wing never shows the bosses of another',()=>{
+ const home=read('index.html'),page=slug=>pageDocument(home,'/dungeons/'+slug);
+ for(const d of dungeonTactics){const listed=d.wings.flatMap(w=>wingBosses(w.slug).map(b=>b.boss));assert.deepEqual(d.bosses.map(b=>b.boss).filter(b=>!listed.includes(b)),[],d.slug)}
+ assert.match(page('deadmines'),/<h3>Edwin VanCleef<\/h3>/);
+ assert.match(page('sm-library'),/<h3>Arcanist Doan<\/h3>/);assert.doesNotMatch(page('sm-library'),/Herod/);
+ assert.doesNotMatch(page('scarlet-monastery'),/<h3>/);
 });
