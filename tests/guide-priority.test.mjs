@@ -1,5 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {dungeonTactics,raidTactics,raidBossTactic,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {dungeonTactics,raidTactics,raidBossTactic,raidMechanicsBySlug,raidMechanics,bossTactic,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {raidLoot} from '../src/data/raid-loot.ts';
 import {scopeWingGuide,wingDefinition} from '../scripts/dungeon-wings.mjs';
 import {dungeonSlug} from '../src/lib/dungeon-path.mjs';
 import {rotations} from '../src/data/rotation.ts';
@@ -56,7 +57,17 @@ test('a boss shared by the wings is kept on a wing page, and the other wings are
  assert.deepEqual(scopeWingGuide(guide,wingDefinition('maraudon-foulspore')).guides[0].payload.bosses.map(b=>b.name),['Noxxion','Celebras the Cursed']);
  assert.equal(dungeonSlug('Stormwind Stockade'),'stockade');
 });
-test('raid role advice exists only where the recorded abilities say something',()=>{
- for(const b of Object.values(raidTactics).flat())for(const r of b.roles)assert.ok(complete(r.tip),b.boss);
- assert.ok(raidBossTactic('hyjal-summit','The Wild King'));assert.equal(raidBossTactic('hyjal-summit','Council of Thorns'),null);assert.equal(raidBossTactic('barrow-deeps','The Wild King'),null);
+test('every Hyjal Summit boss has role advice, mechanics and loot, and other raids get none of it',()=>{
+ const bosses=raidTactics['hyjal-summit'].map(b=>b.boss);assert.equal(bosses.length,13);
+ assert.deepEqual(raidMechanicsBySlug['hyjal-summit'].map(b=>b.boss),bosses);
+ assert.deepEqual(new Set(raidLoot['hyjal-summit'].map(x=>x.boss)),new Set(bosses));
+ for(const b of raidTactics['hyjal-summit']){assert.equal(b.roles.length,4,b.boss);for(const r of b.roles)assert.ok(complete(r.tip),b.boss)}
+ for(const b of raidMechanicsBySlug['hyjal-summit']){assert.ok(complete(b.section)&&complete(b.summary)&&b.mechanics.length>3,b.boss);for(const m of b.mechanics)assert.ok(complete(m.tip),m.name)}
+ assert.equal(raidBossTactic('barrow-deeps','The Wild King'),null);assert.equal(raidMechanics('barrow-deeps','The Wild King'),null);
+});
+test('raid loot names an item page wherever the archive has one',()=>{
+ const loot=raidLoot['hyjal-summit'];assert.deepEqual([...new Set(loot.filter(x=>!x.id).map(x=>x.name))].sort(),['Twisted Bough of the World Tree','Undying Leaf']);
+ for(const x of loot)if(x.id)assert.ok(Number.isInteger(x.id)&&Number(x.itemLevel)>=60,x.name);
+ assert.equal(loot.filter(x=>x.rare).length,13);
+ const ids=new Map();for(const x of loot)if(x.id){assert.equal(ids.get(x.id)??x.name,x.name);ids.set(x.id,x.name)}
 });

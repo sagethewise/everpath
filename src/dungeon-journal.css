@@ -100,3 +100,5 @@
  .dj-page .dj-tabs button{min-height:44px}
  .dj-page .dj-metrics>div{padding:8px}
 }
+.dj-loot-link{margin-inline-end:8px;color:var(--f-card-text,var(--f-primary));font-weight:600}.dj-loot-rare{display:inline-block;color:#e5c07b;font-size:14px}
+.dj-raid-table--narrow table{min-width:0}

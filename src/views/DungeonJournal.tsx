@@ -88,7 +88,7 @@ export function DungeonJournal(){
  <p className="dj-credit">{journal.build?journal.build+' · ':''}{t('Unconfirmed entries may differ in-game. Class restrictions are not gear recommendations.','Doğrulanmamış kayıtlar oyunda farklı olabilir. Sınıf kısıtları ekipman önerisi değildir.','Unbestätigte Einträge können im Spiel abweichen. Klassenbeschränkungen sind keine Ausrüstungsempfehlungen.')}</p>
  </>}
  {showInstanceAccess(current.kind,tab)&&<InstanceAccessPanel key={'access:'+instanceIdentity(selected??current)} slug={(selected??current).slug??(selected??current).wingSlug??((selected??current).name.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').replace(/^the-barrow-deeps$/,'barrow-deeps'))} onQuest={(id,name)=>setRecord({kind:"quest",id,name})} onItem={(id,name)=>setRecord({kind:"item",id,name})}/>}
- {tab==='bosses'&&current.kind==='raid'&&<RaidReportedLoot key={'reported-loot:'+current.name} {...guideProps} liveNames={(journal?.bosses??[]).flatMap(b=>b.loot.map(i=>b.name.toLowerCase().replace(/[^a-z0-9]/g,'')+':'+i.name.toLowerCase().replace(/[^a-z0-9]/g,'')))}/>}
+ {tab==='bosses'&&current.kind==='raid'&&<RaidReportedLoot key={'reported-loot:'+current.name} {...guideProps} slug={dungeonSlug(current.name)} liveNames={(journal?.bosses??[]).flatMap(b=>b.loot.map(i=>b.name.toLowerCase().replace(/[^a-z0-9]/g,'')+':'+i.name.toLowerCase().replace(/[^a-z0-9]/g,'')))}/>}
  </div></>}</section></div>
 
  </main>

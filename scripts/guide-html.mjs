@@ -1,6 +1,7 @@
 /** The written guides as plain English text, so search engines can read them before scripts run. */
 import bossWings from '../src/data/boss-wings.json' with {type:'json'};
-import {bossTactic,dungeonTactics,raidTactics,wingTactics} from '../src/data/dungeon-tactics.ts';
+import {raidLoot} from '../src/data/raid-loot.ts';
+import {bossTactic,dungeonTactics,raidMechanics,raidTactics,wingTactics} from '../src/data/dungeon-tactics.ts';
 import {rotations} from '../src/data/rotation.ts';
 import {statPriority} from '../src/data/stat-priority.ts';
 import {classGuides,classPath} from '../src/lib/class-path.mjs';
@@ -16,8 +17,11 @@ export function wingBosses(slug){
 export function tacticsHtml(slug){
  const wing=wingTactics(slug),bosses=raidTactics[slug]??wingBosses(slug);if(!bosses.length)return '';
  return (wing?`<h2>Trash: what to kill first</h2>${paragraph(wing.pull)}<ol>${wing.trash.map(x=>`<li><strong>${escape(x.name)}</strong>: ${en(x.tip)}</li>`).join('')}</ol>`:'')
-  +`<h2>Boss tactics by role</h2>${bosses.map(b=>`<h3>${escape(b.boss)}</h3><ul>${b.roles.map(r=>`<li><strong>${r.role}</strong>: ${en(r.tip)}</li>`).join('')}</ul>`).join('')}`;
+  +`<h2>Boss tactics by role</h2>${bosses.map(b=>`<h3>${escape(b.boss)}</h3>${fightHtml(slug,b.boss)}<ul>${b.roles.map(r=>`<li><strong>${r.role}</strong>: ${en(r.tip)}</li>`).join('')}</ul>${lootHtml(slug,b.boss)}`).join('')}`;
 }
+/** Raids only: what happens in the fight, and what the boss drops. */
+const fightHtml=(slug,name)=>{const f=raidMechanics(slug,name);return f?paragraph(f.summary)+`<ul>${f.mechanics.map(m=>`<li><strong>${escape(m.name)}</strong>: ${en(m.tip)}</li>`).join('')}</ul>`:''};
+const lootHtml=(slug,name)=>{const items=raidLoot[slug]?.filter(x=>x.boss===name)??[];return items.length?`<p>Loot: ${items.map(x=>x.id?`<a href="/items/${x.id}">${escape(x.name)}</a>`:escape(x.name)).join(', ')}</p>`:''};
 export function classHtml({className,spec}){
  const name=classGuides[className].name,others=`<h2>${name} guides</h2>${specLinks(className)}<p><a href="/class-journal">All classes</a></p>`;
  if(!spec)return others;

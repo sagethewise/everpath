@@ -11,6 +11,7 @@ import {deadmines} from './tactics/deadmines.ts';
 import {direMaul} from './tactics/dire-maul.ts';
 import {excavationWetlands} from './tactics/excavation-wetlands.ts';
 import {hyjalSummit} from './tactics/hyjal-summit.ts';
+import {hyjalMechanics,type RaidMechanics} from './tactics/hyjal-mechanics.ts';
 import {gnomeregan} from './tactics/gnomeregan.ts';
 import {hallOfThanes} from './tactics/hall-of-thanes.ts';
 import {maraudon} from './tactics/maraudon.ts';
@@ -124,3 +125,6 @@ export const wingTactics=(slug:string|null|undefined)=>dungeonTactics.flatMap(d=
 /** Raids whose shared guide has no role advice of its own. */
 export const raidTactics:Record<string,BossTactic[]>={'hyjal-summit':hyjalSummit};
 export const raidBossTactic=(slug:string|null|undefined,name:string)=>raidTactics[slug??'']?.find(b=>bossKey(b.boss)===bossKey(name))??null;
+/** Raids whose ability list is written here instead of taken from the shared guide. */
+export const raidMechanicsBySlug:Record<string,RaidMechanics[]>={'hyjal-summit':hyjalMechanics};
+export const raidMechanics=(slug:string|null|undefined,name:string)=>raidMechanicsBySlug[slug??'']?.find(b=>bossKey(b.boss)===bossKey(name))??null;
