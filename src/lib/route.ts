@@ -1,13 +1,18 @@
 import {normalizeAtlasHash} from './atlas-route.mjs';
+import {movedAddress,recordAddress} from './main-site.mjs';
 // Everpath uses real page addresses (/items/19019). Older links used #/items/19019.
 const ROUTE_EVENT='everpath:route';
-const normalize=(path:string)=>normalizeAtlasHash('#'+path).slice(1);
+const normalize=(path:string)=>{const next=normalizeAtlasHash('#'+path).slice(1);return recordAddress(next)??next};
+function savedLanguage(){const known=(v:string|null)=>v==='tr'||v==='de'||v==='en'?v:null;try{return known(routeParams().get('lang'))??known(localStorage.getItem('everpath:language'))??'en'}catch{return 'en'}}
+/** Dungeon and class pages live on the main site. */
+const moved=(path:string)=>movedAddress(path,savedLanguage());
 export const currentRoute=()=>location.pathname+location.search;
 export const routeParams=()=>new URLSearchParams(location.search);
 export function replaceRoute(path:string){history.replaceState(null,'',path)}
 /** keepPosition: for a choice inside the page that has its own address, such as a dungeon in the list. */
 export function goTo(path:string,keepPosition=false){
- const next=new URL(normalize(path),location.origin);
+ const next=new URL(normalize(path),location.origin),away=moved(next.pathname+next.search);
+ if(away){location.assign(away);return}
  if(next.pathname+next.search===currentRoute())return;
  const newPage=next.pathname!==location.pathname;
  history.pushState(null,'',next.pathname+next.search);
@@ -22,6 +27,8 @@ function upgradeAddress(){
  const url=new URL(legacy?location.hash.slice(1):currentRoute(),location.origin);
  if(legacy)for(const [key,value] of routeParams())if(!url.searchParams.has(key))url.searchParams.set(key,value);
  const path=normalize(url.pathname+url.search);
+ const away=moved(path);
+ if(away){location.replace(away);return}
  if(legacy||path!==currentRoute())replaceRoute(path);
 }
 /** Opens ordinary links without reloading. Static guides (/tr/atlas) and files still load normally. */

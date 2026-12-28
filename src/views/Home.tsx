@@ -1,10 +1,11 @@
-import {useTranslation} from '../lib/language';
+import {useLanguage,useTranslation} from '../lib/language';
+import {movedAddress} from '../lib/main-site.mjs';
 import {ArrowRight,Hammer,BookOpen,MapPinned,ScrollText,Users,GraduationCap,Route,Swords,Leaf,Store,Mountain,Shield,Package} from 'lucide-react';
 import type {Page} from '../components/Layout';
 import '../ux2-home.css';
 
 export function Home({navigate}:{navigate:(p:Page)=>void}){
- const t=useTranslation();
+ const {language}=useLanguage(),t=useTranslation();
  const groups=[
   {title:t('Explore the world','Dünyayı keşfet','Entdecke die Welt'),id:'explore',tasks:[
    {href:'/atlas',Icon:MapPinned,title:t('World atlas','Dünya haritası','Weltatlas'),description:t('Explore Azeroth and its zones.','Azeroth ve bölgelerini keşfet.','Erkunde Azeroth und seine Gebiete.')},
@@ -12,10 +13,10 @@ export function Home({navigate}:{navigate:(p:Page)=>void}){
    {href:'/atlas?mode=npcs',Icon:Users,title:t('NPCs & vendors','NPC ve satıcılar','NPCs und Händler'),description:t('Find vendors, innkeepers and other services.','Satıcıları, hancıları ve diğer hizmetleri bul.','Finde Händler, Gastwirte und weitere Dienste.')},
    {href:'/atlas?mode=trainers',Icon:GraduationCap,title:t('Trainers','Eğitmenler','Lehrer'),description:t('Find class, weapon and profession trainers.','Sınıf, silah ve meslek eğitmenlerini bul.','Finde Klassen-, Waffen- und Berufslehrer.')},
    {href:'/atlas?mode=travel',Icon:Route,title:t('Travel','Ulaşım','Reisen'),description:t('Find flight masters and transport connections.','Uçuş noktalarını ve ulaşım bağlantılarını bul.','Finde Flugmeister und Verkehrsverbindungen.')},
-   {href:'/dungeons',Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Boss tactics by role, trash kill order and loot.','Role göre boss taktikleri, trash sırası ve ganimetler.','Entdecke Bosse, Beute und Eingänge.')}
+   {href:movedAddress('/dungeons',language)!,Icon:Swords,title:t('Dungeons & raids','Zindanlar ve baskınlar','Dungeons und Schlachtzüge'),description:t('Boss tactics by role, trash kill order and loot.','Role göre boss taktikleri, trash sırası ve ganimetler.','Entdecke Bosse, Beute und Eingänge.')}
   ]},
   {title:t('Classes & professions','Sınıflar ve meslekler','Klassen & Berufe'),id:'character',tasks:[
-   {href:'/class-journal',Icon:Shield,title:t('Class Journal','Sınıf Günlüğü','Klassenjournal'),description:t('Rotation, stat priorities, abilities and talents.','Rotation, stat öncelikleri, yetenekler ve talentlar.','Rotation, Attribute, Fähigkeiten und Talente.')},
+   {href:movedAddress('/class-journal',language)!,Icon:Shield,title:t('Class Journal','Sınıf Günlüğü','Klassenjournal'),description:t('Rotation, stat priorities, abilities and talents.','Rotation, stat öncelikleri, yetenekler ve talentlar.','Rotation, Attribute, Fähigkeiten und Talente.')},
    {href:'/atlas?mode=gathering',Icon:Leaf,title:t('Gathering','Toplama','Sammeln'),description:t('Find resources by zone and profession.','Bölge ve mesleğe göre kaynakları bul.','Finde Ressourcen nach Gebiet und Beruf.')},
    {href:'/professions',Icon:Hammer,title:t('Professions & crafting','Meslekler ve üretim','Berufe und Handwerk'),description:t('Explore recipes and plan your crafts.','Tarifleri keşfet ve üretimini planla.','Entdecke Rezepte und plane dein Handwerk.')},
    {href:'/auction',Icon:Store,title:t('Auction House','Müzayede','Auktionshaus'),description:t('Explore available listings and prices.','Mevcut ilanları ve fiyatları incele.','Erkunde verfügbare Angebote und Preise.')},
