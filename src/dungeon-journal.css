@@ -91,6 +91,7 @@
 .dj-page .dj-access-actions button{padding:8px 0;border:0;background:none;color:var(--f-primary);min-height:40px}
 .dj-page .dj-record-inline{border:0;border-block:1px solid var(--f-hairline);border-radius:0;background:none}
 .dj-page .dj-record-inline .dj-record-body{padding:16px 0}
+.dj-page>.dj-record-inline{border:0;margin:0}.dj-page>.dj-record-inline:focus{outline:none}
 .dj-page .dj-strategy-note{border:0;border-inline-start:2px solid var(--f-primary);background:none;border-radius:0;padding:8px 12px}
 .dj-page .dj-strategy-ability{border:0;border-top:1px solid var(--f-hairline);border-radius:0;background:none;padding:10px 0;margin:0}
 .dj-page .dj-raid-checks{gap:0}
