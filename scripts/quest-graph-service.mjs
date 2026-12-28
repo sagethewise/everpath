@@ -1,3 +1,4 @@
+import {questStep} from './quest-steps.mjs';
 const validId=v=>Number.isSafeInteger(v)&&v>0&&v<=999999999;
 const depth=v=>v===null||Number.isSafeInteger(v)&&v>=0&&v<=16;
 const txt=v=>typeof v==='string'&&v.trim().length>0;
@@ -18,5 +19,5 @@ export function parseQuestGraph(r,rootId){
  return r;
 }
 export function createQuestGraphService({rpc}){
- return async id=>{if(!validId(id))throw Error('Invalid quest ID');return parseQuestGraph(await rpc('everpath_quest_chain_graph',{p_id:id}),id)};
+ return async id=>{if(!validId(id))throw Error('Invalid quest ID');const graph=parseQuestGraph(await rpc('everpath_quest_chain_graph',{p_id:id}),id);return {...graph,nodes:graph.nodes.map(n=>({...n,...questStep(n.id)}))}};
 }
