@@ -17,7 +17,7 @@ test('class journal restores the original workshop presentation without characte
  const workshop=readFileSync(new URL('../src/views/ClassWorkshop.tsx',import.meta.url),'utf8');
  const journey=readFileSync(new URL('../src/views/ClassArchiveJourney.tsx',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/main.tsx',import.meta.url),'utf8');
- assert.match(app,/page==='class-journal'\?<ClassJournal/);
+ assert.doesNotMatch(app,/ClassJournal/); // Class pages are read on the main site; the workshop still shares this view.
  assert.match(journal,/<ClassWorkshop journal initialClass=\{initialClass\} guide=\{guide\}/);
  assert.match(workshop,/journal\?classPath\(name.toLowerCase/);
  assert.match(workshop,/if\(journal\)return \{name:''/);

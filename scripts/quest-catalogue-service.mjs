@@ -1,6 +1,7 @@
 import {parseEligibility} from '../src/lib/eligibility-model.mjs';
 import {createQuestGraphService} from './quest-graph-service.mjs';
 import {createRelationshipService} from './relationship-service.mjs';
+import {questStep,setRewards} from './quest-steps.mjs';
 import {questFacts,readQuest} from './link-preview.mjs';
 /** Canonical database-only quest catalogue. No external provider fallback. */
 const validId=v=>Number.isSafeInteger(v)&&v>0&&v<=999999999;
@@ -25,7 +26,8 @@ export function createQuestCatalogueService({rpc}){
    if(r?.source!=='supabase-archive'||r.quest!==null&&(r.quest?.id!==id||!Array.isArray(r.quest.chain?.previous)||!Array.isArray(r.quest.chain?.next)))throw Error('Quest archive unavailable');
    if(!r.quest)return r;
    const [related,full]=await Promise.all([createRelationshipService({rpc}).quest(id).catch(()=>null),readQuest(rpc,id)]),facts=questFacts(r.quest,full);
-   return {...r,...(related?{related}:{}),...(facts?{facts}:{})};
+   const {heroClass}=questStep(id),given=related&&!related.rewards.length?setRewards(id):[];
+   return {...r,quest:{...r.quest,...(heroClass?{heroClass}:{})},...(related?{related:given.length?{...related,rewards:given,rewardCount:given.length}:related}:{}),...(facts?{facts}:{})};
   }
  };
 }
